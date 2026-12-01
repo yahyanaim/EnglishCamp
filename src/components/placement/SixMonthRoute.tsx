@@ -36,6 +36,7 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
   const currentWeek = Math.min(ROUTE_WEEKS, Math.max(1, Math.floor((Date.parse(today) - Date.parse(schedule.startDate)) / (7 * 86400000)) + 1));
   const currentPhase = route.phases.find(p => currentWeek >= p.from && currentWeek <= p.to)!;
   const [notice, setNotice] = useState("");
+  const calendarPlan = useMemo(() => ({ ...route, weeks: ROUTE_WEEKS, subtitle: `${route.start === route.target ? route.start : `${route.start} → ${route.target}`} · ${route.exam.name}`, phaseShort: "M", phaseNoun: "Month" }), [route]);
   const toggle = (id: string) => update(r => ({ ...r, studyDone: (r.studyDone ?? []).includes(id) ? (r.studyDone ?? []).filter(x => x !== id) : [...(r.studyDone ?? []), id] }));
   const review = (week: number) => record.studyReviews?.[routeReviewKey(schedule.id, week)] ?? emptyStudyReview();
   const saveReview = (week: number, change: (r: ReturnType<typeof emptyStudyReview>) => ReturnType<typeof emptyStudyReview>) => update(r => ({ ...r, studyReviews: { ...r.studyReviews, [routeReviewKey(schedule.id, week)]: change(r.studyReviews?.[routeReviewKey(schedule.id, week)] ?? emptyStudyReview()) } }));
@@ -69,7 +70,7 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
         <p className="camp-route-verdict" data-verdict={route.hours.verdict}>{VERDICT[route.hours.verdict]}</p>
       </section>
 
-      <RouteCalendar route={route} startDate={schedule.startDate} currentWeek={currentWeek} done={done} onToggle={toggle} onExport={exportCalendar} notice={notice} />
+      <RouteCalendar route={calendarPlan} startDate={schedule.startDate} currentWeek={currentWeek} done={done} onToggle={toggle} onExport={exportCalendar} notice={notice} />
 
       <section className="camp-route-courses" aria-labelledby="route-courses">
         <div className="camp-route-section-head"><h3 id="route-courses"><BookOpen size={18} aria-hidden="true" />Your courses</h3><span>{courses.reduce((n, c) => n + c.lessons.length, 0)} lessons in this route</span></div>
