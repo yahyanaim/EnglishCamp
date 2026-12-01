@@ -391,7 +391,7 @@
     },
     "src/app/dashboard/page.tsx": {
       "before": "9068f1b76fe0e7877d4a8657a637c84c8d3218df9e6d61b33f4a914078b4ecd7",
-      "after": "254206187d00931644f99a73c89e73c0fcff578d046c79ad1bb063652f33acee"
+      "after": "19766475d7fe4d6952b19bb3eab1e001dbdeb0031e47029bc4c2ebb64221cde9"
     },
     "src/app/layout.tsx": {
       "before": "a9c15a1a3691462324854c163256fd647c6472245806ebddd1980929f91b4a27",
