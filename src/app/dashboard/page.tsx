@@ -5,16 +5,14 @@ import { PracticeFrame } from "@/components/ui/PracticeFrame";
 import { useSessionProfile } from "@/components/session/SessionProvider";
 import { DashboardArt } from "@/components/brand/DashboardArt";
 import { CoursePreviewCard } from "@/components/course/CoursePreviewCard";
-import { PracticeBanner as PageBanner } from "@/components/ui/PracticeBanner";
+import { HubHero } from "@/components/learn/HubHero";
+import "./dashboard.css";
 import { motion } from "framer-motion";
 import { useProgress } from "@/store/useProgress";
 import { getLevelInfo } from "@/lib/xp";
 import { hasModuleCredit, courseSnapshot } from "@/lib/courseProgress";
 import { courseCatalogue as levels } from "@/data/course-catalogue";
-import { Progress } from "@/components/ui/Progress";
-import { Card } from "@/components/ui/Card";
 import { XPBar } from "@/components/dashboard/XPBar";
-import { StreakWidget } from "@/components/dashboard/StreakWidget";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
 import { WordOfDay } from "@/components/ui/WordOfDay";
 import { StudyTimer } from "@/components/ui/StudyTimer";
@@ -71,12 +69,6 @@ const QUICK_LINKS = [
   { href: "/british-vs-american", label: "British vs American", icon: Globe, hue: "sapphire" },
 ];
 
-const HUE_MAP: Record<string, { fg: string; bg: string; border: string }> = Object.fromEntries(
-  ["primary", "warning", "info", "gold", "amethyst", "ruby", "emerald", "sapphire"].map(hue => [hue, {
-    fg: "var(--camp-control-ink)", bg: "var(--camp-purple-soft)", border: "var(--camp-purple)",
-  }]),
-);
-
 function getBadge(link: typeof QUICK_LINKS[number], vocabCount: number, unlockedBadges: number, isTodayDone: boolean) {
   switch (link.label) {
     case "Vocabulary": return `${vocabCount} words`;
@@ -86,21 +78,14 @@ function getBadge(link: typeof QUICK_LINKS[number], vocabCount: number, unlocked
   }
 }
 
-function SectionHeader({ icon: Icon, label, color }: { icon: any; label: string; color?: string }) {
+/** Section head in the Practice Hub style: title, a count and, where it helps, a small progress bar. */
+function GroupHead({ id, label, count, done, total, unit }: { id: string; label: string; count?: number; done?: number; total?: number; unit?: string }) {
   return (
-    <div className="camp-section-heading flex items-center gap-3 mb-4">
-      <div
-        className="inline-flex items-center justify-center w-7 h-7 rounded-[var(--radius-md)]"
-        style={{ background: color || "var(--color-primary)" }}
-      >
-        <LearningArt name={Icon.displayName || "book"} size={16} className="w-4 h-4 text-white" />
-      </div>
-      <h2
-        className="font-display font-extrabold text-[var(--color-text-primary)]"
-        style={{ fontSize: "20px", letterSpacing: "0.3px" }}
-      >
-        {label}
-      </h2>
+    <div className="camp-hub-group-head">
+      <h2 id={id}>{label}{count !== undefined && <span className="camp-hub-section-count">{count}</span>}</h2>
+      {total !== undefined && done !== undefined && (
+        <span className="camp-hub-group-progress">{done}/{total} {unit}<span className="camp-level-rail-bar" aria-hidden="true"><span style={{ width: `${total ? done / total * 100 : 0}%` }} /></span></span>
+      )}
     </div>
   );
 }
@@ -133,140 +118,67 @@ export default function Dashboard() {
     { value: quizzesTaken, label: "Quizzes", hue: "info" },
   ] as const;
 
-  const statColors: Record<string, string> = {
-    primary: "var(--color-primary-dark)",
-    ruby: "#B0004A",
-    info: "var(--color-info-dark)",
-  };
+  const quickLinks = QUICK_LINKS.filter(link => link.href !== "/daily-challenge");
+  const earned = TROPHIES.filter(t => xp >= t.xp).length;
+  const coursePercents = levels.map(lv => courseSnapshot(lv.lessons.map(lesson => lesson.id), modules, lessons).percent);
 
   return (
-    <motion.div variants={container} initial={false} animate="show" className="camp-section-stack learning-page space-y-6">
+    <motion.div variants={container} initial={false} animate="show" className="camp-hub-v2 camp-dashboard-hub learning-page">
       {/* ─── Header ─── */}
-      <PageBanner className="camp-dashboard-banner">
-        <div>
-          <h1
-            className="font-display font-extrabold tracking-tight text-[var(--color-text-primary)]"
-            style={{ fontSize: "28px" }}
-          >
-            {profile ? `Welcome, ${profile.name}!` : "Welcome to EnglishCamp!"}
-          </h1>
-          <p className="font-body text-sm mt-1 text-[var(--color-text-secondary)]">
-            {xp > 0 ? <>Keep up the great work — you&apos;re making progress every day</> : "Start with one short lesson today. Every step counts."}
-          </p>
-        </div>
-      </PageBanner>
-
-      {/* ─── Stats Bar ─── */}
-      <motion.div
-        variants={itemAnim}
-        className="camp-dashboard-stats bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-5 border border-[var(--color-border-default)] transition-all duration-200"
-        style={{ boxShadow: "var(--shadow-1)" }}
-      >
-        <div className="flex flex-col md:flex-row md:items-center gap-5">
-          <div className="flex-1 min-w-0">
-            <XPBar xp={xp} level={level} title={title} nextXP={nextXP} />
-          </div>
-          <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-            <div className="basis-full sm:basis-auto"><StreakWidget streak={streak} /></div>
-            {stats.map((s, i) => (
-              <div key={s.label} className="flex items-center">
-                {i > 0 && (
-                  <div className="hidden md:block w-px h-10 bg-[var(--color-border-default)]" />
-                )}
-                <div className="text-center px-2">
-                  <p
-                    className="font-display font-extrabold text-[var(--color-text-primary)]"
-                    style={{ fontSize: "22px" }}
-                  >
-                    {s.value}
-                  </p>
-                  <p className="font-body font-semibold text-[10px] mt-0.5 uppercase tracking-wide text-[var(--color-text-secondary)]">
-                    {s.label}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <motion.div variants={itemAnim}>
+        <HubHero eyebrow="Dashboard" art="BarChart3"
+          title={profile ? `Welcome, ${profile.name}!` : "Welcome to EnglishCamp!"}
+          description={xp > 0 ? <>Keep up the great work — you&apos;re making progress every day</> : "Start with one short lesson today. Every step counts."}
+          stats={[
+            ...stats.map(s => ({ label: s.label, value: s.value })),
+            { label: "Day streak", value: <span className="camp-dash-streak" data-active={streak > 0}><LearningArt name="Flame" size={18} />{streak}</span> },
+          ]}
+          action={<div className="camp-dash-xp"><XPBar xp={xp} level={level} title={title} nextXP={nextXP} /></div>} />
       </motion.div>
 
+      {/* ─── Today ─── */}
+      <motion.section variants={itemAnim} className="camp-hub-today" aria-label="Today">
+        <Link prefetch={false} href="/daily-challenge" className="camp-hub-today-tile" data-done={todayDone}>
+          <span className="camp-hub-today-icon"><DashboardArt route="/daily-challenge" size={24} /></span>
+          <span><small>Daily Challenge</small><strong>{todayDone ? "Done ✓" : "Available"}</strong></span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
+        {unreviewedErrors > 0 && (
+          <Link prefetch={false} href="/weak-areas" className="camp-hub-today-tile" data-tone="error">
+            <span className="camp-hub-today-icon"><AlertTriangle size={20} aria-hidden="true" /></span>
+            <span><small>Weak Areas</small><strong>{unreviewedErrors} to fix</strong></span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </Link>
+        )}
+        <Link prefetch={false} href="/challenge" className="camp-hub-today-tile" data-tone="brand">
+          <span className="camp-hub-today-icon"><Trophy size={20} aria-hidden="true" /></span>
+          <span><small>Challenges</small><strong>Share & play</strong></span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
+      </motion.section>
+
       {/* ─── Quick Access ─── */}
-      <motion.div variants={itemAnim}>
-        <SectionHeader icon={Sparkles} label="Quick Access" color="var(--color-primary)" />
-        <div className="camp-quick-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {QUICK_LINKS.map((link) => {
-            const h = HUE_MAP[link.hue];
+      <motion.section variants={itemAnim} className="camp-learning-library-group" aria-labelledby="dash-quick">
+        <GroupHead id="dash-quick" label="Quick Access" count={quickLinks.length} />
+        <div className="camp-dash-quick">
+          {quickLinks.map((link) => {
             const badgeText = getBadge(link, vocabCount, unlockedBadges, todayDone);
             return (
-              <Link prefetch={false} key={link.href} href={link.href} className="group">
-                <motion.div
-                  whileHover={{ y: -2 }}
-                  className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)] transition-all duration-200 group-hover:border-[var(--color-border-strong)] cursor-pointer"
-                  style={{ boxShadow: "var(--shadow-1)" }}
-                >
-                  <div className="flex items-center justify-between mb-2.5">
-                    <div
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-[var(--radius-md)] transition-transform duration-200 group-hover:scale-110"
-                      style={{ backgroundColor: h.bg }}
-                    >
-                      <DashboardArt route={link.href} size={24} />
-                    </div>
-                    {badgeText && (
-                      <span className="font-body text-[10px] font-semibold text-[var(--color-text-secondary)]">
-                        {badgeText}
-                      </span>
-                    )}
-                  </div>
-                  <p className="font-display font-bold text-sm text-[var(--color-text-primary)]">
-                    {link.label}
-                  </p>
-                </motion.div>
+              <Link prefetch={false} key={link.href} href={link.href} className="camp-learning-library-card camp-dash-quick-card">
+                <span className="camp-library-card-icon"><DashboardArt route={link.href} size={24} /></span>
+                <span className="camp-library-card-copy">
+                  <strong>{link.label}</strong>
+                  {badgeText && <span className="camp-hub-meta"><span className="camp-hub-level">{badgeText}</span></span>}
+                </span>
+                <ChevronRight className="camp-library-card-arrow" size={18} aria-hidden="true" />
               </Link>
             );
           })}
-
-          {/* Weak Areas */}
-          {unreviewedErrors > 0 && (
-            <Link prefetch={false} href="/weak-areas" className="group">
-              <motion.div
-                whileHover={{ y: -2 }}
-                className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-error)] transition-all duration-200 group-hover:border-[var(--color-error-dark)] cursor-pointer"
-                style={{ boxShadow: "0 3px 0 var(--color-error)" }}
-              >
-                <div className="flex items-center justify-between mb-2.5">
-                  <div className="inline-flex items-center justify-center w-9 h-9 rounded-[var(--radius-md)] bg-[var(--color-error-bg)]">
-                    <AlertTriangle className="w-4.5 h-4.5 text-[var(--color-text-error)]" />
-                  </div>
-                  <span className="font-body text-[10px] font-bold text-[var(--color-error-dark)]">
-                    {unreviewedErrors} to fix
-                  </span>
-                </div>
-                <p className="font-display font-bold text-sm text-[var(--color-text-primary)]">Weak Areas</p>
-              </motion.div>
-            </Link>
-          )}
-
-          {/* Challenges CTA */}
-          <Link prefetch={false} href="/challenge" className="group">
-            <motion.div
-              whileHover={{ y: -2 }}
-              className="rounded-[var(--radius-lg)] p-4 border border-transparent transition-all duration-200 cursor-pointer"
-              style={{ background: "var(--camp-purple)", boxShadow: "var(--shadow-1)" }}
-            >
-              <div className="flex items-center justify-between h-full">
-                <div>
-                  <p className="font-display font-extrabold text-sm text-white">Challenges</p>
-                  <p className="font-body text-[10px] font-semibold text-white mt-0.5">Share & play</p>
-                </div>
-                <ChevronRight className="w-4 h-4 text-[var(--color-on-brand)]" />
-              </div>
-            </motion.div>
-          </Link>
         </div>
-      </motion.div>
+      </motion.section>
 
       {/* ─── Widgets ─── */}
-      <motion.div variants={itemAnim} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <motion.div variants={itemAnim} className="camp-dash-widgets">
         <WordOfDay />
         <StudyTimer />
         <ProgressChart />
@@ -274,26 +186,25 @@ export default function Dashboard() {
       </motion.div>
 
       {/* ─── Activity Chart ─── */}
-      <motion.div variants={itemAnim}>
+      <motion.div variants={itemAnim} className="camp-dash-panel">
         <ActivityChart />
       </motion.div>
 
       {/* ─── Level Progress ─── */}
-      <motion.div variants={itemAnim} id="courses">
-        <SectionHeader icon={GraduationCap} label="Level Progress" color="#CE82FF" />
+      <motion.section variants={itemAnim} id="courses" className="camp-learning-library-group" aria-labelledby="dash-courses">
+        <GroupHead id="dash-courses" label="Level Progress" count={levels.length} done={coursePercents.filter(p => p >= 100).length} total={levels.length} unit="completed" />
         <div className="camp-course-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {levels.map((lv) => {
-            const p = courseSnapshot(lv.lessons.map(lesson=>lesson.id),modules,lessons).percent;
+          {levels.map((lv, i) => {
             const best = Math.max(0, ...(quizResults[lv.id]?.map((r) => r.score) ?? []));
             return (
-              <CoursePreviewCard key={lv.id} course={lv} progress={p} best={best} />
+              <CoursePreviewCard key={lv.id} course={lv} progress={coursePercents[i]} best={best} />
             );
           })}
         </div>
-      </motion.div>
+      </motion.section>
 
       {/* ─── Training ─── */}
-      <motion.div variants={itemAnim} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <motion.div variants={itemAnim} className="camp-dash-training">
         <PracticeFrame illustration="none" layout="quiz"><NounGenderTrainer /></PracticeFrame>
         <PracticeFrame illustration="none" layout="quiz"><SentenceBuilder /></PracticeFrame>
       </motion.div>
@@ -304,48 +215,26 @@ export default function Dashboard() {
       </motion.div>
 
       {/* ─── Achievements ─── */}
-      <motion.div variants={itemAnim}>
-        <SectionHeader icon={Trophy} label="Achievements" color="var(--color-warning)" />
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-          {TROPHIES.map((t, i) => {
-            const earned = xp >= t.xp;
+      <motion.section variants={itemAnim} className="camp-learning-library-group" aria-labelledby="dash-achievements">
+        <GroupHead id="dash-achievements" label="Achievements" done={earned} total={TROPHIES.length} unit="earned" />
+        <ul className="camp-dash-trophies">
+          {TROPHIES.map((t) => {
+            const got = xp >= t.xp;
             return (
-              <motion.div
-                key={t.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * 0.04, duration: 0.3 }}
-                className={`flex flex-col items-center p-5 rounded-[var(--radius-lg)] border transition-all duration-300 ${
-                  earned
-                    ? "border-[var(--color-warning)]"
-                    : "border-[var(--color-border-default)] opacity-40 grayscale"
-                }`}
-                style={{
-                  backgroundColor: earned ? "var(--color-warning-bg)" : "var(--color-surface)",
-                  boxShadow: earned ? "0 3px 0 var(--color-warning)" : "var(--shadow-1)",
-                }}
-              >
-                <LearningArt name={t.icon} size={24} className="" />
-                <p
-                  className="font-display font-bold text-xs mt-2 text-center"
-                  style={{ color: earned ? "var(--color-text-primary)" : "var(--color-text-secondary)" }}
-                >
-                  {t.label}
-                </p>
-                <p className="font-body text-[10px] mt-1 text-[var(--color-text-secondary)]">
-                  {t.xp} XP
-                </p>
-              </motion.div>
+              <li key={t.label} className="camp-dash-trophy" data-earned={got}>
+                <span className="camp-dash-trophy-art"><LearningArt name={t.icon} size={24} className="" /></span>
+                <strong>{t.label}</strong>
+                <small>{t.xp} XP</small>
+              </li>
             );
           })}
-        </div>
-      </motion.div>
+        </ul>
+      </motion.section>
 
       {/* ─── Recent Activity ─── */}
-      <motion.div variants={itemAnim}>
-        <SectionHeader icon={BarChart3} label="Recent Activity" color="var(--color-info)" />
+      <motion.section variants={itemAnim} className="camp-learning-library-group" aria-label="Recent Activity">
         <RecentActivity lessonsDone={doneLessons} exercisesDone={doneExercises} quizzesTaken={quizzesTaken} />
-      </motion.div>
+      </motion.section>
     </motion.div>
   );
 }

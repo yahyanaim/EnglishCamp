@@ -16,9 +16,15 @@ test('U01/U02: a stage change opens the new stage at its start, and phones keep 
  assert.match(phone,/\.camp-outline \{ top: 84px; \}/);
 });
 
-test('courses stay on the Dashboard: the menu, notes and old /courses links all lead to #courses',()=>{
+test('courses stay on the Dashboard: notes and old /courses links lead to #courses, the menu has no extra Courses entry',()=>{
  assert.match(read('src/app/dashboard/page.tsx'),/id="courses"/);
- assert.match(read('src/components/layout/Sidebar.tsx'),/\{ href: "\/dashboard#courses", label: "Courses", icon: Library \}/);
+ const sidebar=read('src/components/layout/Sidebar.tsx');
+ assert.doesNotMatch(sidebar,/label: "Courses"/);
+ assert.doesNotMatch(sidebar,/label: "Mock Exams?"/,'mock exams live under Examination tracks');
+ const hrefs=[...sidebar.matchAll(/href: "([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(hrefs.filter((h,i)=>hrefs.indexOf(h)!==i),[],'no page is listed twice in the menu');
+ const labels=[...sidebar.matchAll(/label: "([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(labels.filter((l,i)=>labels.indexOf(l)!==i),[],'no label is used twice in the menu');
  assert.match(read('src/app/my-notes/page.tsx'),/href="\/dashboard#courses"/);
  assert.match(read('src/app/courses/page.tsx'),/router\.replace\("\/dashboard#courses"\)/);
  const nav=read('src/components/layout/MobileBottomNav.tsx');

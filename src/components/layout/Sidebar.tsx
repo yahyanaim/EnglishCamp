@@ -39,9 +39,7 @@ type NavSection = { id: string; label: string; icon: LucideIcon; links: NavLink[
 
 const NAV_MAIN: NavLink[] = [
   { href: "/dashboard", label: "Dashboard", icon: BarChart3 },
-  { href: "/dashboard#courses", label: "Courses", icon: Library },
   { href: "/practice", label: "Practice", icon: Gamepad2 },
-  { href: "/mock-exam", label: "Mock Exams", icon: GraduationCap },
   { href: "/vocabulary", label: "Vocabulary", icon: BookHeart },
   { href: "/listening", label: "Listening", icon: Headphones },
   { href: "/reading", label: "Read", icon: BookOpenText },
@@ -54,7 +52,6 @@ const NAV_SECTIONS: NavSection[] = [
   {
     id: "practice", label: "Practice library", icon: Gamepad2,
     links: [
-      { href: "/practice", label: "Practice Hub", icon: Gamepad2, group: "Start here" },
       { href: "/writing", label: "Writing", icon: FileText, group: "Writing" },
       { href: "/text-analyzer", label: "Text Analyzer", icon: FileText, group: "Start here" },
       { href: "/search", label: "Search", icon: Search, group: "Start here" },
@@ -74,10 +71,10 @@ const NAV_SECTIONS: NavSection[] = [
       { href: "/idiom-practice", label: "Idioms Practice", icon: Quote, group: "Translate & build" },
       { href: "/collocation-practice", label: "Collocations Practice", icon: Link2, group: "Translate & build" },
       { href: "/dialogue-practice", label: "Dialogues Practice", icon: MessageCircle, group: "Translate & build" },
-      { href: "/discourse-marker-practice", label: "Discourse Markers", icon: MessageSquare, group: "Translate & build" },
+      { href: "/discourse-marker-practice", label: "Discourse Markers Practice", icon: MessageSquare, group: "Translate & build" },
       { href: "/verb-noun-collocation-practice", label: "Verb–Noun Collocations", icon: BookMarked, group: "Translate & build" },
       { href: "/verb-preposition-practice", label: "Verbs+Preps Practice", icon: ArrowLeftRight, group: "Translate & build" },
-      { href: "/compound-adverbs-practice", label: "Compound Adverbs", icon: Link2, group: "Translate & build" },
+      { href: "/compound-adverbs-practice", label: "Compound Adverbs Practice", icon: Link2, group: "Translate & build" },
       { href: "/sentence-pattern-practice", label: "Patterns Practice", icon: Layout, group: "Translate & build" },
       { href: "/word-pairs-quiz", label: "Word Pairs Quiz", icon: Shuffle, group: "Quizzes" },
       { href: "/comparison-practice", label: "Comparisons Practice", icon: Scale, group: "Translate & build" },
@@ -155,7 +152,6 @@ const NAV_SECTIONS: NavSection[] = [
       { href: "/b2-first-guide", label: "B2 First (FCE) Guide", icon: GraduationCap, group: "Exams" },
       { href: "/ielts", label: "IELTS Guide", icon: GraduationCap, group: "Exams" },
       { href: "/toefl", label: "TOEFL Guide", icon: GraduationCap, group: "Exams" },
-      { href: "/mock-exam", label: "Mock Exam", icon: Shield, group: "Exams" },
       { href: "/challenge", label: "Challenges", icon: Zap, group: "Plan & review" },
       { href: "/study-strategies", label: "Study Strategies", icon: Target, group: "Plan & review" },
     ],

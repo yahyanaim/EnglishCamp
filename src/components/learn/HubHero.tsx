@@ -10,7 +10,7 @@ export type HubStat = { label: string; value: ReactNode };
  * one line of purpose, a few numbers that matter to the learner and the single most useful next step.
  */
 export function HubHero({ eyebrow, title, description, art, stats, progress, action }: {
-  eyebrow: string; title: string; description: string; art: string; stats: HubStat[];
+  eyebrow: string; title: string; description: ReactNode; art: string; stats: HubStat[];
   progress?: { value: number; total: number; label: string }; action?: ReactNode;
 }) {
   const percent = progress && progress.total ? Math.round(progress.value / progress.total * 100) : 0;

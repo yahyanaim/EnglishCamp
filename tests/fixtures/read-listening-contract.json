@@ -111,7 +111,7 @@
     },
     "src/components/layout/Sidebar.tsx": {
       "before": "2a94206b4a6fcb8b811a4176560c6f5b5039b4fab8138a1e59a55bd6eaa0b21a",
-      "after": "40eec75344e02aee0970ec00b43fd0c5e007aa40f6a4007229503a2958c46428"
+      "after": "7a9d748953931c649c7bfd37f1f830dfe9c237bca2f4f671154b7d222c6f56b2"
     },
     "src/components/layout/TopBar.tsx": {
       "before": "756390d54e5b52d540494bc834198fdf14618144e7a46dfebefb087c8652c36b",
@@ -391,7 +391,7 @@
     },
     "src/app/dashboard/page.tsx": {
       "before": "9068f1b76fe0e7877d4a8657a637c84c8d3218df9e6d61b33f4a914078b4ecd7",
-      "after": "38e3843757d62a2b764cf8b1f96ba4d8cad990abe12b51bf7925887ad007bb0c"
+      "after": "254206187d00931644f99a73c89e73c0fcff578d046c79ad1bb063652f33acee"
     },
     "src/app/layout.tsx": {
       "before": "a9c15a1a3691462324854c163256fd647c6472245806ebddd1980929f91b4a27",
