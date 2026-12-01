@@ -7,6 +7,7 @@
  *   PAYPAL_ENV=sandbox PAYPAL_CLIENT_ID=... PAYPAL_CLIENT_SECRET=... PAYPAL_PLAN_ID=<current plan> \
  *     node scripts/paypal-six-month-plan.cjs
  *   node scripts/paypal-six-month-plan.cjs --vars .dev.vars
+ *   node scripts/paypal-six-month-plan.cjs --webhook https://<site>/api/billing/webhook   (also registers the listener)
  *
  * PAYPAL_PLAN_ID (optional) is the plan in use today: its product is reused, so the new plan sits next
  * to it in the same PayPal product. Without it, a new "EnglishCamp membership" service product is created.
@@ -61,6 +62,18 @@ async function main() {
   const c = plan.billing_cycles?.[0];
   const ok = plan.status === 'ACTIVE' && c?.frequency?.interval_count === 6 && c?.frequency?.interval_unit === 'MONTH' && Number(c?.pricing_scheme?.fixed_price?.value) === 20;
   if (!ok) throw new Error('PayPal created a plan that does not match $20 every 6 months. Do not use it: ' + plan.id);
+
+  const hookAt = process.argv.indexOf('--webhook');
+  let webhookId = '';
+  if (hookAt > 0) {
+    const url = process.argv[hookAt + 1];
+    if (!/^https:\/\/[a-z0-9.-]+\/api\/billing\/webhook$/.test(url || '')) throw new Error('--webhook needs https://<host>/api/billing/webhook');
+    const events = ['BILLING.SUBSCRIPTION.CREATED', 'BILLING.SUBSCRIPTION.ACTIVATED', 'BILLING.SUBSCRIPTION.UPDATED', 'BILLING.SUBSCRIPTION.CANCELLED', 'BILLING.SUBSCRIPTION.SUSPENDED', 'BILLING.SUBSCRIPTION.EXPIRED', 'BILLING.SUBSCRIPTION.PAYMENT.FAILED', 'PAYMENT.SALE.COMPLETED', 'PAYMENT.SALE.REFUNDED', 'PAYMENT.SALE.REVERSED'];
+    const existing = ((await api('/v1/notifications/webhooks')).webhooks || []).find(w => w.url === url);
+    webhookId = existing ? existing.id : (await api('/v1/notifications/webhooks', 'POST', { url, event_types: events.map(name => ({ name })) })).id;
+    console.log(`Webhook listener ${existing ? 'already registered' : 'registered'}: ${webhookId} -> ${url}`);
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### PayPal ${mode}\n\n| Secret | Value |\n| --- | --- |\n| ${mode === 'sandbox' ? 'STAGING_' : ''}PAYPAL_PLAN_ID | \`${plan.id}\` |\n${webhookId ? `| ${mode === 'sandbox' ? 'STAGING_' : ''}PAYPAL_WEBHOOK_ID | \`${webhookId}\` |\n` : ''}\nThese are IDs, not credentials. Add them as repository secrets.\n`);
 
   console.log(`\nCreated ${mode} plan: ${plan.id}  ($20.00 USD every 6 months, product ${productId})\n`);
   console.log('Next steps (production Worker):');
