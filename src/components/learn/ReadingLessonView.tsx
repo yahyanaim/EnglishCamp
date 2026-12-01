@@ -84,9 +84,11 @@ export function ReadingLessonView({ lesson, onBack, onOpenBank, position, previo
   }
   function open(button: HTMLButtonElement, text: string, paragraph: number, index: number) {
     if (selection?.index === index) { setSelection(null); return; }
-    const box = bodyRef.current!.getBoundingClientRect(), word = button.getBoundingClientRect();
-    const width = Math.min(300, box.width - 16);
-    setSelection({ text, paragraph, index, top: word.bottom - box.top + 8, left: Math.max(8, Math.min(word.left - box.left, box.width - width - 8)) });
+    const body = bodyRef.current!, box = body.getBoundingClientRect(), word = button.getBoundingClientRect();
+    // Screen boxes include any page zoom; the popup is placed in the body's own pixels.
+    const k = box.width ? body.offsetWidth / box.width : 1, inner = body.offsetWidth || box.width;
+    const width = Math.min(300, inner - 16);
+    setSelection({ text, paragraph, index, top: (word.bottom - box.top) * k + 8, left: Math.max(8, Math.min((word.left - box.left) * k, inner - width - 8)) });
   }
 
   const total = lesson.paragraphs.length, read = Math.min(seen.size, total);

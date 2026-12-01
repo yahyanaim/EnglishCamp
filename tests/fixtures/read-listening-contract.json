@@ -139,7 +139,7 @@
     },
     "src/components/session/SessionDialog.tsx": {
       "before": "f5afc93adc706ab3a84ab4c6cf39a025dc28e80633ce3c6f92a512abc81f0969",
-      "after": "ff7b2b2b58a948d9f37eb30e2b38cbaac98cf078f90d62e4a2945bdbbbae90e7"
+      "after": "74747e39d177e85a2a3a07827593fef059da81721fcd53197c9964ff9aa9d0d1"
     },
     "src/components/session/DeviceSync.tsx": {
       "before": "26219bc9537d6308dc02976b5312f0a1598b1ef740e65f1353e057b8473a34ae",
