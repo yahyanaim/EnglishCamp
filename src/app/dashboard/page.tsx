@@ -179,10 +179,14 @@ export default function Dashboard() {
 
       {/* ─── Widgets ─── */}
       <motion.div variants={itemAnim} className="camp-dash-widgets">
-        <WordOfDay />
-        <StudyTimer />
-        <ProgressChart />
-        <WeeklyGoalWidget />
+        <div className="camp-dash-widget-col">
+          <WordOfDay />
+          <ProgressChart />
+        </div>
+        <div className="camp-dash-widget-col">
+          <StudyTimer />
+          <WeeklyGoalWidget />
+        </div>
       </motion.div>
 
       {/* ─── Activity Chart ─── */}

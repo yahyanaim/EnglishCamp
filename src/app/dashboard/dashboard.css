@@ -16,17 +16,16 @@
 .camp-frame main.camp-content .camp-dash-xp .camp-xp-card .h-3 { background: color-mix(in srgb, var(--camp-purple) 10%, transparent) !important; }
 .camp-frame main.camp-content .camp-dash-xp .camp-xp-card .h-3 > div { background: var(--g-primary, var(--camp-purple)) !important; }
 .camp-frame main.camp-content .camp-dash-xp { display: flex; width: 100%; }
-.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > .mb-3 { margin-bottom: 8px; }
-.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > p { margin-top: 6px; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > .mb-3 { flex-wrap: nowrap; margin-bottom: 8px; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > .mb-3 > div { flex-wrap: nowrap; min-width: 0; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > .mb-3 > div > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > .mb-3 > span:last-child { padding: 3px 9px; font-size: 12.5px; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > p { margin-top: 5px; }
 .camp-frame main.camp-content .camp-dash-xp .camp-xp-card .h-3 { height: 8px; }
+/* The XP card sits in the row of the four stat cards and shares their height. */
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-hero-action { align-self: stretch; }
 .camp-frame main.camp-content .camp-dash-streak { display: inline-flex; align-items: center; gap: 6px; }
 .camp-frame main.camp-content .camp-dash-streak[data-active="true"] { color: var(--color-text-warning); }
-
-/* Wide screens: the XP card spans the title and stats rows, so the stat cards keep their compact height. */
-@container camp-main (min-width: 761px) {
-  .camp-frame main.camp-content .camp-dashboard-hub .camp-hub-hero { grid-template-columns: minmax(0, 2.3fr) minmax(260px, 1fr); grid-template-areas: "main action" "stats action" "progress progress"; }
-  .camp-frame main.camp-content .camp-dashboard-hub .camp-hub-hero-action { align-self: center; }
-}
 
 /* Today strip: the brand tile is tinted, the weak-areas tile carries the error rim. */
 .camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
@@ -39,6 +38,22 @@
 .camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today .camp-hub-today-tile[data-tone="brand"] .camp-hub-today-icon.camp-hub-today-icon.camp-hub-today-icon { background: rgba(255, 255, 255, .2) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35) !important; border-color: transparent; color: #fff; }
 .camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today-tile[data-done="true"] strong { color: var(--color-success-dark); }
 
+/* Widgets: two columns that fill to the same height (no empty band under the short cards). */
+.camp-frame main.camp-content .camp-dash-widgets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.camp-frame main.camp-content .camp-dash-widget-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.camp-frame main.camp-content .camp-dash-widget-col > * { flex: none; }
+.camp-frame main.camp-content .camp-dash-widget-col > :last-child { flex: 1 1 auto; }
+
+/* Dashboard trainers: the sentence builder keeps its words as chips and its controls on one line. */
+.camp-frame main.camp-content .camp-dash-training > * { min-width: 0; }
+.camp-frame main.camp-content .camp-dash-training > .camp-practice, .camp-frame main.camp-content .camp-dash-training .camp-practice-body { display: flex; flex-direction: column; }
+.camp-frame main.camp-content .camp-dash-training .camp-practice-body, .camp-frame main.camp-content .camp-dash-training .practice-card { flex: 1 1 auto; }
+/* Override the full-width option grid only for the sentence builder's word chips and controls (rows without an empty drop zone). */
+.camp-frame main.camp-content .camp-dash-training [data-practice-surface="question"] div:has(> button:nth-child(2)):not(:has(> button:nth-child(7))):not(:has(> :not(button))):not(:has(> button[aria-label])):not([data-chip-row], [data-grid-free], .camp-speed-pairs, .camp-match-board):not(form *):is(.flex-wrap, .items-center) { display: flex !important; flex-wrap: wrap; grid-template-columns: none !important; gap: 8px !important; }
+.camp-frame main.camp-content .camp-dash-training [data-practice-surface="question"] div:has(> button:nth-child(2)):not(:has(> button:nth-child(7))):not(:has(> :not(button))):not(:has(> button[aria-label])):not([data-chip-row], [data-grid-free], .camp-speed-pairs, .camp-match-board):not(form *).flex-wrap { margin-bottom: 14px !important; }
+.camp-frame main.camp-content .camp-dash-training [data-practice-surface="question"] div:has(> button:nth-child(2)):not(:has(> button:nth-child(7))):not(:has(> :not(button))):not(:has(> button[aria-label])):not([data-chip-row], [data-grid-free], .camp-speed-pairs, .camp-match-board):not(form *):is(.flex-wrap, .items-center) > button { flex: 0 1 auto; width: auto; min-width: 64px; min-height: 44px !important; padding: 8px 16px !important; justify-content: center !important; font-size: 15px !important; }
+.camp-frame main.camp-content .camp-dash-training [data-practice-surface="question"] div:has(> button:nth-child(2)):not(:has(> button:nth-child(7))):not(:has(> :not(button))):not(:has(> button[aria-label])):not([data-chip-row], [data-grid-free], .camp-speed-pairs, .camp-match-board):not(form *).items-center > button:last-child { margin-inline-start: auto !important; min-width: 120px; }
+
 /* Quick access: compact glass cards, title and badge only. */
 .camp-frame main.camp-content .camp-dash-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
 .camp-frame main.camp-content .camp-dash-quick-card { min-height: 72px; padding: 12px 14px; text-decoration: none; grid-template-columns: 42px minmax(0, 1fr) 16px; }
@@ -46,7 +61,6 @@
 .camp-frame main.camp-content .camp-dash-quick-card .camp-hub-meta { margin: 0; }
 
 /* Widgets and panels share the hub rhythm. */
-.camp-frame main.camp-content .camp-dash-widgets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .camp-frame main.camp-content .camp-dash-training { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .camp-frame main.camp-content .camp-dashboard-hub .camp-course-grid { gap: 16px; }
 
@@ -63,9 +77,6 @@
 .camp-frame main.camp-content .camp-dash-trophy[data-earned="true"] .camp-dash-trophy-art { background: linear-gradient(145deg, color-mix(in srgb, var(--color-warning) 30%, var(--color-surface)), color-mix(in srgb, var(--color-warning) 12%, var(--color-surface))); }
 .camp-frame main.camp-content .camp-dash-trophy[data-earned="false"] :is(.camp-dash-trophy-art, strong) { opacity: .55; filter: grayscale(1); }
 
-@container camp-main (max-width: 1099px) {
-  .camp-frame main.camp-content .camp-dash-widgets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @container camp-main (max-width: 767px) {
   .camp-frame main.camp-content .camp-dashboard-hub { gap: 22px; }
   .camp-frame main.camp-content .camp-dash-training { grid-template-columns: minmax(0, 1fr); }
