@@ -1,0 +1,84 @@
+/* Dashboard in the Practice Hub style: hero with key numbers, a Today strip, grouped glass sections.
+   Only presentation lives here; the dashboard content is unchanged. */
+.camp-frame main.camp-content .camp-dashboard-hub { display: grid; gap: 28px; min-width: 0; }
+.camp-frame main.camp-content .camp-dashboard-hub > * { min-width: 0; }
+
+/* Hero: the XP card sits in the action slot as a light inset sheet. */
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card {
+  width: 100%;
+  display: grid; align-content: center;
+  padding: 10px 14px !important;
+  border-radius: 14px !important;
+  background: var(--g-control, var(--color-surface)) !important;
+  border: 1px solid var(--g-rim, var(--color-border-default)) !important;
+  box-shadow: 0 0 0 1px var(--g-hair, transparent), inset 0 1px 0 var(--g-shine, transparent) !important;
+}
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card .h-3 { background: color-mix(in srgb, var(--camp-purple) 10%, transparent) !important; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card .h-3 > div { background: var(--g-primary, var(--camp-purple)) !important; }
+.camp-frame main.camp-content .camp-dash-xp { display: flex; width: 100%; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > .mb-3 { margin-bottom: 8px; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card > p { margin-top: 6px; }
+.camp-frame main.camp-content .camp-dash-xp .camp-xp-card .h-3 { height: 8px; }
+.camp-frame main.camp-content .camp-dash-streak { display: inline-flex; align-items: center; gap: 6px; }
+.camp-frame main.camp-content .camp-dash-streak[data-active="true"] { color: var(--color-text-warning); }
+
+/* Wide screens: the XP card spans the title and stats rows, so the stat cards keep their compact height. */
+@container camp-main (min-width: 761px) {
+  .camp-frame main.camp-content .camp-dashboard-hub .camp-hub-hero { grid-template-columns: minmax(0, 2.3fr) minmax(260px, 1fr); grid-template-areas: "main action" "stats action" "progress progress"; }
+  .camp-frame main.camp-content .camp-dashboard-hub .camp-hub-hero-action { align-self: center; }
+}
+
+/* Today strip: the brand tile is tinted, the weak-areas tile carries the error rim. */
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today-tile { color: var(--color-text-primary); text-decoration: none; }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today .camp-hub-today-tile.camp-hub-today-tile.camp-hub-today-tile[data-tone="error"][data-tone] { border-color: color-mix(in srgb, var(--color-error) 55%, transparent) !important; }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today-tile[data-tone="error"] .camp-hub-today-icon { color: var(--color-text-error); }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today .camp-hub-today-tile.camp-hub-today-tile.camp-hub-today-tile[data-tone="brand"][data-tone] { background: var(--g-primary, var(--camp-purple)) !important; box-shadow: var(--g-primary-shadow, none) !important; border-color: transparent !important; color: #fff; }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today-tile[data-tone="brand"] :is(small, strong) { color: #fff; }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today-tile[data-tone="brand"] > svg { color: #fff; }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today .camp-hub-today-tile[data-tone="brand"] .camp-hub-today-icon.camp-hub-today-icon.camp-hub-today-icon { background: rgba(255, 255, 255, .2) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35) !important; border-color: transparent; color: #fff; }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-hub-today-tile[data-done="true"] strong { color: var(--color-success-dark); }
+
+/* Quick access: compact glass cards, title and badge only. */
+.camp-frame main.camp-content .camp-dash-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.camp-frame main.camp-content .camp-dash-quick-card { min-height: 72px; padding: 12px 14px; text-decoration: none; grid-template-columns: 42px minmax(0, 1fr) 16px; }
+.camp-frame main.camp-content .camp-dash-quick-card .camp-library-card-copy { align-self: center; grid-template-rows: none; gap: 3px; }
+.camp-frame main.camp-content .camp-dash-quick-card .camp-hub-meta { margin: 0; }
+
+/* Widgets and panels share the hub rhythm. */
+.camp-frame main.camp-content .camp-dash-widgets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.camp-frame main.camp-content .camp-dash-training { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.camp-frame main.camp-content .camp-dashboard-hub .camp-course-grid { gap: 16px; }
+
+/* Achievements: glass tiles; locked ones stay muted. */
+.camp-frame main.camp-content .camp-dash-trophies { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.camp-frame main.camp-content .camp-dash-trophy {
+  display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; padding: 18px 12px 16px; border-radius: 18px; text-align: center;
+  background: var(--g-sheen, none), var(--g-card, var(--color-surface)); border: 1px solid var(--g-rim, var(--color-border-default)); box-shadow: var(--g-card-shadow, var(--shadow-1));
+}
+.camp-frame main.camp-content .camp-dash-trophy-art { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--g-control, var(--color-surface-alt)); box-shadow: var(--g-control-shadow, none); }
+.camp-frame main.camp-content .camp-dash-trophy strong { font: 750 13px/1.3 var(--font-display), Nunito, sans-serif; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.camp-frame main.camp-content .camp-dash-trophy small { font-size: 11.5px; font-weight: 650; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-dash-trophy[data-earned="true"] { border-color: color-mix(in srgb, var(--color-warning) 60%, transparent); }
+.camp-frame main.camp-content .camp-dash-trophy[data-earned="true"] .camp-dash-trophy-art { background: linear-gradient(145deg, color-mix(in srgb, var(--color-warning) 30%, var(--color-surface)), color-mix(in srgb, var(--color-warning) 12%, var(--color-surface))); }
+.camp-frame main.camp-content .camp-dash-trophy[data-earned="false"] :is(.camp-dash-trophy-art, strong) { opacity: .55; filter: grayscale(1); }
+
+@container camp-main (max-width: 1099px) {
+  .camp-frame main.camp-content .camp-dash-widgets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container camp-main (max-width: 767px) {
+  .camp-frame main.camp-content .camp-dashboard-hub { gap: 22px; }
+  .camp-frame main.camp-content .camp-dash-training { grid-template-columns: minmax(0, 1fr); }
+  .camp-frame main.camp-content .camp-dash-trophies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container camp-main (max-width: 579px) {
+  .camp-frame main.camp-content .camp-dash-widgets { grid-template-columns: minmax(0, 1fr); }
+  .camp-frame main.camp-content .camp-dash-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .camp-frame main.camp-content .camp-dash-quick-card { grid-template-columns: 36px minmax(0, 1fr); padding: 10px; gap: 10px; min-height: 64px; }
+  .camp-frame main.camp-content .camp-dash-quick-card .camp-library-card-icon { inline-size: 36px; block-size: 36px; }
+  .camp-frame main.camp-content .camp-dash-quick-card .camp-library-card-arrow { display: none; }
+  .camp-frame main.camp-content .camp-dash-trophies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .camp-frame main.camp-content .camp-dash-quick-card:hover { transform: none !important; }
+}
