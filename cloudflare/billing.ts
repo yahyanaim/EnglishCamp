@@ -1,6 +1,6 @@
 import {accessHash,accessJson,approvedLearner} from './access';
 import {billingConfigured,billingEnabled,membership} from './membership';
-import {BillingError,paidThrough,paypal,paypalApproval,validMonthlyPlan} from './paypal';
+import {BillingError,paidThrough,paypal,paypalApproval,planOffer,validSixMonthPlan} from './paypal';
 import type {LearnerEnv} from './learners';
 const now=()=>Math.floor(Date.now()/1000),idOk=(id:unknown)=>typeof id==='string'&&/^I-[A-Z0-9]+$/.test(id);
 async function input(request:Request,max=4096){
@@ -12,18 +12,20 @@ async function rate(env:LearnerEnv,id:string,period=60,max=5){const end=(Math.fl
 async function reconcile(env:LearnerEnv,subscriptionId:string,api:Awaited<ReturnType<typeof paypal>>,allowPendingMissing=false){
  const db=env.LEARNERS_DB!,stored=await db.prepare('SELECT learner_id,plan_id,created_at,status FROM cloud_subscriptions WHERE id=?').bind(subscriptionId).first<any>();if(!stored)return false;
  let sub;try{sub=await api('/v1/billing/subscriptions/'+subscriptionId);}catch(e){if(allowPendingMissing&&stored.status==='APPROVAL_PENDING'&&e instanceof BillingError&&e.providerStatus===404)return true;throw e;}
- if(sub.id!==subscriptionId||sub.plan_id!==stored.plan_id||sub.plan_id!==env.PAYPAL_PLAN_ID||(stored.learner_id!==null&&sub.custom_id!==stored.learner_id)||sub.plan_overridden===true||Number(sub.quantity||1)!==1)throw new BillingError('PayPal subscription ownership or plan could not be verified.');
+ if(sub.id!==subscriptionId||sub.plan_id!==stored.plan_id||![env.PAYPAL_PLAN_ID,env.PAYPAL_LEGACY_PLAN_ID].filter(Boolean).includes(sub.plan_id)||(stored.learner_id!==null&&sub.custom_id!==stored.learner_id)||sub.plan_overridden===true||Number(sub.quantity||1)!==1)throw new BillingError('PayPal subscription ownership or plan could not be verified.');
  if(!['APPROVAL_PENDING','APPROVED','ACTIVE','SUSPENDED','CANCELLED','EXPIRED'].includes(sub.status))throw new BillingError('PayPal subscription status was not recognized.');
+ // Credit each payment by the plan it was bought on: $20 = 6 months, legacy $2 = 1 month.
+ const offer=planOffer(await api('/v1/billing/plans/'+sub.plan_id),sub.plan_id);if(!offer)throw new BillingError('PayPal plan price could not be verified.');
  const start=new Date(Math.max(stored.created_at*1000-86400000,Date.now()-89*86400000)).toISOString(),end=new Date().toISOString();
  const transactions=await api('/v1/billing/subscriptions/'+subscriptionId+'/transactions?'+new URLSearchParams({start_time:start,end_time:end}));
  if(!Array.isArray(transactions.transactions)||transactions.transactions.length>100)throw new BillingError('PayPal payment history could not be verified.');
  const writes=[];
  for(const tx of transactions.transactions){
   const amount=tx.amount_with_breakdown?.gross_amount;
-  if(typeof tx.id!=='string'||tx.id.length>64||amount?.currency_code!=='USD'||Number(amount.value)!==2||!['COMPLETED','REFUNDED','PARTIALLY_REFUNDED','REVERSED','FAILED','DECLINED'].includes(tx.status))continue;
+  if(typeof tx.id!=='string'||tx.id.length>64||amount?.currency_code!==offer.currency||Number(amount.value)!==Number(offer.price)||!['COMPLETED','REFUNDED','PARTIALLY_REFUNDED','REVERSED','FAILED','DECLINED'].includes(tx.status))continue;
   const time=Date.parse(tx.time);if(!Number.isFinite(time)||time>Date.now()+300000)throw new BillingError('PayPal payment date could not be verified.');
   const reversal=await db.prepare('SELECT state FROM cloud_billing_reversals WHERE sale_id=?').bind(tx.id).first<{state:string}>(),state=reversal?.state||(tx.status==='COMPLETED'?'paid':['REVERSED','FAILED','DECLINED'].includes(tx.status)?'reversed':'refunded');
-  writes.push(db.prepare(`INSERT INTO cloud_subscription_payments(id,subscription_id,state,paid_at,paid_until) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET state=CASE WHEN cloud_subscription_payments.state IN ('refunded','reversed') THEN cloud_subscription_payments.state ELSE excluded.state END WHERE cloud_subscription_payments.subscription_id=excluded.subscription_id`).bind(tx.id,subscriptionId,state,Math.floor(time/1000),paidThrough(tx.time)));
+  writes.push(db.prepare(`INSERT INTO cloud_subscription_payments(id,subscription_id,state,paid_at,paid_until) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET state=CASE WHEN cloud_subscription_payments.state IN ('refunded','reversed') THEN cloud_subscription_payments.state ELSE excluded.state END WHERE cloud_subscription_payments.subscription_id=excluded.subscription_id`).bind(tx.id,subscriptionId,state,Math.floor(time/1000),paidThrough(tx.time,offer.months)));
  }
  writes.push(db.prepare("UPDATE cloud_subscriptions SET status=CASE WHEN status IN ('CANCELLED','EXPIRED') THEN status ELSE ? END,verified_at=MAX(verified_at,?) WHERE id=?").bind(sub.status,now(),subscriptionId));
  writes.push(db.prepare("UPDATE cloud_subscriptions SET paid_until=COALESCE((SELECT MAX(paid_until) FROM cloud_subscription_payments WHERE subscription_id=? AND state='paid'),0) WHERE id=?").bind(subscriptionId,subscriptionId));
@@ -69,7 +71,7 @@ export async function billingResponse(request:Request,env:LearnerEnv){
   const body=await input(request);await rate(env,id);
   const member=await membership(db,id,env);
   if(action==='start'){
-   if(body.acceptTerms!==true)throw new BillingError('Confirm the monthly price and renewal terms.',400);
+   if(body.acceptTerms!==true)throw new BillingError('Confirm the 6-month price and renewal terms.',400);
    if(member.mode==='legacy')throw new BillingError('Your existing access does not require a subscription.',409);
    if(member.trialUntil>now()||member.paidUntil>now())throw new BillingError('You already have access. Subscribe after your current period ends.',409);
    const pending=await db.prepare("SELECT id,status FROM cloud_subscriptions WHERE learner_id=? AND status NOT IN ('CANCELLED','EXPIRED') LIMIT 1").bind(id).first<any>();
@@ -80,7 +82,7 @@ export async function billingResponse(request:Request,env:LearnerEnv){
    if(lock&&lock.created_at<now()-86400)throw new BillingError('An earlier checkout needs review by the owner before another can be created.',409);
    await db.prepare('INSERT OR IGNORE INTO cloud_checkout_locks(learner_id,request_id,created_at) VALUES(?,?,?)').bind(id,requestId,now()).run();
    const current=await db.prepare('SELECT request_id FROM cloud_checkout_locks WHERE learner_id=?').bind(id).first<any>(),api=await paypal(env),plan=await api('/v1/billing/plans/'+env.PAYPAL_PLAN_ID);
-   if(!validMonthlyPlan(plan,env.PAYPAL_PLAN_ID!))throw new BillingError('The monthly plan could not be confirmed. No checkout was opened.');
+   if(!validSixMonthPlan(plan,env.PAYPAL_PLAN_ID!))throw new BillingError('The 6-month plan could not be confirmed. No checkout was opened.');
    const sub=await api('/v1/billing/subscriptions','POST',{plan_id:env.PAYPAL_PLAN_ID,custom_id:id,quantity:'1',application_context:{brand_name:'EnglishCamp',user_action:'SUBSCRIBE_NOW',shipping_preference:'NO_SHIPPING',return_url:url.origin+'/membership?paypal=return',cancel_url:url.origin+'/membership?paypal=cancel'}},current.request_id);
    if(!idOk(sub.id)||sub.status!=='APPROVAL_PENDING')throw new BillingError('PayPal did not confirm the checkout.');
    const approval=paypalApproval(sub.links?.find((l:any)=>l.rel==='approve')?.href,env.PAYPAL_ENV==='sandbox');

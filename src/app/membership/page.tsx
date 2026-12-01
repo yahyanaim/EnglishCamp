@@ -6,7 +6,7 @@ import {AdminIcon} from '@/components/admin/AdminIcon';
 import {Button} from '@/components/ui/shadcn/button';
 import './membership.css';
 
-type Membership={mode:'legacy'|'trial';trialUntil:number;paidUntil:number;allowed:boolean;subscription:{id:string;status:string;verified_at:number}|null;enabled:boolean;sandbox:boolean;price:string;currency:string;trialDays:number};
+type Membership={mode:'legacy'|'trial';trialUntil:number;paidUntil:number;allowed:boolean;subscription:{id:string;status:string;verified_at:number}|null;enabled:boolean;sandbox:boolean;price:string;periodMonths?:number;currency:string;trialDays:number};
 type Tone='success'|'info'|'warning';
 const date=(n:number)=>n?new Date(n*1000).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
 const daysLeft=(until:number)=>Math.max(0,Math.ceil((until*1000-Date.now())/86400000));
@@ -14,7 +14,7 @@ const daysLeft=(until:number)=>Math.max(0,Math.ceil((until*1000-Date.now())/8640
 const STATUS:Record<string,{label:string;tone:Tone;help:string}>={
  APPROVAL_PENDING:{label:'Waiting for your PayPal approval',tone:'warning',help:'No payment has been taken. Continue the same checkout to finish; do not start a second one.'},
  APPROVED:{label:'Approved · confirming the first payment',tone:'info',help:'PayPal approved the subscription. The first payment usually confirms within a minute.'},
- ACTIVE:{label:'Active',tone:'success',help:'Renews monthly through PayPal. You can cancel renewal at any time.'},
+ ACTIVE:{label:'Active',tone:'success',help:'Renews every 6 months through PayPal. You can cancel renewal at any time.'},
  SUSPENDED:{label:'Payment problem',tone:'warning',help:'PayPal paused renewal. Update your payment method in PayPal, then check again here.'},
  CANCELLED:{label:'Renewal cancelled',tone:'info',help:'No further payments will be taken. Any paid time you have left is kept.'},
  EXPIRED:{label:'Ended',tone:'info',help:'This subscription has ended. You can subscribe again when you are ready.'},
@@ -53,6 +53,7 @@ export default function MembershipPage(){
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[]);
 
+ const price=Number(data?.price||20).toFixed(0),months=data?.periodMonths||6;
  const sub=data?.subscription,status=sub?STATUS[sub.status]??{label:sub.status.replaceAll('_',' ').toLowerCase(),tone:'info' as Tone,help:''}:null;
  const pending=sub?.status==='APPROVAL_PENDING',renewable=!!sub&&['ACTIVE','SUSPENDED','APPROVED'].includes(sub.status);
  const trial=!!data&&data.trialUntil>Date.now()/1000,paid=!!data&&data.paidUntil>Date.now()/1000;
@@ -67,17 +68,18 @@ export default function MembershipPage(){
    <div className="camp-membership-title"><h2>{title}</h2>{data&&data.mode!=='legacy'&&<span className="camp-membership-pill" data-tone={paid?'success':trial?'info':data.enabled?'warning':'info'}>{paid?'Active':trial?`${daysLeft(data.trialUntil)} ${daysLeft(data.trialUntil)===1?'day':'days'} left`:data.enabled?'Not active':'Free for now'}</span>}</div>
    {data&&<>
     {data.mode==='legacy'?<p>You can continue with your existing profile. A subscription is not required for your account.</p>:<>
-     <div className="camp-membership-price"><strong>${Number(data.price||2).toFixed(0)}<span>{data.currency||'USD'} / month</span></strong><small>Cancel renewal any time · billed by PayPal</small></div>
+     <div className="camp-membership-price"><strong>${price}<span>{data.currency||'USD'} for {months} months</span></strong><small>About ${(Number(data.price||20)/months).toFixed(2)} a month · billed by PayPal</small></div>
+     <p className="camp-membership-offer">One payment of <b>${price} USD covers {months} months</b> of full access to EnglishCamp. PayPal renews it every {months} months until you cancel, and cancelling keeps the months you have already paid for.</p>
      {data.enabled&&(!trial||!!sub)&&<ol className="camp-membership-steps" aria-label="Subscription steps">
-      {['Agree to the monthly price','Approve in PayPal','Membership active'].map((label,i)=><li key={label} data-state={i+1<step?'done':i+1===step?'current':'next'}><span>{i+1<step?'✓':i+1}</span>{label}</li>)}
+      {['Agree to the 6-month price','Approve in PayPal','Membership active'].map((label,i)=><li key={label} data-state={i+1<step?'done':i+1===step?'current':'next'}><span>{i+1<step?'✓':i+1}</span>{label}</li>)}
      </ol>}
      <p>{trial?`Your free access continues until ${date(data.trialUntil)}. No payment method is needed during your trial.`:paid?`Paid access continues until ${date(data.paidUntil)}.`:data.enabled?'Your free access has ended. Subscribe to continue learning with your saved progress.':'Payments are not open yet. You can keep learning while the owner completes the setup.'}</p>
      <ul><li><AdminIcon name="shield" size={15}/>Your saved progress and badges are preserved</li><li><AdminIcon name="audio" size={15}/>Courses, practice and Microsoft learning voices</li><li><AdminIcon name="info" size={15}/>AI and speaking corrections remain subject to daily limits</li></ul>
     </>}
     {data.sandbox&&data.enabled&&<p className="camp-membership-notice" data-tone="warning">Sandbox test mode. Use a PayPal sandbox account; no real payment is taken.</p>}
     {canSubscribe&&<div className="camp-membership-checkout">
-     {!pending&&<label className="camp-membership-consent"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} disabled={busy}/><span>I agree to $2.00 USD charged monthly through PayPal until I cancel. Renewal can be cancelled here or in PayPal. Access continues through the paid period.</span></label>}
-     {pending&&<label className="camp-membership-consent"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} disabled={busy}/><span>I still agree to $2.00 USD monthly. Continue the checkout I already started.</span></label>}
+     {!pending&&<label className="camp-membership-consent"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} disabled={busy}/><span>I agree to ${price}.00 USD charged every {months} months through PayPal until I cancel. Each payment covers {months} months. Renewal can be cancelled here or in PayPal, and access continues to the end of the paid period.</span></label>}
+     {pending&&<label className="camp-membership-consent"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} disabled={busy}/><span>I still agree to ${price}.00 USD every {months} months. Continue the checkout I already started.</span></label>}
      <Button className="camp-membership-paypal" disabled={!accepted||busy} onClick={()=>void action('start')}>{busy?'Opening PayPal…':pending?'Continue PayPal approval':'Subscribe with PayPal'}<AdminIcon name="arrow" size={15}/></Button>
      <small className="camp-membership-secure"><AdminIcon name="shield" size={13}/>You approve the payment on PayPal’s own page. EnglishCamp never sees your card details.</small>
     </div>}

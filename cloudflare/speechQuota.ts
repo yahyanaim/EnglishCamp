@@ -1,6 +1,8 @@
 import { accessHash, approvedLearner, invitationRequired } from './access';
 import type { LearnerEnv } from './learners';
 import { speechResponse, type SpeechEnv } from './speech';
+import { AiError } from './aiShared';
+import { BURST_LIMITS, clientIp, consumeUsage } from './usageLimits';
 
 export type SpeechQuotaEnv = LearnerEnv & SpeechEnv & { SPEECH_DAILY_CHARS_PER_LEARNER?: string };
 
@@ -19,9 +21,13 @@ const json = (body: object, status: number) => Response.json(body, { status, hea
  */
 export async function speechWithQuota(request: Request, env: SpeechQuotaEnv, fetcher: typeof fetch = fetch): Promise<Response> {
   const db = env.LEARNERS_DB;
-  if (!invitationRequired(env) || !db) return speechResponse(request, env, fetcher);
-  const learnerId = await approvedLearner(request, db);
-  if (!learnerId) return json({ error: 'Restore your invited learning profile to use natural audio.' }, 401);
+  if (!db) return speechResponse(request, env, fetcher);
+  const learnerId = invitationRequired(env) ? await approvedLearner(request, db) : undefined;
+  if (invitationRequired(env) && !learnerId) return json({ error: 'Restore your invited learning profile to use natural audio.' }, 401);
+  // Request bursts per learner and per IP, on top of the daily character budget below.
+  try { await consumeUsage(db, 'speech', BURST_LIMITS.speech, { learnerId: learnerId || undefined, ip: clientIp(request) }); }
+  catch (error) { if (error instanceof AiError) return json({ error: error.message, code: 'speech_rate' }, 429); throw error; }
+  if (!learnerId) return speechResponse(request, env, fetcher);
   let chars = 0;
   try {
     const raw = await request.clone().text();

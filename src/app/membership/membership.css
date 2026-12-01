@@ -26,3 +26,6 @@
 .camp-membership-continue{height:46px;border-radius:999px !important}
 @media(max-width:520px){.camp-membership-steps li{font-size:11px !important}}
 .camp-membership-sub strong{text-transform:none !important}
+
+/* The offer in one sentence: $20 covers 6 months. */
+.camp-membership-card p.camp-membership-offer{margin:-6px 0 0;padding:12px 14px;border-radius:12px;background:var(--camp-purple-soft);color:var(--color-text-primary);font-size:13.5px;line-height:1.65}.camp-membership-offer b{color:var(--camp-control-ink)}

@@ -15,8 +15,9 @@ import {voaListeningResponse} from './voaListening';
 import {contentCatalogueResponse} from './learningContent';
 import {withSecurityHeaders} from './securityHeaders';
 import { gatedCacheControl } from './cachePolicy';
+import { placementWithLimits, type PlacementLimitEnv } from './placementLimits';
 
-type Env = SpeechEnv & LearnerEnv & CoachEnv & PronunciationEnv & { ASSETS: { fetch(request: Request): Promise<Response> } };
+type Env = SpeechEnv & LearnerEnv & CoachEnv & PronunciationEnv & PlacementLimitEnv & { ASSETS: { fetch(request: Request): Promise<Response> } };
 const json = (body: object, status: number) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 async function handleRequest(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url), parts = url.pathname.split('/').filter(Boolean);
@@ -40,7 +41,7 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
       const endpoint = url.pathname === '/api/placement/speaking' ? { GET: speakingStatus, POST: speakingAssessment } : url.pathname === '/api/placement/writing' ? { GET: writingStatus, POST: writingAssessment } : undefined;
       if (!endpoint) return json({ error: 'Not found.' }, 404);
       if (request.method === 'GET') return endpoint.GET();
-      if (request.method === 'POST') return endpoint.POST(request);
+      if (request.method === 'POST') return placementWithLimits(request, env, url.pathname === '/api/placement/speaking' ? 'placement-speaking' : 'placement-writing', endpoint.POST);
       return json({ error: 'Method not allowed.' }, 405);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Method not allowed.' }, 405);
