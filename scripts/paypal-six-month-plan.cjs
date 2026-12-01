@@ -59,8 +59,10 @@ async function main() {
     payment_preferences: { auto_bill_outstanding: true, setup_fee: { value: '0', currency_code: 'USD' }, setup_fee_failure_action: 'CANCEL', payment_failure_threshold: 1 },
   }, `englishcamp-six-month-20-usd-${productId}`);
 
-  const c = plan.billing_cycles?.[0];
-  const ok = plan.status === 'ACTIVE' && c?.frequency?.interval_count === 6 && c?.frequency?.interval_unit === 'MONTH' && Number(c?.pricing_scheme?.fixed_price?.value) === 20;
+  // PayPal answers a create with a minimal body (no billing cycles), so read the plan back before checking it.
+  const saved = await api('/v1/billing/plans/' + plan.id);
+  const c = saved.billing_cycles?.[0];
+  const ok = saved.status === 'ACTIVE' && c?.frequency?.interval_count === 6 && c?.frequency?.interval_unit === 'MONTH' && Number(c?.pricing_scheme?.fixed_price?.value) === 20;
   if (!ok) throw new Error('PayPal created a plan that does not match $20 every 6 months. Do not use it: ' + plan.id);
 
   const hookAt = process.argv.indexOf('--webhook');
