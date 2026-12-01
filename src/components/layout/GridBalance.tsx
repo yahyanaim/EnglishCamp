@@ -11,6 +11,7 @@ import "../learn/hub-v2.css";
 import "../shadowing/recorder-v2.css";
 import "../challenge/friend-games.css";
 import "../placement/route.css";
+import "./desktop-scale.css";
 
 /** Balances incomplete last rows in grids inside the learner content area. */
 export function GridBalance() {

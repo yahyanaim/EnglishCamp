@@ -1,0 +1,164 @@
+/* Learning session panel, liquid-glass hub style. Presentation only; the panel content is unchanged.
+   The dialog is portalled outside .camp-workspace, so it carries its own glass tokens. */
+.camp-session-dialog.camp-session-v2 {
+  --s-tint: var(--camp-purple, #7e22ce);
+  --s-ink: var(--camp-control-ink, #6b21a8);
+  --s-card: linear-gradient(145deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .58) 55%, rgba(255, 255, 255, .74) 100%);
+  --s-sheen: linear-gradient(130deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, .08) 36%, transparent 62%, rgba(255, 255, 255, .22) 100%);
+  --s-rim: rgba(255, 255, 255, .95);
+  --s-hair: rgba(28, 20, 52, .08);
+  --s-shadow: 0 12px 30px -18px rgba(28, 20, 52, .28), 0 0 0 1px var(--s-hair), inset 0 1.5px 0 #fff;
+  --s-control: linear-gradient(180deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .62) 100%);
+  --s-control-shadow: 0 3px 10px -5px rgba(28, 20, 52, .25), 0 0 0 1px var(--s-hair), inset 0 1px 0 #fff;
+  --s-primary: linear-gradient(180deg, color-mix(in srgb, var(--s-tint) 88%, #fff) 0%, var(--s-tint) 100%);
+  --s-primary-shadow: 0 10px 22px -10px color-mix(in srgb, var(--s-tint) 80%, transparent), inset 0 1px 0 rgba(255, 255, 255, .42);
+  --s-soft: color-mix(in srgb, var(--s-tint) 8%, transparent);
+  gap: 18px;
+  max-width: 660px;
+  padding: 28px;
+  border-radius: 28px !important;
+  overflow-x: hidden;
+}
+.dark .camp-session-dialog.camp-session-v2 {
+  --s-ink: #d8b4fe;
+  --s-card: linear-gradient(145deg, rgba(48, 40, 70, .66) 0%, rgba(28, 23, 44, .5) 58%, rgba(42, 35, 62, .6) 100%);
+  --s-sheen: linear-gradient(130deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, .015) 38%, transparent 64%, rgba(255, 255, 255, .04) 100%);
+  --s-rim: rgba(255, 255, 255, .12);
+  --s-hair: rgba(255, 255, 255, .06);
+  --s-shadow: 0 14px 30px -18px rgba(0, 0, 0, .7), 0 0 0 1px var(--s-hair), inset 0 1px 0 rgba(255, 255, 255, .12);
+  --s-control: linear-gradient(180deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .04) 100%);
+  --s-control-shadow: 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .12);
+  --s-soft: color-mix(in srgb, var(--s-tint) 22%, transparent);
+}
+.camp-session-dialog.camp-session-v2 > * { min-width: 0; }
+
+/* Heading */
+.camp-session-dialog.camp-session-v2 .camp-session-dialog-heading { align-items: center; gap: 14px; }
+.camp-session-dialog.camp-session-v2 .camp-session-dialog-heading > .camp-brand-mark {
+  box-sizing: content-box; padding: 8px; border-radius: 16px; background: var(--s-sheen), var(--s-card); border: 1px solid var(--s-rim); box-shadow: var(--s-shadow);
+}
+.camp-session-dialog.camp-session-v2 .camp-session-dialog-heading h2 { font: 800 24px/1.25 var(--font-display), Nunito, sans-serif; letter-spacing: -.01em; }
+.camp-session-dialog.camp-session-v2 .camp-session-dialog-heading [id$=description] { font-size: 14px; margin-top: 4px; }
+
+/* Identity: the hero card of the panel */
+.camp-session-dialog.camp-session-v2 .camp-session-identity {
+  position: relative; isolation: isolate; overflow: hidden; gap: 18px; padding: 22px; border-radius: 24px;
+  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--s-tint) 20%, transparent) 0%, transparent 55%), var(--s-sheen), var(--s-card);
+  border: 1px solid var(--s-rim); box-shadow: var(--s-shadow);
+}
+.camp-session-dialog.camp-session-v2 .camp-session-identity::after {
+  content: ""; position: absolute; z-index: -1; inset: auto -60px -90px auto; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--s-tint) 22%, transparent), transparent); pointer-events: none;
+}
+.camp-session-dialog.camp-session-v2 .camp-session-identity > svg {
+  width: 72px; height: 72px; padding: 6px; border-radius: 50%; background: var(--s-control); box-shadow: var(--s-control-shadow), 0 10px 24px -12px color-mix(in srgb, var(--s-tint) 70%, transparent);
+}
+.camp-session-dialog.camp-session-v2 .camp-session-identity h2 { font: 800 25px/1.25 var(--font-display), Nunito, sans-serif; letter-spacing: -.01em; }
+.camp-session-dialog.camp-session-v2 .camp-session-identity .camp-profile-tag {
+  display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: var(--s-soft); color: var(--s-ink);
+}
+.camp-session-dialog.camp-session-v2 .camp-session-identity > div > span { display: block; margin-top: 6px; font-size: 12.5px; }
+.camp-session-dialog.camp-session-v2 .camp-session-saved {
+  align-self: flex-start; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--color-success-dark, #15803d);
+  background: color-mix(in srgb, var(--color-success, #22c55e) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-success, #22c55e) 28%, transparent);
+}
+.dark .camp-session-dialog.camp-session-v2 .camp-session-saved { color: #86efac; }
+.camp-session-dialog.camp-session-v2 .camp-session-saved > span { width: 8px; height: 8px; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+
+/* Metrics as two stat tiles, then membership as a full-width action row */
+.camp-session-dialog.camp-session-v2 .camp-session-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; }
+.camp-session-dialog.camp-session-v2 .camp-session-metrics > span {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+  padding: 14px 16px; border-radius: 18px; background: var(--s-sheen), var(--s-card); border: 1px solid var(--s-rim); box-shadow: var(--s-shadow);
+}
+.camp-session-dialog.camp-session-v2 .camp-session-metrics > span > .camp-learning-art {
+  grid-row: 1 / 3; justify-self: start; box-sizing: content-box !important; padding: 12px; border-radius: 14px; background: var(--s-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s-tint) 16%, transparent);
+}
+.camp-session-dialog.camp-session-v2 .camp-session-metrics strong { font: 800 24px/1.1 var(--font-display), Nunito, sans-serif; color: var(--color-text-primary); }
+.camp-session-dialog.camp-session-v2 .camp-session-metrics small { font-size: 12px; font-weight: 650; letter-spacing: .02em; color: var(--color-text-secondary); }
+.camp-session-dialog.camp-session-v2 .camp-session-membership-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 18px; border-radius: 16px;
+  font-weight: 750; font-size: 14.5px; color: #fff; text-decoration: none; background: var(--s-primary); box-shadow: var(--s-primary-shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.camp-session-dialog.camp-session-v2 .camp-session-membership-link:hover { transform: translateY(-1px); box-shadow: 0 16px 28px -12px color-mix(in srgb, var(--s-tint) 80%, transparent), inset 0 1px 0 rgba(255, 255, 255, .42); }
+.camp-session-dialog.camp-session-v2 .camp-session-membership-link:focus-visible { outline: 3px solid var(--camp-focus, var(--s-tint)); outline-offset: 3px; }
+
+/* Cards: progress across devices, QR connect, recovery code */
+.camp-session-dialog.camp-session-v2 :is(.camp-cloud-panel, .camp-device-sync, .camp-cloud-recovery) {
+  padding: 20px; border-radius: 22px; background: var(--s-sheen), var(--s-card) !important; border: 1px solid var(--s-rim) !important; box-shadow: var(--s-shadow);
+}
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel > * { grid-column: 1 / -1; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel > h2:has(+ p[role=status] + button) { grid-column: 1; grid-row: 1; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel > h2 + p[role=status]:has(+ button) { grid-column: 1; grid-row: 2; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel h2,
+.camp-session-dialog.camp-session-v2 .camp-device-sync h3 { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 17px/1.35 var(--font-display), Nunito, sans-serif; color: var(--color-text-primary); }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel > p[role=status] { margin: 6px 0 0; font-size: 14px; color: var(--color-text-secondary); }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel > h2 + p[role=status] + button { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel .camp-cloud-fine {
+  position: relative; margin: 0; padding: 10px 14px 10px 36px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary);
+  background: var(--s-control); box-shadow: var(--s-control-shadow); border-radius: 0;
+}
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel .camp-cloud-fine::before {
+  content: ""; position: absolute; left: 14px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--s-tint); opacity: .75;
+}
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel h2 ~ .camp-cloud-fine:first-of-type,
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel > :not(.camp-cloud-fine) + .camp-cloud-fine { margin-top: 16px; border-radius: 14px 14px 0 0; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel .camp-cloud-fine:last-child { border-radius: 0 0 14px 14px; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel .camp-cloud-fine + .camp-cloud-fine { margin-top: 1px; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel .camp-cloud-fine:last-child::before { background: var(--color-text-secondary); opacity: .5; }
+.camp-session-dialog.camp-session-v2 .camp-device-sync h3 > svg { box-sizing: content-box; padding: 8px; border-radius: 11px; color: var(--s-ink); background: var(--s-control); box-shadow: var(--s-control-shadow); }
+.camp-session-dialog.camp-session-v2 .camp-device-sync > p { margin: 10px 0 14px; font-size: 14px; line-height: 1.65; }
+
+/* Buttons inside the panel: glass controls; the main card action is tinted. */
+.camp-session-dialog.camp-session-v2 :is(.camp-cloud-panel, .camp-device-sync, .camp-cloud-recovery) button[data-variant=outline] {
+  min-height: 44px; padding: 0 18px; border-radius: 14px; font-weight: 700; color: var(--s-ink); background: var(--s-control) !important; border: 1px solid var(--s-rim) !important; box-shadow: var(--s-control-shadow);
+}
+.camp-session-dialog.camp-session-v2 :is(.camp-cloud-panel, .camp-device-sync, .camp-cloud-recovery) button[data-variant=outline]:hover:not(:disabled) { background: var(--s-soft) !important; }
+.camp-session-dialog.camp-session-v2 .camp-cloud-panel button:not([data-variant=outline]) { min-height: 46px; border-radius: 14px; background: var(--s-primary) !important; color: #fff !important; border: 0 !important; box-shadow: var(--s-primary-shadow); }
+
+/* Destinations: two illustrated tiles */
+.camp-session-dialog.camp-session-v2 .camp-session-destinations { gap: 12px; }
+.camp-session-dialog.camp-session-v2 .camp-session-destinations > a {
+  align-items: center; gap: 12px; min-height: 92px; padding: 16px; border-radius: 20px; text-decoration: none;
+  background: var(--s-sheen), var(--s-card); border: 1px solid var(--s-rim); box-shadow: var(--s-shadow); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.camp-session-dialog.camp-session-v2 .camp-session-destinations > a:is(:hover, :focus-visible) {
+  transform: translateY(-2px); border-color: color-mix(in srgb, var(--s-tint) 40%, transparent); box-shadow: 0 18px 34px -18px rgba(28, 20, 52, .35), 0 0 0 1px color-mix(in srgb, var(--s-tint) 18%, transparent), inset 0 1.5px 0 var(--s-rim);
+}
+.camp-session-dialog.camp-session-v2 .camp-session-destinations > a > .camp-learning-art {
+  flex: none; box-sizing: content-box !important; padding: 10px; border-radius: 14px; background: var(--s-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s-tint) 16%, transparent);
+}
+.camp-session-dialog.camp-session-v2 .camp-session-destinations strong { font: 750 14.5px/1.35 var(--font-display), Nunito, sans-serif; color: var(--color-text-primary); }
+.camp-session-dialog.camp-session-v2 .camp-session-destinations small { font-size: 12px; margin-top: 3px; }
+.camp-session-dialog.camp-session-v2 .camp-session-destinations > a > svg { align-self: flex-start; padding: 5px; box-sizing: content-box; border-radius: 9px; background: var(--s-soft); color: var(--s-ink); }
+
+/* Account controls and privacy footer */
+.camp-session-dialog.camp-session-v2 .camp-session-controls { padding-top: 4px; border-top: 1px solid var(--s-hair); padding-block-start: 16px; }
+.camp-session-dialog.camp-session-v2 .camp-session-controls [data-variant=outline] { min-height: 44px; padding: 0 16px; border-radius: 14px; font-size: 13px; font-weight: 700; background: var(--s-control) !important; border: 1px solid var(--s-rim) !important; box-shadow: var(--s-control-shadow); }
+.camp-session-dialog.camp-session-v2 .camp-session-controls [data-variant=ghost] { min-height: 44px; border-radius: 14px; font-size: 12.5px; color: var(--color-text-error); }
+.camp-session-dialog.camp-session-v2 .camp-session-controls [data-variant=ghost]:hover { background: color-mix(in srgb, var(--color-error, #dc2626) 10%, transparent); }
+.camp-session-dialog.camp-session-v2 .camp-delete-session { padding: 16px; border-radius: 18px; background: color-mix(in srgb, var(--color-error, #dc2626) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-error, #dc2626) 28%, transparent); }
+.camp-session-dialog.camp-session-v2 .camp-session-privacy-refined { padding: 16px; border-radius: 18px; background: var(--s-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s-tint) 14%, transparent); }
+.camp-session-dialog.camp-session-v2 .camp-session-privacy-refined > svg { box-sizing: content-box; padding: 7px; border-radius: 10px; background: var(--s-control); box-shadow: var(--s-control-shadow); }
+
+@media (max-width: 639px) {
+  .camp-session-dialog.camp-session-v2 { padding: 20px 16px; border-radius: 24px !important; gap: 14px; }
+  .camp-session-dialog.camp-session-v2 .camp-session-dialog-heading h2 { font-size: 20px; }
+  .camp-session-dialog.camp-session-v2 .camp-session-identity { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; padding: 18px; gap: 12px 14px; }
+  .camp-session-dialog.camp-session-v2 .camp-session-identity > svg { width: 56px; height: 56px; }
+  .camp-session-dialog.camp-session-v2 .camp-session-identity h2 { font-size: 21px; }
+  .camp-session-dialog.camp-session-v2 .camp-session-saved { grid-column: 1 / -1; justify-self: start; flex-basis: auto; margin: 0; padding-left: 12px; }
+  .camp-session-dialog.camp-session-v2 .camp-session-metrics > span { padding: 12px; column-gap: 10px; }
+  .camp-session-dialog.camp-session-v2 .camp-session-metrics > span > .camp-learning-art { padding: 10px; border-radius: 12px; }
+  .camp-session-dialog.camp-session-v2 .camp-session-metrics strong { font-size: 21px; }
+  .camp-session-dialog.camp-session-v2 .camp-cloud-panel { grid-template-columns: minmax(0, 1fr); }
+  .camp-session-dialog.camp-session-v2 .camp-cloud-panel > :is(h2, p[role=status], button) { grid-column: 1 !important; grid-row: auto !important; }
+  .camp-session-dialog.camp-session-v2 .camp-cloud-panel > h2 + p[role=status] + button { margin-top: 12px; width: 100%; }
+  .camp-session-dialog.camp-session-v2 :is(.camp-cloud-panel, .camp-device-sync) { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .camp-session-dialog.camp-session-v2 :is(.camp-session-membership-link, .camp-session-destinations > a) { transition: none; transform: none !important; }
+}
+
