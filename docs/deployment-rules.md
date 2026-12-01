@@ -8,6 +8,12 @@ These rules keep production safe. `tests/audit-fixes.test.cjs` fails if the conf
   - `AI_COACH_DAILY_PER_LEARNER` [20], `AI_PRONUNCIATION_DAILY_PER_LEARNER` [1]
   - `AI_COACH_DAILY_GLOBAL` [200], `AI_PRONUNCIATION_DAILY_GLOBAL` [100]: shared by all learners; size them from the usage cost audit.
   - `SPEECH_DAILY_CHARS_PER_LEARNER` [30000]
+  - `PLACEMENT_AI_DAILY_GLOBAL` [100]: site-wide daily cap for each paid placement assessment (speaking, writing).
+- Fixed burst limits (`cloudflare/usageLimits.ts`), counted in D1 so they hold across Worker isolates:
+  - Coach: 4 a minute and 15 an hour per learner (plus the existing 5 a minute and 30 a day per IP).
+  - Pronunciation: 2 a minute and 6 an hour per learner.
+  - Natural audio: 40 requests a minute and 600 an hour per learner, 120 a minute per IP.
+  - Placement speaking and writing: 3 an hour and 6 a day per learner, 10 a day per IP, each; failed assessments are given back.
 
 ## Administrator access
 - `INVITATION_ADMIN_HASH` accepts the legacy 64-character SHA-256 hash or the recommended salted PBKDF2 format. Generate a new key with `node scripts/admin-credential.cjs` (add `--totp` for an authenticator secret).

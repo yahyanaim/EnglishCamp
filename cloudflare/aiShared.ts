@@ -1,4 +1,5 @@
 import type {LearnerDatabase} from './learners';
+import {BURST_LIMITS,consumeUsage} from './usageLimits';
 export class AiError extends Error{constructor(message:string,readonly status=400){super(message);}}
 export const aiJson=(body:object,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'}});
 export function aiOrigin(request:Request){if(request.headers.get('origin')!==new URL(request.url).origin)throw new AiError('Open this activity on EnglishCamp to continue.',403);}
@@ -30,6 +31,8 @@ export async function aiQuota(request:Request,db:LearnerDatabase,kind:'coach'|'p
  await db.prepare('DELETE FROM cloud_ai_limits WHERE expires_at<?').bind(now).run();
  for(const [period,limit,global] of limits){const expiry=(Math.floor(now/Number(period))+1)*Number(period),bucket=await digest(`${kind}:${global?'global':ip}:${period}:${expiry}`);const result=await db.prepare('INSERT INTO cloud_ai_limits(bucket,used,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET used=used+1 WHERE used<? RETURNING used').bind(bucket,expiry,limit).first<{used:number}>();if(!result)throw new AiError('The practice allowance has been reached. Please try again later; your draft is kept.',429);}
  if(!learnerId)return null;
+ // Per-learner bursts (per minute and per hour) stop one account from draining the shared allowance across IPs.
+ await consumeUsage(db,kind,BURST_LIMITS[kind],{learnerId});
  const expiry=(Math.floor(now/86400)+1)*86400,bucket=await learnerBucket(kind,learnerId,expiry),limit=learnerDailyLimit(kind,env);
  const daily=await db.prepare('INSERT INTO cloud_ai_limits(bucket,used,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET used=used+1 WHERE used<? RETURNING used').bind(bucket,expiry,limit).first();
  if(!daily)throw new AiError(kind==='pronunciation'?(limit===1?'Your daily pronunciation correction is complete. You can practise locally and return tomorrow for another correction.':`You have used today’s ${limit} pronunciation checks. You can practise locally and return tomorrow.`):`You have used today’s ${limit} coach messages. Please return tomorrow; your draft is kept.`,429);

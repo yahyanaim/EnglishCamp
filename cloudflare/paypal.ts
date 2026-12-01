@@ -14,17 +14,28 @@ export async function paypal(env:BillingEnv){
   return JSON.parse(text);
  };
 }
-export function validMonthlyPlan(plan:any,id:string){
- const c=plan.billing_cycles;
- return plan.id===id&&plan.status==='ACTIVE'&&Array.isArray(c)&&c.length===1&&c[0].tenure_type==='REGULAR'&&c[0].frequency?.interval_unit==='MONTH'&&c[0].frequency.interval_count===1&&c[0].total_cycles===0&&c[0].pricing_scheme?.fixed_price?.currency_code==='USD'&&Number(c[0].pricing_scheme.fixed_price.value)===2&&Number(plan.payment_preferences?.setup_fee?.value||0)===0&&Number(plan.taxes?.percentage||0)===0;
+/** The membership sold today: one payment of $20 USD covers 6 months, renewing every 6 months until cancelled. */
+export const MEMBERSHIP_OFFER={price:'20.00',months:6,currency:'USD'} as const;
+/** The earlier $2 monthly plan. Only subscriptions already on it (PAYPAL_LEGACY_PLAN_ID) keep renewing; no new checkouts use it. */
+export const LEGACY_MONTHLY_OFFER={price:'2.00',months:1,currency:'USD'} as const;
+export type PlanOffer=typeof MEMBERSHIP_OFFER|typeof LEGACY_MONTHLY_OFFER;
+/** Which offer a PayPal plan sells: one infinite REGULAR cycle, fixed USD price, no trial, setup fee or tax. Anything else is rejected. */
+export function planOffer(plan:any,id:string):PlanOffer|null{
+ const c=plan?.billing_cycles;
+ if(!(plan&&plan.id===id&&plan.status==='ACTIVE'&&Array.isArray(c)&&c.length===1&&c[0].tenure_type==='REGULAR'&&c[0].frequency?.interval_unit==='MONTH'&&c[0].total_cycles===0&&c[0].pricing_scheme?.fixed_price?.currency_code==='USD'&&Number(plan.payment_preferences?.setup_fee?.value||0)===0&&Number(plan.taxes?.percentage||0)===0))return null;
+ const months=c[0].frequency.interval_count,price=Number(c[0].pricing_scheme.fixed_price.value);
+ for(const offer of [MEMBERSHIP_OFFER,LEGACY_MONTHLY_OFFER])if(months===offer.months&&price===Number(offer.price))return offer;
+ return null;
 }
+export const validSixMonthPlan=(plan:any,id:string)=>planOffer(plan,id)===MEMBERSHIP_OFFER;
 export function paypalApproval(url:unknown,sandbox:boolean){
  if(typeof url!=='string')throw new BillingError('PayPal did not provide an approval link.');
  const u=new URL(url);if(u.origin!==(sandbox?'https://www.sandbox.paypal.com':'https://www.paypal.com')||u.pathname!=='/webapps/billing/subscriptions')throw new BillingError('PayPal returned an unexpected approval link.');
  return u.toString();
 }
-export function paidThrough(date:string){
+export function paidThrough(date:string,months=1){
  const d=new Date(date);if(!Number.isFinite(d.getTime()))throw new BillingError('PayPal payment date was not confirmed.');
- // Calendar month, clamped for January 31 and leap years; renewal grants one paid period only.
- const day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+1);const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,last));return Math.floor(d.getTime()/1000);
+ if(!Number.isInteger(months)||months<1||months>12)throw new BillingError('The paid period was not recognized.');
+ // Calendar months, clamped for month ends and leap years; each payment grants exactly its own period.
+ const day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+months);const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,last));return Math.floor(d.getTime()/1000);
 }

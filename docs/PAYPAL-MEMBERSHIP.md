@@ -1,5 +1,20 @@
 # EnglishCamp membership
 
+**Price from 27 November 2026: $20 USD covers 6 months.** One PayPal payment of $20.00 gives six calendar months of full access; PayPal renews it every 6 months until the learner cancels, and cancelling keeps the months already paid. New checkouts only open on a plan that PayPal confirms as exactly $20.00 USD every 6 months.
+
+### Switching PayPal to the 6-month plan
+
+1. Create the plan with your own credentials, on your computer (nothing is sent to anyone but PayPal):
+   `PAYPAL_ENV=live PAYPAL_CLIENT_ID=… PAYPAL_CLIENT_SECRET=… PAYPAL_PLAN_ID=<current plan> node scripts/paypal-six-month-plan.cjs`
+   (or `node scripts/paypal-six-month-plan.cjs --vars .dev.vars`). It prints the new plan ID.
+2. `npx wrangler secret put PAYPAL_LEGACY_PLAN_ID` → the old $2 monthly plan ID, so any existing monthly subscriber keeps renewing (1 month per $2 payment).
+3. `npx wrangler secret put PAYPAL_PLAN_ID` → the new 6-month plan ID. The webhook listener and its events stay the same.
+4. Sandbox/staging: run step 1 with `PAYPAL_ENV=sandbox` and set `STAGING_PAYPAL_PLAN_ID` in GitHub secrets.
+
+Until step 3 is done, the start endpoint refuses checkout ("The 6-month plan could not be confirmed. No checkout was opened.") rather than charging the old monthly price.
+
+## History
+
 The 7-day trial and **$2.00 USD monthly** PayPal integration are enabled with the dedicated live Business app. The live product, ACTIVE plan and webhook registration were checked against PayPal. Existing grandfathered profiles retain free access. No real-money payment was created or approved during acceptance testing.
 
 ## Acceptance evidence · 17 November 2026
@@ -29,7 +44,7 @@ The application suite contains 361 passing tests, including a regression for D1 
 
 `PAYPAL_ENV` is exactly `sandbox` or `live`. Each environment needs its own `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_PLAN_ID` and `PAYPAL_WEBHOOK_ID`. Keep them in ignored `.dev.vars` for development and encrypted Worker secrets for deployment; never put them into Next public environment variables or GitHub source.
 
-Create a service product and one ACTIVE plan with a single infinite REGULAR monthly cycle: interval 1 MONTH, fixed price 2.00 USD, no trial cycle, setup fee or tax. The app manages the free period without registering a PayPal agreement. A learner approves a recurring payment only after their current free/paid period ends. The start endpoint checks the live plan details before creating a checkout.
+Create a service product and one ACTIVE plan with a single infinite REGULAR cycle: interval 6 MONTH, fixed price 20.00 USD, no trial cycle, setup fee or tax (`scripts/paypal-six-month-plan.cjs` does this). `PAYPAL_LEGACY_PLAN_ID` (optional) names the earlier 1 MONTH / 2.00 USD plan; it is only used to keep crediting subscriptions that already exist on it. The app manages the free period without registering a PayPal agreement. A learner approves a recurring payment only after their current free/paid period ends. The start endpoint checks the live plan details before creating a checkout.
 
 Use an app dedicated to EnglishCamp. Register the HTTPS listener `/api/billing/webhook` for BILLING.SUBSCRIPTION.CREATED, ACTIVATED, UPDATED, CANCELLED, SUSPENDED, EXPIRED, PAYMENT.FAILED and PAYMENT.SALE.COMPLETED, REFUNDED, REVERSED. The listener verifies each notification through PayPal's signature-verification API. PayPal's simulator is not a substitute for a real sandbox subscription: its mock events cannot use that postback verification method.
 
@@ -44,7 +59,7 @@ Use an app dedicated to EnglishCamp. Register the HTTPS listener `/api/billing/w
 
 ## Operational details
 
-Reconciliation reads the merchant's canonical subscription and its last 89 days of transactions (bounded response), then upserts the immutable payment IDs. Every confirmed correct-price payment grants one calendar month from payment time, clamped for month ends. Refund/reversal tombstones override older completion messages. PayPal cancellation preserves already-confirmed time; failed future renewals grant no new time. No raw payer details, card information, webhook bodies, personal emails or provider credentials are stored in the billing tables.
+Reconciliation reads the merchant's canonical subscription and its last 89 days of transactions (bounded response), then upserts the immutable payment IDs. Every confirmed correct-price payment grants the plan's period from payment time: 6 calendar months for $20 (1 month for a legacy $2 payment), clamped for month ends. The price and period are read from the PayPal plan the subscription belongs to. Refund/reversal tombstones override older completion messages. PayPal cancellation preserves already-confirmed time; failed future renewals grant no new time. No raw payer details, card information, webhook bodies, personal emails or provider credentials are stored in the billing tables.
 
 If a provider call fails or ownership/plan cannot be confirmed, return an unavailable response and keep existing records. Reconciliation is idempotent; webhook event IDs are marked only after processing so interrupted work can be retried. Review failed notifications in PayPal's dedicated app dashboard.
 
