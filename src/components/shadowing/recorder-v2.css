@@ -74,3 +74,20 @@
 html.dark .camp-frame main.camp-content .camp-rec-steps li[data-state="done"], html.dark .camp-frame main.camp-content .camp-rec-take-label { color: #6ee7b7; }
 /* The Pronunciation page had its own spacing for the old recorder; the new card already has padding. */
 .camp-frame main.camp-content .camp-pronunciation-lab .camp-rec-feedback { margin: 0 !important; }
+
+/* Phones: the recorder steps stay on one row as three equal steps (number above the label). */
+@container camp-main (max-width: 579px) {
+  .camp-frame main.camp-content .camp-rec-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .camp-frame main.camp-content .camp-rec-steps li { flex-direction: column; justify-content: center; gap: 4px; min-width: 0; padding: 8px 6px; border-radius: 14px; font-size: 12px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+  .camp-frame main.camp-content .camp-rec-steps li > span { width: 22px; height: 22px; font-size: 11.5px; }
+}
+
+/* Video time sits in the same glass field as the speed menu next to it. */
+.camp-frame main.camp-content .camp-shadow-playbar .camp-shadow-time {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 12px; border-radius: 10px;
+  font-weight: 650; color: var(--color-text-primary);
+  background: var(--g-control, var(--color-surface)); border: 1px solid var(--g-rim, var(--color-border-default)); box-shadow: var(--g-control-shadow, none);
+}
+@container camp-main (max-width: 579px) {
+  .camp-frame main.camp-content .camp-shadow-playbar .camp-shadow-time { min-height: 44px; font-size: 14px; }
+}
