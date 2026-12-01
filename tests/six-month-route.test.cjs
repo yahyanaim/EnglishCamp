@@ -261,3 +261,20 @@ test('the plan page shows the courses, an AIHubTools-style roadmap and a Gantt s
  assert.match(css,/background: var\(--g-sheen\), var\(--g-card\); border: 1px solid var\(--g-rim\); box-shadow: var\(--g-card-shadow\);/);
  assert.match(css,/backdrop-filter: var\(--g-blur\)/);assert.ok(!/box-shadow: var\(--g-sheen/.test(css),'the sheen is a background, never a shadow');
 });
+
+test('4, 8 and 12-week plans also get the study calendar, with 4-week cycles and the same session ids',()=>{
+ const {shortPlanCalendar,DOMAIN_COMPONENT}=require('../src/lib/studyCalendarPlan.ts');
+ const {buildStudySessions}=require('../src/lib/studyPlanner.ts');
+ for(const weeks of [4,8,12]){
+  const schedule={id:'short-plan-1',updatedAt:'2026-12-01T10:00:00Z',startDate:'2026-12-07',time:'18:00',days:[1,3,5],minutes:25,goal:'everyday',startingLevel:'A2',weeks};
+  const sessions=buildStudySessions(schedule,'grammar');
+  const cal=shortPlanCalendar(schedule,sessions,{title:'Plan',aim:'Aim',weeks:[{title:'W'}]},'A2 · Everyday');
+  assert.equal(cal.weeks,weeks);assert.equal(cal.phases.length,weeks/4);assert.equal(cal.checkpoints.length,weeks/4);
+  assert.deepEqual(cal.sessions.map(s=>s.id),sessions.map(s=>s.id),'done marks keep working');
+  assert.ok(cal.sessions.every(s=>['language','reading','listening','speaking','writing'].includes(s.component)&&s.href&&s.check));
+  assert.equal(cal.phaseShort,'C');
+ }
+ assert.equal(DOMAIN_COMPONENT.vocabulary,'language');
+ const t=fs.readFileSync(path.join(__dirname,'../src/components/placement/StudyTimetable.tsx'),'utf8');
+ assert.match(t,/<RouteCalendar route=\{shortPlanCalendar\(/);
+});

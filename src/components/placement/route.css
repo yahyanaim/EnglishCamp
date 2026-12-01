@@ -301,7 +301,7 @@
 .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item):hover { transform: translateY(-1px); z-index: 3; }
 .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item)[data-done="true"] { opacity: .68; }
 .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item)[data-done="true"] b { text-decoration: line-through; text-decoration-thickness: 1px; }
-.camp-frame main.camp-content .camp-cal-event { position: absolute; inset-inline: 2px; z-index: 2; padding: 7px 8px 7px 12px; }
+.camp-frame main.camp-content .camp-cal-event { position: absolute; inset-inline: 2px; z-index: 2; padding: 6px 8px 6px 12px; }
 .camp-frame main.camp-content .camp-cal-event-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; min-width: 0; }
 .camp-frame main.camp-content .camp-cal-event-top b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; font-weight: 750; line-height: 1.22; letter-spacing: -.01em; }
 .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item) i { flex: none; font: 800 9.5px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; font-style: normal; letter-spacing: .06em; color: var(--ink, var(--camp-control-ink)); }

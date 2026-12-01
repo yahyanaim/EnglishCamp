@@ -3,11 +3,17 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, ExternalLink, Flag, X } from "lucide-react";
-import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, ROUTE_WEEKS, type RouteComponent } from "@/lib/sixMonthRouteData";
-import type { SixMonthRoute, RouteSession } from "@/lib/sixMonthRoute";
+import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, type RouteComponent } from "@/lib/sixMonthRouteData";
+import type { RouteCourseLesson } from "@/lib/routeCourses";
 import { localDateKey } from "@/lib/studyPlanner";
 
-/* Study calendar for the 6-month route, built on the AIHubTools career-chat calendar:
+/** One session as the calendar needs it. The 6-month route's sessions fit as they are; shorter plans are mapped to it. */
+export type CalendarSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: string; kind: "study" | "mock" | "retest"; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; check?: string };
+/** What the calendar draws: sessions, the plan's blocks (months or 4-week cycles) and its checkpoints. */
+export type CalendarPlan = { sessions: CalendarSession[]; phases: { index: number; from: number; to: number; title: string; aim: string }[]; checkpoints: { date: Date; week: number; kind: string }[]; weeks: number; subtitle: string; phaseShort: string; phaseNoun: string };
+type RouteSession = CalendarSession;
+
+/* Study calendar for every study plan (4, 8, 12 weeks and the 6-month route), built on the AIHubTools career-chat calendar:
    Week / Day / Month views, an hour grid with session blocks, phase pills, a progress ribbon,
    a legend footer and a session drawer. Everything here reads the route; nothing new is stored. */
 
@@ -34,7 +40,8 @@ export function googleCalendarUrl(s: RouteSession, origin: string) {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, onExport, notice }: { route: SixMonthRoute; startDate: string; currentWeek: number; done: Set<string>; onToggle: (id: string) => void; onExport: () => void; notice?: string }) {
+export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, onExport, notice }: { route: CalendarPlan; startDate: string; currentWeek: number; done: Set<string>; onToggle: (id: string) => void; onExport: () => void; notice?: string }) {
+  const WEEKS = route.weeks;
   const today = localDateKey(new Date());
   const [view, setView] = useState<View>("week");
   const [week, setWeek] = useState(currentWeek);
@@ -42,7 +49,9 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
     const ws = addDays(startDate, (w - 1) * 7);
     const inWeek = route.sessions.filter(s => s.week === w).map(s => dayDiff(ws, localDateKey(s.start)));
     const t = dayDiff(ws, today);
-    return t >= 0 && t < 7 ? t : inWeek.length ? Math.min(...inWeek) : 0;
+    // Today if it has a session, else the next session day this week, else the week's first session day.
+    if (t >= 0 && t < 7) { const next = inWeek.filter(d => d >= t); return next.length ? Math.min(...next) : t; }
+    return inWeek.length ? Math.min(...inWeek) : 0;
   };
   const [day, setDay] = useState(() => firstDayWithSession(currentWeek));
   const [openId, setOpenId] = useState<string | null>(null);
@@ -70,18 +79,18 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
   }, [weekSessions]);
   const hours = Array.from({ length: to - from }, (_, i) => from + i);
 
-  const go = (w: number) => { const next = Math.max(1, Math.min(ROUTE_WEEKS, w)); setWeek(next); setDay(firstDayWithSession(next)); };
+  const go = (w: number) => { const next = Math.max(1, Math.min(WEEKS, w)); setWeek(next); setDay(firstDayWithSession(next)); };
   const jumpTo = (iso: string) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
-    const diff = dayDiff(startDate, iso), w = Math.max(1, Math.min(ROUTE_WEEKS, Math.floor(diff / 7) + 1));
+    const diff = dayDiff(startDate, iso), w = Math.max(1, Math.min(WEEKS, Math.floor(diff / 7) + 1));
     setWeek(w); setDay(Math.max(0, Math.min(6, diff - (w - 1) * 7)));
   };
   const monthFrom = Math.floor((week - 1) / 4) * 4 + 1;
-  const monthWeeks = Array.from({ length: 4 }, (_, i) => monthFrom + i).filter(w => w <= ROUTE_WEEKS);
+  const monthWeeks = Array.from({ length: 4 }, (_, i) => monthFrom + i).filter(w => w <= WEEKS);
   const legend = ROUTE_COMPONENTS.filter(c => weekSessions.some(s => s.kind === "study" && s.component === c));
 
   const block = (s: RouteSession) => {
-    const top = ((minutesOf(s.start) - from * 60) / 60) * HOUR_PX + 2, height = Math.max(44, (s.minutes / 60) * HOUR_PX - 4), isDone = done.has(s.id);
+    const top = ((minutesOf(s.start) - from * 60) / 60) * HOUR_PX + 2, height = Math.max(60, (s.minutes / 60) * HOUR_PX - 4), isDone = done.has(s.id);
     return (
       <button key={s.id} type="button" className="camp-cal-event" data-component={s.component} data-kind={s.kind} data-done={isDone} style={{ top, height }} onClick={() => setOpenId(s.id)} aria-label={`${s.title}, ${sessionSkill(s)}, ${clock(s.start)}, ${duration(s.minutes)}${isDone ? ", done" : ""}`}>
         <span className="camp-cal-event-top"><b>{s.title}</b>{isDone ? <span className="camp-cal-event-check"><Check size={10} strokeWidth={3} aria-hidden="true" /></span> : <i>{sessionCode(s)}</i>}</span>
@@ -117,7 +126,7 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
       <header className="camp-cal-bar">
         <div className="camp-cal-title">
           <span className="camp-cal-icon" aria-hidden="true"><CalendarDays size={18} /></span>
-          <div><h3 id="route-calendar">Study calendar</h3><p>{route.start === route.target ? route.start : `${route.start} → ${route.target}`} · {route.exam.name} · {Intl.DateTimeFormat().resolvedOptions().timeZone}</p></div>
+          <div><h3 id="route-calendar">Study calendar</h3><p>{route.subtitle} · {Intl.DateTimeFormat().resolvedOptions().timeZone}</p></div>
         </div>
         <div className="camp-cal-actions">
           <div className="camp-cal-views" role="group" aria-label="Calendar view">
@@ -136,13 +145,13 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
         </p>
         <div className="camp-cal-nav">
           <button type="button" className="camp-cal-round" aria-label={view === "month" ? "Previous 4 weeks" : "Previous week"} disabled={week <= 1} onClick={() => go(view === "month" ? week - 4 : week - 1)}><ChevronLeft size={16} aria-hidden="true" /></button>
-          <span className="camp-cal-range" aria-live="polite">W{week}/{ROUTE_WEEKS} · {asDate(weekStart).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>
-          <button type="button" className="camp-cal-round" aria-label={view === "month" ? "Next 4 weeks" : "Next week"} disabled={week >= ROUTE_WEEKS} onClick={() => go(view === "month" ? week + 4 : week + 1)}><ChevronRight size={16} aria-hidden="true" /></button>
+          <span className="camp-cal-range" aria-live="polite">W{week}/{WEEKS} · {asDate(weekStart).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>
+          <button type="button" className="camp-cal-round" aria-label={view === "month" ? "Next 4 weeks" : "Next week"} disabled={week >= WEEKS} onClick={() => go(view === "month" ? week + 4 : week + 1)}><ChevronRight size={16} aria-hidden="true" /></button>
           <button type="button" className="camp-cal-chip" onClick={() => jumpTo(today)}>Today</button>
-          <input type="date" className="camp-cal-date" aria-label="Jump to date" min={startDate} max={addDays(startDate, ROUTE_WEEKS * 7 - 1)} value={weekStart} onChange={e => jumpTo(e.target.value)} />
+          <input type="date" className="camp-cal-date" aria-label="Jump to date" min={startDate} max={addDays(startDate, WEEKS * 7 - 1)} value={weekStart} onChange={e => jumpTo(e.target.value)} />
         </div>
-        <div className="camp-cal-phases" role="group" aria-label="Jump to a month of the route">
-          {route.phases.map(p => <button key={p.index} type="button" aria-pressed={p.index === phase.index} onClick={() => go(p.from)}>M{p.index}: {p.title} <span>(W{p.from}–{p.to})</span></button>)}
+        <div className="camp-cal-phases" role="group" aria-label={`Jump to a ${route.phaseNoun.toLowerCase()} of the plan`}>
+          {route.phases.map(p => <button key={p.index} type="button" aria-pressed={p.index === phase.index} onClick={() => go(p.from)}>{route.phaseShort}{p.index}: {p.title} <span>(W{p.from}–{p.to})</span></button>)}
         </div>
         {notice && <p className="camp-cal-toast" role="status">{notice}</p>}
       </div>
@@ -232,12 +241,12 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
         </ul>
       </footer>
 
-      <SessionDrawer session={active} done={active ? done.has(active.id) : false} phaseAim={active ? route.phases.find(p => p.index === active.phase)?.aim : undefined} onClose={() => setOpenId(null)} onToggle={() => active && onToggle(active.id)} />
+      <SessionDrawer session={active} done={active ? done.has(active.id) : false} phaseAim={active ? route.phases.find(p => p.index === active.phase)?.aim : undefined} phaseNoun={route.phaseNoun} onClose={() => setOpenId(null)} onToggle={() => active && onToggle(active.id)} />
     </section>
   );
 }
 
-function SessionDrawer({ session, done, phaseAim, onClose, onToggle }: { session: RouteSession | null; done: boolean; phaseAim?: string; onClose: () => void; onToggle: () => void }) {
+function SessionDrawer({ session, done, phaseAim, phaseNoun, onClose, onToggle }: { session: RouteSession | null; done: boolean; phaseAim?: string; phaseNoun: string; onClose: () => void; onToggle: () => void }) {
   const origin = typeof window === "undefined" ? "https://englishcamp.invalid" : window.location.origin;
   // Portal into the workspace so the drawer keeps the liquid-glass tokens and theme.
   const [host, setHost] = useState<HTMLElement | null>(null);
@@ -275,7 +284,8 @@ function SessionDrawer({ session, done, phaseAim, onClose, onToggle }: { session
                   <section><h3>Course lesson</h3><p><b>{session.lesson.course.title}</b></p><p><Link href={session.lesson.href} onClick={onClose}>{session.lesson.title}</Link></p><p className="camp-cal-muted">{ROUTE_COMPONENT_LABEL[session.lesson.component]} · done when you mark the lesson complete.</p></section>
                 )}
                 <section><h3>Level and skill</h3><p>{session.level} · {sessionSkill(session)}</p></section>
-                {phaseAim && <section><h3>Month {session.phase} aim</h3><p>{phaseAim}</p></section>}
+                {session.check && <section><h3>How to check</h3><p>{session.check}</p></section>}
+                {phaseAim && <section><h3>{phaseNoun} {session.phase} aim</h3><p>{phaseAim}</p></section>}
               </div>
             </>
           )}
