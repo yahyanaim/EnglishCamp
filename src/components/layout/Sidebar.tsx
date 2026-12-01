@@ -39,7 +39,7 @@ type NavSection = { id: string; label: string; icon: LucideIcon; links: NavLink[
 
 const NAV_MAIN: NavLink[] = [
   { href: "/dashboard", label: "Dashboard", icon: BarChart3 },
-  { href: "/courses", label: "Courses", icon: Library },
+  { href: "/dashboard#courses", label: "Courses", icon: Library },
   { href: "/practice", label: "Practice", icon: Gamepad2 },
   { href: "/mock-exam", label: "Mock Exams", icon: GraduationCap },
   { href: "/vocabulary", label: "Vocabulary", icon: BookHeart },

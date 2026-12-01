@@ -16,17 +16,15 @@ test('U01/U02: a stage change opens the new stage at its start, and phones keep 
  assert.match(phone,/\.camp-outline \{ top: 84px; \}/);
 });
 
-test('U03: the course library is a page of its own, linked from the menu, notes and the phone bottom bar',()=>{
- assert.match(read('src/app/courses/layout.tsx'),/title: 'Courses · EnglishCamp'/);
- const {default:CoursesPage}=require('../src/app/courses/page.tsx');
- const html=renderToStaticMarkup(React.createElement(CoursesPage));
- assert.match(html,/<h1>Courses<\/h1>/);
- assert.equal((html.match(/class="camp-course-card"/g)||[]).length,require('../src/data/course-catalogue.ts').courseCatalogue.length);
- assert.ok(!walk('src').some(f=>/\.(tsx?|css)$/.test(f)&&read(f).includes('/dashboard#courses')),'no link points at the old dashboard anchor');
+test('courses stay on the Dashboard: the menu, notes and old /courses links all lead to #courses',()=>{
+ assert.match(read('src/app/dashboard/page.tsx'),/id="courses"/);
+ assert.match(read('src/components/layout/Sidebar.tsx'),/\{ href: "\/dashboard#courses", label: "Courses", icon: Library \}/);
+ assert.match(read('src/app/my-notes/page.tsx'),/href="\/dashboard#courses"/);
+ assert.match(read('src/app/courses/page.tsx'),/router\.replace\("\/dashboard#courses"\)/);
  const nav=read('src/components/layout/MobileBottomNav.tsx');
- assert.match(nav,/\{ href: "\/courses", label: "Courses", icon: GraduationCap \}/);
- assert.match(nav,/item\.href === "\/courses" && \/\^\\\/\(levels\|exercises\)\\\/\/\.test\(pathname\)/);
- assert.equal((nav.match(/\{ href: "\//g)||[]).length,6);
+ assert.doesNotMatch(nav,/href: "\/courses"/);
+ assert.match(nav,/\{ href: "\/dashboard", label: "Dashboard", icon: BarChart3 \}/);
+ assert.equal((nav.match(/\{ href: "\//g)||[]).length,5);
 });
 
 test('U11/U13: copy matches the content and the placement offer stays on the Dashboard',()=>{

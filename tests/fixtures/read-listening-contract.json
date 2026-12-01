@@ -83,7 +83,7 @@
     },
     "src/app/my-notes/page.tsx": {
       "before": "0c9cf8fce7f9d6f9a0b41a6f3853176173d5098ef21f9892d01c60cabee44963",
-      "after": "3315f6edd9ebf29833ef193292d0de0d79027e61ff096bb6d6a28e0dd83881ec"
+      "after": "45c20bbdef7fc82d5c1720870cef8977e3f456755a44509d8b47e92940ac2b0d"
     },
     "src/app/review/page.tsx": {
       "before": "9b5c48e0c891587e20d4ab0b79233839e9bce46497e1d78c3e90e0c47217d685",
@@ -111,7 +111,7 @@
     },
     "src/components/layout/Sidebar.tsx": {
       "before": "2a94206b4a6fcb8b811a4176560c6f5b5039b4fab8138a1e59a55bd6eaa0b21a",
-      "after": "80c46238ef7958e162a78e5054be9c82376548a531e773d1be7dbee9041604c3"
+      "after": "40eec75344e02aee0970ec00b43fd0c5e007aa40f6a4007229503a2958c46428"
     },
     "src/components/layout/TopBar.tsx": {
       "before": "756390d54e5b52d540494bc834198fdf14618144e7a46dfebefb087c8652c36b",
@@ -399,7 +399,7 @@
     },
     "src/components/layout/MobileBottomNav.tsx": {
       "before": "cbddef5e6a9facc1c80ca2109f550a59963abb7d652a18ef6cd1fd491e3b243d",
-      "after": "c971601ba487e721b7e1f9e2b4ba2807aa02c4ed87e0e30a531b6045429b8bda"
+      "after": "cbddef5e6a9facc1c80ca2109f550a59963abb7d652a18ef6cd1fd491e3b243d"
     },
     "src/components/placement/PlacementOffer.tsx": {
       "before": "4d8025664837562a547abb18cb34a8efa9499622004a0b10e83a9f79c4bc487a",
