@@ -1,0 +1,35 @@
+# One-off, run by hand: creates the $20 / 6-month plan and the webhook listener in the PayPal SANDBOX
+# for the staging Worker, using the STAGING_PAYPAL_* repository secrets. It prints only the plan and
+# webhook IDs (not credentials) in the run summary; add them as STAGING_PAYPAL_PLAN_ID and
+# STAGING_PAYPAL_WEBHOOK_ID. Safe to re-run: the plan request is idempotent and an existing listener is reused.
+name: PayPal sandbox setup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paypal-sandbox-setup
+  cancel-in-progress: false
+
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+      - name: Create the sandbox plan and webhook listener
+        env:
+          PAYPAL_ENV: sandbox
+          PAYPAL_CLIENT_ID: ${{ secrets.STAGING_PAYPAL_CLIENT_ID }}
+          PAYPAL_CLIENT_SECRET: ${{ secrets.STAGING_PAYPAL_CLIENT_SECRET }}
+        run: |
+          if [ -z "$PAYPAL_CLIENT_ID" ] || [ -z "$PAYPAL_CLIENT_SECRET" ]; then echo '::error::Add STAGING_PAYPAL_CLIENT_ID and STAGING_PAYPAL_CLIENT_SECRET first.'; exit 1; fi
+          node scripts/paypal-six-month-plan.cjs --webhook https://englishcamp-staging.yahyanaim2001.workers.dev/api/billing/webhook
