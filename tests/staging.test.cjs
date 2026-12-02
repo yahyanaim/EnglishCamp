@@ -10,7 +10,7 @@ test('staging is a separate Worker with its own database, PayPal sandbox and pai
  assert.equal(c.name,'englishcamp-staging');
  assert.equal(c.d1_databases.length,1);
  assert.deepEqual([c.d1_databases[0].binding,c.d1_databases[0].database_name,c.d1_databases[0].database_id],['LEARNERS_DB','englishcamp-staging-learners',STAGING_ID]);
- assert.equal(c.vars.PAYPAL_ENV,'sandbox');assert.equal(c.vars.ENGLISHCAMP_SPEAKING_ENABLED,'false');assert.equal(c.vars.INVITATION_REQUIRED,'true');
+ assert.equal(c.vars.PAYPAL_ENV,'sandbox');assert.equal(c.vars.ENGLISHCAMP_SPEAKING_ENABLED,'false');assert.equal(c.vars.INVITATION_REQUIRED,'true');assert.equal(c.vars.ENGLISHCAMP_ENVIRONMENT,'staging');
  assert.equal(c.assets.directory,production.assets.directory);assert.equal(c.main,production.main);
  assert.equal(production.name,'englishcamp','production config is unchanged');
 });

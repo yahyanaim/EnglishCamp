@@ -12,6 +12,7 @@ import {AdminWorkspaceProvider,AdminEnvironment,AdminWorkspaceTools} from './Adm
 import {adminNavigation,adminGroups} from './adminNavigation';
 import './admin.css';
 import './workspace.css';
+import './admin-glass.css';
 export const adminPages=adminNavigation.map(p=>p.id);
 
 export function AdminShell({children}:{children:ReactNode}){

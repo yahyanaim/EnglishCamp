@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Admin workspace — liquid glass, matching the learner hubs.
+   Same tokens as .camp-workspace (layout/liquid-glass.css), defined here because the
+   admin console is its own tree. Layout, spacing and content are untouched.
+   `:not(#_)` raises specificity above admin.css, so no important flags are needed.
+   ========================================================================== */
+.camp-admin {
+  --g-tint: var(--color-primary, #7e22ce);
+  --g-ink: 28, 20, 52;
+  --g-hair: rgba(var(--g-ink), 0.07);
+  --g-shine: rgba(255, 255, 255, 1);
+  --g-shadow: rgba(var(--g-ink), 0.14);
+  --g-sheen: linear-gradient(130deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.06) 36%, transparent 62%, rgba(255, 255, 255, 0.18) 100%);
+  --g-card: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.58) 55%, rgba(255, 255, 255, 0.72) 100%);
+  --g-control: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.58) 100%);
+  --g-field: rgba(255, 255, 255, 0.7);
+  --g-card-shadow: 0 10px 30px -18px var(--g-shadow), 0 0 0 1px var(--g-hair), inset 0 1.5px 0 var(--g-shine), inset 0 -1px 0 rgba(var(--g-ink), 0.04);
+  --g-control-shadow: 0 3px 10px -6px var(--g-shadow), 0 0 0 1px var(--g-hair), inset 0 1px 0 var(--g-shine);
+  --g-primary: linear-gradient(180deg, color-mix(in srgb, var(--g-tint) 88%, #fff) 0%, var(--g-tint) 100%);
+  --g-primary-shadow: 0 8px 20px -10px color-mix(in srgb, var(--g-tint) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+  --g-blur: blur(20px) saturate(180%);
+}
+.dark .camp-admin {
+  --g-ink: 0, 0, 0;
+  --g-hair: rgba(255, 255, 255, 0.07);
+  --g-shine: rgba(255, 255, 255, 0.14);
+  --g-shadow: rgba(0, 0, 0, 0.6);
+  --g-sheen: linear-gradient(130deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 38%, transparent 64%, rgba(255, 255, 255, 0.035) 100%);
+  --g-card: linear-gradient(145deg, rgba(40, 33, 58, 0.66) 0%, rgba(24, 20, 38, 0.52) 58%, rgba(36, 30, 54, 0.6) 100%);
+  --g-control: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --g-field: rgba(255, 255, 255, 0.05);
+  --g-card-shadow: 0 14px 34px -18px var(--g-shadow), 0 0 0 1px var(--g-hair), inset 0 1px 0 var(--g-shine), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --g-control-shadow: 0 4px 12px -6px var(--g-shadow), 0 0 0 1px var(--g-hair), inset 0 1px 0 var(--g-shine);
+}
+
+/* Backdrop: quiet neutral with soft violet light, as in the learner workspace. */
+.camp-admin.admin-console:not(#_) {
+  background-color: #f4f4f8;
+  background-image:
+    radial-gradient(56rem 34rem at 6% -8%, color-mix(in srgb, var(--g-tint) 10%, transparent), transparent 62%),
+    radial-gradient(52rem 32rem at 98% 2%, rgba(56, 189, 248, 0.08), transparent 60%),
+    radial-gradient(48rem 32rem at 50% 70%, color-mix(in srgb, var(--g-tint) 5%, transparent), transparent 64%);
+  background-attachment: fixed;
+}
+.dark .camp-admin.admin-console:not(#_) {
+  background-color: #100e17;
+  background-image:
+    radial-gradient(58rem 34rem at 6% -10%, color-mix(in srgb, var(--g-tint) 18%, transparent), transparent 60%),
+    radial-gradient(52rem 32rem at 96% 4%, rgba(99, 102, 241, 0.1), transparent 60%);
+}
+
+/* Cards and panels: frosted sheet, white rim, diagonal sheen. */
+.camp-admin :is(.admin-panel, .admin-insight-panel, .admin-data-card, .admin-insight-metrics, .admin-distribution-card, .admin-kpi-grid .admin-stat, .admin-environment-bar, .admin-info-card, .admin-time-chart, .admin-operation-card, .admin-settings-card, .admin-settings-section, .admin-security-summary, .admin-summary-strip, .admin-admissions-strip, .admin-preference-panel, .admin-email-setup, .admin-membership-notice):not(#_) {
+  background: var(--g-sheen), var(--g-card);
+  border-color: transparent;
+  box-shadow: var(--g-card-shadow);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+}
+.camp-admin .admin-title.admin-panel:not(#_) { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.camp-admin .admin-data-table thead:not(#_) { background: rgba(var(--g-ink), 0.025); }
+.dark .camp-admin .admin-data-table thead:not(#_) { background: rgba(255, 255, 255, 0.025); }
+
+/* Navigation surfaces. */
+.camp-admin :is(.admin-sidebar, .admin-topnav, .admin-utility-pill, .admin-owner-pill, .admin-menu):not(#_) {
+  background: var(--g-sheen), var(--g-card);
+  border-color: transparent;
+  box-shadow: var(--g-card-shadow);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+}
+
+/* Controls: glass buttons, pills and fields. */
+.camp-admin :is(.admin-filter-pills > button, .admin-data-pagination button, .admin-row-actions .admin-row-icon, .admin-membership-link, .admin-extend-options button, .admin-setting-options button):not(#_):not([aria-pressed="true"]):not([aria-current="page"]) {
+  background: var(--g-control);
+  border-color: transparent;
+  box-shadow: var(--g-control-shadow);
+}
+.camp-admin :is(.admin-search input, .admin-usage-limit-field input, .admin-inline-filters .camp-select-trigger):not(#_) {
+  background: var(--g-field);
+  border-color: transparent;
+  box-shadow: var(--g-control-shadow);
+}
+.camp-admin :is(.admin-search input, .admin-usage-limit-field input):not(#_):focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--g-tint) 55%, transparent), var(--g-control-shadow); }
+.camp-admin .admin-usage-limit-field input[aria-invalid="true"]:not(#_) { box-shadow: 0 0 0 2px var(--color-error, #dc2626); }
+
+/* Outline buttons: glass controls that stay readable in dark mode. Primary buttons: tinted glass. */
+.camp-admin button[data-variant="outline"]:not(#_):not(:disabled) {
+  background: var(--g-control);
+  box-shadow: var(--g-control-shadow);
+  border-color: transparent;
+}
+.dark .camp-admin button[data-variant="outline"]:not(#_):not(:disabled) { color: color-mix(in srgb, var(--color-primary) 50%, #fff); }
+.camp-admin button[data-variant="default"]:not(#_):not(:disabled) { background: var(--g-primary); box-shadow: var(--g-primary-shadow); border-color: transparent; }
