@@ -3,6 +3,18 @@
 .camp-frame main.camp-content .camp-exam-hub { display: grid; gap: 26px; }
 .camp-frame main.camp-content .camp-exam-hub > * { min-width: 0; margin: 0; }
 .camp-frame main.camp-content .camp-exam-hub .camp-hub-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Compact hero: no side card here, so the three counts sit beside the title instead of leaving an empty column. */
+@container camp-main (min-width: 761px) {
+  .camp-frame main.camp-content .camp-exam-hub .camp-hub-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "stats"; gap: 16px; padding: 22px 24px; }
+}
+@container camp-main (min-width: 1000px) {
+  .camp-frame main.camp-content .camp-exam-hub .camp-hub-hero { grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); grid-template-areas: "main stats"; align-items: center; gap: 16px 28px; }
+}
+@container camp-main (min-width: 761px) {
+  .camp-frame main.camp-content .camp-exam-hub .camp-hub-stats { align-self: center; }
+  .camp-frame main.camp-content .camp-exam-hub .camp-hub-stats > div { min-height: 0; padding: 12px 14px; }
+  .camp-frame main.camp-content .camp-exam-hub .camp-hub-hero-main p { font-size: 14.5px; }
+}
 .camp-frame main.camp-content .camp-exam-hub .camp-hub-group-progress { font-size: 12px; font-weight: 650; color: var(--color-text-secondary); }
 
 /* Shared glass surface */
