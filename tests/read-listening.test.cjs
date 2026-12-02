@@ -214,4 +214,6 @@ test('Vocabulary uses the hub layout and keeps every tool: modes, search, catego
  const page=src('src/app/vocabulary/page.tsx');
  for(const kept of ['HubHero','HubContinue','camp-vocab-modes','camp-hub-search','Search your words...','Search 5000 words...','handleExport','handleImport','updateMastery','removeWord','handleAddFromBank','Showing {bankWordList.length} of {VOCABULARY_BANK.length} words','No vocabulary words yet'])assert.ok(page.includes(kept),kept);
  assert.ok(fs.existsSync('src/app/vocabulary/vocabulary-hub.css'));
+ // Saved words and the library read like a dictionary: A–Z letter sections and ruled entries, not cards.
+ assert.match(page,/className="camp-dict"/);assert.match(page,/byLetter\(bankWordList, \(entry\) => entry\.w, true\)/);assert.ok(!page.includes('camp-vocab-card'));
 });
