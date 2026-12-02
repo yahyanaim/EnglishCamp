@@ -9,7 +9,7 @@ async function input(request:Request,max=4096){
 }
 async function rate(env:LearnerEnv,id:string,period=60,max=5){const end=(Math.floor(now()/period)+1)*period;const r=await env.LEARNERS_DB!.prepare('INSERT INTO cloud_auth_limits(bucket,attempts,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 WHERE attempts<? RETURNING attempts').bind(await accessHash('billing:'+id+':'+end),end,max).first();if(!r)throw new BillingError('Please wait before checking PayPal again.',429);}
 /** Reconcile against the merchant API, not a browser callback or event status. */
-async function reconcile(env:LearnerEnv,subscriptionId:string,api:Awaited<ReturnType<typeof paypal>>,allowPendingMissing=false){
+export async function reconcile(env:LearnerEnv,subscriptionId:string,api:Awaited<ReturnType<typeof paypal>>,allowPendingMissing=false){
  const db=env.LEARNERS_DB!,stored=await db.prepare('SELECT learner_id,plan_id,created_at,status FROM cloud_subscriptions WHERE id=?').bind(subscriptionId).first<any>();if(!stored)return false;
  let sub;try{sub=await api('/v1/billing/subscriptions/'+subscriptionId);}catch(e){if(allowPendingMissing&&stored.status==='APPROVAL_PENDING'&&e instanceof BillingError&&e.providerStatus===404)return true;throw e;}
  if(sub.id!==subscriptionId||sub.plan_id!==stored.plan_id||![env.PAYPAL_PLAN_ID,env.PAYPAL_LEGACY_PLAN_ID].filter(Boolean).includes(sub.plan_id)||(stored.learner_id!==null&&sub.custom_id!==stored.learner_id)||sub.plan_overridden===true||Number(sub.quantity||1)!==1)throw new BillingError('PayPal subscription ownership or plan could not be verified.');

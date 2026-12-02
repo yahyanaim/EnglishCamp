@@ -1,0 +1,45 @@
+/* Admin › Membership. Reuses the insight panels and data table; only page-specific parts live here. */
+.admin-membership .admin-insight-columns{align-items:stretch}
+.admin-membership-notice{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:10px;border:1px solid var(--color-border-default);background:var(--color-surface);font-size:12px;color:var(--color-text-primary)}
+.admin-membership-notice button{margin-inline-start:auto;display:grid;place-items:center;width:26px;height:26px;border-radius:7px}
+.admin-membership-notice button:hover{background:var(--color-surface-alt)}
+.admin-membership-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;font-weight:600;color:var(--color-primary);padding:6px 10px;border-radius:8px;border:1px solid var(--color-border-default)}
+.admin-membership-link:hover{background:var(--color-surface-alt)}
+.admin-offer-price{display:flex;align-items:baseline;gap:10px;padding:2px 0 18px;border-bottom:1px solid var(--color-border-default)}
+.admin-offer-price strong{font:750 34px/1 var(--font-display);letter-spacing:-.5px;color:var(--color-text-primary)}
+.admin-offer-price span{font-size:12px;color:var(--color-text-secondary)}
+.admin-membership .admin-insight-definitions code,.admin-membership-table code{font-size:10.5px;font-family:var(--font-mono,ui-monospace,monospace);padding:2px 6px;border-radius:5px;background:var(--color-surface-alt)}
+.admin-membership .admin-insight-definitions small{font-weight:500;color:var(--color-text-secondary)}
+.admin-membership-split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:2px 0 18px;border-bottom:1px solid var(--color-border-default)}
+.admin-membership-split strong{display:block;font:750 26px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.admin-membership-split span{display:block;margin-top:6px;font-size:10px;color:var(--color-text-secondary)}
+.admin-membership .admin-data-scroll{position:relative}
+.admin-membership-table td:first-child code{white-space:nowrap}
+.admin-membership-name{font-weight:600;color:var(--color-text-primary);text-align:start}
+.admin-membership-name:hover{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px}
+.admin-membership-paypal{font-size:11.5px;font-weight:600;text-transform:capitalize}
+.admin-membership-paypal em{font-style:normal;font-weight:600;font-size:9.5px;margin-inline-start:6px;padding:1px 6px;border-radius:99px;background:var(--color-surface-alt);color:var(--color-text-secondary);text-transform:none}
+.admin-membership-sub{display:inline-flex;align-items:center;gap:4px}
+.admin-membership-issue{color:var(--color-warning,#b45309)!important;font-weight:600}
+.admin-membership-actions{justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+.admin-membership-actions button{white-space:nowrap}
+.admin-membership-audit{display:grid;margin:0;padding:0;list-style:none}
+.admin-membership-audit li{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr) minmax(70px,max-content) auto;column-gap:28px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--color-border-default);font-size:11px}
+.admin-membership-audit li:last-child{border:0}
+.admin-membership-audit-kind{font-weight:650}
+.admin-membership-audit time{color:var(--color-text-secondary);white-space:nowrap}
+.admin-membership-audit code{font-size:10px;padding:1px 5px;border-radius:4px;background:var(--color-surface-alt)}
+.admin-membership-empty{font-size:12px;color:var(--color-text-secondary)}
+.admin-extend-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.admin-extend-options button{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:12px;border:1px solid var(--color-border-default);background:var(--color-surface);color:var(--color-text-primary);transition:border-color .15s,background .15s}
+.admin-extend-options button strong{font:750 22px/1 var(--font-display)}
+.admin-extend-options button span{font-size:10.5px;color:var(--color-text-secondary)}
+.admin-extend-options button[aria-pressed=true]{border-color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 10%,var(--color-surface));box-shadow:0 0 0 1px var(--color-primary)}
+.admin-extend-options button:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.admin-extend-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 0}
+.admin-extend-summary>div{padding:10px 12px;border-radius:10px;background:var(--color-surface-alt)}
+.admin-extend-summary dt{font-size:10px;color:var(--color-text-secondary)}
+.admin-extend-summary dd{margin:3px 0 0;font-size:13px;font-weight:650}
+.admin-extend-note{font-size:11px;color:var(--color-text-secondary);line-height:1.6}
+@media(max-width:900px){.admin-membership-audit li{grid-template-columns:minmax(0,1fr) auto;row-gap:3px}.admin-membership-audit li>span:nth-child(3){grid-column:1}}
+@media(max-width:540px){.admin-membership-split{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.admin-offer-price strong{font-size:29px}.admin-extend-summary{grid-template-columns:1fr}}
