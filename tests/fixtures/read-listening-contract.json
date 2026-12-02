@@ -111,7 +111,7 @@
     },
     "src/components/layout/Sidebar.tsx": {
       "before": "2a94206b4a6fcb8b811a4176560c6f5b5039b4fab8138a1e59a55bd6eaa0b21a",
-      "after": "7a9d748953931c649c7bfd37f1f830dfe9c237bca2f4f671154b7d222c6f56b2"
+      "after": "0d85e1c1ad75c3638b38b056b5d9aa6f29babdbcc969ffe19e6e4103e905d939"
     },
     "src/components/layout/TopBar.tsx": {
       "before": "756390d54e5b52d540494bc834198fdf14618144e7a46dfebefb087c8652c36b",

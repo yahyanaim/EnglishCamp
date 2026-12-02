@@ -47,3 +47,10 @@ test('U14: the open trainer is in the URL, so reload and the Back gesture return
  assert.match(page,/window\.addEventListener\("popstate", sync\)/);
  assert.match(page,/<BackButton onClick=\{close\}>Back to practice<\/BackButton>/);
 });
+test('Grammar and Vocab & Speaking are grouped like the Practice library',()=>{
+ const sidebar=read('src/components/layout/Sidebar.tsx');
+ for(const id of ['grammar','vocab-speaking']){
+  const start=sidebar.indexOf(`id: "${id}"`),end=sidebar.indexOf('],',start),links=[...sidebar.slice(start,end).matchAll(/\{ href: "[^"]+"[^}]*\}/g)].map(m=>m[0]);
+  assert.ok(links.length>5);assert.deepEqual(links.filter(l=>!/group: "/.test(l)),[],`${id}: every link sits under a group heading`);
+ }
+});
