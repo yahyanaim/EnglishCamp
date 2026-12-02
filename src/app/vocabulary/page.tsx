@@ -1,13 +1,14 @@
 "use client";
 
 import { PageWrapper } from "@/components/layout/PageWrapper";
-import { PageBanner } from "@/components/ui/PageBanner";
+import { HubContinue, HubHero } from "@/components/learn/HubHero";
+import "./vocabulary-hub.css";
 import { useRouter } from "next/navigation";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeFrame } from "@/components/ui/PracticeFrame";
 import { SelectField } from "@/components/ui/shadcn/select-field";
 import { useState, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useVocabulary, vocabId } from "@/store/useVocabulary";
 import { VocabularyPractice } from "@/components/learn/VocabularyPractice";
 import { SpeakerButton } from "@/components/ui/SpeakerButton";
@@ -126,51 +127,39 @@ export default function VocabularyPage() {
     input.click();
   }
 
-  return (<PageWrapper><motion.div variants={container} initial="hidden" animate="show" className="camp-vocabulary-page space-y-6">
-      {/* Header */}
-      <PageBanner><h1>Vocabulary</h1><p>Learn, save and practise useful English words.</p></PageBanner>
+  const views = [
+    { id: "browse" as const, label: "My Bank", icon: Eye, hint: "Your saved words" },
+    { id: "bank" as const, label: "Word library", icon: Library, hint: `${VOCABULARY_BANK.length.toLocaleString()} useful words` },
+    { id: "quiz" as const, label: "Quiz", icon: Brain, hint: "Pick the meaning" },
+    { id: "write" as const, label: "Write", icon: PenLine, hint: "Spell from memory" },
+  ];
+  const toLearn = counts.learning + counts.new;
+  const sortLabel = sortBy === "date" ? "Date" : sortBy === "alpha" ? "A-Z" : "Mastery";
 
-      {/* Saved-word stats belong to the personal word list. */}
-      {view === "browse" && <motion.div variants={itemAnim} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[
-          { label: "Saved words", value: counts.total, color: "var(--color-primary-dark)", bg: "var(--color-primary-subtle)", border: "var(--color-primary)" },
-          { label: "Mastered", value: counts.mastered, color: "var(--color-success-dark)", bg: "var(--color-success-bg)", border: "var(--color-success)" },
-          { label: "Learning", value: counts.learning, color: "var(--color-warning-dark)", bg: "var(--color-warning-bg)", border: "var(--color-warning)" },
-          { label: "New", value: counts.new, color: "var(--color-info-dark)", bg: "var(--color-info-bg)", border: "var(--color-info)" },
-        ].map((s) => (
-          <div
-            key={s.label}
-            className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-4 border text-center transition-all duration-200"
-            style={{ borderColor: s.border, boxShadow: `0 2px 0 ${s.border}` }}
-          >
-            <p className="font-display font-extrabold" style={{ fontSize: "24px", color: s.color }}>{s.value}</p>
-            <p className="font-body text-xs text-[var(--color-text-secondary)] mt-0.5">{s.label}</p>
-          </div>
-        ))}
-      </motion.div>}
+  return (<PageWrapper><motion.div variants={container} initial="hidden" animate="show" className="camp-vocabulary-page camp-hub-v2 camp-vocab-hub space-y-6">
+      <motion.div variants={itemAnim}>
+        <HubHero eyebrow="Word bank" title="Vocabulary" art="Library"
+          description="Learn, save and practise useful English words."
+          stats={[
+            { label: "Saved words", value: counts.total },
+            { label: "Mastered", value: counts.mastered },
+            { label: "Learning", value: counts.learning },
+            { label: "New", value: counts.new },
+          ]}
+          progress={counts.total ? { value: counts.mastered, total: counts.total, label: "Words mastered" } : undefined}
+          action={counts.total
+            ? <HubContinue art="Brain" kicker="Practise your words" title={toLearn ? "Quiz the words you are learning" : "Review your mastered words"} meta={`${counts.total} saved ${counts.total === 1 ? "word" : "words"}`} onClick={() => setView("quiz")} />
+            : <HubContinue art="Library" kicker="Get started" title="Add words from the word library" meta={`${VOCABULARY_BANK.length.toLocaleString()} words to choose from`} onClick={() => setView("bank")} />} />
+      </motion.div>
 
-      {/* View switcher */}
-      <motion.div variants={itemAnim} className="flex flex-wrap gap-1.5 bg-[var(--color-neutral-100)] rounded-[var(--radius-lg)] p-1 w-fit max-w-full">
-        {([
-          { id: "browse" as const, label: "My Bank", icon: Eye },
-          { id: "bank" as const, label: "Word library", icon: Library },
-          { id: "quiz" as const, label: "Quiz", icon: Brain },
-          { id: "write" as const, label: "Write", icon: PenLine },
-        ]).map((v) => {
+      {/* One switch for the four ways to work with words. */}
+      <motion.div variants={itemAnim} className="camp-vocab-modes" role="group" aria-label="Vocabulary views">
+        {views.map((v) => {
           const Icon = v.icon;
           return (
-            <button
-              key={v.id}
-              onClick={() => setView(v.id)}
-              aria-pressed={view === v.id}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-md)] font-display font-extrabold text-xs transition-all duration-150 ${
-                view === v.id
-                  ? "bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-[var(--shadow-2)]"
-                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
-              }`}
-            >
-              <LearningArt name={Icon.displayName || "book"} className="w-3.5 h-3.5" />
-              {v.label}
+            <button key={v.id} type="button" onClick={() => setView(v.id)} aria-pressed={view === v.id} className="camp-vocab-mode">
+              <span className="camp-vocab-mode-icon" aria-hidden="true"><LearningArt name={Icon.displayName || "book"} size={22} /></span>
+              <span className="camp-vocab-mode-copy"><strong>{v.label}</strong><small>{v.hint}</small></span>
             </button>
           );
         })}
@@ -178,189 +167,145 @@ export default function VocabularyPage() {
 
       {view === "browse" ? (
         <>
-          {/* Search & Filters */}
-          <motion.div variants={itemAnim} className="flex flex-wrap gap-3 items-center">
-            <div className="relative flex-1 min-w-[200px]">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-secondary)]" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search your words..."
-                className="w-full h-12 pl-10 pr-4 bg-[var(--color-surface)] rounded-[var(--radius-md)] border border-[var(--color-border-default)] font-body text-sm font-medium text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] placeholder:italic outline-none transition-all duration-150"
-                style={{ boxShadow: "0 2px 0 var(--color-border-default)" }}
-                onFocus={(e) => { e.target.style.borderColor = "var(--color-border-focus)"; e.target.style.boxShadow = "0 2px 0 var(--color-border-focus), 0 0 0 3px rgba(126,34,206,0.15)"; }}
-                onBlur={(e) => { e.target.style.borderColor = "var(--color-border-default)"; e.target.style.boxShadow = "0 2px 0 var(--color-border-default)"; }}
-              />
-            </div>
+          <motion.section variants={itemAnim} className="camp-hub-toolbar" aria-label="Find a saved word">
+            <div className="camp-hub-toolbar-row">
+              <label className="camp-hub-search">
+                <Search size={16} aria-hidden="true" />
+                <span className="sr-only">Search your words</span>
+                <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search your words..." />
+              </label>
             <SelectField
               value={filter}
               onValueChange={value => setFilter(value)}
-              className="font-body text-sm bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded-[var(--radius-md)] px-3 py-2.5 outline-none text-[var(--color-text-primary)] transition-all duration-150"
-              style={{ boxShadow: "0 2px 0 var(--color-border-default)" }}
+              aria-label="Word category"
+              className="camp-vocab-select"
             >
               {categories.map((c) => (
                 <option key={c} value={c}>{c === "all" ? "All Categories" : c}</option>
               ))}
             </SelectField>
-            <button
-              onClick={() => setSortBy(sortBy === "date" ? "alpha" : sortBy === "alpha" ? "mastery" : "date")}
-              className="inline-flex items-center gap-1.5 font-body text-sm text-[var(--color-text-secondary)] bg-[var(--color-surface)] border border-[var(--color-border-default)] px-3 py-2.5 rounded-[var(--radius-md)] hover:border-[var(--color-border-strong)] transition-all duration-150"
-              style={{ boxShadow: "0 2px 0 var(--color-border-default)" }}
-            >
-              <ArrowUpDown className="w-3.5 h-3.5" />
-              {sortBy === "date" ? "Date" : sortBy === "alpha" ? "A-Z" : "Mastery"}
-            </button>
-            <button onClick={handleExport} className="inline-flex items-center gap-1.5 font-body text-sm text-[var(--color-text-secondary)] bg-[var(--color-surface)] border border-[var(--color-border-default)] px-3 py-2.5 rounded-[var(--radius-md)] hover:border-[var(--color-border-strong)] transition-all duration-150" style={{ boxShadow: "0 2px 0 var(--color-border-default)" }}>
-              <Download className="w-3.5 h-3.5" /> Export
-            </button>
-            <button onClick={handleImport} className="inline-flex items-center gap-1.5 font-body text-sm text-[var(--color-text-secondary)] bg-[var(--color-surface)] border border-[var(--color-border-default)] px-3 py-2.5 rounded-[var(--radius-md)] hover:border-[var(--color-border-strong)] transition-all duration-150" style={{ boxShadow: "0 2px 0 var(--color-border-default)" }}>
-              <Upload className="w-3.5 h-3.5" /> Import
-            </button>
-          </motion.div>
-
-          {/* Word List */}
-          <motion.div variants={itemAnim} className="space-y-2.5">
-            {wordList.length === 0 && (
-              <div className="text-center py-16">
-                <BookOpenCheck className="w-12 h-12 mx-auto mb-3" style={{ color: "var(--color-text-disabled)" }} />
-                <p className="font-display font-bold text-sm text-[var(--color-text-secondary)]">No vocabulary words yet</p>
-                <p className="font-body text-xs mt-1 text-[var(--color-text-secondary)]">Click &ldquo;Save&rdquo; on any English word during lessons to add it here</p>
+            </div>
+            <div className="camp-hub-toolbar-row">
+              <div className="camp-vocab-tools">
+                <button type="button" onClick={() => setSortBy(sortBy === "date" ? "alpha" : sortBy === "alpha" ? "mastery" : "date")} className="camp-vocab-tool" aria-label={`Sort by ${sortLabel}. Change sort order`}>
+                  <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" /> {sortLabel}
+                </button>
+                <button type="button" onClick={handleExport} className="camp-vocab-tool"><Download className="w-3.5 h-3.5" aria-hidden="true" /> Export</button>
+                <button type="button" onClick={handleImport} className="camp-vocab-tool"><Upload className="w-3.5 h-3.5" aria-hidden="true" /> Import</button>
               </div>
-            )}
-            {wordList.map(([id, word], i) => (
-              <motion.div
-                key={id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.03, duration: 0.3 }}
-                className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)] transition-all duration-200"
-                style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}
-              >
-                <div className="camp-saved-word-top">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-display font-bold text-base text-[var(--color-text-primary)]">{word.de}</span>
-                    <SpeakerButton text={word.de} />
+              <p className="camp-hub-count" role="status">{wordList.length} {wordList.length === 1 ? "word" : "words"}</p>
+            </div>
+          </motion.section>
 
+          {wordList.length === 0 ? (
+            <motion.div variants={itemAnim} className="camp-hub-empty camp-vocab-empty">
+              <BookOpenCheck className="w-12 h-12 mx-auto mb-3" aria-hidden="true" />
+              <p className="font-display font-bold text-sm text-[var(--color-text-secondary)]">No vocabulary words yet</p>
+              <p className="font-body text-xs mt-1 text-[var(--color-text-secondary)]">Click &ldquo;Save&rdquo; on any English word during lessons to add it here</p>
+              <button type="button" className="camp-vocab-tool camp-vocab-tool-primary" onClick={() => setView("bank")}><Library className="w-3.5 h-3.5" aria-hidden="true" /> Open the word library</button>
+            </motion.div>
+          ) : (
+            <motion.ul variants={itemAnim} className="camp-vocab-grid" aria-label="Your saved words">
+              {wordList.map(([id, word]) => (
+                <li key={id} className="camp-vocab-card" data-mastery={word.mastery}>
+                  <div className="camp-saved-word-top">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="camp-vocab-word">{word.de}</span>
+                      <SpeakerButton text={word.de} />
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <span className="camp-vocab-tag">{word.category}</span>
+                      <button type="button" onClick={() => removeWord(id)} className="camp-vocab-delete" aria-label={`Remove ${word.de}`}>
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="font-body text-[10px] font-semibold text-[var(--color-text-secondary)] bg-[var(--color-surface-alt)] px-2 py-0.5 rounded-[var(--radius-pill)]">{word.category}</span>
-                    <div className="flex gap-0.5">
+                  <p className="camp-saved-word-arabic" lang="ar" dir="rtl">{word.en}</p>{word.example&&<p className="camp-saved-word-example">{word.example}</p>}
+                  <div className="camp-vocab-card-foot">
+                    <div className="camp-vocab-mastery" role="group" aria-label="Mastery">
                       {[0, 1, 2, 3].map((level) => (
                         <button
                           key={level}
+                          type="button"
                           onClick={() => updateMastery(id, level as 0 | 1 | 2 | 3)}
                           aria-label={`Mastery level ${level}`} aria-pressed={word.mastery === level}
                           className="camp-mastery-control"
                           title={`Mastery level ${level}`}
-                        ><span aria-hidden="true" className={`camp-mastery-dot ${
-                            word.mastery >= level
-                              ? level === 3
-                                ? "bg-[var(--color-success-bg)] border-[var(--color-success)]"
-                                : level === 2
-                                  ? "bg-[var(--color-primary)] border-[var(--color-primary)]"
-                                  : level === 1
-                                    ? "bg-[var(--color-warning-bg)] border-[var(--color-warning)]"
-                                    : "bg-[var(--color-neutral-200)] border-[var(--color-neutral-200)]"
-                              : "bg-[var(--color-surface)] border-[var(--color-border-default)]"
-                          }`}
-                          /></button>
+                        ><span aria-hidden="true" className="camp-mastery-dot" data-on={word.mastery >= level} data-level={level} /></button>
                       ))}
+                      {word.mastery === 3 && <span className="camp-vocab-mastered">Mastered</span>}
                     </div>
-                    <button onClick={() => removeWord(id)} className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-error)] transition-colors p-1">
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    <span className="camp-vocab-dates">
+                      <span>Added: {new Date(word.addedAt).toLocaleDateString()}</span>
+                      {word.timesReviewed > 0 && <span>Reviewed: {word.timesReviewed}x</span>}
+                      {word.lastReview && <span>Last: {new Date(word.lastReview).toLocaleDateString()}</span>}
+                    </span>
                   </div>
-                </div>
-                <p className="camp-saved-word-arabic" lang="ar" dir="rtl">{word.en}</p>{word.example&&<p className="camp-saved-word-example">{word.example}</p>}
-                <div className="flex items-center gap-3 mt-1.5">
-                  <span className="font-body text-xs text-[var(--color-text-secondary)]">Added: {new Date(word.addedAt).toLocaleDateString()}</span>
-                  {word.timesReviewed > 0 && <span className="font-body text-xs text-[var(--color-text-secondary)]">Reviewed: {word.timesReviewed}x</span>}
-                  {word.lastReview && <span className="font-body text-xs text-[var(--color-text-secondary)]">Last: {new Date(word.lastReview).toLocaleDateString()}</span>}
-                </div>
-                {word.mastery === 3 && (
-                  <div className="mt-1.5">
-                    <span className="font-display font-extrabold text-[10px] text-[var(--color-success-dark)] bg-[var(--color-success-bg)] px-2 py-0.5 rounded-[var(--radius-pill)]">Mastered</span>
-                  </div>
-                )}
-              </motion.div>
-            ))}
-          </motion.div>
+                </li>
+              ))}
+            </motion.ul>
+          )}
         </>
       ) : view === "bank" ? (
         <>
-          {/* Bank Search */}
-          <motion.div variants={itemAnim} className="flex flex-wrap gap-3 items-center">
-            <div className="relative flex-1 min-w-[200px]">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-secondary)]" />
-              <input
-                type="text"
-                value={bankQuery}
-                onChange={(e) => setBankQuery(e.target.value)}
-                placeholder="Search 5000 words..."
-                className="w-full h-12 pl-10 pr-4 bg-[var(--color-surface)] rounded-[var(--radius-md)] border border-[var(--color-border-default)] font-body text-sm font-medium text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] placeholder:italic outline-none transition-all duration-150"
-                style={{ boxShadow: "0 2px 0 var(--color-border-default)" }}
-                onFocus={(e) => { e.target.style.borderColor = "var(--color-border-focus)"; e.target.style.boxShadow = "0 2px 0 var(--color-border-focus), 0 0 0 3px rgba(126,34,206,0.15)"; }}
-                onBlur={(e) => { e.target.style.borderColor = "var(--color-border-default)"; e.target.style.boxShadow = "0 2px 0 var(--color-border-default)"; }}
-              />
-            </div>
+          <motion.section variants={itemAnim} className="camp-hub-toolbar" aria-label="Find a word in the library">
+            <div className="camp-hub-toolbar-row">
+              <label className="camp-hub-search">
+                <Search size={16} aria-hidden="true" />
+                <span className="sr-only">Search the word library</span>
+                <input type="search" value={bankQuery} onChange={(e) => setBankQuery(e.target.value)} placeholder="Search 5000 words..." />
+              </label>
             <SelectField
               value={bankFilter}
               onValueChange={value => setBankFilter(value)}
-              className="font-body text-sm bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded-[var(--radius-md)] px-3 py-2.5 outline-none text-[var(--color-text-primary)] transition-all duration-150"
-              style={{ boxShadow: "0 2px 0 var(--color-border-default)" }}
+              aria-label="Word category"
+              className="camp-vocab-select"
             >
               {bankCategories.map((c) => (
                 <option key={c} value={c}>{c === "all" ? "All Categories" : c}</option>
               ))}
             </SelectField>
-            <span className="font-body text-xs text-[var(--color-text-secondary)]">Showing {bankWordList.length} of {VOCABULARY_BANK.length} words</span>
-          </motion.div>
+            </div>
+            <div className="camp-hub-toolbar-row">
+              <p className="camp-hub-count" role="status">Showing {bankWordList.length} of {VOCABULARY_BANK.length} words</p>
+            </div>
+          </motion.section>
 
-          {/* Bank Word List */}
-          <motion.div variants={itemAnim} className="space-y-2.5">
-            {bankWordList.map((entry, i) => {
-              const isAdded = addedIds.has(entry.w.toLowerCase()) || !!words[vocabId(entry.w)];
-              return (
-                <motion.div
-                  key={entry.w + entry.c}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.01, duration: 0.2 }}
-                  className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)] transition-all duration-200"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-display font-bold text-base text-[var(--color-text-primary)]">{entry.w}</span>
-                      <SpeakerButton text={entry.w} />
-                      <span className="font-body text-sm text-[var(--color-text-secondary)] italic hidden sm:inline">{entry.a}</span>
+          {bankWordList.length === 0 ? (
+            <motion.div variants={itemAnim} className="camp-hub-empty camp-vocab-empty">
+              <LearningArt name="Library" size={36} className="w-12 h-12 mx-auto mb-3" />
+              <p className="font-display font-bold text-sm text-[var(--color-text-secondary)]">No words found</p>
+              <p className="font-body text-xs mt-1 text-[var(--color-text-secondary)]">Try a different search term or category</p>
+            </motion.div>
+          ) : (
+            <motion.ul variants={itemAnim} className="camp-vocab-grid" aria-label="Word library">
+              {bankWordList.map((entry) => {
+                const isAdded = addedIds.has(entry.w.toLowerCase()) || !!words[vocabId(entry.w)];
+                return (
+                  <li key={entry.w + entry.c} className="camp-vocab-card" data-saved={isAdded}>
+                    <div className="camp-saved-word-top">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="camp-vocab-word">{entry.w}</span>
+                        <SpeakerButton text={entry.w} />
+                      </div>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <span className="camp-vocab-tag">{entry.c}</span>
+                        {isAdded ? (
+                          <span className="camp-vocab-saved">Saved</span>
+                        ) : (
+                          <button type="button" onClick={() => handleAddFromBank(entry)} className="camp-vocab-add" aria-label={`Add ${entry.w} to My Bank`}>
+                            <Plus className="w-3.5 h-3.5" aria-hidden="true" /> Add
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="font-body text-[10px] font-semibold text-[var(--color-text-secondary)] bg-[var(--color-surface-alt)] px-2 py-0.5 rounded-[var(--radius-pill)]">{entry.c}</span>
-                      {isAdded ? (
-                        <span className="font-body text-[10px] font-bold text-[var(--color-success-dark)] bg-[var(--color-success-bg)] px-2 py-1 rounded-[var(--radius-pill)]">Saved</span>
-                      ) : (
-                        <button
-                          onClick={() => handleAddFromBank(entry)}
-                          className="inline-flex items-center gap-1 font-body text-xs font-bold text-[var(--color-on-brand)] bg-[var(--color-primary)] px-3 py-1.5 rounded-[var(--radius-md)] hover:opacity-90 transition-all"
-                        >
-                          <Plus className="w-3 h-3" /> Add
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                  <p className="font-body text-sm text-[var(--color-text-secondary)] mt-1.5 leading-relaxed">{entry.d}</p>
-                </motion.div>
-              );
-            })}
-            {bankWordList.length === 0 && (
-              <div className="text-center py-16">
-                <LearningArt name="Library" size={36} className="w-12 h-12 mx-auto mb-3" />
-                <p className="font-display font-bold text-sm text-[var(--color-text-secondary)]">No words found</p>
-                <p className="font-body text-xs mt-1 text-[var(--color-text-secondary)]">Try a different search term or category</p>
-              </div>
-            )}
-          </motion.div>
+                    <p className="camp-saved-word-arabic" lang="ar" dir="rtl">{entry.a}</p>
+                    <p className="camp-vocab-def">{entry.d}</p>
+                  </li>
+                );
+              })}
+            </motion.ul>
+          )}
         </>
       ) : (
         <PracticeFrame layout="quiz"><VocabularyPractice key={view} mode={view === "write" ? "write" : "quiz"} showModeSwitch={false} /></PracticeFrame>

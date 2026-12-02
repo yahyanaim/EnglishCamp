@@ -19,7 +19,7 @@ test('Vocabulary is word learning only: no reading, listening or audio-lesson vi
  const page=src('src/app/vocabulary/page.tsx');
  for(const removed of ['VocabularyListening','ArticleReader','"listening" as const','"read" as const','Read & Listen','Headphones','ALL_ARTICLES'])assert.ok(!page.includes(removed),removed);
  for(const kept of ['"browse" as const','"bank" as const','"quiz" as const','"write" as const','VocabularyPractice','exportWords','importWords'])assert.ok(page.includes(kept),kept);
- assert.match(page,/<h1>Vocabulary<\/h1>/);
+ assert.match(page,/<HubHero eyebrow="Word bank" title="Vocabulary"/);
  assert.match(page,/requested === "read"\) router\.replace\("\/reading"\)/);assert.match(page,/requested === "listening"\) router\.replace\("\/listening"\)/);
  assert.ok(!fs.existsSync('src/components/learn/VocabularyListening.tsx')&&!fs.existsSync('src/components/learn/ArticleReader.tsx'));
  // Shared audio utilities stay available for other sections.
@@ -208,4 +208,10 @@ test('library pagination slices pages and never shows an empty page',()=>{
  assert.equal(pageCount(25,9),3);assert.equal(pageCount(0,9),1);
  assert.deepEqual(pageSlice(items,1,9),items.slice(0,9));assert.deepEqual(pageSlice(items,3,9),[18,19,20,21,22,23,24]);
  assert.equal(pageCount(VOA_LISTENING.length,8)>1,true,'the Listening library now spans several pages');
+});
+
+test('Vocabulary uses the hub layout and keeps every tool: modes, search, category, sort, export, import, mastery, add and remove',()=>{
+ const page=src('src/app/vocabulary/page.tsx');
+ for(const kept of ['HubHero','HubContinue','camp-vocab-modes','camp-hub-search','Search your words...','Search 5000 words...','handleExport','handleImport','updateMastery','removeWord','handleAddFromBank','Showing {bankWordList.length} of {VOCABULARY_BANK.length} words','No vocabulary words yet'])assert.ok(page.includes(kept),kept);
+ assert.ok(fs.existsSync('src/app/vocabulary/vocabulary-hub.css'));
 });
