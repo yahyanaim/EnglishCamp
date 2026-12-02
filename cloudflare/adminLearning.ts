@@ -1,5 +1,6 @@
 import {accessJson} from './access';
 import {cleanVocabulary} from '../src/lib/cloudVocabulary';
+import {cleanLearningRecords} from '../src/lib/learningRecords';
 import {ROUTE_LESSONS} from '../src/data/route-lessons';
 import type {LearnerEnv} from './learners';
 
@@ -59,9 +60,17 @@ async function saveReview(env:LearnerEnv,body:Record<string,unknown>){
  return{ok:true,status,note,updatedAt:at};
 }
 
+/** Read-only: what a learner chose to share. Nothing is returned without their consent row. */
+async function learnerRecords(url:URL,env:LearnerEnv){
+ const id=url.searchParams.get('id')||'';if(!id||id.length>64)throw new LearningAdminError('Choose a learner.');
+ const row=await env.LEARNERS_DB!.prepare('SELECT records_json,updated_at FROM cloud_learning_records WHERE learner_id=?').bind(id).first<{records_json:string;updated_at:string}>();
+ return row?{consent:true,updatedAt:row.updated_at,records:cleanLearningRecords(JSON.parse(row.records_json))}:{consent:false,updatedAt:null,records:null};
+}
+
 export async function learningAdmin(action:string,request:Request,env:LearnerEnv,body?:Record<string,unknown>){
  try{
   if(action==='vocabulary-report'&&request.method==='GET')return accessJson(await vocabularyReport(env));
+  if(action==='learner-records'&&request.method==='GET')return accessJson(await learnerRecords(new URL(request.url),env));
   if(action==='route-reviews'&&request.method==='GET')return accessJson(await routeReviews(env));
   if(action==='route-review'&&request.method==='POST')return accessJson(await saveReview(env,body||{}));
   return accessJson({error:'Not found.'},404);

@@ -24,6 +24,8 @@ import {
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { MOCK_PAPERS } from "@/data/mock-exams";
+import { refreshSharedRecords } from "@/lib/learningRecordsClient";
+import { LearningRecordsShare } from "@/components/placement/LearningRecordsShare";
 import type {
   Certification,
   ExamPaper,
@@ -195,6 +197,7 @@ function MockExamContent() {
             next,
           ];
           learnerStorage.setItem(historyStorageKey, JSON.stringify(list));
+          refreshSharedRecords();
           setHistory(
             list.flatMap((item) => {
               const p = MOCK_PAPERS[item?.certification as Certification];
@@ -473,6 +476,7 @@ function MockExamContent() {
               {storageError}
             </p>
           )}
+          <LearningRecordsShare />
         </div>
       </PageWrapper>
     );
