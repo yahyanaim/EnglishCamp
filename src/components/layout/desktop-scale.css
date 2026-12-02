@@ -1,8 +1,8 @@
-/* Desktop density: on laptop and desktop screens the app shell is drawn at 90%, the size that lets the
+/* Desktop density: on laptop and desktop screens with a mouse or trackpad the app shell is drawn at 90%, the size that lets the
    menu, the learning rail and the dashboard fit the screen without inner scrolling. Phones and tablets
-   keep 100%, and people can still zoom with the browser. Dialogs and menus open outside the shell and
+   (touch screens, including an iPad in landscape) keep 100% so text and touch targets keep their size, and people can still zoom with the browser. Dialogs and menus open outside the shell and
    keep their size, so their positioning is not affected. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (pointer: fine) {
   .camp-workspace { zoom: .9; }
   /* Viewport units ignore the zoom, so full-height areas divide by it to fill the screen again. */
   .camp-workspace, .camp-workspace .camp-frame { min-height: calc(100dvh / .9); }
@@ -11,7 +11,7 @@
   .camp-workspace .camp-content:has(.camp-practice) { min-height: calc(100dvh / .9 - 64px); }
 }
 /* Shorter laptop screens: tighter menu rows and rail spacing so both still fit without scrolling. */
-@media (min-width: 1024px) and (max-height: 800px) {
+@media (min-width: 1024px) and (max-height: 800px) and (pointer: fine) {
   .camp-workspace .camp-sidebar nav :is(a, summary, button) { padding-top: 4px !important; padding-bottom: 4px !important; }
   .camp-workspace .camp-sidebar nav { padding-block: 8px !important; }
   .camp-workspace .camp-learning-rail { padding-block: 14px !important; }

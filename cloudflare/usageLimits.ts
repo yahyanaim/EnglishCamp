@@ -14,7 +14,8 @@ export type UsageKind='coach'|'pronunciation'|'speech'|'placement-speaking'|'pla
 export const BURST_LIMITS:Record<UsageKind,LimitWindow[]>={
  coach:[{scope:'learner',seconds:60,limit:4},{scope:'learner',seconds:3600,limit:15}],
  pronunciation:[{scope:'learner',seconds:60,limit:2},{scope:'learner',seconds:3600,limit:6}],
- speech:[{scope:'learner',seconds:60,limit:40},{scope:'learner',seconds:3600,limit:600},{scope:'ip',seconds:60,limit:120}],
+ // Natural audio is the busiest endpoint: two windows only (each is one D1 write); the daily character budget caps the rest.
+ speech:[{scope:'learner',seconds:60,limit:40},{scope:'ip',seconds:60,limit:120}],
  'placement-speaking':[{scope:'learner',seconds:3600,limit:3},{scope:'learner',seconds:86400,limit:6},{scope:'ip',seconds:86400,limit:10}],
  'placement-writing':[{scope:'learner',seconds:3600,limit:3},{scope:'learner',seconds:86400,limit:6},{scope:'ip',seconds:86400,limit:10}],
 };
@@ -39,7 +40,7 @@ const MESSAGE:Record<UsageKind,string>={
  */
 export async function consumeUsage(db:LearnerDatabase,kind:UsageKind,windows:LimitWindow[],who:{learnerId?:string;ip?:string}):Promise<string[]>{
  const now=Math.floor(Date.now()/1000),taken:string[]=[];
- await db.prepare('DELETE FROM cloud_ai_limits WHERE expires_at<?').bind(now).run().catch(()=>{});
+ await pruneExpiredLimits(db,now);
  for(const w of windows){
   const subject=w.scope==='learner'?who.learnerId:w.scope==='ip'?(who.ip||'local'):'all';
   if(!subject)continue;
@@ -49,6 +50,13 @@ export async function consumeUsage(db:LearnerDatabase,kind:UsageKind,windows:Lim
   taken.push(bucket);
  }
  return taken;
+}
+/**
+ * Removes expired counters about once in 20 calls instead of on every request. Buckets carry their window in
+ * their hash, so an expired row is never read as a live one; it only waits a little longer to be removed.
+ */
+export async function pruneExpiredLimits(db:LearnerDatabase,now=Math.floor(Date.now()/1000),chance=Math.random()){
+ if(chance<0.05)await db.prepare('DELETE FROM cloud_ai_limits WHERE expires_at<?').bind(now).run().catch(()=>{});
 }
 export async function refundUsage(db:LearnerDatabase,buckets:string[]){for(const b of buckets)await db.prepare('UPDATE cloud_ai_limits SET used=MAX(0,used-1) WHERE bucket=?').bind(b).run().catch(()=>{});}
 export const clientIp=(request:Request)=>request.headers.get('CF-Connecting-IP')||'local';

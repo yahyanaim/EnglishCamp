@@ -54,6 +54,16 @@ test('subscriptions on the legacy $2 monthly plan keep renewing for one month pe
   assert.equal((await f.call('/api/billing/refresh',{},cookie)).status,503,'without PAYPAL_LEGACY_PLAN_ID an unknown plan is refused');
  }finally{global.fetch=original;}
 });
+test('a checkout left open on the old $2 plan is closed and replaced by a $20 checkout, never reopened',async()=>{
+ const f=fixture(),original=global.fetch;try{const{id,cookie}=await f.learner();f.expire(id);const mock=f.paypalMock(id);global.fetch=mock.fetch;
+  f.sql.prepare("INSERT INTO cloud_subscriptions(id,learner_id,plan_id,status,created_at) VALUES('I-OLDPENDING',?,'P-OLD','APPROVAL_PENDING',unixepoch())").run(id);
+  f.sql.prepare("INSERT INTO cloud_checkout_locks(learner_id,request_id,created_at,subscription_id,approval_url) VALUES(?,'old-request',unixepoch(),'I-OLDPENDING','https://www.sandbox.paypal.com/webapps/billing/subscriptions?ba_token=old')").run(id);
+  const r=await f.call('/api/billing/start',{acceptTerms:true},cookie);assert.equal(r.status,200);
+  const body=await r.json();assert.ok(!String(body.approvalUrl).includes('ba_token=old'),'the old-plan approval link is not reopened');
+  const create=mock.requests.find(x=>x.path==='/v1/billing/subscriptions'&&x.method==='POST');assert.ok(create,'a new checkout is created');assert.notEqual(create.requestId,'old-request');assert.equal(JSON.parse(create.body).plan_id,'P-TEST');
+  assert.equal(f.sql.prepare("SELECT status FROM cloud_subscriptions WHERE id='I-OLDPENDING'").get().status,'CANCELLED');
+ }finally{global.fetch=original;f.sql.close()}
+});
 test('membership migration grandfathering preserves existing progress, notes, badges and recovery bytes',()=>{
  const sql=new DatabaseSync(':memory:');try{for(const f of fs.readdirSync('migrations').filter(f=>f.endsWith('.sql')&&!f.startsWith('0010')).sort())sql.exec(fs.readFileSync('migrations/'+f,'utf8'));sql.prepare('INSERT INTO cloud_learners(id,name,fruit,recovery_hash,created_at) VALUES(?,?,?,?,?)').run('existing','Existing synthetic learner','apple','hashed-private-recovery','2026-01-01');sql.prepare("INSERT INTO cloud_progress(learner_id,progress_json,badges_json,imported_keys,baseline_xp,updated_at) VALUES('existing',?,?,?,385,'2026-01-01')").run('{"xp":385,"streak":3}','{"first-login":{"unlockedAt":"2026-01-01"}}','["old-event"]');sql.exec("INSERT INTO cloud_notes(learner_id,lesson_id,body,revision,last_operation,updated_at) VALUES('existing','band1-ielts-intro','Private synthetic note',1,'operation','2026-01-01')");const before=JSON.stringify([sql.prepare("SELECT l.*,p.* FROM cloud_learners l JOIN cloud_progress p ON p.learner_id=l.id").all(),sql.prepare('SELECT * FROM cloud_notes').all()]);sql.exec(fs.readFileSync('migrations/0010_memberships_and_admin_mail.sql','utf8'));assert.equal(JSON.stringify([sql.prepare("SELECT l.*,p.* FROM cloud_learners l JOIN cloud_progress p ON p.learner_id=l.id").all(),sql.prepare('SELECT * FROM cloud_notes').all()]),before);assert.equal(sql.prepare("SELECT mode FROM cloud_memberships WHERE learner_id='existing'").get().mode,'legacy');}finally{sql.close()}
 });

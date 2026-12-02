@@ -273,8 +273,11 @@ test('4, 8 and 12-week plans also get the study calendar, with 4-week cycles and
   assert.deepEqual(cal.sessions.map(s=>s.id),sessions.map(s=>s.id),'done marks keep working');
   assert.ok(cal.sessions.every(s=>['language','reading','listening','speaking','writing'].includes(s.component)&&s.href&&s.check));
   assert.equal(cal.phaseShort,'C');
+  const started=performance.now();for(let i=0;i<50;i++)shortPlanCalendar(schedule,sessions,{title:'Plan',aim:'Aim',weeks:[{title:'W'}]},'A2 · Everyday');
+  assert.ok((performance.now()-started)/50<5,'building the calendar on each render stays well under a frame');
  }
  assert.equal(DOMAIN_COMPONENT.vocabulary,'language');
  const t=fs.readFileSync(path.join(__dirname,'../src/components/placement/StudyTimetable.tsx'),'utf8');
- assert.match(t,/<RouteCalendar route=\{shortPlanCalendar\(/);
+ assert.match(t,/const calendarPlan=schedule&&schedule\.weeks!==26&&!scheduleError\?shortPlanCalendar\(/);
+ assert.match(t,/\{calendarPlan&&<RouteCalendar route=\{calendarPlan\}/);
 });

@@ -1,5 +1,5 @@
 import type {LearnerDatabase} from './learners';
-import {BURST_LIMITS,consumeUsage} from './usageLimits';
+import {BURST_LIMITS,consumeUsage,pruneExpiredLimits,refundUsage} from './usageLimits';
 export class AiError extends Error{constructor(message:string,readonly status=400){super(message);}}
 export const aiJson=(body:object,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'}});
 export function aiOrigin(request:Request){if(request.headers.get('origin')!==new URL(request.url).origin)throw new AiError('Open this activity on EnglishCamp to continue.',403);}
@@ -24,24 +24,26 @@ export async function aiAllowance(db:LearnerDatabase,kind:'coach'|'pronunciation
  const row=await db.prepare('SELECT used FROM cloud_ai_limits WHERE bucket=? AND expires_at>=?').bind(await learnerBucket(kind,learnerId,expiry),now).first<{used:number}>().catch(()=>null);
  const used=Math.min(limit,Number(row?.used||0));return {limit,used,remaining:limit-used,resetsAt:new Date(expiry*1000).toISOString()};
 }
-export async function aiRefund(db:LearnerDatabase,bucket:string|null){if(bucket)await db.prepare('UPDATE cloud_ai_limits SET used=MAX(0,used-1) WHERE bucket=?').bind(bucket).run().catch(()=>{});}
+/** Gives back one use for every bucket in an aiQuota token (the daily bucket plus the learner's burst buckets). */
+export async function aiRefund(db:LearnerDatabase,token:string|null){if(token)for(const bucket of token.split('|'))await db.prepare('UPDATE cloud_ai_limits SET used=MAX(0,used-1) WHERE bucket=?').bind(bucket).run().catch(()=>{});}
 export async function aiQuota(request:Request,db:LearnerDatabase,kind:'coach'|'pronunciation',learnerId?:string,env?:AiLimitEnv):Promise<string|null>{
  const now=Math.floor(Date.now()/1000),ip=request.headers.get('CF-Connecting-IP')||'local';
  const limits=kind==='coach'?[[60,5,false],[86400,30,false],[86400,globalDailyLimit('coach',env),true]]:[[60,2,false],[86400,15,false],[86400,globalDailyLimit('pronunciation',env),true]];
- await db.prepare('DELETE FROM cloud_ai_limits WHERE expires_at<?').bind(now).run();
+ await pruneExpiredLimits(db,now);
  for(const [period,limit,global] of limits){const expiry=(Math.floor(now/Number(period))+1)*Number(period),bucket=await digest(`${kind}:${global?'global':ip}:${period}:${expiry}`);const result=await db.prepare('INSERT INTO cloud_ai_limits(bucket,used,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET used=used+1 WHERE used<? RETURNING used').bind(bucket,expiry,limit).first<{used:number}>();if(!result)throw new AiError('The practice allowance has been reached. Please try again later; your draft is kept.',429);}
  if(!learnerId)return null;
  // Per-learner bursts (per minute and per hour) stop one account from draining the shared allowance across IPs.
- await consumeUsage(db,kind,BURST_LIMITS[kind],{learnerId});
+ const bursts=await consumeUsage(db,kind,BURST_LIMITS[kind],{learnerId});
  const expiry=(Math.floor(now/86400)+1)*86400,bucket=await learnerBucket(kind,learnerId,expiry),limit=learnerDailyLimit(kind,env);
  const daily=await db.prepare('INSERT INTO cloud_ai_limits(bucket,used,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET used=used+1 WHERE used<? RETURNING used').bind(bucket,expiry,limit).first();
- if(!daily)throw new AiError(kind==='pronunciation'?(limit===1?'Your daily pronunciation correction is complete. You can practise locally and return tomorrow for another correction.':`You have used today’s ${limit} pronunciation checks. You can practise locally and return tomorrow.`):`You have used today’s ${limit} coach messages. Please return tomorrow; your draft is kept.`,429);
+ if(!daily){await refundUsage(db,bursts);throw new AiError(kind==='pronunciation'?(limit===1?'Your daily pronunciation correction is complete. You can practise locally and return tomorrow for another correction.':`You have used today’s ${limit} pronunciation checks. You can practise locally and return tomorrow.`):`You have used today’s ${limit} coach messages. Please return tomorrow; your draft is kept.`,429);}
  if(kind==='pronunciation'){
   try{const date=new Date(now*1000),monthlyExpiry=Math.floor(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1)/1000);
    const monthlyBucket=await digest(`pronunciation:invited-month:${monthlyExpiry}`);
    const row=await db.prepare('INSERT INTO cloud_ai_limits(bucket,used,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET used=used+1 WHERE used<500 RETURNING used').bind(monthlyBucket,monthlyExpiry).first();
    if(!row)throw new AiError('The shared monthly pronunciation allowance has been reached. Your recording stays on this device.',429);
-  }catch(error){await db.prepare('UPDATE cloud_ai_limits SET used=MAX(0,used-1) WHERE bucket=?').bind(bucket).run();throw error;}
+  }catch(error){await db.prepare('UPDATE cloud_ai_limits SET used=MAX(0,used-1) WHERE bucket=?').bind(bucket).run();await refundUsage(db,bursts);throw error;}
  }
- return bucket;
+ // The token carries every bucket this request used, so a failed provider call can give all of them back.
+ return [bucket,...bursts].join('|');
 }
