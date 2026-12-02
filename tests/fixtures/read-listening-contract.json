@@ -103,7 +103,7 @@
     },
     "src/app/vocabulary/page.tsx": {
       "before": "b21670abfc21b94504588e8f4466b0300b867a48a6cbb0d326b64efc788b5fcb",
-      "after": "5180e6d4c5980e2eb22e9a8b154c123c1d02ed5c4a25e528546834278868743d"
+      "after": "13309edbbd26b210cf80f8be4054e95bc203dfeb5e0494b90f70b91b2f7ee7ed"
     },
     "src/components/layout/CommandPalette.tsx": {
       "before": "ec12a1e5ccb9fd794b7d8aba07a148059ab60455f7d2ca454a17ed6af0d11e84",
