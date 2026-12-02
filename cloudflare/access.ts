@@ -1,4 +1,4 @@
-import {membershipAllowed,billingEnabled} from './membership';
+import {membershipAllowed,billingEnabled,trialDays} from './membership';
 import {adminSession} from './invitationAdmin';
 import type { LearnerDatabase, LearnerEnv } from './learners';
 
@@ -75,6 +75,6 @@ export async function accessStatus(request: Request, env: LearnerEnv) {
   try {
     if (!env.LEARNERS_DB) throw new Error('Unavailable');
     const id=await approvedLearner(request,env.LEARNERS_DB),allowed=id?await membershipAllowed(env.LEARNERS_DB,id,env):false;
-    return accessJson({required:true,granted:allowed,destination:id&&!allowed?'/membership':'/invite',trialDays:billingEnabled(env)?7:null});
+    return accessJson({required:true,granted:allowed,destination:id&&!allowed?'/membership':'/invite',trialDays:billingEnabled(env)?trialDays(env):null});
   } catch { return accessJson({ error: 'Access is temporarily unavailable. Please try again.' }, 503); }
 }

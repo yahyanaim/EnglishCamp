@@ -79,3 +79,12 @@ test('cancelled deleted profiles keep anonymous refund processing without recrea
 test('a completed-payment event is retried until that exact payment appears in canonical history',async()=>{
  const f=fixture(),original=global.fetch;try{const{id,cookie}=await f.learner();f.expire(id);const mock=f.paypalMock(id);global.fetch=mock.fetch;await f.call('/api/billing/start',{acceptTerms:true},cookie);mock.setStatus('ACTIVE');const event={id:'EV-HISTORY-LAG',event_type:'PAYMENT.SALE.COMPLETED',resource:{id:'SALE-LAG',billing_agreement_id:'I-TEST'}};assert.equal((await f.call('/api/billing/webhook',event,'','https://external.test',f.headers)).status,503);assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM cloud_billing_webhooks').get().n,0);mock.setTransactions([{id:'SALE-LAG',time:new Date().toISOString(),status:'COMPLETED',amount_with_breakdown:{gross_amount:{currency_code:'USD',value:'20.00'}}}]);assert.equal((await f.call('/api/billing/webhook',event,'','https://external.test',f.headers)).status,200);assert.equal((await(await f.call('/api/billing/status',undefined,cookie)).json()).allowed,true);assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM cloud_billing_webhooks').get().n,1);}finally{global.fetch=original;f.sql.close()}
 });
+test('trial length follows TRIAL_DAYS (bounded 0-30, default 7); staging sets 0 so checkout can be tested at once',async()=>{
+ const {trialDays}=require('../cloudflare/membership.ts');
+ assert.equal(trialDays({}),7);assert.equal(trialDays({TRIAL_DAYS:'0'}),0);assert.equal(trialDays({TRIAL_DAYS:'14'}),14);
+ for(const bad of ['','-1','31','abc','2.5'])assert.equal(trialDays({TRIAL_DAYS:bad}),7,bad);
+ const {stagingConfig}=require('../scripts/staging-config.cjs');
+ const prod=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8').replace(/^\s*\/\/.*$/gm,''));
+ assert.equal(stagingConfig(prod,'00000000-0000-4000-8000-000000000000').vars.TRIAL_DAYS,'0');assert.equal(prod.vars.TRIAL_DAYS,undefined,'production keeps the 7-day trial');
+ const f=fixture();try{f.env.TRIAL_DAYS='0';const{id}=await f.learner();assert.ok(f.sql.prepare('SELECT trial_until t FROM cloud_memberships WHERE learner_id=?').get(id).t<=Date.now()/1000+1,'no trial when TRIAL_DAYS=0');}finally{f.sql.close()}
+});

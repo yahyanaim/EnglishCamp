@@ -24,6 +24,8 @@ function stagingConfig(production, databaseId) {
     INVITATION_REQUIRED: 'true',
     BILLING_ENABLED: 'true',
     PAYPAL_ENV: 'sandbox',
+    // No free trial on staging, so a sandbox checkout can be tested right after joining.
+    TRIAL_DAYS: '0',
     ENGLISHCAMP_SPEAKING_ENABLED: 'false',
   };
   delete config.routes; delete config.route;
