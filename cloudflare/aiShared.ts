@@ -1,5 +1,6 @@
 import type {LearnerDatabase} from './learners';
 import {BURST_LIMITS,consumeUsage,pruneExpiredLimits,refundUsage} from './usageLimits';
+import {withUsageOverrides} from './usageSettings';
 export class AiError extends Error{constructor(message:string,readonly status=400){super(message);}}
 export const aiJson=(body:object,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'}});
 export function aiOrigin(request:Request){if(request.headers.get('origin')!==new URL(request.url).origin)throw new AiError('Open this activity on EnglishCamp to continue.',403);}
@@ -20,6 +21,7 @@ export function learnerDailyLimit(kind:'coach'|'pronunciation',env?:AiLimitEnv){
 const learnerBucket=(kind:string,learnerId:string,expiry:number)=>digest(`${kind}:learner:${learnerId}:${expiry}`);
 /** Read-only: how much of today's personal allowance remains. Never consumes a use. */
 export async function aiAllowance(db:LearnerDatabase,kind:'coach'|'pronunciation',learnerId:string,env?:AiLimitEnv){
+ env=await withUsageOverrides(db,env);
  const now=Math.floor(Date.now()/1000),expiry=(Math.floor(now/86400)+1)*86400,limit=learnerDailyLimit(kind,env);
  const row=await db.prepare('SELECT used FROM cloud_ai_limits WHERE bucket=? AND expires_at>=?').bind(await learnerBucket(kind,learnerId,expiry),now).first<{used:number}>().catch(()=>null);
  const used=Math.min(limit,Number(row?.used||0));return {limit,used,remaining:limit-used,resetsAt:new Date(expiry*1000).toISOString()};
@@ -27,6 +29,7 @@ export async function aiAllowance(db:LearnerDatabase,kind:'coach'|'pronunciation
 /** Gives back one use for every bucket in an aiQuota token (the daily bucket plus the learner's burst buckets). */
 export async function aiRefund(db:LearnerDatabase,token:string|null){if(token)for(const bucket of token.split('|'))await db.prepare('UPDATE cloud_ai_limits SET used=MAX(0,used-1) WHERE bucket=?').bind(bucket).run().catch(()=>{});}
 export async function aiQuota(request:Request,db:LearnerDatabase,kind:'coach'|'pronunciation',learnerId?:string,env?:AiLimitEnv):Promise<string|null>{
+ env=await withUsageOverrides(db,env);
  const now=Math.floor(Date.now()/1000),ip=request.headers.get('CF-Connecting-IP')||'local';
  const limits=kind==='coach'?[[60,5,false],[86400,30,false],[86400,globalDailyLimit('coach',env),true]]:[[60,2,false],[86400,15,false],[86400,globalDailyLimit('pronunciation',env),true]];
  await pruneExpiredLimits(db,now);

@@ -3,6 +3,7 @@ import type { LearnerEnv } from './learners';
 import { speechResponse, type SpeechEnv } from './speech';
 import { AiError } from './aiShared';
 import { BURST_LIMITS, clientIp, consumeUsage } from './usageLimits';
+import { withUsageOverrides } from './usageSettings';
 
 export type SpeechQuotaEnv = LearnerEnv & SpeechEnv & { SPEECH_DAILY_CHARS_PER_LEARNER?: string };
 
@@ -34,7 +35,7 @@ export async function speechWithQuota(request: Request, env: SpeechQuotaEnv, fet
     if (raw.length <= 25_000) { const input = JSON.parse(raw); if (typeof input?.text === 'string') chars = input.text.length; }
   } catch { /* speechResponse rejects malformed bodies itself */ }
   if (!chars) return speechResponse(request, env, fetcher);
-  const now = Math.floor(Date.now() / 1000), expiry = (Math.floor(now / 86400) + 1) * 86400, limit = speechDailyChars(env);
+  const now = Math.floor(Date.now() / 1000), expiry = (Math.floor(now / 86400) + 1) * 86400, limit = speechDailyChars(await withUsageOverrides(db, env));
   const bucket = await accessHash(`speech:learner:${learnerId}:${expiry}`);
   await db.prepare('DELETE FROM cloud_ai_limits WHERE expires_at<?').bind(now).run();
   const charged = await db.prepare('INSERT INTO cloud_ai_limits(bucket,used,expires_at) SELECT ?,?,? WHERE ?<=? ON CONFLICT(bucket) DO UPDATE SET used=used+? WHERE used+?<=? RETURNING used')

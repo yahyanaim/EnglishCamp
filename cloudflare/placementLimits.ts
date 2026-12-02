@@ -1,6 +1,7 @@
 import {approvedLearner,invitationRequired} from './access';
 import {AiError} from './aiShared';
 import type {LearnerEnv} from './learners';
+import {withUsageOverrides} from './usageSettings';
 import {BURST_LIMITS,clientIp,consumeUsage,placementDailyGlobal,refundUsage,type UsageLimitEnv} from './usageLimits';
 
 export type PlacementLimitEnv=LearnerEnv&UsageLimitEnv;
@@ -19,7 +20,7 @@ export async function placementWithLimits(request:Request,env:PlacementLimitEnv,
  const learnerId=invitationRequired(env)?await approvedLearner(request,db):undefined;
  if(invitationRequired(env)&&!learnerId)return json({error:'Restore your invited learning profile to use automatic assessment.'},401);
  let taken:string[];
- try{taken=await consumeUsage(db,kind,[...BURST_LIMITS[kind],{scope:'global',seconds:86400,limit:placementDailyGlobal(env)}],{learnerId:learnerId||undefined,ip:clientIp(request)});}
+ try{taken=await consumeUsage(db,kind,[...BURST_LIMITS[kind],{scope:'global',seconds:86400,limit:placementDailyGlobal(await withUsageOverrides(db,env))}],{learnerId:learnerId||undefined,ip:clientIp(request)});}
  catch(error){if(error instanceof AiError)return json({error:error.message},error.status);throw error;}
  const response=await handler(request).catch(async error=>{await refundUsage(db,taken);throw error;});
  if(!response.ok)await refundUsage(db,taken);

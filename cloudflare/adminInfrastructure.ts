@@ -3,6 +3,8 @@ import {accessHash} from './access';
 import {billingConfigured,billingEnabled} from './membership';
 import assets from './assetCoverage.json';
 import {pronunciationConfigured} from './pronunciation';
+import {globalDailyLimit,learnerDailyLimit} from './aiShared';
+import {withUsageOverrides} from './usageSettings';
 
 /** Read existing counters only. Refreshing this report never calls a model or changes allowances. */
 export async function infrastructureReport(env:LearnerEnv){
@@ -12,9 +14,10 @@ export async function infrastructureReport(env:LearnerEnv){
  for(const [name,raw]of Object.entries({monthlyPronunciationAttempts:`pronunciation:invited-month:${month}`,dailyPronunciationRequests:`pronunciation:global:86400:${day}`,dailyCoachRequests:`coach:global:86400:${day}`}))usage[name]=(await db.prepare('SELECT used FROM cloud_ai_limits WHERE bucket=?').bind(await accessHash(raw)).first<{used:number}>())?.used||0;
  const synchronization=await db.prepare(`SELECT (SELECT COUNT(*) FROM cloud_learners) profiles,COUNT(*) snapshots,MAX(updated_at) latestSavedAt,(SELECT COUNT(*) FROM cloud_notes WHERE body<>'') notes FROM cloud_progress`).first();
  const flags=env as LearnerEnv&Record<string,unknown>;
+ const limitEnv=await withUsageOverrides(db,env as object) as Record<string,string>;
  return{checkedAt:now.toISOString(),databaseReadMs,synchronization,serviceUsage:usage,
   windows:{dayResetsAt:new Date(day*1000).toISOString(),monthResetsAt:new Date(month*1000).toISOString()},
-  limits:{pronunciationMonthly:500,pronunciationDailyGlobal:100,coachDailyGlobal:200,pronunciationDailyPerLearner:1,coachDailyPerLearner:20,modalMonthlyUSD:1},
+  limits:{pronunciationMonthly:500,pronunciationDailyGlobal:globalDailyLimit('pronunciation',limitEnv),coachDailyGlobal:globalDailyLimit('coach',limitEnv),pronunciationDailyPerLearner:learnerDailyLimit('pronunciation',limitEnv),coachDailyPerLearner:learnerDailyLimit('coach',limitEnv),modalMonthlyUSD:1},
   worker:'Responding',database:'Connected',invitationRequired:env.INVITATION_REQUIRED==='true',speakingEnabled:flags.ENGLISHCAMP_SPEAKING_ENABLED==='true',speechHourlyLimit:flags.ENGLISHCAMP_SPEAKING_HOURLY_LIMIT||null,
   microsoftConfigured:!!flags.AZURE_SPEECH_KEY&&!!flags.AZURE_SPEECH_REGION,coachConfigured:!!flags.GEMINI_API_KEY,pronunciationConfigured:pronunciationConfigured(env),
   observability:'Disabled',deployment:assets.deployment||'Not connected',billing:billingEnabled(env)?(env.PAYPAL_ENV==='live'?'Live PayPal enabled':'Sandbox test mode'):billingConfigured(env)?'Configured; payments disabled':'Not connected',apiErrors:'Not collected',syncErrors:'Not collected',
