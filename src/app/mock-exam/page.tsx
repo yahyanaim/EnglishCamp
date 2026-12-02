@@ -2,14 +2,13 @@
 import { learnerStorage } from "@/lib/learnerStorage";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { SelectField } from "@/components/ui/shadcn/select-field";
-import { PageBanner } from "@/components/ui/PageBanner";
+import { HubHero } from "@/components/learn/HubHero";
+import "./exam-hub.css";
 
-import { Card } from "@/components/ui/shadcn/card";
 import { Textarea } from "@/components/ui/shadcn/textarea";
 import { Button as ControlButton } from "@/components/ui/shadcn/button";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowRight,
@@ -58,7 +57,6 @@ import {
 } from "@/components/mock-exam/ExamRecorder";
 import { downloadAttempt, ExamReview } from "@/components/mock-exam/ExamReview";
 
-const MotionCard = motion.create(Card);
 
 const skillIcons = {
   reading: BookOpen,
@@ -71,6 +69,13 @@ const skillLabel = (skill: ExamSkill, paper: ExamPaper) =>
     ? "Reading & Use of English"
     : skill[0].toUpperCase() + skill.slice(1);
 const examIds = Object.keys(MOCK_PAPERS) as Certification[];
+/** Icon and audience line for each examination track (same wording as before). */
+const TRACK_META: Record<Certification, { icon: string; tag: string }> = {
+  "ielts-academic": { icon: "document", tag: "University & Medical" },
+  "ielts-general": { icon: "note", tag: "Immigration & Work" },
+  "toefl-ibt": { icon: "flag", tag: "2026 format" },
+  "b2-first": { icon: "cap", tag: "Adult B2 First" },
+};
 
 function MockExamContent() {
   const params = useSearchParams();
@@ -340,171 +345,128 @@ function MockExamContent() {
       </div>
     </div>
   );
-  if (!attempt)
+  if (!attempt) {
+    const choose = (id: Certification) => {
+      setSelected(id);
+      try { window.history.replaceState(null, "", `/mock-exam?exam=${id}`); } catch {}
+      // On phones the details sit below the picker: bring them into view.
+      if (window.matchMedia("(max-width: 767px)").matches) requestAnimationFrame(() => document.getElementById("exam-selected")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+    };
+    const sel = MOCK_PAPERS[selected];
+    const selMinutes = (id: Certification) => Math.round(Object.values(MOCK_PAPERS[id].seconds).reduce((a, b) => a + b, 0) / 60);
+    const longest = Math.max(...sel.order.map((key) => sel.seconds[key]));
+    const status = (id: Certification) => saved[id] ? (saved[id]!.finishedAt ? "Report ready" : "In progress") : null;
+    const inProgress = examIds.filter((id) => saved[id] && !saved[id]!.finishedAt).length;
     return (
       <PageWrapper className="camp-mock-page">
-        <div className="w-full min-w-0 space-y-5">
-          <PageBanner>
-            <div className="relative z-10 max-w-3xl space-y-2.5">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[var(--radius-sm)] bg-white/10 text-xs font-display font-bold tracking-wider uppercase text-blue-200">
-                <LearningArt name="Sparkles" className="w-3.5 h-3.5" /> Examination practice centre
-              </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Authentic English Exam Simulations
-              </h1>
-              <p className="text-blue-100/90 text-sm leading-relaxed">
-                Full practice papers for IELTS Academic, IELTS General Training,
-                TOEFL iBT® 2026 and Cambridge B2 First. Original questions,
-                natural recorded audio, section timing and local speaking
-                capture. Assessment limits are clearly reported.
-              </p>
-            </div>
-            <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-          </PageBanner>
+        <div className="w-full min-w-0 space-y-5 camp-hub-v2 camp-exam-hub">
+          <HubHero
+            eyebrow="Examination practice centre"
+            title="Authentic English Exam Simulations"
+            art="cap"
+            description="Full practice papers for IELTS Academic, IELTS General Training, TOEFL iBT® 2026 and Cambridge B2 First. Original questions, natural recorded audio, section timing and local speaking capture. Assessment limits are clearly reported."
+            stats={[
+              { label: "Exam tracks", value: examIds.length },
+              { label: "In progress", value: inProgress },
+              { label: "Past attempts", value: history.length },
+            ]}
+          />
           {confirmation}
-          <div className="space-y-4">
-            <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)]">
-              Choose Your Examination Track
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <section aria-labelledby="exam-choose" className="camp-learning-library-group">
+            <div className="camp-hub-group-head">
+              <h2 id="exam-choose">Choose Your Examination Track</h2>
+              <span className="camp-hub-group-progress">Step 1 of 2 · pick a track</span>
+            </div>
+            <div className="camp-exam-tracks" role="group" aria-label="Examination tracks">
               {examIds.map((id) => {
-                const p = MOCK_PAPERS[id];
+                const p = MOCK_PAPERS[id], meta = TRACK_META[id], st = status(id);
                 return (
-                  <MotionCard
-                    key={id}
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.2 }}
-                    onClick={() => setSelected(id)}
-                    data-selected={selected === id}
-                    className={`camp-exam-choice bg-[var(--color-surface)] border rounded-[var(--radius-lg)] p-4 cursor-pointer flex flex-col justify-between transition-all ${selected === id ? "border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]/20 shadow-[var(--shadow-1)]" : "border-[var(--color-border-default)] hover:border-[var(--color-border-strong)]"}`}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <Badge
-                          variant={id === "ielts-general" ? "success" : "info"}
-                        >
-                          {id === "toefl-ibt"
-                            ? "2026 format"
-                            : id === "b2-first"
-                              ? "Adult B2 First"
-                              : id === "ielts-general"
-                                ? "Immigration & Work"
-                                : "University & Medical"}
-                        </Badge>
-                        <span className="font-display text-xs font-bold text-[var(--color-text-secondary)]">
-                          Form {p.form}
-                        </span>
-                      </div>
-                      <h3 className="font-display text-lg font-extrabold text-[var(--color-text-primary)]"><button type="button" aria-pressed={selected === id} onClick={() => setSelected(id)} className="camp-exam-select-title">{p.title}<span className="sr-only">{selected===id?", selected":", select track"}</span></button></h3>
-                      <p className={smallClass}>{p.description}</p>
-                      <ul className="space-y-1.5 pt-2 text-xs font-body text-[var(--color-text-primary)]">
-                        {p.order.map((key) => {
-                          const Icon = skillIcons[key];
-                          return (
-                            <li className="flex items-center gap-2" key={key}>
-                              <LearningArt name={Icon.displayName || "book"} className={`w-3.5 h-3.5 ${key === "listening" ? "text-blue-500" : key === "reading" ? "text-emerald-500" : key === "writing" ? "text-purple-500" : "text-rose-500"}`} />
-                              {skillLabel(key, p)} ·{" "}
-                              {Math.round(p.seconds[key] / 60)} min
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                    <div className="camp-exam-card-actions pt-3 mt-3 border-t border-[var(--color-border-default)] flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)]">
-                        <LearningArt name="Clock" size={14} className="w-3.5 h-3.5" />
-                        {id === "toefl-ibt"
-                          ? "90 min timed work + directions"
-                          : `${Math.round(Object.values(p.seconds).reduce((a, b) => a + b, 0) / 60)} min`}
-                      </div>
-                      <ControlButton variant="unstyled" size="unstyled"
-                        disabled={!ready}
-                        onClick={() => start(id, !!saved[id])}
-                        className={primaryButton}
-                      >
-                        {saved[id]
-                          ? saved[id]!.finishedAt
-                            ? "View saved report"
-                            : "Resume exam"
-                          : "Start Exam"}
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </ControlButton>
-                      {saved[id] && (
-                        <ControlButton variant="unstyled" size="unstyled"
-                          disabled={!ready}
-                          className={secondaryButton}
-                          onClick={() => {
-                            if (saved[id]!.finishedAt) start(id);
-                            else setPending(id);
-                          }}
-                        >
-                          New attempt
-                        </ControlButton>
-                      )}
-                    </div>
-                  </MotionCard>
+                  <button key={id} type="button" className="camp-exam-track" aria-pressed={selected === id} onClick={() => choose(id)}>
+                    <span className="camp-exam-track-icon" aria-hidden="true"><LearningArt name={meta.icon} size={26} /></span>
+                    <span className="camp-exam-track-copy">
+                      <strong>{p.title}</strong>
+                      <small>{meta.tag}</small>
+                    </span>
+                    <span className="camp-exam-track-meta">
+                      <span><LearningArt name="Clock" size={13} />{selMinutes(id)} min</span>
+                      {st && <span className="camp-exam-status" data-state={saved[id]!.finishedAt ? "done" : "open"}>{st}</span>}
+                    </span>
+                  </button>
                 );
               })}
             </div>
-          </div>
-          <div className={card}>
-            <h3 className="font-display text-base font-bold text-[var(--color-text-primary)] flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-[var(--camp-control-ink)]" />
-              Test conditions and assessment
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-body text-[var(--color-text-secondary)]">
-              <p>
-                <strong>Listening:</strong> fixed natural recordings, hidden
-                transcripts and exam playback limits. B2 extracts play twice;
-                IELTS and TOEFL stimuli play once.
-              </p>
-              <p>
-                <strong>Timing:</strong> separate section/module clocks and
-                committed navigation. Leaving the page does not pause the
-                deadline.
-              </p>
-              <p>
-                <strong>Writing and speaking:</strong> written responses and
-                actual microphone recordings are retained locally. Missing or
-                unassessed skills remain unassessed.
-              </p>
-              <p>
-                <strong>Practice status:</strong> original material aligned with
-                public specifications. Independent teacher review and score
-                calibration are pending. No official endorsement or predicted
-                certification score.
-              </p>
+          </section>
+
+          <section aria-labelledby="exam-selected" className="camp-exam-panel">
+            <div className="camp-exam-panel-main">
+              <div className="camp-exam-panel-top">
+                <Badge variant={selected === "ielts-general" ? "success" : "info"}>{TRACK_META[selected].tag}</Badge>
+                <span className="camp-exam-form">Form {sel.form}</span>
+              </div>
+              <h2 id="exam-selected">{sel.title}</h2>
+              <p className="camp-exam-desc">{sel.description}</p>
+              <h3 className="camp-exam-subhead">Sections, in exam order</h3>
+              <ol className="camp-exam-sections">
+                {sel.order.map((key, i) => {
+                  const Icon = skillIcons[key];
+                  return (
+                    <li key={key} data-skill={key}>
+                      <span className="camp-exam-step" aria-hidden="true">{i + 1}</span>
+                      <span className="camp-exam-skill-icon" aria-hidden="true"><LearningArt name={Icon.displayName || "book"} size={18} /></span>
+                      <span className="camp-exam-skill-name">{skillLabel(key, sel)}</span>
+                      <span className="camp-exam-skill-bar" aria-hidden="true"><span style={{ width: `${Math.max(12, Math.round(sel.seconds[key] / longest * 100))}%` }} /></span>
+                      <span className="camp-exam-skill-time">{Math.round(sel.seconds[key] / 60)} min</span>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
-            <div className="space-y-2">
-              {MOCK_PAPERS[selected].notices.map((n) => (
-                <p key={n} className={smallClass}>
-                  {n}
-                </p>
-              ))}
-            </div>
-          </div>
+            <aside className="camp-exam-panel-side" aria-label={`Start ${sel.title}`}>
+              <p className="camp-exam-total"><LearningArt name="Clock" size={18} /><span><strong>{selected === "toefl-ibt" ? "90 min timed work + directions" : `${selMinutes(selected)} min`}</strong><small>{sel.order.length} sections · Step 2 of 2</small></span></p>
+              {status(selected) && <p className="camp-exam-status" data-state={saved[selected]!.finishedAt ? "done" : "open"}>{status(selected)}</p>}
+              <ControlButton variant="unstyled" size="unstyled" disabled={!ready} onClick={() => start(selected, !!saved[selected])} className={`${primaryButton} camp-exam-start`}>
+                {saved[selected] ? (saved[selected]!.finishedAt ? "View saved report" : "Resume exam") : "Start Exam"}
+                <ArrowRight className="w-4 h-4" />
+              </ControlButton>
+              {saved[selected] && (
+                <ControlButton variant="unstyled" size="unstyled" disabled={!ready} className={secondaryButton} onClick={() => { if (saved[selected]!.finishedAt) start(selected); else setPending(selected); }}>
+                  New attempt
+                </ControlButton>
+              )}
+              <p className="camp-exam-hint">Timers keep running if you leave the page. Your answers and recordings stay on this device.</p>
+            </aside>
+          </section>
+
+          <section aria-labelledby="exam-conditions" className="camp-learning-library-group">
+            <div className="camp-hub-group-head"><h2 id="exam-conditions">Test conditions and assessment</h2></div>
+            <ul className="camp-exam-conditions">
+              <li><span aria-hidden="true"><Headphones className="w-4 h-4" /></span><p><strong>Listening:</strong> fixed natural recordings, hidden transcripts and exam playback limits. B2 extracts play twice; IELTS and TOEFL stimuli play once.</p></li>
+              <li><span aria-hidden="true"><Clock className="w-4 h-4" /></span><p><strong>Timing:</strong> separate section/module clocks and committed navigation. Leaving the page does not pause the deadline.</p></li>
+              <li><span aria-hidden="true"><Mic className="w-4 h-4" /></span><p><strong>Writing and speaking:</strong> written responses and actual microphone recordings are retained locally. Missing or unassessed skills remain unassessed.</p></li>
+              <li><span aria-hidden="true"><AlertCircle className="w-4 h-4" /></span><p><strong>Practice status:</strong> original material aligned with public specifications. Independent teacher review and score calibration are pending. No official endorsement or predicted certification score.</p></li>
+            </ul>
+            <details className="camp-exam-notes">
+              <summary>Notes for {sel.title} <span>({sel.notices.length})</span></summary>
+              <div>{sel.notices.map((n) => <p key={n} className={smallClass}>{n}</p>)}</div>
+            </details>
+          </section>
+
           {history.length > 0 && (
-            <div className={card}>
-              <h2 className={titleClass}>Previous attempts</h2>
-              {history
-                .slice()
-                .reverse()
-                .map((h) => (
-                  <ControlButton variant="unstyled" size="unstyled"
-                    key={h.id}
-                    className={secondaryButton}
-                    onClick={() => {
-                      setSelected(h.certification);
-                      setReviewingHistory(true);
-                      setAttempt(h);
-                    }}
-                  >
-                    {MOCK_PAPERS[h.certification].title} ·{" "}
-                    {h.finishedAt ? "Submitted" : "Unfinished"} ·{" "}
-                    {new Date(h.finishedAt || h.startedAt).toLocaleString()}
-                  </ControlButton>
+            <section aria-labelledby="exam-history" className="camp-learning-library-group">
+              <div className="camp-hub-group-head"><h2 id="exam-history">Previous attempts<span className="camp-hub-section-count">{history.length}</span></h2></div>
+              <ul className="camp-exam-history">
+                {history.slice().reverse().map((h) => (
+                  <li key={h.id}>
+                    <button type="button" className="camp-exam-history-row" onClick={() => { setSelected(h.certification); setReviewingHistory(true); setAttempt(h); }}>
+                      <span className="camp-exam-track-icon" aria-hidden="true"><LearningArt name={TRACK_META[h.certification].icon} size={20} /></span>
+                      <span className="camp-exam-track-copy"><strong>{MOCK_PAPERS[h.certification].title}</strong><small>{new Date(h.finishedAt || h.startedAt).toLocaleString()}</small></span>
+                      <span className="camp-exam-status" data-state={h.finishedAt ? "done" : "open"}>{h.finishedAt ? "Submitted" : "Unfinished"}</span>
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </li>
                 ))}
-            </div>
+              </ul>
+            </section>
           )}
           {storageError && (
             <p role="alert" className="text-sm text-[var(--color-text-error)]">
@@ -514,6 +476,7 @@ function MockExamContent() {
         </div>
       </PageWrapper>
     );
+  }
   if (attempt.finishedAt || reviewingHistory)
     return (
       <PageWrapper className="camp-mock-page">
