@@ -1,7 +1,7 @@
 import {BURST_LIMITS} from './usageLimits';
 import {MEMBERSHIP_OFFER} from './paypal';
 import {emailConfigured,invitationProvider} from './invitationDelivery';
-import {billingConfigured,billingEnabled,membership} from './membership';
+import {billingConfigured,billingEnabled,membership,trialDays} from './membership';
 import {getLevelInfo} from '../src/lib/xp';
 import {adminPeriod} from '../src/lib/adminPeriod';
 import {infrastructureReport} from './adminInfrastructure';
@@ -40,7 +40,7 @@ export async function adminReport(action:string,url:URL,env:LearnerEnv){
  const db=env.LEARNERS_DB!;
  if(action==='catalogue')return{courses:coverage,mocks,assets,achievements:ACHIEVEMENTS.map(({id,title,description,category})=>({id,title,description,category}))};
  if(action==='infrastructure')return infrastructureReport(env);
- if(action==='settings')return{...await invitationSettings(db),invitationRequired:env.INVITATION_REQUIRED==='true',emailConfigured:emailConfigured(env),emailProvider:invitationProvider(env),billing:{configured:billingConfigured(env),enabled:billingEnabled(env),sandbox:env.PAYPAL_ENV==='sandbox',trialDays:7,priceUSD:MEMBERSHIP_OFFER.price,periodMonths:MEMBERSHIP_OFFER.months,currency:'USD'},invitationRequests:await db.prepare("SELECT COUNT(*) pending FROM cloud_invitation_requests WHERE status IN ('pending','processing')").first(),profile:await db.prepare('SELECT display_name displayName,role_title roleTitle FROM cloud_admin_profile WHERE id=1').first()};
+ if(action==='settings')return{...await invitationSettings(db),invitationRequired:env.INVITATION_REQUIRED==='true',emailConfigured:emailConfigured(env),emailProvider:invitationProvider(env),billing:{configured:billingConfigured(env),enabled:billingEnabled(env),sandbox:env.PAYPAL_ENV==='sandbox',trialDays:trialDays(env),priceUSD:MEMBERSHIP_OFFER.price,periodMonths:MEMBERSHIP_OFFER.months,currency:'USD'},invitationRequests:await db.prepare("SELECT COUNT(*) pending FROM cloud_invitation_requests WHERE status IN ('pending','processing')").first(),profile:await db.prepare('SELECT display_name displayName,role_title roleTitle FROM cloud_admin_profile WHERE id=1').first()};
  if(action==='directory'||action==='invitation-directory'){
   const page=Number(url.searchParams.get('page')||1),q=(url.searchParams.get('q')||'').trim(),status=url.searchParams.get('status')||'all';if(!Number.isInteger(page)||page<1||page>10000||q.length>80)throw new TypeError('Invalid pagination');
   const invitation=action==='invitation-directory',allowed=invitation?['all','pending','used','revoked','expired']:['all','approved','suspended','active','inactive'];if(!allowed.includes(status))throw new TypeError('Invalid filter');

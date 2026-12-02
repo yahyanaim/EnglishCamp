@@ -3,7 +3,7 @@ import { FRUITS } from '../src/lib/sessionProfile';
 import {eraseLearner} from './learnerDeletion';
 import {notesResponse} from './notes';
 import {vocabularyResponse} from './vocabulary';
-import {billingEnabled,hasRenewal,type BillingEnv} from './membership';
+import {billingEnabled,hasRenewal,trialDays,type BillingEnv} from './membership';
 import { DEVICE_LINK_TTL, validDeviceToken } from '../src/lib/deviceLink';
 import { accessHash, invitationRequired, learnerApproved } from './access';
 import {invitationEmail} from '../src/lib/invitationEmail';
@@ -55,7 +55,7 @@ export async function learnerResponse(request:Request,env:LearnerEnv):Promise<Re
     ...(required?[db.prepare('UPDATE cloud_invitations SET redeemed_at=?,redeemed_by=? WHERE code_hash=? AND redeemed_at IS NULL AND EXISTS(SELECT 1 FROM cloud_learners WHERE id=?)').bind(seconds,id,codeHash,id)]:[]),
     db.prepare("INSERT INTO cloud_access(learner_id,status,source,granted_at) SELECT ?,'approved',?,? WHERE EXISTS(SELECT 1 FROM cloud_learners WHERE id=?)").bind(id,required?'invitation':'existing',seconds,id),
     db.prepare('INSERT INTO cloud_progress(learner_id,progress_json,badges_json,imported_keys,baseline_xp,updated_at) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM cloud_learners WHERE id=?)').bind(id,JSON.stringify(progress),JSON.stringify(badges),JSON.stringify(importedKeys),progress.xp,now,id),
-    db.prepare('INSERT INTO cloud_memberships(learner_id,mode,trial_until,created_at) SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM cloud_learners WHERE id=?)').bind(id,billingEnabled(env)?'trial':'legacy',billingEnabled(env)?seconds+7*86400:null,seconds,id),
+    db.prepare('INSERT INTO cloud_memberships(learner_id,mode,trial_until,created_at) SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM cloud_learners WHERE id=?)').bind(id,billingEnabled(env)?'trial':'legacy',billingEnabled(env)?seconds+trialDays(env)*86400:null,seconds,id),
     db.prepare('INSERT INTO cloud_sessions(token_hash,learner_id,expires_at) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM cloud_learners WHERE id=?)').bind(await hash(token),id,seconds+2592000,id),
    ]);
    if(result[0]?.meta.changes!==1)return reply({error:'This invitation is unavailable, expired, already used or does not match your email. Check the details from your invitation.',code:'invitation_required'},403);
