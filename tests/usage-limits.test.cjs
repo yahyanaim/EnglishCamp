@@ -1,7 +1,7 @@
 require('./register.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),{DatabaseSync}=require('node:sqlite');
-const {consumeUsage,refundUsage,BURST_LIMITS,placementDailyGlobal}=require('../cloudflare/usageLimits.ts');
-const {aiQuota}=require('../cloudflare/aiShared.ts');
+const {consumeUsage,refundUsage,pruneExpiredLimits,BURST_LIMITS,placementDailyGlobal}=require('../cloudflare/usageLimits.ts');
+const {aiQuota,aiRefund}=require('../cloudflare/aiShared.ts');
 const {placementWithLimits}=require('../cloudflare/placementLimits.ts');
 const {speechWithQuota}=require('../cloudflare/speechQuota.ts');
 
@@ -52,4 +52,25 @@ test('placement assessments have durable limits, refund failed attempts and keep
 
 test('the worker routes placement POSTs through the durable limits',()=>{
  const w=fs.readFileSync('cloudflare/worker.ts','utf8');assert.match(w,/placementWithLimits\(request, env/);
+});
+
+test('a failed coach or pronunciation call gives back the burst uses too, and a full day does not spend them',async()=>{
+ const {db}=database();
+ // Provider failures: each token is refunded, so a learner is never locked out by requests that produced nothing.
+ for(let i=0;i<20;i++){const token=await aiQuota(req('/api/coach','10.0.1.'+(i%200)),db,'coach','learner-r');await aiRefund(db,token);}
+ assert.ok(await aiQuota(req('/api/coach','10.0.2.1'),db,'coach','learner-r'),'still allowed after 20 failed calls in one hour');
+ // A full daily allowance refuses without consuming the learner's minute and hour windows.
+ const env={AI_COACH_DAILY_PER_LEARNER:'1'};const {db:db2,sql:sql2}=database();
+ await aiQuota(req('/api/coach','10.0.3.1'),db2,'coach','learner-d',env);
+ const before=sql2.prepare('SELECT COALESCE(SUM(used),0) n FROM cloud_ai_limits').get().n;
+ await assert.rejects(aiQuota(req('/api/coach','10.0.3.2'),db2,'coach','learner-d',env),/today’s 1 coach messages/);
+ const after=sql2.prepare('SELECT COALESCE(SUM(used),0) n FROM cloud_ai_limits').get().n;
+ assert.equal(after-before,3,'only the shared IP and site-wide windows count the refused request, not the learner bursts');
+});
+
+test('natural audio writes two counters per request and expired counters are pruned only now and then',async()=>{
+ assert.deepEqual(BURST_LIMITS.speech.map(w=>[w.scope,w.seconds,w.limit]),[['learner',60,40],['ip',60,120]]);
+ const {db,sql}=database();sql.prepare("INSERT INTO cloud_ai_limits(bucket,used,expires_at) VALUES('old',1,1)").run();
+ await pruneExpiredLimits(db,100,0.5);assert.equal(sql.prepare("SELECT COUNT(*) n FROM cloud_ai_limits WHERE bucket='old'").get().n,1,'most calls skip the cleanup');
+ await pruneExpiredLimits(db,100,0.01);assert.equal(sql.prepare("SELECT COUNT(*) n FROM cloud_ai_limits WHERE bucket='old'").get().n,0,'an occasional call removes expired rows');
 });

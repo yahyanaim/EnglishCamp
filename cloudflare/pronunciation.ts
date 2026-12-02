@@ -1,5 +1,5 @@
 import type {LearnerEnv} from './learners';
-import {AiError,aiJson,aiOrigin,aiBody,aiQuota,aiAllowance,wavBase64,type AiLimitEnv} from './aiShared';
+import {AiError,aiJson,aiOrigin,aiBody,aiQuota,aiAllowance,wavBase64,type AiLimitEnv,aiRefund} from './aiShared';
 import {PRONUNCIATION_CONSENT,pronunciationText,validPronunciationResult} from '../src/lib/pronunciationAssessment';
 import {approvedLearner,invitationRequired} from './access';
 export type PronunciationEnv=LearnerEnv&AiLimitEnv&{OPENPRONOUNCE_URL?:string;OPENPRONOUNCE_TOKEN?:string;OPENPRONOUNCE_MODAL_KEY?:string;OPENPRONOUNCE_MODAL_SECRET?:string};
@@ -34,5 +34,5 @@ export async function pronunciationResponse(request:Request,env:PronunciationEnv
    assessed=true;return aiJson({result,...(learnerId?{allowance:await aiAllowance(env.LEARNERS_DB!,'pronunciation',learnerId,env)}:{})});
   }finally{clearTimeout(timeout);signal?.removeEventListener('abort',abort);}
  }catch(e){return e instanceof AiError?aiJson({error:e.message},e.status):aiJson({error:'The pronunciation service could not finish. Your recording is kept; please try again later.'},503);}
- finally{if(dailyAllowance&&!assessed)await env.LEARNERS_DB!.prepare('UPDATE cloud_ai_limits SET used=MAX(0,used-1) WHERE bucket=?').bind(dailyAllowance).run().catch(()=>{});}
+ finally{if(dailyAllowance&&!assessed)await aiRefund(env.LEARNERS_DB!,dailyAllowance);}
 }

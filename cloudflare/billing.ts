@@ -74,7 +74,13 @@ export async function billingResponse(request:Request,env:LearnerEnv){
    if(body.acceptTerms!==true)throw new BillingError('Confirm the 6-month price and renewal terms.',400);
    if(member.mode==='legacy')throw new BillingError('Your existing access does not require a subscription.',409);
    if(member.trialUntil>now()||member.paidUntil>now())throw new BillingError('You already have access. Subscribe after your current period ends.',409);
-   const pending=await db.prepare("SELECT id,status FROM cloud_subscriptions WHERE learner_id=? AND status NOT IN ('CANCELLED','EXPIRED') LIMIT 1").bind(id).first<any>();
+   let pending=await db.prepare("SELECT id,status,plan_id FROM cloud_subscriptions WHERE learner_id=? AND status NOT IN ('CANCELLED','EXPIRED') LIMIT 1").bind(id).first<any>();
+   // A checkout opened on an earlier plan (the $2 monthly offer) is never reopened: it would sell the old price
+   // and its payment could not be credited. The unapproved request is closed here and a new checkout is created.
+   if(pending&&pending.status==='APPROVAL_PENDING'&&pending.plan_id!==env.PAYPAL_PLAN_ID){
+    await db.batch([db.prepare("UPDATE cloud_subscriptions SET status='CANCELLED' WHERE id=? AND status='APPROVAL_PENDING'").bind(pending.id),db.prepare('DELETE FROM cloud_checkout_locks WHERE learner_id=?').bind(id)]);
+    pending=null;
+   }
    if(pending){const lock=await db.prepare('SELECT approval_url FROM cloud_checkout_locks WHERE learner_id=? AND subscription_id=?').bind(id,pending.id).first<any>();if(pending.status==='APPROVAL_PENDING'&&lock?.approval_url)return accessJson({approvalUrl:paypalApproval(lock.approval_url,env.PAYPAL_ENV==='sandbox')});throw new BillingError('A subscription already exists. Refresh its status before starting another.',409);}
    const lock=await db.prepare('SELECT request_id,created_at FROM cloud_checkout_locks WHERE learner_id=?').bind(id).first<any>(),requestId=lock?.request_id||crypto.randomUUID();
    // Keep uncertain requests locked. A retry reuses the same PayPal idempotency key;

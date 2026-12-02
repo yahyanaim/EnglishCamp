@@ -43,11 +43,11 @@
     },
     "cloudflare/pronunciation.ts": {
       "before": "44c1f7dea2243780ba9e10e9eea10c3ee2ba180d7390158ce4607650e6a90e8a",
-      "after": "9aa86f4301c7d67aa12eddc96d6df32babec0e4062af9472e01b2f2a1c2369e7"
+      "after": "5df3c8f04a702e85bbc6d5eb28a5adbd86e73c3c5c9f35550a9258e69417c090"
     },
     "cloudflare/aiShared.ts": {
       "before": "915aa9828f3934983dced7a45ef2e8ce9dddec675e2a921eee844d8f03b03484",
-      "after": "95efcacc596324dbe8dc1c796654b1b2fa3a711c6ba69618151e7b27f6501adc"
+      "after": "749e0979b3366b6714138d9028777fd1fb082821cfc440470c1921203d67f9e4"
     },
     "src/app/english-coach/page.tsx": {
       "before": "3bbe48ccd10d50133aec8cc59e3c2da5a0c4c0b90590480b98eeeaa7d45f255d",
@@ -439,7 +439,7 @@
     },
     "src/components/placement/StudyTimetable.tsx": {
       "before": "eac76d7d2f601c0e20583618ddb5cee864102156aaa90d289711f770007bf7fd",
-      "after": "cde7207322642920eb97056df0e6bff0dcb7a1b0e783ea9aaff1c3ea151f8d9c"
+      "after": "01a2b16b27d6289a2975ffcfee258e1639b8598011995666dae8eae029f9b412"
     },
     "src/lib/placement.ts": {
       "before": "eb46b65618d7b470f6a7765649cb73b6f13fa3e7afabeca5ab986d406bde3aa5",
