@@ -187,7 +187,7 @@
     },
     "src/app/mock-exam/page.tsx": {
       "before": "9afd93cd48c09852fc1542ffefbb29f12c094ba56ca2c3687a032b81cff0c592",
-      "after": "c8c22afd9de5fd438ba6423cf72d3f3f6293ccb1942f502294eb937917c064f2"
+      "after": "2472b115ff10961b687e224f987696a17adcbe5311ed682bc3d6824ab70695d7"
     },
     "src/components/learn/FalseFriendsUebersetzer.tsx": {
       "before": "a434ac297a2135f5b00999de2afdb8b0f042575e378f5aed93cad3bf7118ea3c",
