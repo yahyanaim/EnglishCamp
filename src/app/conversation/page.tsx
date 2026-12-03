@@ -4,13 +4,25 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/shadcn/button";
 import { BackButton } from "@/components/ui/BackButton";
 import { LearningArt } from "@/components/brand/LearningArt";
-import { VocabularyPage } from "@/components/layout/VocabularyPage";
+import { PageWrapper } from "@/components/layout/PageWrapper";
+import { HubContinue, HubHero, LevelRail } from "@/components/learn/HubHero";
 import { useProgress } from "@/store/useProgress";
 import { CONVERSATIONS, type ConversationScenario } from "@/data/conversations";
-import { Badge } from "@/components/ui/Badge";
 import { conversationRecording, stopNaturalSpeech } from "@/lib/naturalSpeech";
 import { NaturalSpeechButton } from "@/components/ui/NaturalSpeechButton";
-import { MessageSquare, Volume2, Check, X, RotateCcw } from "lucide-react";
+import { learnerStorage } from "@/lib/learnerStorage";
+import { Check, CheckCircle2, ChevronRight, MessageSquare, RotateCcw, X } from "lucide-react";
+import "./conversation.css";
+
+type Level = ConversationScenario["level"];
+const LEVELS: Level[] = ["A1", "A2", "B1", "B2"];
+const LEVEL_NAME: Record<Level, string> = { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate" };
+/** Best result per conversation, kept with the learner's other records on this profile. */
+type Results = Record<string, { best: number; total: number; at: string }>;
+const RESULTS_KEY = "englishcamp-conversations";
+function readResults(): Results {
+  try { const v = JSON.parse(learnerStorage.getItem(RESULTS_KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; }
+}
 
 
 export default function ConversationPage() {
@@ -24,12 +36,16 @@ export default function ConversationPage() {
   const [earnedXP, setEarnedXP] = useState(0);
   const [xpAwarded, setXpAwarded] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const [results, setResults] = useState<Results>({});
+  const [level, setLevel] = useState<Level | "all">("all");
   useEffect(() => () => stopNaturalSpeech(), []);
+  useEffect(() => { setResults(readResults()); }, []);
 
   const scenario = selectedScenario;
+  const nextAfter = scenario ? CONVERSATIONS.slice(CONVERSATIONS.indexOf(scenario) + 1).find(s => !results[s.id]) ?? null : null;
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (currentLine > 0) chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [currentLine]);
 
   const reset = useCallback(() => {
@@ -44,6 +60,7 @@ export default function ConversationPage() {
   }, []);
 
   const startScenario = (s: ConversationScenario) => {
+    window.scrollTo({ top: 0 });
     setSelectedScenario(s);
     setCurrentLine(0);
     setShowTranslation(null);
@@ -66,12 +83,14 @@ export default function ConversationPage() {
       setScore((s) => s + 1);
       setEarnedXP((x) => x + 5);
     }
+    // Pass the updated score on: the state update is not visible inside this timeout yet.
+    const nextScore = score + (isCorrect ? 1 : 0);
     setTimeout(() => {
-      advanceLine();
+      advanceLine(nextScore);
     }, 1000);
   };
 
-  function advanceLine() {
+  function advanceLine(finalScore = score) {
     if (!scenario) return;
     if (currentLine < scenario.lines.length - 1) {
       setCurrentLine((i) => i + 1);
@@ -79,8 +98,12 @@ export default function ConversationPage() {
       setSelectedAnswer(null);
     } else {
       setCompleted(true);
+      const total = scenario.blanks.length, previous = readResults(), best = Math.max(finalScore, previous[scenario.id]?.best ?? 0);
+      const saved = { ...previous, [scenario.id]: { best, total, at: new Date().toISOString() } };
+      try { learnerStorage.setItem(RESULTS_KEY, JSON.stringify(saved)); } catch { /* storage full or blocked: the result still shows */ }
+      setResults(saved);
       if (!xpAwarded) {
-        const totalXP = score * 5 + 10;
+        const totalXP = finalScore * 5 + 10;
         addXP(totalXP);
         setEarnedXP(totalXP);
         setXpAwarded(true);
@@ -89,194 +112,151 @@ export default function ConversationPage() {
   }
 
   if (!scenario) {
+    const levelItems = LEVELS.map(level => {
+      const list = CONVERSATIONS.filter(s => s.level === level);
+      return { value: level, name: LEVEL_NAME[level], total: list.length, done: list.filter(s => results[s.id]).length };
+    });
+    const doneCount = CONVERSATIONS.filter(s => results[s.id]).length;
+    // Easiest unfinished conversation first.
+    const byLevel = [...CONVERSATIONS].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+    const next = byLevel.find(s => !results[s.id]) ?? byLevel[0];
+    const correct = Object.values(results).reduce((n, r) => n + r.best, 0);
     return (
-      <VocabularyPage title="Conversation practice" description="Listen to both speakers and respond in context.">
-        <div className="space-y-6">
-
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {CONVERSATIONS.map((s, i) => (
-              <motion.button
-                key={s.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(i * 0.05, 0.2) }}
-                whileHover={{ y: -2 }}
-                onClick={() => startScenario(s)}
-                className="text-left bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-5 shadow-sm border border-[var(--color-border-default)] hover:shadow-md hover:ring-brand-200 transition-all"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-[var(--radius-lg)] bg-[var(--color-primary-subtle)] flex items-center justify-center flex-shrink-0">
-                    <LearningArt name="chat" size={24} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-0.5">
-                      <h3 className="text-sm font-bold text-[var(--color-text-primary)]">{s.title}</h3>
-                      <span className="camp-vocab-level-badge">{s.level}</span>
-                    </div>
-                    <p className="text-xs text-[var(--color-text-secondary)]">{s.subtitle}</p>
-                    <p className="text-xs text-[var(--color-text-secondary)] mt-1 line-clamp-1">{s.context}</p>
-                  </div>
+      <PageWrapper>
+        <div className="camp-hub-v2 camp-conversation-hub space-y-6">
+          <HubHero eyebrow="Vocab & Speaking" title="Conversation practice" art="chat"
+            description="Listen to both speakers and respond in context."
+            stats={[{ label: "Conversations", value: CONVERSATIONS.length }, { label: "Completed", value: doneCount }, { label: "Right answers", value: correct }, { label: "Levels", value: "A1–B2" }]}
+            progress={{ value: doneCount, total: CONVERSATIONS.length, label: "Conversations completed" }}
+            action={<HubContinue art="chat" kicker={doneCount ? "Next conversation" : "Start here"} title={next.title} meta={`${next.level} · ${next.subtitle}`} onClick={() => startScenario(next)} />} />
+          <LevelRail label="Conversations by level" value={level} onChange={value => setLevel(value)} items={levelItems} />
+          {LEVELS.filter(l => level === "all" || l === level).map(l => {
+            const list = CONVERSATIONS.filter(s => s.level === l);
+            if (!list.length) return null;
+            const done = list.filter(s => results[s.id]).length;
+            return (
+              <section key={l} className="camp-learning-library-group" aria-labelledby={`conv-${l}`}>
+                <div className="camp-hub-group-head">
+                  <h2 id={`conv-${l}`}>{l} · {LEVEL_NAME[l]} <span className="camp-hub-section-count">{list.length}</span></h2>
+                  <span className="camp-hub-group-progress">{done}/{list.length} completed<span className="camp-level-rail-bar" aria-hidden="true"><span style={{ width: `${list.length ? done / list.length * 100 : 0}%` }} /></span></span>
                 </div>
-              </motion.button>
-            ))}
-          </div>
+                <div className="camp-trainer-grid">
+                  {list.map(s => {
+                    const r = results[s.id];
+                    return (
+                      <button key={s.id} type="button" data-done={!!r} className="camp-learning-library-card" onClick={() => startScenario(s)}>
+                        <span className="camp-library-card-icon"><LearningArt name="chat" size={23} /></span>
+                        <span className="camp-library-card-copy">
+                          <strong>{s.title}</strong>
+                          <span>{s.subtitle}</span>
+                          <span className="camp-hub-meta">
+                            <span className="camp-hub-level">{s.level}</span>
+                            <span><MessageSquare size={12} aria-hidden="true" />{s.lines.length} lines · {s.blanks.length} answers</span>
+                            {r && <span className="camp-hub-done"><CheckCircle2 size={12} aria-hidden="true" />Best {r.best}/{r.total}</span>}
+                          </span>
+                        </span>
+                        <ChevronRight className="camp-library-card-arrow" size={18} aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
         </div>
-      </VocabularyPage>
+      </PageWrapper>
     );
   }
 
+  const back = <nav className="camp-page-back" aria-label="Return navigation"><BackButton onClick={reset}>Back to conversations</BackButton></nav>;
+  const header = (
+    <HubHero eyebrow={`${scenario.level} · Conversation`} title={scenario.title} art="chat"
+      description={<>{scenario.subtitle}. <span className="camp-conv-context">{scenario.context}</span></>}
+      stats={[{ label: "Line", value: `${Math.min(currentLine + 1, scenario.lines.length)}/${scenario.lines.length}` }, { label: "Correct", value: `${score}/${scenario.blanks.length}` }, { label: "XP", value: `+${completed ? earnedXP : score * 5}` }]}
+      progress={{ value: completed ? scenario.lines.length : currentLine + 1, total: scenario.lines.length, label: "Conversation progress" }} />
+  );
+
   if (completed) {
     return (
-      <VocabularyPage title="Conversation practice" description="Listen to both speakers and respond in context.">
-        <div className="text-center py-12 space-y-6">
-          <div className="w-16 h-16 rounded-[var(--radius-lg)] bg-[var(--color-success-bg)] text-[var(--color-text-success)] flex items-center justify-center mx-auto">
-            <Check className="w-8 h-8 text-[var(--color-text-success)]" />
-          </div>
-          <h2 className="text-2xl font-display font-extrabold text-[var(--color-text-primary)]">Conversation Complete!</h2>
-          <p className="text-[var(--color-text-secondary)]">{scenario.title}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xs mx-auto">
-            <div className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)]">
-              <p className="text-2xl font-display font-extrabold text-[var(--color-text-success)]">{score}/{scenario.blanks.length}</p>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">Correct</p>
+      <PageWrapper back={back}>
+        <div className="camp-hub-v2 camp-conversation-hub space-y-6">
+          {header}
+          <section className="camp-conv-result" aria-labelledby="conv-done">
+            <span className="camp-conv-result-icon" aria-hidden="true"><Check size={28} /></span>
+            <h2 id="conv-done">Conversation complete</h2>
+            <p>{score === scenario.blanks.length ? "Every answer was right. Try a harder level next." : "Read the conversation again aloud, then try once more for every answer."}</p>
+            <dl className="camp-conv-result-stats">
+              <div><dt>Correct</dt><dd>{score}/{scenario.blanks.length}</dd></div>
+              <div><dt>XP earned</dt><dd>+{earnedXP}</dd></div>
+            </dl>
+            <div className="camp-conv-result-actions">
+              <Button onClick={() => startScenario(scenario)}><RotateCcw className="w-4 h-4" aria-hidden="true" />Practise again</Button>
+              {nextAfter && <Button variant="outline" onClick={() => startScenario(nextAfter)}>Next: {nextAfter.title}</Button>}
+              <Button variant="ghost" onClick={reset}>All conversations</Button>
             </div>
-            <div className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)]">
-              <p className="text-2xl font-display font-extrabold text-[var(--color-text-link)]">+{earnedXP}</p>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">XP earned</p>
-            </div>
-          </div>
-          <div className="flex gap-3 justify-center">
-            <Button variant="unstyled" size="unstyled" onClick={() => startScenario(scenario)} className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--camp-purple)] text-white rounded-[var(--radius-lg)] font-semibold text-sm hover:bg-[var(--camp-purple-hover)] transition-colors">
-              <RotateCcw className="w-4 h-4" /> Practice Again
-            </Button>
-            <Button variant="unstyled" size="unstyled" onClick={reset} className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded-[var(--radius-lg)] font-semibold text-sm hover:bg-[var(--color-surface-alt)] transition-colors">
-              All Scenarios
-            </Button>
-          </div>
+          </section>
         </div>
-      </VocabularyPage>
+      </PageWrapper>
     );
   }
 
   return (
-    <VocabularyPage title={scenario.title} description={scenario.subtitle}><BackButton onClick={reset}>Back to conversations</BackButton>
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-
-          <Badge variant="info">{scenario.level} · {currentLine + 1}/{scenario.lines.length}</Badge>
-        </div>
-
-        <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-alt)] overflow-hidden">
-          <motion.div
-            className="h-full rounded-full bg-[var(--color-primary)]"
-            initial={{ width: 0 }}
-            animate={{ width: `${((currentLine + 1) / scenario.lines.length) * 100}%` }}
-          />
-        </div>
-
+    <PageWrapper back={back}>
+      <div className="camp-hub-v2 camp-conversation-hub space-y-6">
+        {header}
         {scenario.tips.length > 0 && currentLine === 0 && (
-          <div className="bg-[var(--camp-purple-soft)] text-[var(--camp-control-ink)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)]">
-            <p className="text-xs font-bold text-[var(--camp-control-ink)] uppercase tracking-wider mb-2">Tips</p>
-            <ul className="space-y-1">
-              {scenario.tips.map((tip, i) => (
-                <li key={i} className="text-xs text-[var(--camp-control-ink)] flex items-start gap-1.5">
-                  <span className="text-[var(--camp-control-ink)] mt-0.5">•</span>
-                  {tip}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <section className="camp-conv-tips" aria-labelledby="conv-tips">
+            <h2 id="conv-tips"><LearningArt name="Lightbulb" size={18} />Tips before you start</h2>
+            <ul>{scenario.tips.map((tip, i) => <li key={i}>{tip}</li>)}</ul>
+          </section>
         )}
-
-        <div className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-6 shadow-sm border border-[var(--color-border-default)]">
-          <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+        <section className="camp-conv-chat" aria-label="Conversation">
+          <ol className="camp-conv-lines">
             {scenario.lines.slice(0, currentLine + 1).map((l, i) => {
               const isCurrent = i === currentLine;
               const blank = scenario.blanks.find((b) => b.lineIndex === i);
               const isUserLine = l.speaker === "user";
               return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-2"
-                >
-                  <div className={`flex ${isUserLine ? "justify-end" : "justify-start"}`}>
-                    <div className={`max-w-[80%] rounded-[var(--radius-lg)] p-4 ${
-                      isUserLine
-                        ? "bg-[var(--color-primary)] text-[var(--color-on-brand)]"
-                        : "bg-[var(--color-surface-alt)] text-[var(--color-text-primary)]"
-                    }`}>
-                      <p className="text-xs font-semibold opacity-70 mb-1">
-                        {isUserLine ? "You" : "Partner"}
-                      </p>
-                      <p className="text-sm font-medium leading-relaxed">{l.text}</p>
-                    </div>
+                <motion.li key={i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="camp-conv-line" data-speaker={isUserLine ? "you" : "partner"}>
+                  <div className="camp-conv-bubble">
+                    <small>{isUserLine ? "You" : "Partner"}</small>
+                    <p>{l.text}</p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="camp-conv-tools">
                     <NaturalSpeechButton src={conversationRecording(scenario.id, i)} />
-                    <Button variant="unstyled" size="unstyled"
-                      onClick={() => setShowTranslation(showTranslation === i ? null : i)}
-                      className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-secondary)] transition-colors"
-                    >
+                    <button type="button" className="camp-conv-link" aria-expanded={showTranslation === i} onClick={() => setShowTranslation(showTranslation === i ? null : i)}>
                       {showTranslation === i ? "Hide" : "Show"} translation
-                    </Button>
+                    </button>
                   </div>
                   {showTranslation === i && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      className="bg-[var(--color-surface-alt)] rounded-[var(--radius-lg)] p-3"
-                    >
-                      <p className="text-xs text-[var(--color-text-secondary)] italic">{l.translation}</p>
-                      {l.ar && <p className="text-xs text-[var(--color-text-secondary)] italic font-arabic mt-0.5" lang="ar" dir="rtl">{l.ar}</p>}
-                    </motion.div>
+                    <div className="camp-conv-translation">
+                      <p>{l.translation}</p>
+                      {l.ar && <p lang="ar" dir="rtl" className="font-arabic">{l.ar}</p>}
+                    </div>
                   )}
                   {isCurrent && blank && !selectedAnswer && (
-                    <div className="border-t border-[var(--color-border-default)] pt-4">
-                      <p className="text-xs font-semibold text-[var(--color-text-secondary)] mb-3">What did you say?</p>
-                      <div className="flex flex-wrap gap-2">
-                        {blank.options.map((opt) => (
-                          <Button variant="unstyled" size="unstyled"
-                            key={opt}
-                            onClick={() => handleSelectAnswer(opt)}
-                            className="px-4 py-2 rounded-[var(--radius-lg)] text-sm font-medium bg-[var(--color-surface)] border border-[var(--color-border-default)] hover:ring-[var(--color-primary)] hover:bg-[var(--color-primary-subtle)] transition-all"
-                          >
-                            {opt}
-                          </Button>
-                        ))}
+                    <div className="camp-conv-answer">
+                      <p>What did you say?</p>
+                      <div className="camp-hub-chips" role="group" aria-label="Choose your answer">
+                        {blank.options.map((opt) => <button key={opt} type="button" onClick={() => handleSelectAnswer(opt)}>{opt}</button>)}
                       </div>
                     </div>
                   )}
                   {isCurrent && !blank && (
-                    <div className="pt-2">
-                      <Button variant="unstyled" size="unstyled" onClick={advanceLine}
-                        className="text-xs font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-4 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--camp-purple-soft)] transition-all inline-flex items-center gap-1"
-                      >
-                        Continue →
-                      </Button>
-                    </div>
+                    <div className="camp-conv-next"><Button onClick={() => advanceLine()}>Continue<ChevronRight className="w-4 h-4" aria-hidden="true" /></Button></div>
                   )}
                   {isCurrent && blank && selectedAnswer && (
-                    <div className={`flex items-center gap-2 p-3 rounded-[var(--radius-lg)] ${
-                      selectedAnswer === blank.correctAnswer
-                        ? "bg-[var(--color-success-bg)] text-[var(--color-text-success)]"
-                        : "bg-[var(--color-error-bg)] text-[var(--color-text-error)] text-[var(--color-text-error)]"
-                    }`}>
-                      {selectedAnswer === blank.correctAnswer ? (
-                        <><Check className="w-4 h-4" /> Correct!</>
-                      ) : (
-                        <><X className="w-4 h-4" /> Correct: {blank.correctAnswer}</>
-                      )}
-                    </div>
+                    <p className="camp-conv-feedback" role="status" data-correct={selectedAnswer === blank.correctAnswer}>
+                      {selectedAnswer === blank.correctAnswer ? <><Check className="w-4 h-4" aria-hidden="true" /> Correct!</> : <><X className="w-4 h-4" aria-hidden="true" /> Correct answer: {blank.correctAnswer}</>}
+                    </p>
                   )}
-                </motion.div>
+                </motion.li>
               );
             })}
-            <div ref={chatEndRef} />
-          </div>
-        </div>
+          </ol>
+          <div ref={chatEndRef} />
+        </section>
       </div>
-    </VocabularyPage>
+    </PageWrapper>
   );
 }

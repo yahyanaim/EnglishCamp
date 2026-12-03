@@ -1,0 +1,52 @@
+/* Conversation practice in the hub style: glass panels, chat bubbles, answer chips. */
+.camp-frame main.camp-content .camp-conversation-hub .camp-conv-context { display: block; margin-top: 4px; font-size: 14px; }
+
+.camp-frame main.camp-content .camp-conv-tips,
+.camp-frame main.camp-content .camp-conv-chat,
+.camp-frame main.camp-content .camp-conv-result {
+  padding: 20px 22px; border-radius: 24px; background: var(--g-sheen, none), var(--g-panel, var(--color-surface));
+  border: 1px solid var(--g-rim, var(--color-border-default)); box-shadow: 0 18px 40px -28px rgba(var(--g-ink, 40 20 80), .35), inset 0 1px 0 var(--g-shine, transparent);
+}
+
+.camp-frame main.camp-content .camp-conv-tips h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 750 15px/1.3 var(--font-display), Nunito, sans-serif; }
+.camp-frame main.camp-content .camp-conv-tips ul { display: grid; gap: 6px; margin: 0; padding-inline-start: 20px; font-size: 14px; line-height: 1.6; color: var(--color-text-secondary); }
+
+.camp-frame main.camp-content .camp-conv-lines { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.camp-frame main.camp-content .camp-conv-line { display: grid; gap: 8px; justify-items: start; }
+.camp-frame main.camp-content .camp-conv-line[data-speaker="you"] { justify-items: end; }
+.camp-frame main.camp-content .camp-conv-bubble { max-width: min(80%, 560px); padding: 12px 16px; border-radius: 18px 18px 18px 6px; background: var(--g-control, var(--color-surface-alt)); box-shadow: 0 0 0 1px var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-conv-line[data-speaker="you"] .camp-conv-bubble { border-radius: 18px 18px 6px 18px; color: #fff; background: linear-gradient(150deg, var(--camp-purple), color-mix(in srgb, var(--camp-purple) 78%, #4c1d95)); box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--camp-purple) 80%, transparent); }
+.camp-frame main.camp-content .camp-conv-bubble small { display: block; margin-bottom: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
+.camp-frame main.camp-content .camp-conv-bubble p { margin: 0; font-size: 15px; font-weight: 550; line-height: 1.55; }
+.camp-frame main.camp-content .camp-conv-tools { display: flex; align-items: center; gap: 10px; }
+.camp-frame main.camp-content .camp-conv-link { padding: 4px 2px; border: 0; background: none; font-size: 12.5px; font-weight: 650; color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.camp-frame main.camp-content .camp-conv-link:hover { color: var(--camp-control-ink); }
+.camp-frame main.camp-content .camp-conv-link:focus-visible { outline: 2px solid var(--camp-focus); outline-offset: 2px; border-radius: 6px; }
+.camp-frame main.camp-content .camp-conv-translation { max-width: min(80%, 560px); padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--camp-purple) 6%, transparent); }
+.camp-frame main.camp-content .camp-conv-translation p { margin: 0; font-size: 13.5px; line-height: 1.55; font-style: italic; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conv-translation p + p { margin-top: 4px; font-style: normal; }
+.camp-frame main.camp-content .camp-conv-answer { display: grid; gap: 10px; width: 100%; padding-top: 14px; border-top: 1px solid var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-conv-answer > p { margin: 0; font-size: 13px; font-weight: 700; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conv-line[data-speaker="you"] .camp-conv-answer { justify-items: end; }
+.camp-frame main.camp-content .camp-conv-answer .camp-hub-chips button { min-height: 42px; font-size: 14px; text-align: start; white-space: normal; }
+.camp-frame main.camp-content .camp-conv-feedback { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 650; }
+.camp-frame main.camp-content .camp-conv-feedback[data-correct="true"] { color: #047857; background: color-mix(in srgb, #10b981 14%, transparent); }
+.camp-frame main.camp-content .camp-conv-feedback[data-correct="false"] { color: #b91c1c; background: color-mix(in srgb, #ef4444 12%, transparent); }
+.dark .camp-frame main.camp-content .camp-conv-feedback[data-correct="true"] { color: #6ee7b7; }
+.dark .camp-frame main.camp-content .camp-conv-feedback[data-correct="false"] { color: #fca5a5; }
+
+.camp-frame main.camp-content .camp-conv-result { display: grid; justify-items: center; gap: 12px; padding: 32px 22px; text-align: center; }
+.camp-frame main.camp-content .camp-conv-result-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 20px; color: #047857; background: color-mix(in srgb, #10b981 16%, transparent); }
+.camp-frame main.camp-content .camp-conv-result h2 { margin: 0; font: 800 24px/1.25 var(--font-display), Nunito, sans-serif; }
+.camp-frame main.camp-content .camp-conv-result > p { margin: 0; max-width: 46ch; font-size: 14.5px; line-height: 1.6; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conv-result-stats { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 10px; margin: 6px 0; }
+.camp-frame main.camp-content .camp-conv-result-stats > div { padding: 12px 16px; border-radius: 14px; background: color-mix(in srgb, var(--camp-purple) 6%, var(--color-surface)); border: 1px solid color-mix(in srgb, var(--camp-purple) 12%, transparent); }
+.camp-frame main.camp-content .camp-conv-result-stats dt { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conv-result-stats dd { margin: 0; font: 800 24px/1.2 var(--font-display), Nunito, sans-serif; }
+.camp-frame main.camp-content .camp-conv-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.camp-frame main.camp-content .camp-conv-result-actions button { min-height: 44px; }
+
+@media (max-width: 640px) {
+  .camp-frame main.camp-content .camp-conv-chat, .camp-frame main.camp-content .camp-conv-tips { padding: 16px; border-radius: 20px; }
+  .camp-frame main.camp-content .camp-conv-bubble, .camp-frame main.camp-content .camp-conv-translation { max-width: 92%; }
+}

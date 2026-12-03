@@ -1,18 +1,61 @@
 "use client";
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { ChevronRight } from 'lucide-react';
 import { PageWrapper } from '@/components/layout/PageWrapper';
-import { PageBanner } from '@/components/ui/PageBanner';
+import { HubContinue, HubHero } from '@/components/learn/HubHero';
 import { StudyTimetable } from '@/components/placement/StudyTimetable';
+import { usePlacementRecord } from '@/components/placement/usePlacementRecord';
 import { LearningArt } from '@/components/brand/LearningArt';
 import { useProgress } from '@/store/useProgress';
 import { useGoals } from '@/store/useGoals';
 import { useVocabulary } from '@/store/useVocabulary';
 import { levels } from '@/data/content';
+import { planDoneCount, planSessionCount } from '@/lib/studyProgress';
+import { localDateKey } from '@/lib/studyPlanner';
+import './study-plan.css';
+
 export default function StudyPlanPage(){
+ const router=useRouter(),{record}=usePlacementRecord(),schedule=record.schedule;
  const {lessons,getLevel}=useProgress(),{weeklyXpGoal,xpThisWeek,weeklyLessonGoal,lessonsThisWeek,getProgress}=useGoals(),{getAll}=useVocabulary();
- const {level}=getLevel(),{xpPct,lessonPct}=getProgress(),words=getAll();const completed=Object.values(lessons).filter(l=>l.completed).length,total=levels.reduce((sum,l)=>sum+l.lessons.length,0);
- return <PageWrapper><PageBanner><h1>My Study Plan</h1><p>A starting point, a timetable and your next lessons.</p></PageBanner><StudyTimetable/>
- <section className="camp-plan-activity"><h2 className="camp-placement-activity-heading">Your learning activity</h2><p className="camp-placement-fine">XP tracks practice activity. Your English starting level comes from the optional placement check.</p><div className="camp-plan-statistics">{[['XP learning level',String(level)],['Lessons completed',`${completed} / ${total}`],['Vocabulary collected',`${words.length} words`]].map(([label,value])=><div className="camp-placement-card" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
- <div className="camp-plan-goals">{[{title:'Weekly XP goal',pct:xpPct,text:`${xpThisWeek} / ${weeklyXpGoal} XP this week`},{title:'Weekly lesson goal',pct:lessonPct,text:`${lessonsThisWeek} / ${weeklyLessonGoal} lessons this week`}].map(goal=><div className="camp-placement-card" key={goal.title}><strong>{goal.title}</strong><progress aria-label={goal.title} value={goal.pct} max={100}/><p>{goal.text}</p></div>)}</div><div className="camp-plan-shortcuts"><Link href="/weak-areas"><LearningArt name="Target" size={18}/>Review my mistakes →</Link><Link href="/stats"><LearningArt name="BarChart3" size={18}/>View all my progress →</Link></div></section>
+ const {level}=getLevel(),{xpPct,lessonPct}=getProgress(),words=getAll();
+ const completed=Object.values(lessons).filter(l=>l.completed).length,total=levels.reduce((sum,l)=>sum+l.lessons.length,0);
+ const tested=!!record.cefr?.results.length,weeks=schedule?.weeks||4;
+ const sessions=schedule?planSessionCount(schedule):0,done=schedule?planDoneCount(record,schedule):0;
+ const week=schedule?Math.min(weeks,Math.max(1,Math.floor((Date.parse(localDateKey(new Date()))-Date.parse(schedule.startDate))/(7*86400000))+1)):0;
+ const toCalendar=()=>document.querySelector('.camp-cal')?.scrollIntoView({behavior:'smooth',block:'start'});
+ const toForm=()=>document.querySelector('.camp-timetable')?.scrollIntoView({behavior:'smooth',block:'start'});
+ const action=schedule
+  ?<HubContinue art="calendar" kicker="This week" title={`Week ${week} of ${weeks}`} meta={sessions?`${done} of ${sessions} sessions done · open the calendar`:'Open the calendar'} onClick={toCalendar}/>
+  :tested
+  ?<HubContinue art="calendar" kicker="Next step" title="Build your study plan" meta="Choose your days, time and session length" onClick={toForm}/>
+  :<HubContinue art="Target" kicker="Start here" title="Take the level test" meta="Your plan starts from your measured level" onClick={()=>router.push('/placement-test')}/>;
+ return <PageWrapper>
+  <div className="camp-hub-v2 camp-study-plan-hub space-y-6">
+   <HubHero eyebrow="Progress" title="My Study Plan" art="calendar" description="A starting point, a timetable and your next lessons."
+    stats={[{label:'Starting level',value:schedule?.startingLevel||'—'},{label:'Sessions done',value:schedule?`${done}/${sessions}`:'—'},{label:'Week',value:schedule?`${week}/${weeks}`:'—'},{label:'XP level',value:level}]}
+    progress={schedule&&sessions?{value:done,total:sessions,label:'Plan sessions done'}:undefined}
+    action={action}/>
+   <StudyTimetable/>
+   <section className="camp-plan-activity-v2" aria-labelledby="plan-activity">
+    <div className="camp-hub-group-head"><h2 id="plan-activity">Your learning activity</h2></div>
+    <p className="camp-plan-activity-note">XP tracks practice activity. Your English starting level comes from the level test.</p>
+    <dl className="camp-hub-stats camp-plan-activity-stats">
+     {[['XP learning level',String(level)],['Lessons completed',`${completed} / ${total}`],['Vocabulary collected',`${words.length} words`]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+    <div className="camp-plan-goals-v2">
+     {[{title:'Weekly XP goal',pct:xpPct,text:`${xpThisWeek} / ${weeklyXpGoal} XP this week`},{title:'Weekly lesson goal',pct:lessonPct,text:`${lessonsThisWeek} / ${weeklyLessonGoal} lessons this week`}].map(goal=>(
+      <div className="camp-plan-goal" key={goal.title}>
+       <span className="camp-plan-goal-head"><strong>{goal.title}</strong><span>{Math.round(goal.pct)}%</span></span>
+       <span className="camp-level-rail-bar" role="progressbar" aria-label={goal.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(goal.pct)}><span style={{width:`${Math.min(100,goal.pct)}%`}}/></span>
+       <small>{goal.text}</small>
+      </div>))}
+    </div>
+    <div className="camp-hub-today">
+     <Link href="/weak-areas" className="camp-hub-today-tile"><span className="camp-hub-today-icon"><LearningArt name="Target" size={22}/></span><span><small>Review my mistakes</small><strong>Weak areas</strong></span><ChevronRight size={18} aria-hidden="true"/></Link>
+     <Link href="/stats" className="camp-hub-today-tile"><span className="camp-hub-today-icon"><LearningArt name="BarChart3" size={22}/></span><span><small>View all my progress</small><strong>Statistics</strong></span><ChevronRight size={18} aria-hidden="true"/></Link>
+    </div>
+   </section>
+  </div>
  </PageWrapper>;
 }
