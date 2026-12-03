@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from 'react';
 import {AdminHeading,MetricScope} from './AdminPresentation';
-import {AdminConfirm,AdminCopy,AdminFeedback,AdminPagination,AdminRefresh,AdminStatus,adminRequest,useAdminResource} from './AdminControls';
+import {AdminConfirm,AdminCopy,AdminFeedback,AdminPagination,AdminRefresh,AdminStatus,adminRequest,useAdminResource,useAdminUrlState} from './AdminControls';
 import {AdminMetricStrip,AdminSectionTitle,adminNumber} from './AdminInsights';
 import {AdminIcon} from './AdminIcon';
 import Link from 'next/link';
@@ -36,7 +36,7 @@ function ExtendDialog({member,options,asOf,onClose,onDone}:{member:Member|null;o
 }
 
 export function AdminMembership(){
- const[draft,setDraft]=useState(''),[query,setQuery]=useState(''),[status,setStatus]=useState('all'),[page,setPage]=useState(1);
+ const[draft,setDraft]=useState(''),[query,setQuery]=useState(''),[status,setStatus]=useAdminUrlState('status','all',FILTERS.map(f=>f.key)),[page,setPage]=useState(1);
  const[extend,setExtend]=useState<Member|null>(null),[refresh,setRefresh]=useState<Member|null>(null),[refreshing,setRefreshing]=useState(false),[refreshError,setRefreshError]=useState(''),[notice,setNotice]=useState('');
  useEffect(()=>{const timer=setTimeout(()=>{setPage(1);setQuery(draft.trim());},250);return()=>clearTimeout(timer);},[draft]);
  const request='membership?'+new URLSearchParams({page:String(page),q:query,status});

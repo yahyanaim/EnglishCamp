@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from 'react';
 import {AdminHeading,MetricScope} from './AdminPresentation';
-import {AdminFeedback,AdminRefresh,AdminStatus,adminRequest,useAdminResource} from './AdminControls';
+import {AdminFeedback,AdminPagination,AdminRefresh,AdminStatus,adminRequest,useAdminResource,useAdminUrlState,useClientPage} from './AdminControls';
 import {AdminMetricStrip,adminNumber} from './AdminInsights';
 import {AdminIcon} from './AdminIcon';
 import {Button} from '@/components/ui/shadcn/button';
@@ -54,10 +54,10 @@ function ReviewRow({row,onSaved}:{row:Row;onSaved:(r:Row)=>void}){
 
 export function AdminRouteReview(){
  const{data,error,busy,reload}=useAdminResource('route-reviews');
- const[rows,setRows]=useState<Row[]>([]),[filter,setFilter]=useState('all');
+ const[rows,setRows]=useState<Row[]>([]),[filter,setFilter]=useAdminUrlState('status','all',FILTERS.map(f=>f.key));
  useEffect(()=>{if(data)setRows(data.lessons);},[data]);
  const counts={total:rows.length,unreviewed:rows.filter(r=>r.status==='unreviewed').length,approved:rows.filter(r=>r.status==='approved').length,needsFix:rows.filter(r=>r.status==='needs-fix').length} as Record<string,number>;
- const visible=rows.filter(r=>filter==='all'||r.status===filter);
+ const visible=rows.filter(r=>filter==='all'||r.status===filter),paged=useClientPage(visible,10,filter);
  return <div className="admin-stack admin-insights admin-learning"><AdminHeading section="review"><AdminRefresh busy={busy} onClick={reload}/></AdminHeading><AdminFeedback error={error}/>
   {!data?<PageLoading admin label={error?'The review queue is unavailable. Use Refresh to retry.':'Loading route lessons'}/>:<>
   <AdminMetricStrip label="Review progress" items={[
@@ -67,7 +67,8 @@ export function AdminRouteReview(){
    {label:'Approved',value:<>{adminNumber(counts.approved)}<em>/ {counts.total}</em></>,detail:'Checked by the owner',icon:'shield'}]}/>
   <div className="admin-review-progress" role="progressbar" aria-label="Lessons approved" aria-valuemin={0} aria-valuemax={counts.total} aria-valuenow={counts.approved}><i style={{width:counts.approved/Math.max(1,counts.total)*100+'%'}}/><i data-kind="fix" style={{width:counts.needsFix/Math.max(1,counts.total)*100+'%'}}/></div>
   <div className="admin-filter-row"><div className="admin-filter-pills" aria-label="Review filters">{FILTERS.map(f=><button key={f.key} aria-pressed={filter===f.key} onClick={()=>setFilter(f.key)}>{f.label}<span>({counts[f.count]??0})</span></button>)}</div></div>
-  <ul className="admin-review-list">{visible.map(r=><ReviewRow key={r.id} row={r} onSaved={next=>setRows(list=>list.map(x=>x.id===next.id?next:x))}/>)}{!visible.length&&<li className="admin-learn-empty">No lessons in this list.</li>}</ul>
+  <ul className="admin-review-list">{paged.items.map(r=><ReviewRow key={r.id} row={r} onSaved={next=>setRows(list=>list.map(x=>x.id===next.id?next:x))}/>)}{!visible.length&&<li className="admin-learn-empty">No lessons in this list.</li>}</ul>
+  <AdminPagination page={paged.page} total={paged.total} pageSize={paged.pageSize} onChange={paged.setPage} label="Lesson pages"/>
   <MetricScope><p>Open a lesson to read its explanation, examples, practice answers and task, then mark it Approved or Needs fix with a note. Each review is recorded in the admin audit log.</p><p>Reviewing does not hide or change a lesson for learners; it records your check so nothing AI-drafted is left unreviewed.</p></MetricScope>
  </>}</div>;
 }

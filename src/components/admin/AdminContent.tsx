@@ -5,7 +5,7 @@ import {Input} from '@/components/ui/shadcn/input';
 import {SelectField} from '@/components/ui/shadcn/select-field';
 import {PageLoading} from '@/components/ui/PageLoading';
 import {AdminHeading,MetricScope} from './AdminPresentation';
-import {AdminFeedback,AdminRefresh,AdminStatus,adminRequest,useAdminResource} from './AdminControls';
+import {AdminFeedback,AdminPagination,AdminRefresh,AdminStatus,adminRequest,useAdminResource,useClientPage} from './AdminControls';
 import {CEFR_LEVELS} from '@/data/placement/cefr';
 
 type Kind='reading'|'listening';
@@ -31,6 +31,7 @@ export function AdminContent(){
  const[url,setUrl]=useState(''),[importNote,setImportNote]=useState(''),[editing,setEditing]=useState<Editing|null>(null);
  const library=useMemo(()=>(data?.library||[]).filter(r=>(kind==='all'||r.kind===kind)&&(!query||r.title.toLowerCase().includes(query.toLowerCase()))),[data,kind,query]);
  const items=useMemo(()=>(data?.items||[]).filter(r=>kind==='all'||r.kind===kind),[data,kind]);
+ const itemPage=useClientPage(items,10,kind),libraryPage=useClientPage(library,25,kind+'|'+query);
  async function run(id:string,action:string,body:object,after?:()=>void){
   if(working)return;setWorking(id);setFailure('');
   try{await adminRequest(action,{body});after?.();reload();}catch(e){setFailure((e as Error).message);}finally{setWorking('');}
@@ -76,21 +77,21 @@ export function AdminContent(){
     <div className="admin-title-actions" style={{marginTop:12}}><Button variant="outline" disabled={!!working} onClick={()=>void save(false)}>{working==='editor'?'Saving…':'Save draft'}</Button><Button disabled={!!working} onClick={()=>void save(true)}>Save & publish</Button></div>
    </section>}
    <section className="admin-panel"><div className="admin-panel-heading"><div><h2>Drafts & administrator lessons</h2><p>{items.length} lessons · imported and newly written content.</p></div></div>
-    {items.length?<div className="admin-table-wrap"><table><thead><tr><th>Lesson</th><th>Type</th><th>Status</th><th>Review</th><th>Completions</th><th>Actions</th></tr></thead><tbody>{items.map(r=><tr key={r.id}>
+    {items.length?<><div className="admin-table-wrap"><table><thead><tr><th>Lesson</th><th>Type</th><th>Status</th><th>Review</th><th>Completions</th><th>Actions</th></tr></thead><tbody>{itemPage.items.map(r=><tr key={r.id}>
      <td><strong>{r.payload?.title||r.id}</strong><small>{r.id} · updated {date(r.updatedAt)}</small></td><td>{r.kind}</td>
      <td><AdminStatus tone={r.status==='published'?'good':'quiet'}>{r.status==='published'?'Published':'Draft'}</AdminStatus></td>
      <td>{r.errors.length?<small>{r.errors.length} issue{r.errors.length>1?'s':''}: {r.errors[0]}</small>:<small>Ready</small>}</td><td>{r.completions}</td>
      <td><Button variant="outline" onClick={()=>setEditing({id:r.id,kind:r.kind,text:JSON.stringify(r.payload,null,2),errors:r.errors,notice:''})}>Edit</Button>
       <Button variant="outline" disabled={!!working||(r.status==='draft'&&r.errors.length>0)} onClick={()=>void run(r.id,'content-publish',{id:r.id,published:r.status!=='published'})}>{r.status==='published'?'Unpublish':'Publish'}</Button></td>
-    </tr>)}</tbody></table></div>:<p>No drafts yet. Import a VOA lesson or write a new reading passage.</p>}
+    </tr>)}</tbody></table></div><AdminPagination page={itemPage.page} total={itemPage.total} pageSize={itemPage.pageSize} onChange={itemPage.setPage} label="Draft pages"/></>:<p>No drafts yet. Import a VOA lesson or write a new reading passage.</p>}
    </section>
    <section className="admin-panel"><div className="admin-panel-heading"><div><h2>Bundled library</h2><p>Lessons shipped with EnglishCamp. Publish, hide or re-level them without changing learner records.</p></div>{awaiting.length>0&&<Button disabled={!!working} onClick={()=>void publishAwaiting()}>{working==='bulk'?'Publishing…':`Publish ${awaiting.length} awaiting review`}</Button>}</div>
-    <div className="admin-table-wrap"><table><thead><tr><th>Lesson</th><th>Type</th><th>Level</th><th>Status</th><th>Questions</th><th>Completions</th><th>Action</th></tr></thead><tbody>{library.map(r=><tr key={r.kind+r.id}>
+    <div className="admin-table-wrap"><table><thead><tr><th>Lesson</th><th>Type</th><th>Level</th><th>Status</th><th>Questions</th><th>Completions</th><th>Action</th></tr></thead><tbody>{libraryPage.items.map(r=><tr key={r.kind+r.id}>
      <td><strong>{r.title}</strong><small>{r.id}{r.defaultStatus==='review'?' · awaiting first review':''}</small></td><td>{r.kind}</td>
      <td><SelectField aria-label={`Level for ${r.title}`} value={r.level} onValueChange={level=>void run(r.id,'content-state',{id:r.id,kind:r.kind,status:r.status,level:level===r.defaultLevel?null:level})}>{CEFR_LEVELS.map(l=><option key={l} value={l}>{l}{l===r.defaultLevel?' (default)':''}</option>)}</SelectField></td>
      <td><AdminStatus tone={r.status==='published'?'good':'warning'}>{r.status==='published'?'Published':r.defaultStatus==='review'?'Awaiting review':'Hidden'}</AdminStatus></td><td>{r.questions}</td><td>{r.completions}</td>
      <td><Button variant="outline" disabled={!!working} onClick={()=>void run(r.id,'content-state',{id:r.id,kind:r.kind,status:r.status==='published'?'hidden':'published',level:r.level===r.defaultLevel?null:r.level})}>{working===r.id?'Saving…':r.status==='published'?'Hide':'Publish'}</Button></td>
-    </tr>)}</tbody></table></div>
+    </tr>)}</tbody></table></div><AdminPagination page={libraryPage.page} total={libraryPage.total} pageSize={libraryPage.pageSize} onChange={libraryPage.setPage} label="Library pages"/>
    </section>
    <MetricScope><p>Completions count online learners who finished a lesson’s questions at least once. Guest progress stays on the device.</p><p>VOA imports read only the canonical VOA article page and VOA’s podcast feed. Levels are your teaching judgement: VOA’s own level labels are not converted automatically.</p></MetricScope>
   </>}
