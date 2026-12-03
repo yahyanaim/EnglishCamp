@@ -30,7 +30,7 @@ export function PlanPaymentCard({ membership, locked, weeks }: { membership: Pla
       <span className="camp-plan-pay-icon" aria-hidden="true"><Lock size={20} /></span>
       <div className="camp-plan-pay-main">
         <p className="camp-route-eyebrow">Week 1 is open</p>
-        <h3 id="plan-pay-heading">Unlock weeks 2–{weeks} of your plan</h3>
+        <h3 id="plan-pay-heading">Unlock weeks 2–{weeks}</h3>
         <p>{trial
           ? <>Subscribe now and keep your free days: PayPal takes the first payment on <b>{day(membership.trialUntil)}</b>, when your trial ends{left ? ` (${left} ${left === 1 ? "day" : "days"} from now)` : ""}. Cancel before then and nothing is charged.</>
           : <>Your free trial has ended. Subscribe to open the whole plan and keep your saved progress.</>}</p>
@@ -41,7 +41,7 @@ export function PlanPaymentCard({ membership, locked, weeks }: { membership: Pla
         </ul>
       </div>
       <div className="camp-plan-pay-offer">
-        <strong>${price}<span>{membership.currency || "USD"} · {months} months</span></strong>
+        <p className="camp-plan-pay-price"><strong>${price}</strong><span>{membership.currency || "USD"} · {months} months</span></p>
         <Link className="camp-plan-pay-cta" href="/membership?from=plan">Subscribe with PayPal</Link>
         <small><ShieldCheck size={13} aria-hidden="true" />You approve on PayPal’s page. Renews every {months} months until you cancel.</small>
       </div>

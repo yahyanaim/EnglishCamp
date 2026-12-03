@@ -259,7 +259,7 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, onClose, onTo
     <DialogPrimitive.Root open={!!session} onOpenChange={open => { if (!open) onClose(); }}>
       <DialogPrimitive.Portal container={host ?? undefined}>
         <DialogPrimitive.Overlay className="camp-cal-overlay" />
-        <DialogPrimitive.Content className="camp-cal-drawer" data-component={session?.component} data-kind={session?.kind}>
+        <DialogPrimitive.Content className="camp-cal-drawer" data-component={session?.component} data-kind={session?.kind} data-locked={lock ? "true" : undefined}>
           {session && (
             <>
               <div className="camp-cal-drawer-head">

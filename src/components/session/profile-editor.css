@@ -18,18 +18,15 @@
 .camp-profile-avatar input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .camp-profile-avatar:has(input:checked) { border-color: var(--primary, #9333ea); background: color-mix(in srgb, var(--primary, #9333ea) 12%, transparent); }
 .camp-profile-avatar:has(input:focus-visible) { outline: 3px solid var(--primary, #9333ea); outline-offset: 2px; }
-.camp-profile-select {
-  min-height: 44px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-  background: transparent;
-  color: inherit;
-  padding: 0 0.75rem;
-  font: inherit;
-}
+/* Same box as the time input beside it (shadcn Input classes are on the element), so the row lines up. */
+.camp-profile-select { font-family: inherit; cursor: pointer; }
 .camp-profile-select option { color: #1c1426; }
 .camp-profile-note { margin: 0; font-size: 0.85rem; opacity: 0.85; }
 .camp-profile-error { color: #e11d48; font-size: 0.85rem; margin: 0; }
 .dark .camp-profile-error { color: #fb7185; }
 .camp-profile-warning { margin: 0; padding: 0.75rem 1rem; border-radius: 12px; background: color-mix(in srgb, #f59e0b 14%, transparent); font-size: 0.9rem; }
 .camp-profile-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.camp-profile-label { font-weight: 600; font-size: 0.9rem; }
+/* Read-only value in the same box height as the inputs beside it, so rows line up. */
+.camp-profile-static { justify-content: space-between; gap: 0.75rem; margin: 0; }
+.camp-profile-static a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
