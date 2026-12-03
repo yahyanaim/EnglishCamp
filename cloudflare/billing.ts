@@ -2,7 +2,7 @@ import {accessHash,accessJson,approvedLearner} from './access';
 import {billingConfigured,billingEnabled,membership} from './membership';
 import {BillingError,paidThrough,paypal,paypalApproval,planOffer,validSixMonthPlan} from './paypal';
 import type {LearnerEnv} from './learners';
-const now=()=>Math.floor(Date.now()/1000),idOk=(id:unknown)=>typeof id==='string'&&/^I-[A-Z0-9]+$/.test(id);
+const now=()=>Math.floor(Date.now()/1000),paypalTime=(seconds:number)=>new Date(seconds*1000).toISOString().replace(/\.\d{3}Z$/,'Z'),idOk=(id:unknown)=>typeof id==='string'&&/^I-[A-Z0-9]+$/.test(id);
 async function input(request:Request,max=4096){
  const reader=request.body?.getReader();let text='',size=0;const decoder=new TextDecoder();if(reader){while(true){const c=await reader.read();if(c.done)break;size+=c.value.length;if(size>max){await reader.cancel();throw new BillingError('Request is too large.',413);}text+=decoder.decode(c.value,{stream:true});}text+=decoder.decode();}
  try{const value=JSON.parse(text||'{}');if(!value||typeof value!=='object'||Array.isArray(value))throw 0;return value;}catch{throw new BillingError('Use a valid request.',400);}
@@ -73,11 +73,14 @@ export async function billingResponse(request:Request,env:LearnerEnv){
   if(action==='start'){
    if(body.acceptTerms!==true)throw new BillingError('Confirm the 6-month price and renewal terms.',400);
    if(member.mode==='legacy')throw new BillingError('Your existing access does not require a subscription.',409);
-   if(member.trialUntil>now()||member.paidUntil>now())throw new BillingError('You already have access. Subscribe after your current period ends.',409);
-   let pending=await db.prepare("SELECT id,status,plan_id FROM cloud_subscriptions WHERE learner_id=? AND status NOT IN ('CANCELLED','EXPIRED') LIMIT 1").bind(id).first<any>();
+   // During the trial a subscription may start now; PayPal's first charge is set to the trial's last day, so no free day is lost.
+   if(member.paidUntil>now())throw new BillingError('You already have access. Subscribe after your current period ends.',409);
+   let pending=await db.prepare("SELECT id,status,plan_id,created_at FROM cloud_subscriptions WHERE learner_id=? AND status NOT IN ('CANCELLED','EXPIRED') LIMIT 1").bind(id).first<any>();
    // A checkout opened on an earlier plan (the $2 monthly offer) is never reopened: it would sell the old price
    // and its payment could not be credited. The unapproved request is closed here and a new checkout is created.
-   if(pending&&pending.status==='APPROVAL_PENDING'&&pending.plan_id!==env.PAYPAL_PLAN_ID){
+   // The same applies to an unapproved checkout opened during a trial that has since ended: its first-charge date is in the past.
+   const deferUntil=member.trialUntil>now()+600?member.trialUntil:0;
+   if(pending&&pending.status==='APPROVAL_PENDING'&&(pending.plan_id!==env.PAYPAL_PLAN_ID||(pending.created_at<member.trialUntil&&!deferUntil))){
     await db.batch([db.prepare("UPDATE cloud_subscriptions SET status='CANCELLED' WHERE id=? AND status='APPROVAL_PENDING'").bind(pending.id),db.prepare('DELETE FROM cloud_checkout_locks WHERE learner_id=?').bind(id)]);
     pending=null;
    }
@@ -89,7 +92,7 @@ export async function billingResponse(request:Request,env:LearnerEnv){
    await db.prepare('INSERT OR IGNORE INTO cloud_checkout_locks(learner_id,request_id,created_at) VALUES(?,?,?)').bind(id,requestId,now()).run();
    const current=await db.prepare('SELECT request_id FROM cloud_checkout_locks WHERE learner_id=?').bind(id).first<any>(),api=await paypal(env),plan=await api('/v1/billing/plans/'+env.PAYPAL_PLAN_ID);
    if(!validSixMonthPlan(plan,env.PAYPAL_PLAN_ID!))throw new BillingError('The 6-month plan could not be confirmed. No checkout was opened.');
-   const sub=await api('/v1/billing/subscriptions','POST',{plan_id:env.PAYPAL_PLAN_ID,custom_id:id,quantity:'1',application_context:{brand_name:'EnglishCamp',user_action:'SUBSCRIBE_NOW',shipping_preference:'NO_SHIPPING',return_url:url.origin+'/membership?paypal=return',cancel_url:url.origin+'/membership?paypal=cancel'}},current.request_id);
+   const sub=await api('/v1/billing/subscriptions','POST',{plan_id:env.PAYPAL_PLAN_ID,custom_id:id,quantity:'1',...(deferUntil?{start_time:paypalTime(deferUntil)}:{}),application_context:{brand_name:'EnglishCamp',user_action:'SUBSCRIBE_NOW',shipping_preference:'NO_SHIPPING',return_url:url.origin+'/membership?paypal=return',cancel_url:url.origin+'/membership?paypal=cancel'}},current.request_id);
    if(!idOk(sub.id)||sub.status!=='APPROVAL_PENDING')throw new BillingError('PayPal did not confirm the checkout.');
    const approval=paypalApproval(sub.links?.find((l:any)=>l.rel==='approve')?.href,env.PAYPAL_ENV==='sandbox');
    await db.batch([db.prepare("INSERT OR IGNORE INTO cloud_subscriptions(id,learner_id,plan_id,status,created_at) VALUES(?,?,?,'APPROVAL_PENDING',?)").bind(sub.id,id,env.PAYPAL_PLAN_ID,now()),db.prepare('UPDATE cloud_checkout_locks SET subscription_id=?,approval_url=? WHERE learner_id=? AND request_id=?').bind(sub.id,approval,id,current.request_id)]);

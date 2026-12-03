@@ -4,6 +4,7 @@ import {eraseLearner} from './learnerDeletion';
 import {notesResponse} from './notes';
 import {vocabularyResponse} from './vocabulary';
 import {learningRecordsResponse} from './learningRecords';
+import {studyPlanResponse} from './studyPlans';
 import {billingEnabled,hasRenewal,trialDays,type BillingEnv} from './membership';
 import { DEVICE_LINK_TTL, validDeviceToken } from '../src/lib/deviceLink';
 import { accessHash, invitationRequired, learnerApproved } from './access';
@@ -118,6 +119,7 @@ export async function learnerResponse(request:Request,env:LearnerEnv):Promise<Re
    return reply({state:link?.used_at!=null?'connected':!link||link.expires_at<=Math.floor(Date.now()/1000)?'expired':'pending'});
   }
   if(action==='notes')return await notesResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
+  if(action==='plan')return await studyPlanResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='records')return await learningRecordsResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='vocabulary')return await vocabularyResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='logout'&&request.method==='POST'){await db.prepare('DELETE FROM cloud_sessions WHERE token_hash=?').bind(current.tokenHash).run();return reply({ok:true},200,cookie(request,'',0));}

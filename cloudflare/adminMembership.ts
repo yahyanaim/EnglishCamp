@@ -3,6 +3,7 @@ import {reconcile} from './billing';
 import {billingConfigured,billingEnabled,trialDays} from './membership';
 import {BillingError,MEMBERSHIP_OFFER,paypal} from './paypal';
 import type {LearnerDatabase,LearnerEnv} from './learners';
+import {LEARNING_SETTINGS,learningSettings,saveLearningSettings} from './learningSettings';
 
 /** Owner-only membership operations. Every change is bounded, confirmed in the UI and written to cloud_admin_audit. */
 export class MembershipAdminError extends Error{constructor(message:string,readonly status=400){super(message);}}
@@ -55,13 +56,52 @@ export async function membershipReport(url:URL,env:LearnerEnv){
    'subscriptionId',sub_id,'subscriptionStatus',sub_status,'verifiedAt',verified_at,'plan',CASE WHEN sub_id IS NULL THEN NULL WHEN plan_id=?4 THEN 'current' WHEN plan_id=?5 THEN 'legacy' ELSE 'other' END) row
    FROM members WHERE ${where} ORDER BY CASE state WHEN 'ended' THEN 0 ELSE 1 END,MAX(paid_until,trial_until) ASC,number DESC LIMIT ${PAGE} OFFSET ?6`,
   [at,pattern,profileNumber,env.PAYPAL_PLAN_ID||'',env.PAYPAL_LEGACY_PLAN_ID||'',(currentPage-1)*PAGE]);
- const audit=await list(db,`SELECT json_object('at',a.at,'action',a.action,'detail',a.detail,'learner',l.name,'number',l.number) row FROM cloud_admin_audit a LEFT JOIN cloud_learners l ON l.id=a.learner_id WHERE a.action LIKE 'membership-%' ORDER BY a.at DESC,a.id DESC LIMIT 8`,[]);
+ const audit=await list(db,`SELECT json_object('at',a.at,'action',a.action,'detail',a.detail,'learner',l.name,'number',l.number) row FROM cloud_admin_audit a LEFT JOIN cloud_learners l ON l.id=a.learner_id WHERE (a.action LIKE 'membership-%') ORDER BY a.at DESC,a.id DESC LIMIT 8`,[]);
  const environment=env.PAYPAL_ENV==='live'||env.PAYPAL_ENV==='sandbox'?env.PAYPAL_ENV:null;
- return{asOf:at,page:currentPage,total,items,audit,counts:{...counts,grandfathered},
+ const settings=await learningSettings(db),funnel=await planFunnel(db,at);
+ return{asOf:at,page:currentPage,total,items,audit,counts:{...counts,grandfathered},funnel,
+  settings:{planPreviewLock:{value:settings.planPreviewLock===1,label:LEARNING_SETTINGS.planPreviewLock.label}},
   offer:{price:MEMBERSHIP_OFFER.price,months:MEMBERSHIP_OFFER.months,currency:MEMBERSHIP_OFFER.currency,trialDays:trialDays(env),environment,configured:billingConfigured(env),enabled:billingEnabled(env),
    plan:maskPlan(env.PAYPAL_PLAN_ID),legacyPlan:maskPlan(env.PAYPAL_LEGACY_PLAN_ID),
    dashboard:environment==='sandbox'?'https://www.sandbox.paypal.com/billing/subscriptions':environment==='live'?'https://www.paypal.com/billing/subscriptions':null},
   extendOptions:EXTEND_OPTIONS,maxAheadDays:MAX_AHEAD/DAY};
+}
+
+const FUNNEL_WINDOWS=[7,30,90];
+/**
+ * Plan-to-payment funnel per window, counted on profiles created in that window that are on the trial model:
+ * signed up → built a plan → subscribed (PayPal approved, even if not charged yet) → paid.
+ * "During trial" is the share of subscriptions approved before the trial ended.
+ */
+async function planFunnel(db:LearnerDatabase,at:number){
+ const out=[];
+ for(const days of FUNNEL_WINDOWS){
+  // cloud_learners.created_at is an ISO timestamp.
+  const since=new Date((at-days*DAY)*1000).toISOString();
+  const row=await db.prepare(`WITH cohort AS (
+    SELECT l.id,m.trial_until FROM cloud_learners l JOIN cloud_memberships m ON m.learner_id=l.id WHERE m.mode='trial' AND l.created_at>=?
+   ),sub AS (
+    -- Counted only while PayPal holds an agreement, or once it has charged: a checkout cancelled before payment is not a subscriber.
+    SELECT s.learner_id,MIN(s.created_at) first_at FROM cloud_subscriptions s WHERE s.learner_id IS NOT NULL AND (s.status IN ('APPROVED','ACTIVE','SUSPENDED') OR EXISTS(SELECT 1 FROM cloud_subscription_payments p WHERE p.subscription_id=s.id)) GROUP BY s.learner_id
+   )
+   SELECT COUNT(*) signedUp,
+    COALESCE(SUM(EXISTS(SELECT 1 FROM cloud_study_plans p WHERE p.learner_id=c.id)),0) planned,
+    COALESCE(SUM(sub.learner_id IS NOT NULL),0) subscribed,
+    COALESCE(SUM(sub.first_at<c.trial_until),0) duringTrial,
+    COALESCE(SUM(EXISTS(SELECT 1 FROM cloud_subscription_payments pp JOIN cloud_subscriptions ss ON ss.id=pp.subscription_id WHERE ss.learner_id=c.id AND pp.state='paid')),0) paid
+   FROM cohort c LEFT JOIN sub ON sub.learner_id=c.id`).bind(since).first<Record<string,number>>();
+  out.push({days,signedUp:row?.signedUp||0,planned:row?.planned||0,subscribed:row?.subscribed||0,duringTrial:row?.duringTrial||0,paid:row?.paid||0});
+ }
+ return out;
+}
+
+/** Owner switch: whether a tested learner on the trial must pay to unlock weeks 2–26 of the plan. */
+async function saveSettings(env:LearnerEnv,body:Record<string,unknown>){
+ const value=body.planPreviewLock;
+ if(typeof value!=='boolean')throw new MembershipAdminError('Choose on or off.');
+ const result=await saveLearningSettings(env.LEARNERS_DB!,{planPreviewLock:value?1:0});
+ if('error' in result)throw new MembershipAdminError(result.error||'Nothing was saved.');
+ return{ok:true,changed:result.changed,planPreviewLock:value};
 }
 
 async function pruneAudit(db:LearnerDatabase){if(Math.random()<.05)await db.prepare('DELETE FROM cloud_admin_audit WHERE at<?').bind(now()-365*DAY).run();}
@@ -106,6 +146,7 @@ export async function membershipAdmin(action:string,request:Request,env:LearnerE
   if(action==='membership'&&request.method==='GET')return accessJson(await membershipReport(new URL(request.url),env));
   if(action==='membership-refresh'&&request.method==='POST')return accessJson(await refresh(env,body||{}));
   if(action==='membership-extend'&&request.method==='POST')return accessJson(await extend(env,body||{}));
+  if(action==='membership-settings'&&request.method==='POST')return accessJson(await saveSettings(env,body||{}));
   return accessJson({error:'Not found.'},404);
  }catch(e){
   if(e instanceof TypeError)return accessJson({error:'Choose valid filters and pagination.'},400);

@@ -1,8 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { BookOpen, CalendarDays, CheckCircle2, Circle, ExternalLink, Flag, GraduationCap, Target } from "lucide-react";
+import { BookOpen, CalendarDays, CheckCircle2, Circle, ExternalLink, Flag, GraduationCap, Lock, Target } from "lucide-react";
 import { RouteCalendar } from "@/components/placement/RouteCalendar";
+import { PlanPaymentCard } from "@/components/placement/PlanPaymentCard";
+import { usePlanAccess } from "@/components/placement/usePlanAccess";
+import { useSessionProfile } from "@/components/session/SessionProvider";
 import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, ROUTE_LANGUAGE, ROUTE_SOURCES, ROUTE_WEEKS, type RouteComponent } from "@/lib/sixMonthRouteData";
 import { buildSixMonthRoute, routeCalendar, routeReviewKey, type RouteReview } from "@/lib/sixMonthRoute";
 import { toggleStudySession } from "@/lib/studyProgress";
@@ -37,6 +40,12 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
   const currentWeek = Math.min(ROUTE_WEEKS, Math.max(1, Math.floor((Date.parse(today) - Date.parse(schedule.startDate)) / (7 * 86400000)) + 1));
   const currentPhase = route.phases.find(p => currentWeek >= p.from && currentWeek <= p.to)!;
   const [notice, setNotice] = useState("");
+  const { profile } = useSessionProfile();
+  const { membership, locked } = usePlanAccess(record, !!profile?.cloudId);
+  // Preview: week 1 is fully usable; later weeks show titles until the learner subscribes.
+  const lockedWeek = (week: number) => locked && week > 1;
+  const lessonWeek = useMemo(() => new Map(route.sessions.filter(x => x.lesson).map(x => [x.lesson!.key, x.week])), [route.sessions]);
+  const lock = locked ? { afterWeek: 1, href: "/membership?from=plan", title: "Part of the full plan", detail: "Week 1 is open. Subscribe to open this session and every week after it.", action: "Unlock the full plan" } : null;
   const calendarPlan = useMemo(() => ({ ...route, weeks: ROUTE_WEEKS, subtitle: `${route.start === route.target ? route.start : `${route.start} → ${route.target}`} · ${route.exam.name}`, phaseShort: "M", phaseNoun: "Month" }), [route]);
   const toggle = (id: string) => { let xp = 0; if (update(r => { const next = toggleStudySession(r, id); xp = next.xp; return next.record; }) && xp) useProgress.getState().addXP(xp); };
   const review = (week: number) => record.studyReviews?.[routeReviewKey(schedule.id, week)] ?? emptyStudyReview();
@@ -71,7 +80,9 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
         <p className="camp-route-verdict" data-verdict={route.hours.verdict}>{VERDICT[route.hours.verdict]}</p>
       </section>
 
-      <RouteCalendar route={calendarPlan} startDate={schedule.startDate} currentWeek={currentWeek} done={done} onToggle={toggle} onExport={exportCalendar} notice={notice} />
+      <PlanPaymentCard membership={membership} locked={locked} weeks={ROUTE_WEEKS} />
+
+      <RouteCalendar route={calendarPlan} startDate={schedule.startDate} currentWeek={currentWeek} done={done} onToggle={toggle} onExport={locked ? undefined : exportCalendar} notice={notice} lock={lock} />
 
       <section className="camp-route-courses" aria-labelledby="route-courses">
         <div className="camp-route-section-head"><h3 id="route-courses"><BookOpen size={18} aria-hidden="true" />Your courses</h3><span>{courses.reduce((n, c) => n + c.lessons.length, 0)} lessons in this route</span></div>
@@ -109,11 +120,11 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
               {phase.lessons.length > 0 && (
                 <ol className="camp-route-step-lessons" aria-label={`Month ${phase.index} lessons`}>
                   {phase.lessons.map(l => {
-                    const finished = lessonDone(l), when = scheduledOn.get(l.key);
+                    const finished = lessonDone(l), when = scheduledOn.get(l.key), closed = lockedWeek(lessonWeek.get(l.key) ?? ROUTE_WEEKS);
                     return (
-                      <li key={l.key} data-done={finished}>
-                        {finished ? <CheckCircle2 size={16} aria-label="Done" /> : <Circle size={16} aria-label="Not done" />}
-                        <span><Link href={l.href}>{l.title}</Link><small>{l.course.title} · {ROUTE_COMPONENT_LABEL[l.component]}{when ? ` · ${date(when)}` : " · extra session"}</small></span>
+                      <li key={l.key} data-done={finished} data-locked={closed || undefined}>
+                        {finished ? <CheckCircle2 size={16} aria-label="Done" /> : closed ? <Lock size={15} aria-label="Locked" /> : <Circle size={16} aria-label="Not done" />}
+                        <span>{closed ? <span className="camp-route-lesson-locked">{l.title}</span> : <Link href={l.href}>{l.title}</Link>}<small>{l.course.title} · {ROUTE_COMPONENT_LABEL[l.component]}{when ? ` · ${date(when)}` : " · extra session"}</small></span>
                       </li>
                     );
                   })}
@@ -165,11 +176,12 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
         <p className="camp-placement-fine">At each checkpoint, tick what you can do and choose the skills that felt hardest. The next months give those skills more time.</p>
         <ol>
           {route.checkpoints.map(cp => {
-            const r = review(cp.week), due = cp.week <= currentWeek;
+            const r = review(cp.week), due = cp.week <= currentWeek, closed = lockedWeek(cp.week);
             return (
-              <li key={cp.week} data-kind={cp.kind} data-due={due}>
-                <details open={cp.week === route.checkpoints.find(c => c.week >= currentWeek)?.week}>
-                  <summary><b>Week {cp.week} · {cp.title}</b><span>{cp.date.toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>{r.checks.every(Boolean) && <CheckCircle2 size={16} aria-label="All can-do statements ticked" />}</summary>
+              <li key={cp.week} data-kind={cp.kind} data-due={due} data-locked={closed || undefined}>
+                <details open={!closed && cp.week === route.checkpoints.find(c => c.week >= currentWeek)?.week}>
+                  <summary>{closed && <Lock size={14} aria-label="Locked" />}<b>Week {cp.week} · {cp.title}</b><span>{cp.date.toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>{r.checks.every(Boolean) && <CheckCircle2 size={16} aria-label="All can-do statements ticked" />}</summary>
+                  {closed ? <p className="camp-placement-fine">This checkpoint opens with the full plan. <Link href="/membership?from=plan">Unlock the full plan</Link></p> : <>
                   <ul className="camp-route-check-tasks">{cp.tasks.map(t => <li key={t.label}>{t.external ? <a href={t.href} target="_blank" rel="noreferrer">{t.label} <ExternalLink size={13} aria-hidden="true" /></a> : <Link href={t.href}>{t.label}</Link>}</li>)}</ul>
                   <fieldset className="camp-route-cando"><legend>I can…</legend>{cp.canDo.map((text, i) => <label key={text}><input type="checkbox" checked={!!r.checks[i]} onChange={e => saveReview(cp.week, cur => ({ ...cur, checks: cur.checks.map((v, k) => (k === i ? e.target.checked : v)) }))} /><span>{text}</span></label>)}</fieldset>
                   {cp.kind !== "final" && (
@@ -177,6 +189,7 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
                       <div>{ROUTE_COMPONENTS.map(c => { const on = (r.weakSkills ?? []).includes(c); return <button key={c} type="button" aria-pressed={on} onClick={() => saveReview(cp.week, cur => ({ ...cur, weakSkills: on ? (cur.weakSkills ?? []).filter(x => x !== c) : [...(cur.weakSkills ?? []), c] }))}>{ROUTE_COMPONENT_LABEL[c]}</button>; })}</div>
                     </fieldset>
                   )}
+                  </>}
                 </details>
               </li>
             );

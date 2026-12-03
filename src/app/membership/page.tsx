@@ -6,7 +6,7 @@ import {AdminIcon} from '@/components/admin/AdminIcon';
 import {Button} from '@/components/ui/shadcn/button';
 import './membership.css';
 
-type Membership={mode:'legacy'|'trial';trialUntil:number;paidUntil:number;allowed:boolean;subscription:{id:string;status:string;verified_at:number}|null;enabled:boolean;sandbox:boolean;price:string;periodMonths?:number;currency:string;trialDays:number};
+type Membership={mode:'legacy'|'trial';trialUntil:number;paidUntil:number;allowed:boolean;subscribed?:boolean;firstChargeAt?:number|null;planLock?:boolean;subscription:{id:string;status:string;verified_at:number}|null;enabled:boolean;sandbox:boolean;price:string;periodMonths?:number;currency:string;trialDays:number};
 type Tone='success'|'info'|'warning';
 const date=(n:number)=>n?new Date(n*1000).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
 const daysLeft=(until:number)=>Math.max(0,Math.ceil((until*1000-Date.now())/86400000));
@@ -20,9 +20,13 @@ const STATUS:Record<string,{label:string;tone:Tone;help:string}>={
  EXPIRED:{label:'Ended',tone:'info',help:'This subscription has ended. You can subscribe again when you are ready.'},
 };
 
+/** Subscribed during the trial counts as confirmed: PayPal approved it and the first charge is scheduled for the trial's last day. */
+const confirmed=(d:Membership)=>d.paidUntil>Date.now()/1000||(!!d.subscribed&&d.allowed);
+const confirmedText=(d:Membership)=>d.paidUntil>Date.now()/1000?'Payment confirmed. Your membership is active.':d.firstChargeAt&&d.firstChargeAt>Date.now()/1000?`Subscription confirmed. Your full plan is unlocked; PayPal takes the first payment on ${date(d.firstChargeAt)}.`:'Subscription confirmed. PayPal is collecting the first payment.';
+
 export default function MembershipPage(){
  const[data,setData]=useState<Membership|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[accepted,setAccepted]=useState(false),[cancel,setCancel]=useState(false);
- const[notice,setNotice]=useState<{text:string;tone:Tone}|null>(null),[confirming,setConfirming]=useState(false);
+ const[notice,setNotice]=useState<{text:string;tone:Tone}|null>(null),[confirming,setConfirming]=useState(false),[fromPlan,setFromPlan]=useState(false);
  const alive=useRef(true);
  async function load(){try{const r=await fetch('/api/billing/status',{cache:'no-store'}),d=await r.json();if(r.status===401){window.location.replace('/invite?next=%2Fmembership');return null;}if(!r.ok)throw new Error(d.error);if(alive.current)setData(d);return d as Membership;}catch(e){if(alive.current)setError((e as Error).message||'Could not load membership.');return null;}}
  async function action(name:'start'|'refresh'|'cancel',quiet=false):Promise<Membership|null>{
@@ -31,7 +35,7 @@ export default function MembershipPage(){
    if(!r.ok)throw new Error(d.error||'PayPal could not confirm this request.');
    if(d.approvalUrl){const u=new URL(d.approvalUrl);if(!['https://www.paypal.com','https://www.sandbox.paypal.com'].includes(u.origin))throw new Error('Invalid PayPal approval link.');window.location.assign(u.toString());return null;}
    setData(d);setCancel(false);
-   if(!quiet)setNotice(name==='cancel'?{text:'Renewal cancelled. Any remaining paid access is kept.',tone:'info'}:d.allowed?{text:'Membership confirmed. You can continue learning.',tone:'success'}:{text:'PayPal has not confirmed a completed payment yet. We will keep checking for a moment.',tone:'warning'});
+   if(!quiet)setNotice(name==='cancel'?{text:d.firstChargeAt===null&&!d.paidUntil?'Subscription cancelled before the first payment. Nothing was charged; your free trial continues to its end date.':'Renewal cancelled. Any remaining paid access is kept.',tone:'info'}:confirmed(d)?{text:confirmedText(d),tone:'success'}:{text:'PayPal has not confirmed a completed payment yet. We will keep checking for a moment.',tone:'warning'});
    return d;
   }catch(e){if(!quiet)setError((e as Error).message);return null;}finally{if(alive.current)setBusy(false);}
  }
@@ -41,24 +45,31 @@ export default function MembershipPage(){
   for(const wait of [0,6000,16000]){
    if(wait)await new Promise(r=>setTimeout(r,wait));if(!alive.current)return;
    const d=await action('refresh',true);
-   if(d?.allowed){setNotice({text:'Payment confirmed. Your membership is active.',tone:'success'});setConfirming(false);return;}
+   if(d&&confirmed(d)){setNotice({text:confirmedText(d),tone:'success'});setConfirming(false);return;}
    if(d&&d.subscription&&!['APPROVAL_PENDING','APPROVED'].includes(d.subscription.status))break;
   }
   if(alive.current){setConfirming(false);setNotice({text:'PayPal is still processing. This page will update when you press “Check payment status” in a minute.',tone:'warning'});}
  }
  useEffect(()=>{alive.current=true;document.title='Your membership · EnglishCamp';
-  const q=new URLSearchParams(location.search),back=q.get('paypal');if(back)history.replaceState(null,'',location.pathname);
+  const q=new URLSearchParams(location.search),back=q.get('paypal');
+  // Remember that the learner came from the plan, across the PayPal round trip, to send them back there.
+  try{if(q.get('from')==='plan')sessionStorage.setItem('camp:membership-from','plan');setFromPlan(sessionStorage.getItem('camp:membership-from')==='plan');}catch{}
+  if(q.get('from'))history.replaceState(null,'',location.pathname);if(back)history.replaceState(null,'',location.pathname);
   void load().then(d=>{if(back==='cancel')setNotice({text:'Checkout closed. No payment was taken and no new access was granted.',tone:'info'});else if(back&&d?.subscription)void confirmReturn();});
   return()=>{alive.current=false;};
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[]);
 
  const price=Number(data?.price||20).toFixed(0),months=data?.periodMonths||6;
- const sub=data?.subscription,status=sub?STATUS[sub.status]??{label:sub.status.replaceAll('_',' ').toLowerCase(),tone:'info' as Tone,help:''}:null;
+ const sub=data?.subscription,known=sub?STATUS[sub.status]??{label:sub.status.replaceAll('_',' ').toLowerCase(),tone:'info' as Tone,help:''}:null;
+ const scheduled=!!sub&&['APPROVED','ACTIVE'].includes(sub.status)&&!!data?.firstChargeAt&&data.firstChargeAt>Date.now()/1000;
+ const status=known&&scheduled?{label:'Subscribed · first payment on '+date(data!.firstChargeAt!),tone:'success' as Tone,help:'Your full plan is unlocked. Nothing is charged before your free trial ends. Cancel before then and nothing is charged at all.'}:known;
  const pending=sub?.status==='APPROVAL_PENDING',renewable=!!sub&&['ACTIVE','SUSPENDED','APPROVED'].includes(sub.status);
  const trial=!!data&&data.trialUntil>Date.now()/1000,paid=!!data&&data.paidUntil>Date.now()/1000;
- const canSubscribe=!!data&&data.enabled&&data.mode!=='legacy'&&!data.allowed&&!renewable;
- const step=paid||sub?.status==='ACTIVE'?3:pending||sub?.status==='APPROVED'?2:1;
+ // During the free trial a learner can subscribe at once; the first charge waits for the trial's last day.
+ const canSubscribe=!!data&&data.enabled&&data.mode!=='legacy'&&!paid&&!renewable;
+ const deferred=!!data&&trial&&!paid,firstCharge=data?.firstChargeAt&&data.firstChargeAt>Date.now()/1000?data.firstChargeAt:0;
+ const step=paid||sub?.status==='ACTIVE'||scheduled?3:pending||sub?.status==='APPROVED'?2:1;
  const paypalManage=data?.sandbox?'https://www.sandbox.paypal.com/myaccount/autopay/':'https://www.paypal.com/myaccount/autopay/';
  const title=!data?'Opening your membership…':data.mode==='legacy'?'Your existing access is kept':paid?'Your membership is active':trial?'Your free trial':data.enabled?'Continue learning with a membership':'Membership is being prepared';
 
@@ -70,15 +81,15 @@ export default function MembershipPage(){
     {data.mode==='legacy'?<p>You can continue with your existing profile. A subscription is not required for your account.</p>:<>
      <div className="camp-membership-price"><strong>${price}<span>{data.currency||'USD'} for {months} months</span></strong><small>About ${(Number(data.price||20)/months).toFixed(2)} a month · billed by PayPal</small></div>
      <p className="camp-membership-offer">One payment of <b>${price} USD covers {months} months</b> of full access to EnglishCamp. PayPal renews it every {months} months until you cancel, and cancelling keeps the months you have already paid for.</p>
-     {data.enabled&&(!trial||!!sub)&&<ol className="camp-membership-steps" aria-label="Subscription steps">
-      {['Agree to the 6-month price','Approve in PayPal','Membership active'].map((label,i)=><li key={label} data-state={i+1<step?'done':i+1===step?'current':'next'}><span>{i+1<step?'✓':i+1}</span>{label}</li>)}
+     {data.enabled&&<ol className="camp-membership-steps" aria-label="Subscription steps">
+      {['Agree to the 6-month price','Approve in PayPal',scheduled?'Full plan unlocked':'Membership active'].map((label,i)=><li key={label} data-state={i+1<step?'done':i+1===step?'current':'next'}><span>{i+1<step?'✓':i+1}</span>{label}</li>)}
      </ol>}
-     <p>{trial?`Your free access continues until ${date(data.trialUntil)}. No payment method is needed during your trial.`:paid?`Paid access continues until ${date(data.paidUntil)}.`:data.enabled?'Your free access has ended. Subscribe to continue learning with your saved progress.':'Payments are not open yet. You can keep learning while the owner completes the setup.'}</p>
+     <p>{trial&&firstCharge?`Your free access continues until ${date(data.trialUntil)}. Your full study plan is already unlocked, and PayPal takes the first payment on ${date(firstCharge)}.`:trial&&canSubscribe?`Your free access continues until ${date(data.trialUntil)}. Subscribe now to unlock your full study plan: PayPal takes the first payment on ${date(data.trialUntil)}, so you keep every free day. Cancel before then and nothing is charged.`:trial?`Your free access continues until ${date(data.trialUntil)}. No payment method is needed during your trial.`:paid?`Paid access continues until ${date(data.paidUntil)}.`:data.enabled?'Your free access has ended. Subscribe to continue learning with your saved progress.':'Payments are not open yet. You can keep learning while the owner completes the setup.'}</p>
      <ul><li><AdminIcon name="shield" size={15}/>Your saved progress and badges are preserved</li><li><AdminIcon name="audio" size={15}/>Courses, practice and Microsoft learning voices</li><li><AdminIcon name="info" size={15}/>AI and speaking corrections remain subject to daily limits</li></ul>
     </>}
     {data.sandbox&&data.enabled&&<p className="camp-membership-notice" data-tone="warning">Sandbox test mode. Use a PayPal sandbox account; no real payment is taken.</p>}
     {canSubscribe&&<div className="camp-membership-checkout">
-     {!pending&&<label className="camp-membership-consent"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} disabled={busy}/><span>I agree to ${price}.00 USD charged every {months} months through PayPal until I cancel. Each payment covers {months} months. Renewal can be cancelled here or in PayPal, and access continues to the end of the paid period.</span></label>}
+     {!pending&&<label className="camp-membership-consent"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} disabled={busy}/><span>{deferred?<>I agree to ${price}.00 USD charged on {date(data.trialUntil)}, when my free trial ends, and every {months} months after that through PayPal until I cancel. </>:<>I agree to ${price}.00 USD charged every {months} months through PayPal until I cancel. </>}Each payment covers {months} months. Renewal can be cancelled here or in PayPal, and access continues to the end of the paid period.</span></label>}
      {pending&&<label className="camp-membership-consent"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} disabled={busy}/><span>I still agree to ${price}.00 USD every {months} months. Continue the checkout I already started.</span></label>}
      <Button className="camp-membership-paypal" disabled={!accepted||busy} onClick={()=>void action('start')}>{busy?'Opening PayPal…':pending?'Continue PayPal approval':'Subscribe with PayPal'}<AdminIcon name="arrow" size={15}/></Button>
      <small className="camp-membership-secure"><AdminIcon name="shield" size={13}/>You approve the payment on PayPal’s own page. EnglishCamp never sees your card details.</small>
@@ -91,8 +102,8 @@ export default function MembershipPage(){
       {renewable&&<button disabled={busy} className="camp-membership-text" onClick={()=>setCancel(true)}>Cancel renewal</button>}
      </div>
     </div>}
-    {cancel&&<div className="camp-membership-cancel" role="group" aria-label="Confirm cancellation"><strong>Stop future payments?</strong><p>Your learning records remain saved. {paid?`Your paid access continues until ${date(data.paidUntil)}.`:'Any confirmed paid access continues to its end date.'}</p><div><Button variant="outline" disabled={busy} onClick={()=>setCancel(false)}>Keep subscription</Button><Button disabled={busy} onClick={()=>void action('cancel')}>{busy?'Cancelling…':'Confirm cancellation'}</Button></div></div>}
-    {data.allowed&&<Button asChild className="camp-membership-continue"><Link href="/dashboard">Continue learning<AdminIcon name="arrow" size={15}/></Link></Button>}
+    {cancel&&<div className="camp-membership-cancel" role="group" aria-label="Confirm cancellation"><strong>Stop future payments?</strong><p>Your learning records remain saved. {paid?`Your paid access continues until ${date(data.paidUntil)}.`:scheduled?`Nothing has been charged. Your free trial continues until ${date(data.trialUntil)}, and your study plan returns to the week 1 preview.`:'Any confirmed paid access continues to its end date.'}</p><div><Button variant="outline" disabled={busy} onClick={()=>setCancel(false)}>Keep subscription</Button><Button disabled={busy} onClick={()=>void action('cancel')}>{busy?'Cancelling…':'Confirm cancellation'}</Button></div></div>}
+    {data.allowed&&<Button asChild className="camp-membership-continue"><Link href={fromPlan?'/study-plan':'/dashboard'}>{fromPlan?'Back to my study plan':'Continue learning'}<AdminIcon name="arrow" size={15}/></Link></Button>}
    </>}
    {notice&&<p role="status" className="camp-membership-notice" data-tone={notice.tone}>{notice.text}</p>}
    {error&&<p role="alert" className="camp-auth-error">{error}</p>}
