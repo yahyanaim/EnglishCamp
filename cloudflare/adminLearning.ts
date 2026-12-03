@@ -13,7 +13,7 @@ async function vocabularyReport(env:LearnerEnv){
  const db=env.LEARNERS_DB!,now=Date.now();
  const rows=JSON.parse((await db.prepare("SELECT json_group_array(vocabulary_json) payload FROM (SELECT vocabulary_json FROM cloud_vocabulary ORDER BY updated_at DESC LIMIT 2000)").first<{payload:string}>())?.payload||'[]') as string[];
  const totalProfiles=(await db.prepare('SELECT COUNT(*) total FROM cloud_learners').first<{total:number}>())?.total||0;
- const mastery=[0,0,0,0],categories=new Map<string,number>(),words=new Map<string,{word:string;learners:number}>();
+ const mastery=[0,0,0,0],categories=new Map<string,number>(),words=new Map<string,{spellings:Map<string,number>;learners:number}>();
  let learners=0,total=0,added7=0,added30=0,reviewed7=0,activeReviewers=0,largest=0;
  for(const raw of rows){
   let bank;try{bank=cleanVocabulary(JSON.parse(raw));}catch{continue;}
@@ -25,11 +25,12 @@ async function vocabularyReport(env:LearnerEnv){
    const added=Date.parse(w.addedAt);if(now-added<=7*DAY)added7++;if(now-added<=30*DAY)added30++;
    if(w.lastReview&&now-Date.parse(w.lastReview)<=7*DAY){reviewed7++;reviewedRecently=true;}
    const key=w.de.trim().toLowerCase().replace(/\s+/g,' ').slice(0,60);
-   if(key&&!seen.has(key)){seen.add(key);const item=words.get(key)||{word:w.de.trim().slice(0,60),learners:0};item.learners++;words.set(key,item);}
+   if(key&&!seen.has(key)){seen.add(key);const item=words.get(key)||{spellings:new Map<string,number>(),learners:0},spelling=w.de.trim().replace(/\s+/g,' ').slice(0,60);item.learners++;item.spellings.set(spelling,(item.spellings.get(spelling)||0)+1);words.set(key,item);}
   }
   if(reviewedRecently)activeReviewers++;
  }
- const top=Array.from(words.values()).filter(w=>w.learners>=MIN_LEARNERS_PER_WORD).sort((a,b)=>b.learners-a.learners||a.word.localeCompare(b.word)).slice(0,15);
+ // Show the most common spelling; ties resolve the same way whatever order the rows come back in.
+ const top=Array.from(words.values()).map(w=>({word:Array.from(w.spellings).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0))[0][0],learners:w.learners})).filter(w=>w.learners>=MIN_LEARNERS_PER_WORD).sort((a,b)=>b.learners-a.learners||a.word.localeCompare(b.word)).slice(0,15);
  return{checkedAt:new Date(now).toISOString(),totals:{profiles:totalProfiles,learners,words:total,average:learners?Math.round(total/learners*10)/10:0,largest,added7,added30,reviewed7,activeReviewers},
   mastery:mastery.map((value,level)=>({level,value})),categories:Array.from(categories).map(([name,value])=>({name,value})).sort((a,b)=>b.value-a.value).slice(0,8),
   topWords:top,privacy:{minLearnersPerWord:MIN_LEARNERS_PER_WORD,sampled:rows.length}};

@@ -281,3 +281,11 @@ test('4, 8 and 12-week plans also get the study calendar, with 4-week cycles and
  assert.match(t,/const calendarPlan=schedule&&schedule\.weeks!==26&&!scheduleError\?shortPlanCalendar\(/);
  assert.match(t,/\{calendarPlan&&<RouteCalendar route=\{calendarPlan\}/);
 });
+
+test('reviewed route-lesson corrections: one correct answer, unambiguous times, separate B1 Reading and Writing papers',()=>{
+ require('./register.cjs');const {routeLesson}=require('../src/data/route-lessons.ts');
+ const stress=routeLesson('a2-key-listening').practice.find(q=>q.prompt.includes('stress on the second part'));
+ assert.deepEqual(stress.options,['thirteen','thirty','forty']);assert.equal(stress.options[stress.answer],'thirteen');
+ const coffee=routeLesson('a2-key-reading').practice.find(q=>q.prompt.includes('Free coffee'));assert.ok(!coffee.prompt.includes('12 p.m.'));assert.match(coffee.prompt,/1 p\.m\./);
+ assert.match(routeLesson('b1-prelim-exam-day').task.prompt,/Reading paper and Writing paper/);
+});
