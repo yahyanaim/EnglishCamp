@@ -1,0 +1,82 @@
+/* Certificate page: a landscape A4 sheet on screen and in print, plus a public check card. */
+.camp-cert-page { min-height: 100vh; }
+.camp-cert-wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 12px 0 56px; display: grid; gap: 16px; }
+.camp-cert-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.camp-cert-actions .camp-cert-status { margin-inline-end: auto; }
+.camp-cert-actions button { min-height: 42px; gap: 8px; }
+.camp-cert-status { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 750; color: #047857; background: color-mix(in srgb, #10b981 14%, transparent); }
+.camp-cert-status[data-status="revoked"] { color: #b91c1c; background: color-mix(in srgb, #ef4444 12%, transparent); }
+.dark .camp-cert-status { color: #6ee7b7; }
+.dark .camp-cert-status[data-status="revoked"] { color: #fca5a5; }
+.camp-cert-help { margin: 0; font-size: 13px; color: var(--color-text-secondary); }
+.camp-cert-help a { font-weight: 700; color: var(--camp-control-ink, var(--camp-purple)); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The sheet stays white in dark mode: it is a printed document. */
+.camp-cert-sheet { --cert-ink: #1f1530; --cert-muted: #5b5070; --cert-brand: var(--camp-purple, #7e22ce); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 30%; width: 100%; aspect-ratio: 297 / 210; overflow: hidden; border-radius: 14px; color: var(--cert-ink); background: #fff; box-shadow: 0 30px 70px -40px rgba(40, 20, 80, .55), 0 0 0 1px rgba(40, 20, 80, .08); container-type: inline-size; }
+.camp-cert-main { display: flex; flex-direction: column; padding: 5.2cqw 5cqw 4cqw; min-width: 0; }
+.camp-cert-brand { display: flex; align-items: center; gap: 1.2cqw; }
+.camp-cert-brand .camp-brand-mark { width: 4.2cqw !important; height: 4.2cqw !important; }
+.camp-cert-brand .camp-brand-mark img { width: 100%; height: 100%; }
+.camp-cert-brand strong { font: 800 2.5cqw/1 var(--font-display), Nunito, sans-serif; letter-spacing: -.01em; }
+.camp-cert-kind { margin: 4.2cqw 0 0; font-size: 1.3cqw; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cert-brand); }
+.camp-cert-date { margin: .6cqw 0 0; font-size: 1.35cqw; color: var(--cert-muted); }
+.camp-cert-name { margin: 2.4cqw 0 0; font: 800 5.2cqw/1.08 var(--font-display), Nunito, sans-serif; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.camp-cert-line { margin: 1.6cqw 0 0; font-size: 1.65cqw; color: var(--cert-muted); }
+.camp-cert-level { margin: .8cqw 0 0; font: 800 3cqw/1.2 var(--font-display), Nunito, sans-serif; color: var(--cert-brand); }
+.camp-cert-skills { display: flex; flex-wrap: wrap; gap: .8cqw 2.4cqw; margin: 2.4cqw 0 0; padding: 0; list-style: none; font-size: 1.35cqw; font-weight: 700; }
+.camp-cert-skills li { display: inline-flex; align-items: baseline; gap: .6cqw; }
+.camp-cert-skills li span { display: inline-grid; place-items: center; width: 1.9cqw; height: 1.9cqw; border-radius: 50%; font-size: 1.1cqw; color: #fff; background: var(--cert-brand); align-self: center; }
+.camp-cert-skills li[data-assessed="false"] span { color: var(--cert-muted); background: #ece7f3; }
+.camp-cert-skills small { font-size: 1.1cqw; font-weight: 500; color: var(--cert-muted); }
+.camp-cert-foot { display: flex; align-items: flex-end; gap: 2cqw; margin-top: auto; padding-top: 2cqw; border-top: 1px solid #ece7f3; font-size: 1.15cqw; color: var(--cert-muted); }
+.camp-cert-foot p { margin: 0 0 .35cqw; }
+.camp-cert-foot b { color: var(--cert-ink); font-weight: 700; letter-spacing: .02em; }
+.camp-cert-qr { flex: none; width: 8.5cqw; height: 8.5cqw; }
+.camp-cert-disclaimer { font-style: italic; }
+.camp-cert-band { display: grid; place-items: center; align-content: center; gap: 2cqw; padding: 3cqw; color: #fff; background:
+  radial-gradient(circle at 30% 20%, rgba(255,255,255,.22), transparent 55%),
+  repeating-radial-gradient(circle at 50% 46%, rgba(255,255,255,.07) 0 1px, transparent 1px 7px),
+  linear-gradient(160deg, color-mix(in srgb, var(--cert-brand) 88%, #fff), color-mix(in srgb, var(--cert-brand) 75%, #2e1065)); }
+.camp-cert-seal { display: grid; place-items: center; align-content: center; width: 17cqw; height: 17cqw; border-radius: 50%; border: .45cqw solid rgba(255,255,255,.85); box-shadow: 0 0 0 .9cqw rgba(255,255,255,.18), inset 0 0 0 1.1cqw rgba(255,255,255,.12); text-align: center; }
+.camp-cert-seal span { font-size: 1.25cqw; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; opacity: .9; }
+.camp-cert-seal strong { font: 800 6.4cqw/1 var(--font-display), Nunito, sans-serif; }
+.camp-cert-seal small { margin-top: .4cqw; font-size: 1.2cqw; font-weight: 600; opacity: .9; }
+.camp-cert-band p { margin: 0; font-size: 1.35cqw; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.camp-cert-void { position: absolute; inset: 0; display: grid; place-items: center; font: 800 10cqw/1 var(--font-display), Nunito, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: rgba(185, 28, 28, .22); transform: rotate(-18deg); pointer-events: none; }
+
+/* Public check card */
+.camp-cert-check { display: grid; justify-items: center; gap: 10px; width: min(560px, 100%); margin: 24px auto 0; padding: 32px 28px; border-radius: 24px; text-align: center; background: var(--color-surface); border: 1px solid var(--color-border-default); box-shadow: 0 24px 50px -36px rgba(40, 20, 80, .5); }
+.camp-cert-check > svg { color: #047857; }
+.camp-cert-check[data-status="revoked"] > svg, .camp-cert-check[data-status="missing"] > svg { color: #b91c1c; }
+.dark .camp-cert-check > svg { color: #6ee7b7; }
+.dark .camp-cert-check[data-status="revoked"] > svg, .dark .camp-cert-check[data-status="missing"] > svg { color: #fca5a5; }
+.camp-cert-check h1 { margin: 4px 0 0; font: 800 28px/1.2 var(--font-display), Nunito, sans-serif; overflow-wrap: anywhere; }
+.camp-cert-check > p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--color-text-secondary); }
+.camp-cert-check dl { display: grid; width: 100%; margin: 8px 0; border: 1px solid var(--color-border-default); border-radius: 14px; overflow: hidden; text-align: start; }
+.camp-cert-check dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; padding: 10px 14px; border-top: 1px solid var(--color-border-default); font-size: 14px; }
+.camp-cert-check dl > div:first-child { border-top: 0; }
+.camp-cert-check dt { color: var(--color-text-secondary); }
+.camp-cert-check dd { margin: 0; font-weight: 700; }
+.camp-cert-check code { font-size: 13.5px; letter-spacing: .03em; }
+.camp-cert-check a { font-weight: 700; color: var(--camp-control-ink, var(--camp-purple)); }
+.camp-cert-check .camp-cert-disclaimer { font-size: 12.5px; }
+
+@media (max-width: 640px) {
+  .camp-cert-actions .camp-cert-status { width: 100%; justify-content: center; }
+  .camp-cert-actions button { flex: 1; }
+  .camp-cert-check dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  /* Only the sheet prints: everything around it is removed from the layout so it fits one page. */
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  .camp-entry { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+  .camp-cert-page > :not(.camp-cert-wrap), .camp-cert-wrap > :not(.camp-cert-sheet) { display: none !important; }
+  .camp-cert-page { min-height: 0; }
+  .camp-cert-wrap { display: block; width: 297mm; padding: 0; margin: 0; }
+  .camp-cert-sheet { width: 297mm; height: 209mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* Entry pages centre their text; the certificate reads left to right. */
+.camp-cert-sheet .camp-cert-main, .camp-cert-sheet .camp-cert-main :is(p, h1, ul) { text-align: start; }

@@ -100,6 +100,7 @@ export async function adminReport(action:string,url:URL,env:LearnerEnv){
   return{emailConfigured:emailConfigured(env),learner:{...account,summary,learningLevel:{level:level.level,title:level.title,nextXP:Number.isFinite(level.nextXP)?level.nextXP:null},
    membership:await membership(db,id,env),
    studyPlan:await db.prepare("SELECT id,kind,starting_level startingLevel,weeks,start_date startDate,days_per_week daysPerWeek,minutes,tested,created_at createdAt FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL").bind(id).first(),
+   certificates:JSON.parse((await db.prepare("SELECT json_group_array(json_object('id',id,'kind',kind,'level',level,'issuedAt',issued_at,'revokedAt',revoked_at)) payload FROM (SELECT * FROM cloud_certificates WHERE learner_id=? ORDER BY issued_at DESC LIMIT 20)").bind(id).first<{payload:string}>().catch(()=>null))?.payload||'[]'),
    archivedPlans:(await db.prepare('SELECT COUNT(*) total FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NOT NULL').bind(id).first<{total:number}>())?.total||0,
    notesCount:(await db.prepare("SELECT COUNT(*) total FROM cloud_notes WHERE learner_id=? AND body<>''").bind(id).first<{total:number}>())?.total||0,
    mail:await db.prepare("SELECT COALESCE(SUM(status='accepted'),0) accepted,MAX(CASE WHEN status='accepted' THEN created_at END) lastSent FROM cloud_admin_mail WHERE learner_id=?").bind(id).first(),

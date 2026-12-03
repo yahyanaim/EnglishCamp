@@ -24,9 +24,9 @@ export async function createPlacementCertificate(name:string,result:CertificateR
  const paragraph=(value:string,x:number,y:number,width:number,size=24,color=muted,lineHeight=35)=>{ctx.font=`400 ${size}px ${body},sans-serif`;let line='',at=y;for(const word of value.split(/\s+/)){const next=line?line+' '+word:word;if(ctx.measureText(next).width>width&&line){text(line,x,at,size,color,400,body,'left');line=word;at+=lineHeight;}else line=next;}if(line)text(line,x,at,size,color,400,body,'left');return at+lineHeight;};
  const round=(x:number,y:number,w:number,h:number,r:number,fill:string)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();};
  ctx.drawImage(logo,682,54,60,60);text('EnglishCamp',762,97,38,ink,800,display,'left');
- text(report.aligned?'CEFR English test':'Personal learning record',842,155,27,ink,700);
+ text(report.aligned?'EnglishCamp level test':'Personal learning record',842,155,27,ink,700);
  let nameSize=76;ctx.direction=isArabic?'rtl':'ltr';ctx.textAlign='center';do{ctx.font=`700 ${nameSize}px ${isArabic?arabic:display},sans-serif`;if(ctx.measureText(name).width<1420)break;nameSize-=2;}while(nameSize>28);ctx.fillStyle=ink;ctx.fillText(name,842,272);
- text(report.aligned?'has completed the EnglishCamp CEFR English test':'has completed the EnglishCamp study check',842,343,25,muted);text('and received the following study result.',842,381,25,muted);
+ text(report.aligned?'has completed the EnglishCamp level test':'has completed the EnglishCamp study check',842,343,25,muted);text('and received the following study result.',842,381,25,muted);
  // Fine rotated-square line work echoes the supplied certificate's rosette.
  const cx=842,cy=727;
  ctx.save();ctx.translate(cx,cy);for(const angle of [0,Math.PI/8,Math.PI/4,Math.PI*3/8]){

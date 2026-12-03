@@ -16,6 +16,7 @@ import {contentCatalogueResponse} from './learningContent';
 import {withSecurityHeaders} from './securityHeaders';
 import { gatedCacheControl } from './cachePolicy';
 import { placementWithLimits, type PlacementLimitEnv } from './placementLimits';
+import { publicCertificateResponse } from './certificates';
 
 type Env = SpeechEnv & LearnerEnv & CoachEnv & PronunciationEnv & PlacementLimitEnv & { ASSETS: { fetch(request: Request): Promise<Response> } };
 const json = (body: object, status: number) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -27,6 +28,8 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
     if (legacy || locale) { if (legacy) parts[0] = englishRoutes[legacy]; url.pathname = '/' + parts.join('/'); return Response.redirect(url.toString(), 308); }
     const denied=await accessGuard(request,env);if(denied)return denied;
     if (url.pathname.startsWith('/api/')) {
+      const certificate=url.pathname.match(/^\/api\/certificates\/([A-Za-z0-9]{1,40})$/);
+      if(certificate)return env.LEARNERS_DB?publicCertificateResponse(request,env.LEARNERS_DB,certificate[1]):json({error:'Certificates are unavailable.'},503);
       if(url.pathname.startsWith('/api/billing/'))return billingResponse(request,env);
       if(url.pathname==='/api/invitations/request')return requestInvitation(request,env);
       if(url.pathname==='/api/access/session')return accessStatus(request,env);
@@ -45,7 +48,9 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
       return json({ error: 'Method not allowed.' }, 405);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Method not allowed.' }, 405);
-    const asset = await env.ASSETS.fetch(request);
+    // /certificate/<id> is one exported page that reads the ID from the address.
+    const certificatePage = /^\/certificate\/[A-Za-z0-9]{1,40}\/?$/.test(url.pathname);
+    const asset = await env.ASSETS.fetch(certificatePage ? new Request(new URL('/certificate', url), request) : request);
     if (asset.status !== 404) {
       if(decodeURIComponent(url.pathname).startsWith('/admin/')||(invitationRequired(env)&&!publicAccessPath(url.pathname))){
         const response=new Response(asset.body,asset);response.headers.set('Cache-Control',gatedCacheControl(url.pathname));response.headers.set('Vary','Cookie');return response;

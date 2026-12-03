@@ -6,7 +6,8 @@ import {PageLoading} from '@/components/ui/PageLoading';
 import '@/app/invitations.css';
 import '@/components/admin/admin.css';
 
-export const isEntryPage=(path:string)=>path==='/'||path.startsWith('/admin/')||path==='/invite'||path==='/membership';
+// /certificate/<id> is public: anyone can check a certificate without an EnglishCamp profile.
+export const isEntryPage=(path:string)=>path==='/'||path.startsWith('/admin/')||path==='/invite'||path==='/membership'||path==='/certificate'||path.startsWith('/certificate/');
 const Access=createContext({pending:false,error:'',retry:()=>{}});
 function AccessProblem({error,retry}:{error:string;retry:()=>void}){return <section className="camp-access-problem" role="alert"><h1>Let’s reconnect</h1><p>{error}</p><Button onClick={retry}>Try again</Button></section>;}
 

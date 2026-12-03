@@ -1,0 +1,102 @@
+require('./register.cjs');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
+const worker=require('../cloudflare/worker.ts').default;
+const data=require('../src/data/placement/cefr.ts'),{CEFR_LEVELS:LEVELS,CEFR_QUESTIONS:Q,CEFR_LISTENING:L,CEFR_TEST_VERSION:VERSION}=data;
+const c=require('../src/lib/cefrPlacement.ts'),{SPEAKING_ASSESSMENT_VERSION:SV,SPEAKING_DIMENSIONS:SD}=require('../src/lib/speakingAssessment.ts');
+const {assessmentFingerprint}=require('../src/lib/assessmentReceipt.ts');
+const {publicAccessPath}=require('../cloudflare/access.ts');
+const {eraseLearner}=require('../cloudflare/learnerDeletion.ts');
+const DAY=86400,now=()=>Math.floor(Date.now()/1000);
+const score=(dimensions,n)=>Object.fromEntries(dimensions.map(k=>[k,{score:n,evidence:'A specific observation grounded in the actual response.'}]));
+const speech=(task,n)=>({status:'assessed',recorded:true,assessment:{version:SV,provider:'OpenAI',model:'gpt-audio-1.5',assessedAt:'2026-11-04T10:00:00Z',taskId:task.id,audioHash:'a'.repeat(64),transcript:'A clear recorded response with evidence relevant to the chosen task.',taskAchievement:3,dimensions:score(SD,n),strengths:['A clear main message.'],nextSteps:['Develop the explanation with a contrasting example.']}});
+const writing=(task,n)=>{const text='This is an original written response used only by an isolated automated test.';return {status:'assessed',text,assessment:{version:c.WRITING_ASSESSMENT_VERSION,provider:'OpenAI',model:'gpt-audio-1.5',assessedAt:'2026-11-04T10:00:00Z',taskId:task.id,textHash:crypto.createHash('sha256').update(text).digest('hex'),taskAchievement:3,dimensions:score(c.WRITING_DIMENSIONS,n),strengths:['A clear argument.'],nextSteps:['Qualify the claim with a limitation.']}};};
+function result(band=6){const level=LEVELS[Math.max(0,band-1)],answers=Object.fromEntries(Q.map(q=>[q.id,LEVELS.indexOf(q.level)<band?q.answer:-1])),listening=Object.fromEntries(L.map(q=>[q.id,LEVELS.indexOf(q.level)<band?q.answer:-1]));return {id:'cefr-result-qa',version:VERSION,completedAt:'2026-11-04T10:00:00Z',answers,listening,taskLevel:level,speaking:Object.fromEntries(c.cefrSpeakingTasks(level).map(t=>[t.id,speech(t,band)])),writing:Object.fromEntries(c.cefrWritingTasks(level).map(t=>[t.id,writing(t,band)]))};}
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex'),plan={id:'P-TEST',status:'ACTIVE',billing_cycles:[{tenure_type:'REGULAR',total_cycles:0,frequency:{interval_unit:'MONTH',interval_count:6},pricing_scheme:{fixed_price:{currency_code:'USD',value:'20.00'}}}],payment_preferences:{setup_fee:{value:'0'}},taxes:{percentage:'0'}};
+function fixture(){
+ const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');for(const f of fs.readdirSync('migrations').filter(f=>f.endsWith('.sql')).sort())sql.exec(fs.readFileSync('migrations/'+f,'utf8'));
+ function prepare(q){let v=[];const execute=()=>({meta:{changes:Number(sql.prepare(q).run(...v).changes)}});return{bind(...a){v=a;return this},async first(){return sql.prepare(q).get(...v)||null},async run(){return execute()},execute}}
+ const env={LEARNERS_DB:{prepare,async batch(s){sql.exec('BEGIN');try{const r=s.map(x=>x.execute());sql.exec('COMMIT');return r}catch(e){sql.exec('ROLLBACK');throw e}}},INVITATION_REQUIRED:'true',BILLING_ENABLED:'true',PAYPAL_ENV:'sandbox',PAYPAL_PLAN_ID:'P-TEST',PAYPAL_CLIENT_ID:'synthetic-id',PAYPAL_CLIENT_SECRET:'synthetic-secret',PAYPAL_WEBHOOK_ID:'test-webhook',INVITATION_ADMIN_HASH:hash('test-admin-key'),ASSETS:{fetch:async()=>new Response('EnglishCamp')}};
+ const call=(path,body,cookie='',origin='https://camp.test',headers={})=>worker.fetch(new Request('https://camp.test'+path,{method:body?'POST':'GET',headers:{origin,cookie,...headers,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);
+ async function learner(tag='c'){const code='ECI-'+tag.repeat(32);sql.prepare("INSERT INTO cloud_invitations(id,code_hash,display_code,label,created_at,expires_at) VALUES(?,?,'masked','Fixture',unixepoch(),9999999999)").run('inv-'+tag,hash(code));const r=await call('/api/learners/create',{name:'Synthetic billing learner',invitationCode:code,progress:{xp:150},badges:{'first-login':{unlockedAt:new Date().toISOString()}}});assert.equal(r.status,201);const {account}=await r.json();return{id:account.id,cookie:r.headers.get('set-cookie').split(';')[0]};}
+ function expire(id){sql.prepare('UPDATE cloud_memberships SET trial_until=0 WHERE learner_id=?').run(id);}
+ function paypalMock(id){let status='APPROVAL_PENDING',transactions=[],valid=true,requests=[];return{setStatus:v=>status=v,setTransactions:v=>transactions=v,setSignature:v=>valid=v,requests,fetch:async(url,options={})=>{const u=new URL(url);assert.equal(u.origin,'https://api-m.sandbox.paypal.com');requests.push({path:u.pathname,method:options.method||'GET',requestId:options.headers?.['PayPal-Request-Id'],body:options.body?String(options.body):''});if(u.pathname.endsWith('/oauth2/token'))return Response.json({access_token:'test-oauth'});if(u.pathname==='/v1/billing/plans/P-TEST')return Response.json(plan);if(u.pathname==='/v1/billing/subscriptions'&&options.method==='POST'){const b=JSON.parse(options.body);assert.equal(b.plan_id,'P-TEST');assert.equal(b.custom_id,id);assert.equal(b.quantity,'1');return Response.json({id:'I-TEST',status:'APPROVAL_PENDING',links:[{rel:'approve',href:'https://www.sandbox.paypal.com/webapps/billing/subscriptions?ba_token=test'}]});}if(u.pathname==='/v1/notifications/verify-webhook-signature')return Response.json({verification_status:valid?'SUCCESS':'FAILURE'});if(u.pathname.endsWith('/cancel')){status='CANCELLED';return new Response(null,{status:204});}if(u.pathname.endsWith('/transactions'))return Response.json({transactions});if(u.pathname==='/v1/billing/subscriptions/I-TEST')return Response.json({id:'I-TEST',plan_id:'P-TEST',custom_id:id,status,quantity:'1',plan_overridden:false});throw Error('Unexpected mock path: '+u.pathname);}};}
+ const headers={'paypal-auth-algo':'SHA256withRSA','paypal-cert-url':'https://api.paypal.com/v1/notifications/certs/test','paypal-transmission-id':'transmission','paypal-transmission-sig':'test','paypal-transmission-time':new Date().toISOString()};
+ return{sql,env,call,learner,expire,paypalMock,headers};
+}
+
+const learnerCall=(f,who,path,body)=>worker.fetch(new Request('https://camp.test'+path,{method:body?'POST':'GET',headers:{origin:'https://camp.test',cookie:who.cookie,'X-EnglishCamp-Learner':who.id,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),f.env);
+const admin=(f,path,body,cookie='')=>worker.fetch(new Request('https://camp.test/api/invitations/admin/'+path,{method:body?'POST':'GET',headers:{origin:'https://camp.test',cookie,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),f.env);
+const owner=async f=>(await admin(f,'login',{password:'test-admin-key'})).headers.get('set-cookie').split(';')[0];
+async function receipts(f,who,r){for(const item of [...Object.values(r.writing),...Object.values(r.speaking)])if(item.status==='assessed')f.sql.prepare('INSERT INTO cloud_assessment_receipts VALUES(?,?,unixepoch())').run(who.id,await assessmentFingerprint(item.assessment));}
+
+test('no finished test, no certificate; a finished test gets one ID per result, re-graded on the server',async()=>{
+ const f=fixture();try{
+  const who=await f.learner(),r=result(3);
+  assert.equal((await learnerCall(f,who,'/api/learners/certificate',{})).status,400);
+  const unfinished={...r,answers:{}};assert.equal((await learnerCall(f,who,'/api/learners/certificate',{result:unfinished})).status,400,'an unfinished test gets no certificate');
+  assert.equal((await learnerCall(f,who,'/api/learners/certificate',{result:{...r,version:'old-test'}})).status,400);
+  await receipts(f,who,r);
+  const first=await learnerCall(f,who,'/api/learners/certificate',{result:r});assert.equal(first.status,201);const a=await first.json();
+  assert.match(a.id,/^[A-HJ-NP-Z2-9]{16}$/);assert.equal(a.certificates[0].level,'B1');assert.equal(a.certificates[0].levelName,'Intermediate');assert.equal(a.certificates[0].name,'Synthetic billing learner');
+  const again=await(await learnerCall(f,who,'/api/learners/certificate',{result:r})).json();assert.equal(again.id,a.id,'the same result returns the same certificate');
+  assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM cloud_certificates').get().n,1);
+ }finally{f.sql.close();}
+});
+
+test('a tampered score is corrected by the server; productive scores need a receipt from the assessment endpoint',async()=>{
+ const f=fixture();try{
+  const who=await f.learner(),r=result(2);
+  // Claim C2 reading by rewriting answers is impossible without the key, so tamper with the productive scores instead.
+  const forged=JSON.parse(JSON.stringify(r));for(const item of [...Object.values(forged.writing),...Object.values(forged.speaking)])for(const d of Object.values(item.assessment.dimensions))d.score=6;
+  const d=await(await learnerCall(f,who,'/api/learners/certificate',{result:{...forged,id:'cefr-forged-1'}})).json();
+  const cert=d.certificates.find(c=>c.id===d.id);assert.equal(cert.skills.writing.level,null,'writing without a receipt is not assessed');assert.equal(cert.skills.speaking.level,null);assert.equal(cert.skills.reading.level,'A2');
+  // The client-side level label is never read: the stored level comes from the answers.
+  await receipts(f,who,r);
+  const real=await(await learnerCall(f,who,'/api/learners/certificate',{result:{...r,id:'cefr-real-1',level:'C2',report:{level:'C2'}}})).json();
+  const c2=real.certificates.find(c=>c.id===real.id);assert.equal(c2.level,'A2');assert.equal(c2.skills.writing.level,'A2','a receipted assessment counts');
+ }finally{f.sql.close();}
+});
+
+test('the public check shows name, level, date and status only; revoked shows revoked; the page and API are public',async()=>{
+ const f=fixture();try{
+  const who=await f.learner(),r=result(4);await receipts(f,who,r);
+  const {id}=await(await learnerCall(f,who,'/api/learners/certificate',{result:r})).json();
+  const pub=await worker.fetch(new Request('https://camp.test/api/certificates/'+id),f.env);assert.equal(pub.status,200);
+  const body=await pub.json();assert.deepEqual(Object.keys(body).sort(),['id','issuedAt','kind','level','levelName','name','status']);assert.equal(body.status,'valid');assert.equal(body.level,'B2');
+  assert.equal((await worker.fetch(new Request('https://camp.test/api/certificates/NOTANID'),f.env)).status,404);
+  assert.equal((await worker.fetch(new Request('https://camp.test/api/certificates/ABCDEFGHJKLMNPQR'),f.env)).status,404);
+  assert.ok(publicAccessPath('/certificate/'+id));assert.ok(publicAccessPath('/api/certificates/'+id));assert.ok(!publicAccessPath('/api/learners/certificate'));
+  const c=await owner(f);
+  assert.equal((await admin(f,'certificate-revoke',{id,reason:'Test'},'')).status,401,'owner only');
+  assert.equal((await admin(f,'certificate-revoke',{id},c)).status,400,'a reason is required');
+  assert.equal((await admin(f,'certificate-revoke',{id,reason:'Taken by someone else.'},c)).status,200);
+  assert.equal((await admin(f,'certificate-revoke',{id,reason:'again'},c)).status,409);
+  assert.equal((await(await worker.fetch(new Request('https://camp.test/api/certificates/'+id),f.env)).json()).status,'revoked');
+  assert.ok(f.sql.prepare("SELECT detail FROM cloud_admin_audit WHERE action='certificate-revoke'").get().detail.includes(id));
+ }finally{f.sql.close();}
+});
+
+test('the owner can search certificates by ID or name, filter by kind and status, and see them in the learner panel',async()=>{
+ const f=fixture();try{
+  const a=await f.learner('a'),b=await f.learner('b');for(const [who,band,rid] of [[a,2,'r-aaaaaa'],[b,5,'r-bbbbbb']]){const r={...result(band),id:rid};await receipts(f,who,r);await learnerCall(f,who,'/api/learners/certificate',{result:r});}
+  f.sql.prepare("UPDATE cloud_learners SET name='Sara Amrani' WHERE id=?").run(b.id);f.sql.prepare("UPDATE cloud_certificates SET name_on_certificate='Sara Amrani' WHERE learner_id=?").run(b.id);
+  const c=await owner(f),list=async q=>(await admin(f,'certificates?'+q,undefined,c)).json();
+  let d=await list('');assert.equal(d.total,2);assert.equal(d.counts.placement,2);
+  d=await list('q=amrani');assert.equal(d.total,1);assert.equal(d.items[0].level,'C1');assert.ok(d.items[0].number>0);
+  const id=d.items[0].id;d=await list('q='+id.toLowerCase().replace(/(.{4})/g,'$1 '));assert.equal(d.total,1,'ID search ignores spaces and case');
+  d=await list('kind=achievement');assert.equal(d.total,0);d=await list('status=revoked');assert.equal(d.total,0);
+  assert.equal((await admin(f,'certificates?kind=bad',undefined,c)).status,400);
+  const detail=await(await admin(f,'detail?id='+encodeURIComponent(b.id),undefined,c)).json();assert.equal(detail.learner.certificates[0].id,id);
+  assert.equal(await eraseLearner(f.env.LEARNERS_DB,b.id),true);assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM cloud_certificates').get().n,1,'certificates are deleted with the profile');
+ }finally{f.sql.close();}
+});
+
+test('a successful assessment records a fingerprint only: no text, audio or feedback',async()=>{
+ const {placementWithLimits}=require('../cloudflare/placementLimits.ts');
+ const f=fixture();try{
+  const who=await f.learner(),task=c.cefrWritingTasks('B1')[0],assessment=result(3).writing[task.id].assessment;
+  const res=await placementWithLimits(new Request('https://camp.test/api/placement/writing',{method:'POST',headers:{origin:'https://camp.test',cookie:who.cookie}}),f.env,'placement-writing',async()=>Response.json({assessment}));
+  assert.equal(res.status,200);const rows=f.sql.prepare('SELECT * FROM cloud_assessment_receipts').all();
+  assert.equal(rows.length,1);assert.equal(rows[0].fingerprint,await assessmentFingerprint(assessment));assert.equal(Object.keys(rows[0]).length,3);
+ }finally{f.sql.close();}
+});
