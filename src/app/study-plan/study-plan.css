@@ -1,0 +1,20 @@
+/* My Study Plan in the hub style: hero on top, the plan, then activity as glass stat cards and tiles. */
+.camp-frame main.camp-content .camp-study-plan-hub .camp-plan-activity-v2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.camp-frame main.camp-content .camp-plan-activity-note { margin: -6px 0 0; font-size: 13.5px; color: var(--color-text-secondary); }
+/* The hero stats rule names a grid area; outside the hero the stats sit in normal flow. */
+.camp-frame main.camp-content .camp-plan-activity-stats { grid-area: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.camp-frame main.camp-content .camp-plan-goals-v2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.camp-frame main.camp-content .camp-plan-goal { display: grid; gap: 8px; padding: 14px 16px; border-radius: 18px; background: var(--color-surface); border: 1px solid var(--color-border-default); }
+.camp-frame main.camp-content .camp-plan-goal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.camp-frame main.camp-content .camp-plan-goal-head strong { font: 750 15px/1.3 var(--font-display), Nunito, sans-serif; }
+.camp-frame main.camp-content .camp-plan-goal-head span { font-size: 13px; font-weight: 750; color: var(--camp-control-ink); }
+.camp-frame main.camp-content .camp-plan-goal small { font-size: 12.5px; color: var(--color-text-secondary); }
+/* The strategy heading inside the plan reads as a hub section head. */
+.camp-frame main.camp-content .camp-study-plan-hub .camp-placement-section-heading h2 { color: var(--color-text-primary); font: 750 19px/1.3 var(--font-display), Nunito, sans-serif; }
+/* Two shortcut tiles share the row. */
+.camp-frame main.camp-content .camp-study-plan-hub .camp-hub-today { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+  .camp-frame main.camp-content .camp-study-plan-hub .camp-hub-today { grid-template-columns: 1fr; }
+  .camp-frame main.camp-content .camp-plan-activity-stats { grid-template-columns: 1fr; }
+  .camp-frame main.camp-content .camp-plan-goals-v2 { grid-template-columns: 1fr; }
+}
