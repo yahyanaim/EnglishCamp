@@ -1,0 +1,11 @@
+/* Re-test checkpoint: shown above the result while a study plan is active. */
+.camp-plan-checkpoint > p { margin-block: 0.25rem 1rem; }
+.camp-plan-checkpoint .overflow-x-auto { margin-block-end: 1rem; }
+.camp-plan-checkpoint-table { width: 100%; }
+.camp-plan-checkpoint-table :is(th, td) { text-align: start; }
+.camp-plan-checkpoint-confirm {
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+}
+.camp-plan-checkpoint-confirm > p { margin: 0 0 0.75rem; }
