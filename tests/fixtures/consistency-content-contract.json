@@ -992,7 +992,7 @@
     },
     "src/app/placement-test/page.tsx": {
       "before": "8932b1d529e1067667eb86683836d9d409e4b28ae24fdfb5bda05aa64142fa14",
-      "after": "1a42fa34aa0d1a241a3028041df00de05b996a7a6f04c0cca9ccd5d066fca593"
+      "after": "cdb1a5caef7c99bde544a2708e2dba6d56d0e730fc8287d12df1f34e9ae40a41"
     },
     "src/app/placement.css": {
       "before": "5afdc905aef2594805870384cc05019ea6f76e6a4be9af0ea0c688c21790be61",
@@ -1004,7 +1004,7 @@
     },
     "src/components/placement/CertificatePreview.tsx": {
       "before": "d9222ae10b02131acacdd22ff59620227349a69614576fd354824b2b3cdc5024",
-      "after": "c0b1a070f19e5843781b62a55b0ee5b52295fe7dd6f29e5cf13912bda8e85bd5"
+      "after": "1c810d8e9e09ec98e65073a8bb66db10b772d7bde0b5b3bb51aaba4e1169d86e"
     },
     "src/components/placement/PlacementOffer.tsx": {
       "before": "e7fc750245f9a98330ae7178460cf65134bc404017025f62d0d4d7789503f6d0",
@@ -1024,7 +1024,7 @@
     },
     "src/lib/placementCertificate.ts": {
       "before": "4c06ed84282a8fc61ed7bc0d84cf0092f17cb8579839a671f80f92938725c901",
-      "after": "d1f6c27b297e183bd1218c62546808531a788365ab6b57aab6fd5e64d438f551"
+      "after": "85c598e41307b87dd76639f0c8f6a4b9ed42dcf18bc9b3a86de13bb8f9122ee0"
     },
     "src/lib/placementCommunication.ts": {
       "before": "647cafde3666777d7ea49f85e76dee59e75326756f80bdf1aebd85588f0517b3",

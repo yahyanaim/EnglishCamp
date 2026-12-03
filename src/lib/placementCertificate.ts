@@ -17,16 +17,17 @@ export async function createPlacementCertificate(name:string,result:CertificateR
  const report=certificateReport(result),qr=certificateQR(name,result);await document.fonts.ready;
  const canvas=document.createElement('canvas');canvas.width=1684;canvas.height=2382;const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Your browser could not prepare the certificate.');
  const styles=getComputedStyle(document.documentElement),display=styles.getPropertyValue('--font-display').trim()||'sans-serif',body=styles.getPropertyValue('--font-body').trim()||'sans-serif',arabic=styles.getPropertyValue('--font-arabic').trim()||'serif',selected=styles.getPropertyValue('--camp-purple').trim(),palette=accentPalette(validAccent(selected)?selected:'#7E22CE'),accent=palette['--camp-purple'],pale=palette['--camp-purple-soft'],ink='#292333',muted='#61596B';
- const isArabic=/[\u0600-\u06ff]/.test(name);await document.fonts.load(`700 76px ${isArabic?arabic:display}`,name);
+ const isArabic=/[\u0600-\u06ff]/.test(name);// A missing local fallback font (common on Android and Linux) must not stop the download; the canvas uses what loaded.
+ await document.fonts.load(`700 76px ${isArabic?arabic:display}`,name).catch(()=>undefined);
  const logo=new Image();logo.src='/media/brand/englishcamp-mascot-256.png';try{await logo.decode();}catch{throw new Error('The EnglishCamp mascot could not load. Please retry the certificate download.');}
  ctx.fillStyle='#fff';ctx.fillRect(0,0,1684,2382);
  const text=(value:string,x:number,y:number,size:number,color=ink,weight=400,font=body,align:CanvasTextAlign='center')=>{ctx.direction='ltr';ctx.textAlign=align;ctx.font=`${weight} ${size}px ${font},sans-serif`;ctx.fillStyle=color;ctx.fillText(value,x,y);};
  const paragraph=(value:string,x:number,y:number,width:number,size=24,color=muted,lineHeight=35)=>{ctx.font=`400 ${size}px ${body},sans-serif`;let line='',at=y;for(const word of value.split(/\s+/)){const next=line?line+' '+word:word;if(ctx.measureText(next).width>width&&line){text(line,x,at,size,color,400,body,'left');line=word;at+=lineHeight;}else line=next;}if(line)text(line,x,at,size,color,400,body,'left');return at+lineHeight;};
  const round=(x:number,y:number,w:number,h:number,r:number,fill:string)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();};
  ctx.drawImage(logo,682,54,60,60);text('EnglishCamp',762,97,38,ink,800,display,'left');
- text(report.aligned?'EnglishCamp level test':'Personal learning record',842,155,27,ink,700);
+ text(report.aligned?'CEFR English test':'Personal learning record',842,155,27,ink,700);
  let nameSize=76;ctx.direction=isArabic?'rtl':'ltr';ctx.textAlign='center';do{ctx.font=`700 ${nameSize}px ${isArabic?arabic:display},sans-serif`;if(ctx.measureText(name).width<1420)break;nameSize-=2;}while(nameSize>28);ctx.fillStyle=ink;ctx.fillText(name,842,272);
- text(report.aligned?'has completed the EnglishCamp level test':'has completed the EnglishCamp study check',842,343,25,muted);text('and received the following study result.',842,381,25,muted);
+ text(report.aligned?'has completed the EnglishCamp CEFR English test':'has completed the EnglishCamp study check',842,343,25,muted);text('and received the following study result.',842,381,25,muted);
  // Fine rotated-square line work echoes the supplied certificate's rosette.
  const cx=842,cy=727;
  ctx.save();ctx.translate(cx,cy);for(const angle of [0,Math.PI/8,Math.PI/4,Math.PI*3/8]){

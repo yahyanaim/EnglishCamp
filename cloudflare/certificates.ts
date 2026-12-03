@@ -5,13 +5,14 @@ import {cefrFinished,cefrProfile,readCefrRecord,type CefrResult} from '../src/li
 import {assessmentFingerprint} from '../src/lib/assessmentReceipt';
 
 /**
- * Level-test certificates (M2). Issued only for a finished test; the level is re-graded here from the answers
- * with the same grading code the browser uses, and writing or speaking counts only when the assessment endpoint
- * recorded that exact result for this learner. Anyone can check a certificate at /certificate/<id>.
+ * Server-issued certificates that anyone can check at /certificate/<id>. The first CEFR test keeps its original
+ * downloadable certificate made in the browser; server certificates are for the end-of-programme test (step 8).
+ * The issuing core re-grades a finished test here from the answers with the same grading code the browser uses,
+ * and writing or speaking counts only when the assessment endpoint recorded that exact result for this learner.
  */
 export const LEVEL_NAME:Record<CefrEstimate,string>={'Pre-A1':'Foundations',A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper intermediate',C1:'Advanced',C2:'Proficient'};
 const ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',ID=/^[A-HJ-NP-Z2-9]{16}$/;
-const now=()=>Math.floor(Date.now()/1000);
+const now=()=>Math.floor(Date.now()/1000),ISSUING_OPEN=false;
 // The database wrapper returns single rows, so lists come back as one JSON array.
 const COLS=['id','learner_id','kind','result_id','name_on_certificate','level','skills_json','test_version','start_level','sessions_done','hours','public','issued_at','revoked_at','revoked_reason'];
 const asJson=(prefix='')=>`json_group_array(json_object(${COLS.map(c=>`'${c}',${prefix}${c}`).join(',')}${prefix?`,'number',${prefix}number`:''}))`;
@@ -68,6 +69,8 @@ export async function learnerCertificates(db:LearnerDatabase,learnerId:string){
 export async function learnerCertificateResponse(request:Request,db:LearnerDatabase,learnerId:string,body?:unknown){
  try{
   if(request.method==='GET')return accessJson({certificates:await learnerCertificates(db,learnerId)});
+  // Issuing opens with the end-of-programme test (step 8). The first CEFR test keeps its downloadable certificate.
+  if(request.method==='POST'&&!ISSUING_OPEN)return accessJson({error:'Certificates are issued after the final test of your programme.'},404);
   if(request.method!=='POST')return accessJson({error:'Method not allowed.'},405);
   const limit=(Math.floor(now()/3600)+1)*3600;
   const ok=await db.prepare('INSERT INTO cloud_auth_limits(bucket,attempts,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 WHERE attempts<10 RETURNING attempts').bind(await accessHash('certificate:'+learnerId+':'+limit),limit).first();

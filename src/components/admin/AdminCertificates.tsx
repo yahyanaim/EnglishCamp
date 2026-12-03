@@ -31,8 +31,8 @@ export function AdminCertificates(){
   {!data?<PageLoading admin label={error?'Certificates are unavailable. Use Refresh to retry.':'Loading certificates'}/>:<>
    <AdminMetricStrip label="Certificates" items={[
     {label:'Issued',value:adminNumber(counts.total||0),detail:adminNumber(counts.month||0)+' in the last 30 days',icon:'review'},
-    {label:'Level test',value:adminNumber(counts.placement||0),detail:'After a finished level test',icon:'book'},
-    {label:'6-month programme',value:adminNumber(counts.achievement||0),detail:'After the final test',icon:'users'},
+        {label:'6-month programme',value:adminNumber(counts.achievement||0),detail:'After the final test',icon:'users'},
+    {label:'Valid',value:adminNumber((counts.total||0)-(counts.revoked||0)),detail:'Confirmed to anyone who checks',icon:'book'},
     {label:'Revoked',value:adminNumber(counts.revoked||0),detail:'Shown as revoked to anyone who checks',icon:'shield'},
    ]}/>
    <section className="admin-data-card" aria-label="Certificates" aria-busy={busy}>
@@ -50,7 +50,7 @@ export function AdminCertificates(){
       <td>{day(c.issuedAt)}</td>
       <td><div className="admin-payment-cell"><AdminStatus tone={c.revokedAt?'warning':'good'}>{c.revokedAt?'Revoked':'Valid'}</AdminStatus>{c.revokedAt&&<small title={c.revokedReason||''}>{day(c.revokedAt)}</small>}{!c.public&&<small>Private</small>}</div></td>
       <td><div className="admin-row-actions admin-membership-actions"><a className="admin-membership-link" href={'/certificate/'+c.id} target="_blank" rel="noopener noreferrer">Check page<AdminIcon name="arrow" size={12}/></a>{!c.revokedAt&&<Button size="sm" variant="outline" aria-label={`Revoke certificate ${c.id} for ${c.name}`} onClick={()=>{setSaveError('');setReason('');setRevoke(c);}}>Revoke</Button>}</div></td>
-     </tr>):<tr><td colSpan={7} className="admin-data-empty">{q?'No certificate matches this ID or name.':'No certificates yet. Learners get one when they finish the level test.'}</td></tr>}
+     </tr>):<tr><td colSpan={7} className="admin-data-empty">{q?'No certificate matches this ID or name.':'No certificates yet. Learners get one when they finish the final test of their 6-month programme.'}</td></tr>}
     </tbody></table></div>
     <AdminPagination page={data.page} total={data.total} pageSize={data.pageSize} onChange={setPage} busy={busy} label="Certificate pages"/>
    </section>

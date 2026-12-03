@@ -28,10 +28,10 @@ function Sheet({c,url}:{c:Full;url:string}){
  return <article className="camp-cert-sheet" aria-label={`Certificate for ${c.name}`}>
   <div className="camp-cert-main">
    <header className="camp-cert-brand"><BrandMark size={40}/><strong>EnglishCamp</strong></header>
-   <p className="camp-cert-kind">EnglishCamp level test</p>
+   <p className="camp-cert-kind">{c.kind==='achievement'?'EnglishCamp 6-month programme':'EnglishCamp level test'}</p>
    <p className="camp-cert-date">Issued {day(c.issuedAt)}</p>
    <h1 className="camp-cert-name">{c.name}</h1>
-   <p className="camp-cert-line">has completed the EnglishCamp level test and reached</p>
+   <p className="camp-cert-line">{c.kind==='achievement'?'has completed the EnglishCamp 6-month programme and reached':'has completed the EnglishCamp level test and reached'}</p>
    <p className="camp-cert-level">Level {c.level} · {c.levelName}</p>
    <ul className="camp-cert-skills">{SKILLS.map(([k,label])=><li key={k} data-assessed={!!c.skills[k]?.level}><span aria-hidden="true">{c.skills[k]?.level?'✓':'·'}</span>{label}<small>{c.skills[k]?.level?'Assessed':'Not assessed'}</small></li>)}</ul>
    <footer className="camp-cert-foot">
@@ -82,7 +82,7 @@ export default function CertificatePage(){
      <Button onClick={()=>window.print()}><Printer size={16} aria-hidden="true"/>Print or save as PDF</Button>
     </div>
     <Sheet c={full} url={url}/>
-    <p className="camp-cert-help">To save a PDF, choose “Save as PDF” in the print window. The page prints on one A4 landscape sheet. <Link href="/placement-test">Back to my result</Link></p>
+    <p className="camp-cert-help">To save a PDF, choose “Save as PDF” in the print window. The page prints on one A4 landscape sheet. <Link href="/study-plan">Back to my study plan</Link></p>
    </>
    :pub?.private?<section className="camp-cert-check"><ShieldCheck size={28} aria-hidden="true"/><h1>This certificate is not public</h1><p>The certificate {spaced(pub.id)} exists, but its owner has made it private.</p></section>
    :pub?<section className="camp-cert-check" data-status={pub.status} aria-labelledby="cert-check">

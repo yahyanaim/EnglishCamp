@@ -6,6 +6,7 @@ const c=require('../src/lib/cefrPlacement.ts'),{SPEAKING_ASSESSMENT_VERSION:SV,S
 const {assessmentFingerprint}=require('../src/lib/assessmentReceipt.ts');
 const {publicAccessPath}=require('../cloudflare/access.ts');
 const {eraseLearner}=require('../cloudflare/learnerDeletion.ts');
+const {issuePlacementCertificate,learnerCertificates}=require('../cloudflare/certificates.ts');
 const DAY=86400,now=()=>Math.floor(Date.now()/1000);
 const score=(dimensions,n)=>Object.fromEntries(dimensions.map(k=>[k,{score:n,evidence:'A specific observation grounded in the actual response.'}]));
 const speech=(task,n)=>({status:'assessed',recorded:true,assessment:{version:SV,provider:'OpenAI',model:'gpt-audio-1.5',assessedAt:'2026-11-04T10:00:00Z',taskId:task.id,audioHash:'a'.repeat(64),transcript:'A clear recorded response with evidence relevant to the chosen task.',taskAchievement:3,dimensions:score(SD,n),strengths:['A clear main message.'],nextSteps:['Develop the explanation with a contrasting example.']}});
@@ -26,19 +27,21 @@ function fixture(){
 
 const learnerCall=(f,who,path,body)=>worker.fetch(new Request('https://camp.test'+path,{method:body?'POST':'GET',headers:{origin:'https://camp.test',cookie:who.cookie,'X-EnglishCamp-Learner':who.id,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),f.env);
 const admin=(f,path,body,cookie='')=>worker.fetch(new Request('https://camp.test/api/invitations/admin/'+path,{method:body?'POST':'GET',headers:{origin:'https://camp.test',cookie,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),f.env);
+// Issuing over HTTP opens with the final test (step 8); the shared issuing core is tested directly.
+async function issue(f,who,body){try{const r=await issuePlacementCertificate(f.env.LEARNERS_DB,who.id,body);return{status:r.existing?200:201,json:async()=>({...r,certificates:await learnerCertificates(f.env.LEARNERS_DB,who.id)})};}catch(e){if(e.status)return{status:e.status,json:async()=>({error:e.message})};if(/completed CEFR/.test(e.message))return{status:400,json:async()=>({})};throw e;}}
 const owner=async f=>(await admin(f,'login',{password:'test-admin-key'})).headers.get('set-cookie').split(';')[0];
 async function receipts(f,who,r){for(const item of [...Object.values(r.writing),...Object.values(r.speaking)])if(item.status==='assessed')f.sql.prepare('INSERT INTO cloud_assessment_receipts VALUES(?,?,unixepoch())').run(who.id,await assessmentFingerprint(item.assessment));}
 
 test('no finished test, no certificate; a finished test gets one ID per result, re-graded on the server',async()=>{
  const f=fixture();try{
   const who=await f.learner(),r=result(3);
-  assert.equal((await learnerCall(f,who,'/api/learners/certificate',{})).status,400);
-  const unfinished={...r,answers:{}};assert.equal((await learnerCall(f,who,'/api/learners/certificate',{result:unfinished})).status,400,'an unfinished test gets no certificate');
-  assert.equal((await learnerCall(f,who,'/api/learners/certificate',{result:{...r,version:'old-test'}})).status,400);
+  assert.equal((await issue(f,who,{})).status,400);
+  const unfinished={...r,answers:{}};assert.equal((await issue(f,who,{result:unfinished})).status,400,'an unfinished test gets no certificate');
+  assert.equal((await issue(f,who,{result:{...r,version:'old-test'}})).status,400);
   await receipts(f,who,r);
-  const first=await learnerCall(f,who,'/api/learners/certificate',{result:r});assert.equal(first.status,201);const a=await first.json();
+  const first=await issue(f,who,{result:r});assert.equal(first.status,201);const a=await first.json();
   assert.match(a.id,/^[A-HJ-NP-Z2-9]{16}$/);assert.equal(a.certificates[0].level,'B1');assert.equal(a.certificates[0].levelName,'Intermediate');assert.equal(a.certificates[0].name,'Synthetic billing learner');
-  const again=await(await learnerCall(f,who,'/api/learners/certificate',{result:r})).json();assert.equal(again.id,a.id,'the same result returns the same certificate');
+  const again=await(await issue(f,who,{result:r})).json();assert.equal(again.id,a.id,'the same result returns the same certificate');
   assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM cloud_certificates').get().n,1);
  }finally{f.sql.close();}
 });
@@ -48,11 +51,11 @@ test('a tampered score is corrected by the server; productive scores need a rece
   const who=await f.learner(),r=result(2);
   // Claim C2 reading by rewriting answers is impossible without the key, so tamper with the productive scores instead.
   const forged=JSON.parse(JSON.stringify(r));for(const item of [...Object.values(forged.writing),...Object.values(forged.speaking)])for(const d of Object.values(item.assessment.dimensions))d.score=6;
-  const d=await(await learnerCall(f,who,'/api/learners/certificate',{result:{...forged,id:'cefr-forged-1'}})).json();
+  const d=await(await issue(f,who,{result:{...forged,id:'cefr-forged-1'}})).json();
   const cert=d.certificates.find(c=>c.id===d.id);assert.equal(cert.skills.writing.level,null,'writing without a receipt is not assessed');assert.equal(cert.skills.speaking.level,null);assert.equal(cert.skills.reading.level,'A2');
   // The client-side level label is never read: the stored level comes from the answers.
   await receipts(f,who,r);
-  const real=await(await learnerCall(f,who,'/api/learners/certificate',{result:{...r,id:'cefr-real-1',level:'C2',report:{level:'C2'}}})).json();
+  const real=await(await issue(f,who,{result:{...r,id:'cefr-real-1',level:'C2',report:{level:'C2'}}})).json();
   const c2=real.certificates.find(c=>c.id===real.id);assert.equal(c2.level,'A2');assert.equal(c2.skills.writing.level,'A2','a receipted assessment counts');
  }finally{f.sql.close();}
 });
@@ -60,7 +63,7 @@ test('a tampered score is corrected by the server; productive scores need a rece
 test('the public check shows name, level, date and status only; revoked shows revoked; the page and API are public',async()=>{
  const f=fixture();try{
   const who=await f.learner(),r=result(4);await receipts(f,who,r);
-  const {id}=await(await learnerCall(f,who,'/api/learners/certificate',{result:r})).json();
+  const {id}=await(await issue(f,who,{result:r})).json();
   const pub=await worker.fetch(new Request('https://camp.test/api/certificates/'+id),f.env);assert.equal(pub.status,200);
   const body=await pub.json();assert.deepEqual(Object.keys(body).sort(),['id','issuedAt','kind','level','levelName','name','status']);assert.equal(body.status,'valid');assert.equal(body.level,'B2');
   assert.equal((await worker.fetch(new Request('https://camp.test/api/certificates/NOTANID'),f.env)).status,404);
@@ -78,7 +81,7 @@ test('the public check shows name, level, date and status only; revoked shows re
 
 test('the owner can search certificates by ID or name, filter by kind and status, and see them in the learner panel',async()=>{
  const f=fixture();try{
-  const a=await f.learner('a'),b=await f.learner('b');for(const [who,band,rid] of [[a,2,'r-aaaaaa'],[b,5,'r-bbbbbb']]){const r={...result(band),id:rid};await receipts(f,who,r);await learnerCall(f,who,'/api/learners/certificate',{result:r});}
+  const a=await f.learner('a'),b=await f.learner('b');for(const [who,band,rid] of [[a,2,'r-aaaaaa'],[b,5,'r-bbbbbb']]){const r={...result(band),id:rid};await receipts(f,who,r);await issue(f,who,{result:r});}
   f.sql.prepare("UPDATE cloud_learners SET name='Sara Amrani' WHERE id=?").run(b.id);f.sql.prepare("UPDATE cloud_certificates SET name_on_certificate='Sara Amrani' WHERE learner_id=?").run(b.id);
   const c=await owner(f),list=async q=>(await admin(f,'certificates?'+q,undefined,c)).json();
   let d=await list('');assert.equal(d.total,2);assert.equal(d.counts.placement,2);
@@ -89,6 +92,11 @@ test('the owner can search certificates by ID or name, filter by kind and status
   const detail=await(await admin(f,'detail?id='+encodeURIComponent(b.id),undefined,c)).json();assert.equal(detail.learner.certificates[0].id,id);
   assert.equal(await eraseLearner(f.env.LEARNERS_DB,b.id),true);assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM cloud_certificates').get().n,1,'certificates are deleted with the profile');
  }finally{f.sql.close();}
+});
+
+test('the first CEFR test keeps its browser certificate: the issuing endpoint is closed until the final test',async()=>{
+ const f=fixture();try{const who=await f.learner();const r=await learnerCall(f,who,'/api/learners/certificate',{result:result(3)});assert.equal(r.status,404);assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM cloud_certificates').get().n,0);
+  const list=await(await learnerCall(f,who,'/api/learners/certificate')).json();assert.deepEqual(list.certificates,[]);}finally{f.sql.close();}
 });
 
 test('a successful assessment records a fingerprint only: no text, audio or feedback',async()=>{
