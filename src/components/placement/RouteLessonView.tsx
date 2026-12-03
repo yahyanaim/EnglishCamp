@@ -7,7 +7,6 @@ import { SpeakerButton } from "@/components/ui/SpeakerButton";
 import { ROUTE_PHASES, ROUTE_COMPONENT_LABEL, ROUTE_EXAMS } from "@/lib/sixMonthRouteData";
 import { routeLessonExerciseId, type RouteLesson } from "@/data/route-lessons";
 import { useProgress } from "@/store/useProgress";
-import { useRouteLessonPaused } from "@/lib/routeLessonStatus";
 
 const XP = 25;
 
@@ -17,7 +16,6 @@ export function RouteLessonView({ lesson }: { lesson: RouteLesson }) {
   const done = useProgress(s => !!s.exercisesDone[key]), completeExercise = useProgress(s => s.completeExercise);
   const [answers, setAnswers] = useState<(number | null)[]>(() => lesson.practice.map(() => null));
   const [checked, setChecked] = useState(false), [ticks, setTicks] = useState<boolean[]>(() => lesson.task.checklist.map(() => false)), [earned, setEarned] = useState<number | null>(null);
-  const paused = useRouteLessonPaused(lesson.id);
   const phase = ROUTE_PHASES[lesson.phase - 1], exam = ROUTE_EXAMS[lesson.target];
   const score = lesson.practice.filter((item, i) => answers[i] === item.answer).length, allAnswered = answers.every(a => a !== null);
 
@@ -35,13 +33,7 @@ export function RouteLessonView({ lesson }: { lesson: RouteLesson }) {
         <p className="camp-route-cando"><b>Goal</b>{lesson.canDo}</p>
       </header>
 
-      {paused ? (
-        <section className="camp-route-lesson-card camp-route-paused" role="status" aria-labelledby="rl-paused">
-          <h2 id="rl-paused">This lesson is being updated</h2>
-          <p>We found something to correct in this lesson and paused it so you don&rsquo;t practise with a mistake. It will be back soon; your progress on the rest of your plan is not affected.</p>
-          <Link href="/study-plan">Back to my study plan</Link>
-        </section>
-      ) : (<>
+      <>
 
       <section className="camp-route-lesson-card" aria-labelledby="rl-learn">
         <h2 id="rl-learn">Learn</h2>
@@ -104,7 +96,7 @@ export function RouteLessonView({ lesson }: { lesson: RouteLesson }) {
           ? <p role="status"><CheckCircle2 size={18} aria-hidden="true" />{earned ? `Lesson complete · +${earned} XP` : "Lesson complete"}. <Link href="/study-plan">Back to my plan</Link></p>
           : <><Button disabled={!checked || !ticks.every(Boolean)} onClick={() => setEarned(completeExercise(key, XP))}>Mark lesson complete · +{XP} XP</Button><span>{!checked ? "Check the practice answers first." : !ticks.every(Boolean) ? "Tick the checklist when your task is done." : ""}</span></>}
       </footer>
-      </>)}
+      </>
     </article>
   );
 }
