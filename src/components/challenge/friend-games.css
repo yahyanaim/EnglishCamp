@@ -95,3 +95,20 @@
 .camp-frame main.camp-content .camp-fg-cell input { background: transparent !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important; }
 .camp-frame main.camp-content .camp-fg-cell input:focus { background: color-mix(in srgb, var(--camp-purple) 22%, transparent) !important; }
 .camp-frame main.camp-content .camp-fg-cell { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--camp-purple) 45%, transparent); }
+
+/* Three equal game cards: actions sit at the bottom so no card ends in empty space. */
+.camp-frame main.camp-content .camp-fg-create-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: stretch; }
+.camp-frame main.camp-content .camp-fg-game { display: flex; flex-direction: column; }
+.camp-frame main.camp-content .camp-fg-game > .camp-fg-game-actions { margin-top: auto; padding-top: 4px; }
+.camp-frame main.camp-content .camp-fg-game > .camp-fg-game-actions .w-full, .camp-frame main.camp-content .camp-fg-game > .camp-fg-game-actions > :only-child { flex: 1; }
+.camp-frame main.camp-content .camp-fg-grid-preview { display: grid; gap: 3px; justify-content: center; padding: 12px; border-radius: 16px; background: color-mix(in srgb, var(--camp-purple) 6%, transparent); flex: 1; align-content: center; }
+.camp-frame main.camp-content .camp-fg-grid-preview > div { display: flex; gap: 3px; }
+.camp-frame main.camp-content .camp-fg-grid-preview span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; font: 800 11px/1 var(--font-display), Nunito, sans-serif; color: var(--camp-control-ink); }
+.camp-frame main.camp-content .camp-fg-grid-preview span[data-on="true"] { background: var(--color-surface); box-shadow: 0 0 0 1px color-mix(in srgb, var(--camp-purple) 30%, transparent); }
+.camp-frame main.camp-content .camp-fg-race-ok { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; color: #047857; background: color-mix(in srgb, #10b981 9%, transparent); }
+.camp-frame main.camp-content .camp-fg-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: fgstep; }
+.camp-frame main.camp-content .camp-fg-steps li { counter-increment: fgstep; display: grid; gap: 8px; align-content: start; padding: 14px; border-radius: 16px; background: color-mix(in srgb, var(--camp-purple) 5%, transparent); font-size: 13.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-fg-steps li::before { content: counter(fgstep); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--camp-purple); color: #fff; font-size: 12px; font-weight: 800; }
+.camp-frame main.camp-content .camp-fg-steps b { color: var(--color-text-primary); }
+@media (max-width: 900px) { .camp-frame main.camp-content .camp-fg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .camp-frame main.camp-content .camp-fg-steps { grid-template-columns: minmax(0, 1fr); } .camp-frame main.camp-content .camp-fg-grid-preview span { width: 20px; height: 20px; } }

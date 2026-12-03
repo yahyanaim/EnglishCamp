@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Check, Copy, Grid3x3, Puzzle, RefreshCw, Share2, Shuffle, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { useSessionProfile } from "@/components/session/SessionProvider";
@@ -24,7 +24,7 @@ function ShareBox({ url, label }: { url: string; label: string }) {
 }
 
 /** Create Hangman and Crossword games to send to a friend. */
-export function FriendGameCreator() {
+export function FriendGameCreator({ lead }: { lead?: ReactNode }) {
   const { profile } = useSessionProfile();
   const creator = profile?.name?.slice(0, 60) || "A friend";
   const [word, setWord] = useState(""), [hint, setHint] = useState(""), [hangmanUrl, setHangmanUrl] = useState(""), [wordError, setWordError] = useState("");
@@ -43,8 +43,9 @@ export function FriendGameCreator() {
   };
   return (
     <section className="camp-fg-create" aria-labelledby="friend-games-heading">
-      <div className="camp-fg-create-head"><h2 id="friend-games-heading">More games to play with a friend</h2><p>Create a game, send the link, and see if your friend can solve it.</p></div>
+      <div className="camp-fg-create-head"><h2 id="friend-games-heading">Games to play with a friend</h2><p>Create a game, send the link, and see if your friend can solve it.</p></div>
       <div className="camp-fg-create-grid">
+        {lead}
         <article className="camp-fg-game">
           <header><span className="camp-fg-game-icon" aria-hidden="true"><Puzzle size={22} /></span><div><h3>Hangman duel</h3><p>Choose a secret English word. Your friend guesses it letter by letter with 6 tries.</p></div></header>
           <label className="camp-fg-field">Secret word<input value={word} maxLength={14} autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-invalid={!!wordError} aria-describedby={wordError ? "fg-word-error" : undefined} onChange={e => setWord(e.target.value)} placeholder="e.g. HOLIDAY" /></label>
@@ -56,6 +57,7 @@ export function FriendGameCreator() {
         <article className="camp-fg-game">
           <header><span className="camp-fg-game-icon" aria-hidden="true"><Grid3x3 size={22} /></span><div><h3>Crossword · mots croisés</h3><p>A new crossword of everyday English words with easy clues. Your friend fills in the grid.</p></div></header>
           <ul className="camp-fg-points"><li>7–8 words, across and down</li><li>English clues, A1–A2 level</li><li>Your friend can check letters before finishing</li></ul>
+          <div className="camp-fg-grid-preview" aria-hidden="true">{"..H....|.HOUSE.|..L.C..|.WEEK..|..D.H..|..A.O..|..Y.O..|....L..".split("|").map((row, r) => <div key={r}>{row.split("").map((ch, c) => <span key={c} data-on={ch !== "."}>{ch !== "." && (r + c) % 3 === 0 ? ch : ""}</span>)}</div>)}</div>
           <div className="camp-fg-game-actions"><Button onClick={createCrossword}>{crosswordUrl ? <RefreshCw size={15} aria-hidden="true" /> : null}{crosswordUrl ? "Make another crossword" : "Create crossword link"}</Button></div>
           {crosswordUrl && <ShareBox url={crosswordUrl} label={`Crossword link · ${crosswordCount} words`} />}
         </article>
