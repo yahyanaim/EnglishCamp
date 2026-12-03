@@ -29,3 +29,59 @@
 
 /* The offer in one sentence: $20 covers 6 months. */
 .camp-membership-card p.camp-membership-offer{margin:-6px 0 0;padding:12px 14px;border-radius:12px;background:var(--camp-purple-soft);color:var(--color-text-primary);font-size:13.5px;line-height:1.65}.camp-membership-offer b{color:var(--camp-control-ink)}
+
+/* Bank transfer: same card language as the PayPal checkout. */
+.camp-transfer{display:grid;gap:14px;padding-top:18px;border-top:1px solid var(--color-border-default);scroll-margin-top:90px}
+.camp-transfer-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.camp-transfer-head h3{margin:0;font:750 17px/1.3 var(--font-display)}
+.camp-transfer-price{display:flex;align-items:baseline;gap:8px;margin:0;white-space:nowrap}
+.camp-transfer-price strong{font:800 22px/1 var(--font-display)}
+.camp-transfer-price span{font-size:12.5px;color:var(--color-text-secondary)}
+.camp-transfer-steps{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.camp-transfer-steps>li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}
+.camp-transfer-steps>li>span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--camp-purple-soft);color:var(--camp-control-ink);font-weight:800;font-size:12px}
+.camp-transfer-steps>li>div{display:grid;gap:8px;min-width:0}
+.camp-transfer-steps b{font-size:14px;line-height:26px}
+.camp-transfer-account{display:grid;gap:0;margin:0;border:1px solid var(--color-border-default);border-radius:12px;overflow:hidden}
+.camp-transfer-account>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--color-border-default);font-size:13px}
+.camp-transfer-account>div:first-child{border-top:0}
+.camp-transfer-account dt{color:var(--color-text-secondary)}
+.camp-transfer-account dd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-weight:650;min-width:0}
+.camp-transfer-account code{font:600 13px/1.4 var(--font-mono,ui-monospace,monospace);letter-spacing:.02em;overflow-wrap:anywhere}
+.camp-transfer-copy{flex:none;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--color-border-default);font-size:12px;font-weight:700;color:var(--camp-control-ink);background:var(--color-surface)}
+.camp-transfer-copy:focus-visible,.camp-transfer-drop:focus-within{outline:2px solid var(--camp-purple);outline-offset:2px}
+.camp-transfer-note{margin:0;font-size:12.5px;line-height:1.6;color:var(--color-text-secondary)}
+.camp-transfer-drop{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border:1.5px dashed var(--color-border-default);border-radius:14px;cursor:pointer;background:var(--color-surface-alt,rgba(0,0,0,.02))}
+.camp-transfer-drop:hover{border-color:var(--camp-purple)}
+.camp-transfer-drop[data-has-file]{border-style:solid;border-color:var(--camp-purple)}
+.camp-transfer-drop img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.camp-transfer-drop span{display:grid;gap:2px;min-width:0}
+.camp-transfer-drop span b{font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.camp-transfer-drop small{font-size:11.5px;color:var(--color-text-secondary)}
+.camp-transfer-ref{font-size:12.5px;font-weight:650}
+.camp-transfer-ref small{font-weight:500;color:var(--color-text-secondary)}
+.camp-transfer-status{display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:var(--camp-purple-soft)}
+.camp-transfer-status strong{font-size:14px}
+.camp-transfer-status p{margin:0;font-size:13px;line-height:1.6}
+.camp-transfer-status[data-tone="success"]{background:color-mix(in srgb,#10b981 12%,transparent)}
+.camp-transfer-status[data-tone="success"] strong{color:#047857}
+.camp-transfer-status[data-tone="warning"]{background:color-mix(in srgb,#f59e0b 14%,transparent)}
+.camp-transfer-status[data-tone="warning"] strong{color:#b45309}
+.dark .camp-transfer-status[data-tone="success"] strong{color:#6ee7b7}
+.dark .camp-transfer-status[data-tone="warning"] strong{color:#fcd34d}
+@media(max-width:520px){.camp-transfer-account>div{grid-template-columns:1fr;gap:2px}}
+/* The RIB gets the full row so its four groups stay on one line next to the copy button. */
+.camp-transfer-account>div.camp-transfer-rib{grid-template-columns:1fr;gap:4px}
+.camp-transfer-rib code{white-space:nowrap;font-size:13.5px}
+.camp-transfer-privacy{align-items:flex-start;justify-content:flex-start;text-align:start;line-height:1.55}
+.camp-transfer-privacy svg{flex:none;margin-top:2px}
+.camp-transfer-head h3{white-space:nowrap}
+@media(max-width:520px){
+ .camp-transfer-rib code{white-space:normal;font-size:13px}
+ .camp-transfer-rib dd{align-items:flex-start}
+ /* Steps as a short list on phones so each label stays on one line. */
+ .camp-membership-steps{grid-template-columns:1fr;gap:6px}
+ .camp-membership-steps li{grid-template-columns:26px minmax(0,1fr);justify-items:start;align-items:center;gap:10px;padding:8px 12px;white-space:nowrap}
+}
+.dark .camp-membership-notice[data-tone="warning"]{color:#fcd34d !important}
+.dark .camp-membership-notice[data-tone="success"]{color:#6ee7b7 !important}

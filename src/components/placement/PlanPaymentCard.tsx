@@ -42,7 +42,12 @@ export function PlanPaymentCard({ membership, locked, weeks }: { membership: Pla
       </div>
       <div className="camp-plan-pay-offer">
         <p className="camp-plan-pay-price"><strong>${price}</strong><span>{membership.currency || "USD"} · {months} months</span></p>
-        <Link className="camp-plan-pay-cta" href="/membership?from=plan">Subscribe with PayPal</Link>
+        {membership.transfer?.latest?.status === "pending"
+          ? <p className="camp-plan-pay-pending" role="status">Your bank transfer receipt is being checked. The full plan opens as soon as it is approved.</p>
+          : <>
+            <Link className="camp-plan-pay-cta" href="/membership?from=plan">Subscribe with PayPal</Link>
+            {membership.transfer?.ready && <Link className="camp-plan-pay-alt" href="/membership?from=plan#transfer">Or pay {membership.transfer.priceMad} MAD by bank transfer</Link>}
+          </>}
         <small><ShieldCheck size={13} aria-hidden="true" />You approve on PayPal’s page. Renews every {months} months until you cancel.</small>
       </div>
     </section>

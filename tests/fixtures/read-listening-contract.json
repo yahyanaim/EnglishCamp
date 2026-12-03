@@ -11,7 +11,7 @@
     },
     "src/app/membership/page.tsx": {
       "before": "793f15e348cc49cdc6704fe46da3168c1d500f25e2e873dc06c432dde6b9b056",
-      "after": "be51922e4d8c6de5ee8f6b41b20f247dbf0dbbed9dc131eeec7e3a5b9907ebac"
+      "after": "0e047db39222f636cdf9ffad5c1e1892cb53293217c446c3ade64d05c93324fe"
     },
     "src/app/shadowing-english/page.tsx": {
       "before": "17d9582102a274a8e5968a085a709e435cbaf580e548980f6c575b78939743ed",
@@ -299,7 +299,7 @@
     },
     "cloudflare/invitationAdmin.ts": {
       "before": "0e60427e35d5017839f3fb47408342035d3acfda46da3792f54626f0529e3209",
-      "after": "0b3e31b39ab2aadc0fd21e0dde87d181bb0f9c4770d2a077228ffe36bdb048ab"
+      "after": "4a6c9e813d46102ae7bc515ef83c642854d5abc95389ce0f40c7f39529f5ada4"
     },
     "src/app/admin/login/page.tsx": {
       "before": "c55a960abc4e50c33204b80d075b74bb69e0d9a34bb9be006758223b0b4f2e19",
@@ -319,7 +319,7 @@
     },
     "cloudflare/membership.ts": {
       "before": "a0ebb7eb62f4dc71200c300da3b0550fe03af15f84cc1a1fc5561adc54fb2920",
-      "after": "a554ff88ac00177833fdd87ba4195561c8b0d57257bcff741a0d013ba84a9787"
+      "after": "5d53ba8f31ad8ac3850c10c10cd0b30faf410d7568e334652f92fd5934703f9b"
     },
     "scripts/build-cloudflare.cjs": {
       "before": "be92326b20a73f831bb8a08bf94b970ae7a90beebd3cefb70f70d7786dc3bcf8",

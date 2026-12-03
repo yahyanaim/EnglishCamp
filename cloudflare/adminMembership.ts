@@ -4,6 +4,7 @@ import {billingConfigured,billingEnabled,trialDays} from './membership';
 import {BillingError,MEMBERSHIP_OFFER,paypal} from './paypal';
 import type {LearnerDatabase,LearnerEnv} from './learners';
 import {LEARNING_SETTINGS,learningSettings,saveLearningSettings} from './learningSettings';
+import {transferAdmin} from './transfers';
 
 /** Owner-only membership operations. Every change is bounded, confirmed in the UI and written to cloud_admin_audit. */
 export class MembershipAdminError extends Error{constructor(message:string,readonly status=400){super(message);}}
@@ -19,13 +20,17 @@ async function list(db:LearnerDatabase,sql:string,args:unknown[]){
  return JSON.parse(row?.payload||'[]');
 }
 // One row per learner who is on a trial or has ever opened a PayPal checkout. Grandfathered profiles never pay and are only counted.
+// Paid time: verified PayPal payments and approved bank transfers.
 const MEMBERS=`WITH paid AS (
-  SELECT s.learner_id,MAX(p.paid_until) paid_until,MAX(p.paid_at) paid_at FROM cloud_subscription_payments p JOIN cloud_subscriptions s ON s.id=p.subscription_id
-  WHERE p.state='paid' AND NOT EXISTS(SELECT 1 FROM cloud_billing_reversals r WHERE r.sale_id=p.id) GROUP BY s.learner_id
+  SELECT learner_id,MAX(paid_until) paid_until,MAX(paid_at) paid_at,MAX(transfer) transfer FROM (
+   SELECT s.learner_id,p.paid_until,p.paid_at,0 transfer FROM cloud_subscription_payments p JOIN cloud_subscriptions s ON s.id=p.subscription_id
+   WHERE p.state='paid' AND NOT EXISTS(SELECT 1 FROM cloud_billing_reversals r WHERE r.sale_id=p.id)
+   UNION ALL SELECT learner_id,paid_until,decided_at,1 FROM cloud_transfer_requests WHERE status='approved' AND learner_id IS NOT NULL
+  ) GROUP BY learner_id
  ),issues AS (
   SELECT s.learner_id,COUNT(*) total FROM cloud_subscription_payments p JOIN cloud_subscriptions s ON s.id=p.subscription_id WHERE p.state IN ('refunded','reversed') GROUP BY s.learner_id
  ),m AS (
-  SELECT l.id,l.name,l.number,COALESCE(mm.mode,'legacy') mode,COALESCE(mm.trial_until,0) trial_until,COALESCE(paid.paid_until,0) paid_until,COALESCE(paid.paid_at,0) paid_at,COALESCE(issues.total,0) issues,
+  SELECT l.id,l.name,l.number,COALESCE(mm.mode,'legacy') mode,COALESCE(mm.trial_until,0) trial_until,COALESCE(paid.paid_until,0) paid_until,COALESCE(paid.paid_at,0) paid_at,COALESCE(paid.transfer,0) transfer,COALESCE(issues.total,0) issues,
    s.id sub_id,s.status sub_status,s.plan_id,COALESCE(s.verified_at,0) verified_at
   FROM cloud_learners l LEFT JOIN cloud_memberships mm ON mm.learner_id=l.id LEFT JOIN paid ON paid.learner_id=l.id LEFT JOIN issues ON issues.learner_id=l.id
   LEFT JOIN cloud_subscriptions s ON s.id=(SELECT id FROM cloud_subscriptions WHERE learner_id=l.id ORDER BY created_at DESC,id DESC LIMIT 1)
@@ -52,7 +57,7 @@ export async function membershipReport(url:URL,env:LearnerEnv){
  const where=`${FILTER_SQL[filter]} AND (name LIKE ?2 ESCAPE '~' OR id LIKE ?2 ESCAPE '~' OR COALESCE(sub_id,'') LIKE ?2 ESCAPE '~' OR number=?3)`;
  const total=(await db.prepare(`${MEMBERS} SELECT COUNT(*) total FROM members WHERE ${where}`).bind(at,pattern,profileNumber).first<{total:number}>())?.total||0;
  const currentPage=Math.min(page,Math.max(1,Math.ceil(total/PAGE)));
- const items=await list(db,`${MEMBERS} SELECT json_object('id',id,'name',name,'number',number,'mode',mode,'state',state,'trialUntil',trial_until,'paidUntil',paid_until,'lastPaidAt',paid_at,'issues',issues,
+ const items=await list(db,`${MEMBERS} SELECT json_object('id',id,'name',name,'number',number,'mode',mode,'state',state,'trialUntil',trial_until,'paidUntil',paid_until,'lastPaidAt',paid_at,'issues',issues,'transfer',transfer=1,
    'subscriptionId',sub_id,'subscriptionStatus',sub_status,'verifiedAt',verified_at,'plan',CASE WHEN sub_id IS NULL THEN NULL WHEN plan_id=?4 THEN 'current' WHEN plan_id=?5 THEN 'legacy' ELSE 'other' END) row
    FROM members WHERE ${where} ORDER BY CASE state WHEN 'ended' THEN 0 ELSE 1 END,MAX(paid_until,trial_until) ASC,number DESC LIMIT ${PAGE} OFFSET ?6`,
   [at,pattern,profileNumber,env.PAYPAL_PLAN_ID||'',env.PAYPAL_LEGACY_PLAN_ID||'',(currentPage-1)*PAGE]);
@@ -88,7 +93,7 @@ async function planFunnel(db:LearnerDatabase,at:number){
     COALESCE(SUM(EXISTS(SELECT 1 FROM cloud_study_plans p WHERE p.learner_id=c.id)),0) planned,
     COALESCE(SUM(sub.learner_id IS NOT NULL),0) subscribed,
     COALESCE(SUM(sub.first_at<c.trial_until),0) duringTrial,
-    COALESCE(SUM(EXISTS(SELECT 1 FROM cloud_subscription_payments pp JOIN cloud_subscriptions ss ON ss.id=pp.subscription_id WHERE ss.learner_id=c.id AND pp.state='paid')),0) paid
+    COALESCE(SUM(EXISTS(SELECT 1 FROM cloud_subscription_payments pp JOIN cloud_subscriptions ss ON ss.id=pp.subscription_id WHERE ss.learner_id=c.id AND pp.state='paid') OR EXISTS(SELECT 1 FROM cloud_transfer_requests t WHERE t.learner_id=c.id AND t.status='approved')),0) paid
    FROM cohort c LEFT JOIN sub ON sub.learner_id=c.id`).bind(since).first<Record<string,number>>();
   out.push({days,signedUp:row?.signedUp||0,planned:row?.planned||0,subscribed:row?.subscribed||0,duringTrial:row?.duringTrial||0,paid:row?.paid||0});
  }
@@ -142,6 +147,7 @@ async function extend(env:LearnerEnv,body:Record<string,unknown>){
 }
 
 export async function membershipAdmin(action:string,request:Request,env:LearnerEnv,body?:Record<string,unknown>){
+ if(action.startsWith('membership-transfer'))return transferAdmin(action,request,env,body);
  try{
   if(action==='membership'&&request.method==='GET')return accessJson(await membershipReport(new URL(request.url),env));
   if(action==='membership-refresh'&&request.method==='POST')return accessJson(await refresh(env,body||{}));

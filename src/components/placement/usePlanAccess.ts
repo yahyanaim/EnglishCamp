@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { PlacementRecord } from "@/lib/placement";
 
 /** What /api/billing/status reports, as far as the plan needs it. */
-export type PlanMembership = { mode: "legacy" | "trial"; trialUntil: number; paidUntil: number; allowed: boolean; enabled: boolean; subscribed?: boolean; firstChargeAt?: number | null; planLock?: boolean; price: string; periodMonths?: number; currency: string; subscription: { status: string } | null };
+export type PlanMembership = { mode: "legacy" | "trial"; trialUntil: number; paidUntil: number; allowed: boolean; enabled: boolean; subscribed?: boolean; firstChargeAt?: number | null; planLock?: boolean; price: string; periodMonths?: number; currency: string; subscription: { status: string } | null; transfer?: { ready: boolean; priceMad: number; latest: { status: string } | null } | null };
 
 /**
  * The preview rule from the plan: a learner on the free trial who finished the level test and built the plan

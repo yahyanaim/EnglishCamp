@@ -39,5 +39,8 @@ export function withSecurityHeaders(request: Request, response: Response): Respo
     secured.headers.set('Content-Security-Policy', `${CONTENT_SECURITY_POLICY}; upgrade-insecure-requests`);
     secured.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }
+  // A response that sets its own sandboxed policy (an owner-only receipt file) keeps it: it is stricter than the site policy.
+  const own = response.headers.get('Content-Security-Policy');
+  if (own && /(^|;)\s*sandbox\b/.test(own) && /default-src 'none'/.test(own)) secured.headers.set('Content-Security-Policy', own);
   return secured;
 }
