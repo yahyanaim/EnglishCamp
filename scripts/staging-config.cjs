@@ -27,6 +27,8 @@ function stagingConfig(production, databaseId) {
     // No free trial on staging, so a sandbox checkout can be tested right after joining.
     TRIAL_DAYS: '0',
     ENGLISHCAMP_SPEAKING_ENABLED: 'false',
+    // Shown in the admin workspace so staging is never mistaken for production.
+    ENGLISHCAMP_ENVIRONMENT: 'staging',
   };
   delete config.routes; delete config.route;
   if (config.name === PRODUCTION.name || config.d1_databases[0].database_name === PRODUCTION.database) throw new Error('Staging config points at production.');
