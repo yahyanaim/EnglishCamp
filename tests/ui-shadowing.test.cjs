@@ -24,6 +24,7 @@ test('resource links preserve text and avoid matching names inside unrelated wor
 test('partner challenges contain English prompts and Arabic meanings, with Unicode-safe share links',()=>{
  assert.equal(CHALLENGE_WORDS.length,20);assert.equal(new Set(CHALLENGE_WORDS.map(w=>w.de)).size,20);for(const word of CHALLENGE_WORDS){assert.match(word.de,/^[a-z]+$/);assert.match(word.en,/[\u0600-\u06ff]/);assert.ok(matchesChallengeMeaning(word,word.en));assert.ok(!matchesChallengeMeaning(word,'not the answer'));}
  const input={id:'qa-link',creator:'لينا',createdAt:'2026-11-01T05:00:00Z',words:CHALLENGE_WORDS.slice(0,10)};const encoded=encodeChallenge(input);assert.match(encoded,/^[a-z0-9_-]+$/i);assert.deepEqual(decodeChallenge(encoded),input);assert.ok(matchesChallengeMeaning(CHALLENGE_WORDS.find(w=>w.de==='house'),'البيت'));assert.ok(matchesChallengeMeaning(CHALLENGE_WORDS.find(w=>w.de==='cat'),'قِطّة'));
+ assert.ok(!Buffer.from(encoded.replace(/-/g,'+').replace(/_/g,'/'),'base64').toString('utf8').includes(input.words[0].en),'meanings are not plain text in the link');const legacy=Buffer.from(JSON.stringify(input)).toString('base64url');assert.deepEqual(decodeChallenge(legacy),input);
  for(const value of ['%',btoa('{}'),encodeChallenge({...input,words:[]}),encodeChallenge({...input,words:[{de:'der Hund',en:'dog'}]})])assert.equal(decodeChallenge(value),null);
 });
 test('speech recognises fixed published text and never silently approves personal text',async()=>{
