@@ -53,3 +53,12 @@
 .admin-review-actions a{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--color-primary)}
 @media(max-width:900px){.admin-review-body{grid-template-columns:minmax(0,1fr)}.admin-learn-words{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.admin-review-head{grid-template-columns:minmax(0,1fr) 14px;grid-template-areas:"tags chev" "title chev" "status chev"}.admin-review-head .admin-state{justify-self:start}.admin-learn-words{grid-template-columns:minmax(0,1fr)}.admin-learn-bars li{grid-template-columns:90px minmax(0,1fr) 44px}}
+.admin-review-row{display:flex;align-items:center}
+.admin-review-row .admin-review-head{flex:1;min-width:0}
+.admin-review-check{flex:none;width:17px;height:17px;margin-inline-start:18px;accent-color:var(--color-primary);cursor:pointer}
+.admin-review-item[data-selected]{box-shadow:0 0 0 2px color-mix(in srgb,var(--color-primary) 55%,transparent)!important}
+.admin-review-bulk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;font-size:12px;color:var(--color-text-secondary);background:var(--color-surface-alt)}
+.admin-review-bulk[data-active]{background:color-mix(in srgb,var(--color-primary) 10%,var(--color-surface));color:var(--color-text-primary)}
+.admin-review-bulk label{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--color-text-primary);cursor:pointer}
+.admin-review-bulk label input{width:16px;height:16px;accent-color:var(--color-primary)}
+.admin-review-bulk>span{flex:1;min-width:140px}
