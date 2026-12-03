@@ -127,7 +127,7 @@ export const ROUTE_LESSONS: RouteLesson[] = [
     practice: [
       { prompt: '“Tickets must be bought before you get on the bus.” This means…', options: ['You can buy a ticket from the driver.', 'You need a ticket before the bus.', 'The bus is free.'], answer: 1, why: 'Before you get on = in advance.' },
       { prompt: '“Children under 8 only with an adult.” A 6-year-old…', options: ['can swim alone', 'cannot swim', 'can swim with an adult'], answer: 2, why: 'Under 8 → needs an adult.' },
-      { prompt: '“Free coffee with every sandwich until 11 a.m.” At 12 p.m.…', options: ['coffee is still free', 'you pay for coffee', 'sandwiches are free'], answer: 1, why: 'Until 11 a.m. — after that, the offer ends.' },
+      { prompt: '“Free coffee with every sandwich until 11 a.m.” At 1 p.m.…', options: ['coffee is still free', 'you pay for coffee', 'sandwiches are free'], answer: 1, why: 'Until 11 a.m. — after that, the offer ends.' },
       { prompt: 'What does Jo want Mia to do?', options: ['come at 7', 'bring music', 'buy food'], answer: 1, why: 'Can you bring some music?' },
       { prompt: '“You don’t have to book.” This means…', options: ['Booking is not allowed.', 'Booking is not necessary.', 'You must book.'], answer: 1, why: 'Don’t have to = not necessary.' },
     ],
@@ -151,7 +151,7 @@ export const ROUTE_LESSONS: RouteLesson[] = [
     ],
     practice: [
       { prompt: '“Let’s meet at six… actually, half past six is better.” When will they meet?', options: ['6.00', '6.30', '7.30'], answer: 1, why: 'The final decision is half past six.' },
-      { prompt: 'Which number has the stress on the second part?', options: ['thirteen', 'thirty', 'thirty-three'], answer: 0, why: 'thir-TEEN; THIR-ty.' },
+      { prompt: 'Which number has the stress on the second part?', options: ['thirteen', 'thirty', 'forty'], answer: 0, why: 'thir-TEEN; THIR-ty and FOR-ty stress the first part.' },
       { prompt: '“It was fifteen pounds, but I got it for twelve.” What did they pay?', options: ['£15', '£12', '£3'], answer: 1, why: 'They paid twelve.' },
       { prompt: 'What should you read before the recording starts?', options: ['Nothing', 'The questions', 'Only the first word'], answer: 1, why: 'Questions tell you what to listen for.' },
       { prompt: '“It’s opposite the park.” The place is…', options: ['next to the park', 'across from the park', 'inside the park'], answer: 1, why: 'Opposite = across from.' },
@@ -574,7 +574,7 @@ export const ROUTE_LESSONS: RouteLesson[] = [
       { prompt: 'What should you do in the pause before a listening part?', options: ['Read the questions', 'Close your eyes', 'Start writing your email'], answer: 0, why: 'Prepare for what you will hear.' },
       { prompt: 'In the last minutes of Writing, check…', options: ['the notes, word count and tenses', 'nothing', 'only your name'], answer: 0, why: 'Quick checks save marks.' },
     ],
-    task: { prompt: 'Do an official B1 Preliminary sample Reading and Writing test with exam timing. Note your time per part and one thing to improve.', checklist: ['I followed the time plan', 'I answered every question', 'I checked my writing at the end'] },
+    task: { prompt: 'Do an official B1 Preliminary sample Reading paper and Writing paper with exam timing (45 minutes each). Note your time per part and one thing to improve.', checklist: ['I followed the time plan', 'I answered every question', 'I checked my writing at the end'] },
   },
 ];
 
