@@ -992,7 +992,7 @@
     },
     "src/app/placement-test/page.tsx": {
       "before": "8932b1d529e1067667eb86683836d9d409e4b28ae24fdfb5bda05aa64142fa14",
-      "after": "b5abb54a48d50f7cfe09ad5fa47dc318a0ac66bbb4c72c5c6d0515e461774123"
+      "after": "57094ba7378336304af5a8152039d292e8d2f28174a76791c6cc06180ec0c797"
     },
     "src/app/placement.css": {
       "before": "5afdc905aef2594805870384cc05019ea6f76e6a4be9af0ea0c688c21790be61",
@@ -1016,11 +1016,11 @@
     },
     "src/components/placement/StudyTimetable.tsx": {
       "before": "47ef66a3b09f0d9250708ba2d872bbdfcbf39def07b812064daeff28be864099",
-      "after": "eac76d7d2f601c0e20583618ddb5cee864102156aaa90d289711f770007bf7fd"
+      "after": "c57a76593df818e11f8267830cb1666e6a63a039da86ca3e4ee7378aa6c95442"
     },
     "src/lib/placement.ts": {
       "before": "cb1d2f8b768e0ebda0192ee346a4696e85aea04833dd40295a48ed9516a77906",
-      "after": "eb46b65618d7b470f6a7765649cb73b6f13fa3e7afabeca5ab986d406bde3aa5"
+      "after": "6e5a8c50980b66f09bff671cef5654f694447c88c5e33daec56983fd84ddc877"
     },
     "src/lib/placementCertificate.ts": {
       "before": "4c06ed84282a8fc61ed7bc0d84cf0092f17cb8579839a671f80f92938725c901",

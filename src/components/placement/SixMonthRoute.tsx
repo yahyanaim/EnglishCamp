@@ -5,6 +5,7 @@ import { BookOpen, CalendarDays, CheckCircle2, Circle, ExternalLink, Flag, Gradu
 import { RouteCalendar } from "@/components/placement/RouteCalendar";
 import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, ROUTE_LANGUAGE, ROUTE_SOURCES, ROUTE_WEEKS, type RouteComponent } from "@/lib/sixMonthRouteData";
 import { buildSixMonthRoute, routeCalendar, routeReviewKey, type RouteReview } from "@/lib/sixMonthRoute";
+import { toggleStudySession } from "@/lib/studyProgress";
 import { emptyStudyReview } from "@/lib/studyReadiness";
 import { localDateKey } from "@/lib/studyPlanner";
 import { downloadLocalFile } from "@/lib/localDownload";
@@ -37,7 +38,7 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
   const currentPhase = route.phases.find(p => currentWeek >= p.from && currentWeek <= p.to)!;
   const [notice, setNotice] = useState("");
   const calendarPlan = useMemo(() => ({ ...route, weeks: ROUTE_WEEKS, subtitle: `${route.start === route.target ? route.start : `${route.start} → ${route.target}`} · ${route.exam.name}`, phaseShort: "M", phaseNoun: "Month" }), [route]);
-  const toggle = (id: string) => update(r => ({ ...r, studyDone: (r.studyDone ?? []).includes(id) ? (r.studyDone ?? []).filter(x => x !== id) : [...(r.studyDone ?? []), id] }));
+  const toggle = (id: string) => { let xp = 0; if (update(r => { const next = toggleStudySession(r, id); xp = next.xp; return next.record; }) && xp) useProgress.getState().addXP(xp); };
   const review = (week: number) => record.studyReviews?.[routeReviewKey(schedule.id, week)] ?? emptyStudyReview();
   const saveReview = (week: number, change: (r: ReturnType<typeof emptyStudyReview>) => ReturnType<typeof emptyStudyReview>) => update(r => ({ ...r, studyReviews: { ...r.studyReviews, [routeReviewKey(schedule.id, week)]: change(r.studyReviews?.[routeReviewKey(schedule.id, week)] ?? emptyStudyReview()) } }));
   const language = ROUTE_LANGUAGE[route.target];
