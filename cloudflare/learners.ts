@@ -26,13 +26,15 @@ function name(value:unknown){if(typeof value!=='string')return '';return value.n
 class RequestError extends Error{constructor(message:string,readonly status=400){super(message);}}
 async function body(request:Request){if(!request.headers.get('content-type')?.startsWith('application/json'))throw new RequestError('Use JSON.');if(Number(request.headers.get('content-length')||0)>1048576)throw new RequestError('Progress is too large.',413);const reader=request.body?.getReader(),chunks:Uint8Array[]=[];let size=0;if(reader){while(true){const chunk=await reader.read();if(chunk.done)break;size+=chunk.value.length;if(size>1048576){await reader.cancel();throw new RequestError('Progress is too large.',413);}chunks.push(chunk.value);}}const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}let value;try{value=JSON.parse(new TextDecoder().decode(bytes));}catch{throw new RequestError('Invalid JSON.');}if(!value||typeof value!=='object'||Array.isArray(value))throw new RequestError('Invalid request.');return value;}
 async function session(request:Request,db:LearnerDatabase){const token=request.headers.get('cookie')?.split(';').map(s=>s.trim()).find(s=>s.startsWith(cookieName(request)+'='))?.split('=')[1];if(!token||!/^[A-Za-z0-9_-]{32}$/.test(token))return null;const tokenHash=await hash(token);const account=await db.prepare('SELECT l.id,l.name,l.number,l.fruit FROM cloud_sessions s JOIN cloud_learners l ON l.id=s.learner_id WHERE s.token_hash=? AND s.expires_at>?').bind(tokenHash,Math.floor(Date.now()/1000)).first<CloudAccount>();return account?{account,tokenHash}:null;}
+/** Profile edits: at most 10 changes per learner per hour, counted in the sign-in limiter table. */
+async function profileRate(db:LearnerDatabase,learnerId:string){const now=Math.floor(Date.now()/1000),expiry=(Math.floor(now/3600)+1)*3600,bucket=await hash(`profile-edit:${learnerId}:${expiry}`);const result=await db.prepare('INSERT INTO cloud_auth_limits(bucket,attempts,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(bucket,expiry).first<{attempts:number}>();return (result?.attempts??999)<=10;}
 async function rate(request:Request,db:LearnerDatabase,action:string){const now=Math.floor(Date.now()/1000),period=action==='create'?3600:600,expiry=(Math.floor(now/period)+1)*period;const bucket=await hash(`${action}:${request.headers.get('CF-Connecting-IP')||'local'}:${expiry}`);await db.prepare('DELETE FROM cloud_auth_limits WHERE expires_at<?').bind(now).run();const result=await db.prepare('INSERT INTO cloud_auth_limits(bucket,attempts,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(bucket,expiry).first<{attempts:number}>();return (result?.attempts??999)<=(action==='create'?5:12);}
 async function snapshot(db:LearnerDatabase,id:string):Promise<CloudSnapshot>{const row=await db.prepare('SELECT revision,progress_json,badges_json,imported_keys,baseline_xp,awarded_xp,updated_at FROM cloud_progress WHERE learner_id=?').bind(id).first<Stored>();if(!row)throw new Error('Profile unavailable.');const progress=cleanProgress(JSON.parse(row.progress_json));progress.xp=row.baseline_xp+row.awarded_xp;return {progress,badges:cleanBadges(JSON.parse(row.badges_json)),revision:row.revision,updatedAt:row.updated_at};}
 
 export async function learnerResponse(request:Request,env:LearnerEnv):Promise<Response>{
  const url=new URL(request.url),action=url.pathname.slice('/api/learners/'.length),db=env.LEARNERS_DB;
  if(!db)return reply({error:'Online progress is not configured yet. Your local learning records are safe.',available:false},503);
- if(!['GET','POST','PUT','DELETE'].includes(request.method))return reply({error:'Method not allowed.'},405);
+ if(!['GET','POST','PUT','PATCH','DELETE'].includes(request.method))return reply({error:'Method not allowed.'},405);
  if(request.method!=='GET'&&request.headers.get('origin')!==url.origin)return reply({error:'Use EnglishCamp to make this request.'},403);
  try {
   if(action==='create'&&request.method==='POST'){
@@ -119,6 +121,23 @@ export async function learnerResponse(request:Request,env:LearnerEnv):Promise<Re
   if(action==='records')return await learningRecordsResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='vocabulary')return await vocabularyResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='logout'&&request.method==='POST'){await db.prepare('DELETE FROM cloud_sessions WHERE token_hash=?').bind(current.tokenHash).run();return reply({ok:true},200,cookie(request,'',0));}
+  if(action==='profile'&&request.method==='PATCH'){
+   if(invitationRequired(env)&&!await learnerApproved(current.account.id,db))return reply({error:'Access to this profile is paused. Your saved progress is kept.',code:'access_suspended'},403);
+   const input=await body(request),hasName=Object.hasOwn(input,'name'),hasFruit=Object.hasOwn(input,'fruit');
+   if(!hasName&&!hasFruit)return reply({error:'Nothing to change.'},400);
+   const nextName=hasName?name(input.name):current.account.name;
+   if(!nextName||nextName.length>40)return reply({error:'Enter a name with 1–40 characters.',field:'name'},400);
+   if(hasFruit&&!FRUITS.includes(input.fruit))return reply({error:'Choose one of the avatars.',field:'fruit'},400);
+   const nextFruit=hasFruit?input.fruit as string:current.account.fruit;
+   if(nextName===current.account.name&&nextFruit===current.account.fruit)return reply({account:current.account});
+   if(!await profileRate(db,current.account.id))return reply({error:'You changed your profile 10 times in the last hour. Try again later.'},429);
+   const at=Math.floor(Date.now()/1000),renamed=nextName!==current.account.name;
+   await db.batch([
+    db.prepare('UPDATE cloud_learners SET name=?,fruit=? WHERE id=?').bind(nextName,nextFruit,current.account.id),
+    ...(renamed?[db.prepare("INSERT INTO cloud_admin_audit(at,action,learner_id,detail) VALUES(?,'learner-profile',?,?)").bind(at,current.account.id,`Name: ${current.account.name.slice(0,40)} → ${nextName}`)]:[]),
+   ]);
+   return reply({account:{...current.account,name:nextName,fruit:nextFruit}});
+  }
   if(action==='profile'&&request.method==='DELETE'){const input=await body(request);if(input.confirm!=='delete')return reply({error:'Confirm deletion first.'},400);if(await hasRenewal(db,current.account.id))return reply({error:'Cancel your PayPal subscription or pending checkout before deleting this profile.'},409);if(!await eraseLearner(db,current.account.id))return reply({error:'A checkout is still open. Cancel it before deleting your profile.'},409);return reply({ok:true},200,cookie(request,'',0));}
   if(action==='progress'&&request.method==='GET')return reply({account:current.account,snapshot:await snapshot(db,current.account.id)});
   if(action==='progress'&&request.method==='PUT'){

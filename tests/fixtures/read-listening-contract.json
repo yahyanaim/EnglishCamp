@@ -135,11 +135,11 @@
     },
     "src/components/session/SessionProvider.tsx": {
       "before": "5513352874bf40ab26c19a2dec1829003bac0bd56ad8ccbb385b77e56964be01",
-      "after": "70fb4f00c950e8295d2f2b4a8fc6c7a4fd20d04c0d9ecd9b7f56a52fe7d561bf"
+      "after": "27cf1f40a52a94b8006e575aba2fa111705caab9ebdc36aeea57f58922d055f1"
     },
     "src/components/session/SessionDialog.tsx": {
       "before": "f5afc93adc706ab3a84ab4c6cf39a025dc28e80633ce3c6f92a512abc81f0969",
-      "after": "74747e39d177e85a2a3a07827593fef059da81721fcd53197c9964ff9aa9d0d1"
+      "after": "be2918a169322dc52afefdda558ce59d835ba01413041e7a4cba7ff5c23f8698"
     },
     "src/components/session/DeviceSync.tsx": {
       "before": "26219bc9537d6308dc02976b5312f0a1598b1ef740e65f1353e057b8473a34ae",
@@ -147,7 +147,7 @@
     },
     "cloudflare/learners.ts": {
       "before": "7b8daf41e94884732af0f33e9c47040cfe70a0a107c751b20f34878adec1461b",
-      "after": "8be6c708b67d8e0068014e321a654270daab23b2e1d77e88783c58ab6339ef69"
+      "after": "4b8e6ec837891d65d60f182825ba85292a4e090f4737aafd4d6a57a3b9fa29b6"
     },
     "src/app/mobile.css": {
       "before": "6051a0a6d017eb3d3fdae26cb5abebd36d875243c1f62f50f1b509cd358c3034",
@@ -427,7 +427,7 @@
     },
     "src/components/session/CloudProgressProvider.tsx": {
       "before": "dde610f001b8d8d1357d20138f037fde0ade741f11e00c760ef58106084897df",
-      "after": "a2b661c9ca22f5c89f852511de1ad62a14c7cd162c043727186ba954645c53e1"
+      "after": "2b7506e648421d6fecc1f6bca9b58405762617dd534f8379cff6a2922af2ebb3"
     },
     "src/app/challenge/page.tsx": {
       "before": "7ebc339b9ca992f9f7095be564a2789fc76315785d92c7037c37cffb33ac4f52",
