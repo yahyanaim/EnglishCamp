@@ -4,7 +4,7 @@ import {useState} from 'react';
 import {AdminFeedback,AdminPagination,useAdminResource} from './AdminControls';
 
 const LABEL:Record<string,string>={'membership-extend':'Free access extended','membership-refresh':'Refreshed from PayPal','usage-limit':'Daily cap changed','usage-reset':'Allowances reset','route-review':'Lesson reviewed','learner-profile':'Learner renamed'};
-const FILTERS=['all','membership-extend','membership-refresh','usage-limit','usage-reset','route-review','learner-profile'];
+const FILTERS=['all','membership-extend','membership-refresh','usage-limit','usage-reset','learner-profile'];
 const stamp=(s:number)=>new Date(s*1000).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 
 /** Security › Owner actions: every change made from this workspace, newest first. Read-only. */
@@ -12,7 +12,7 @@ export function AdminAuditLog(){
  const[page,setPage]=useState(1),[action,setAction]=useState('all');
  const{data,error,busy}=useAdminResource('audit?'+new URLSearchParams({page:String(page),action}));
  return <section className="admin-data-card admin-audit" aria-label="Owner actions" aria-busy={busy}>
-  <header className="admin-data-header"><div><h2>Owner actions</h2><p>Changes made from this workspace: access, billing, caps and lesson reviews. Kept for 12 months.</p></div></header>
+  <header className="admin-data-header"><div><h2>Owner actions</h2><p>Changes made from this workspace: access, billing, caps and profiles. Kept for 12 months.</p></div></header>
   <div className="admin-filter-pills admin-audit-filters" aria-label="Action filter">{FILTERS.map(f=><button key={f} type="button" aria-pressed={action===f} onClick={()=>{setPage(1);setAction(f);}}>{f==='all'?'All':LABEL[f]}</button>)}</div>
   <AdminFeedback error={error}/>
   <div className="admin-data-scroll"><table className="admin-data-table"><thead><tr><th>When</th><th>Action</th><th>Learner</th><th>Detail</th></tr></thead><tbody>
