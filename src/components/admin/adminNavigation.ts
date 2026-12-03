@@ -2,6 +2,7 @@ export const adminNavigation = [
   {id:'dashboard',label:'Dashboard',group:'Overview',icon:'dashboard',description:'Registrations, learning activity and admissions in one workspace.'},
   {id:'analytics',label:'Analytics',group:'Overview',icon:'analytics',description:'Explore recorded course engagement, practice stages and quiz performance.'},
   {id:'learners',label:'Learners',group:'Learners',icon:'users',description:'Find online profiles, review recorded progress and manage access.'},
+  {id:'certificates',label:'Certificates',group:'Learners',icon:'review',description:'Certificates issued after the final test of the 6-month programme: search by ID or name, and revoke one if needed.'},
   {id:'content',label:'Content',group:'Learning',icon:'audio',description:'Review, publish and level reading passages and listening lessons, including VOA imports.'},
   {id:'achievements',label:'Achievements',group:'Learning',icon:'trophy',description:'Understand earned badges and recorded awards across the platform.'},
   {id:'invitations',label:'Invitations',group:'Operations',icon:'ticket',description:'Welcome learners at a pace your platform can support.'},

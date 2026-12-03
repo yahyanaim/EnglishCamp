@@ -3,8 +3,8 @@ import Link from 'next/link';
 import {useState} from 'react';
 import {AdminFeedback,AdminPagination,useAdminResource} from './AdminControls';
 
-const LABEL:Record<string,string>={'membership-extend':'Free access extended','membership-refresh':'Refreshed from PayPal','membership-settings':'Plan payment setting','membership-transfer':'Bank transfer','usage-limit':'Daily cap changed','usage-reset':'Allowances reset','route-review':'Lesson reviewed','learner-profile':'Learner renamed'};
-const FILTERS=['all','membership-extend','membership-refresh','membership-settings','membership-transfer','usage-limit','usage-reset','learner-profile'];
+const LABEL:Record<string,string>={'membership-extend':'Free access extended','membership-refresh':'Refreshed from PayPal','membership-settings':'Plan payment setting','membership-transfer':'Bank transfer','certificate-revoke':'Certificate revoked','usage-limit':'Daily cap changed','usage-reset':'Allowances reset','route-review':'Lesson reviewed','learner-profile':'Learner renamed'};
+const FILTERS=['all','membership-extend','membership-refresh','membership-settings','membership-transfer','certificate-revoke','usage-limit','usage-reset','learner-profile'];
 const stamp=(s:number)=>new Date(s*1000).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 
 /** Security › Owner actions: every change made from this workspace, newest first. Read-only. */

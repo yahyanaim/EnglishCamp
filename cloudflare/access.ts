@@ -34,14 +34,14 @@ export function publicAccessPath(path: string) {
   // Next.js 16 also exports per-segment RSC files (`/invite/__next._tree.txt`); they share their page's access.
   const segment = /\/__next\.[^/]+\.txt$/.test(path);
   const page = path.replace(/\/__next\.[^/]+\.txt$/, '').replace(/\.(?:html|txt)$/, '').replace(/\/$/, '') || '/';
-  return ['/', '/index.html', '/index.txt'].includes(path) || (segment && page === '/') || ['/invite', '/membership', '/admin/login', '/connect-device'].includes(page)
+  return ['/', '/index.html', '/index.txt'].includes(path) || (segment && page === '/') || ['/invite', '/membership', '/admin/login', '/connect-device', '/certificate'].includes(page) || /^\/certificate\/[A-Za-z0-9]{1,40}$/.test(page)
     || (path.startsWith('/_next/static/') && /\.(?:js|css|woff2?|png|webp|jpg|svg)$/.test(path))
     || /^\/media\/brand\/[A-Za-z0-9_.-]+\.(?:png|webp|svg|ico)$/.test(path)
     || ['/favicon.ico', '/robots.txt'].includes(path)
     || ['/api/access/session', '/api/invitations/request', '/api/learners/create', '/api/learners/restore', '/api/learners/session',
       '/api/learners/device-link/preview', '/api/learners/device-link/claim'].includes(path)
     || ['/api/learners/logout', '/api/learners/profile'].includes(path)
-    || path.startsWith('/api/invitations/admin/')||path.startsWith('/api/billing/');
+    || path.startsWith('/api/invitations/admin/')||path.startsWith('/api/billing/')||/^\/api\/certificates\/[A-Za-z0-9]{1,40}$/.test(path);
 }
 /** Authorize HTML, exported RSC payloads, media and APIs before asset serving or provider calls. */
 export async function accessGuard(request: Request, env: LearnerEnv): Promise<Response | null> {

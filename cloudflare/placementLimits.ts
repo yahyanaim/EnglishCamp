@@ -2,6 +2,7 @@ import {approvedLearner,invitationRequired} from './access';
 import {AiError} from './aiShared';
 import type {LearnerEnv} from './learners';
 import {withUsageOverrides} from './usageSettings';
+import {assessmentFingerprint} from '../src/lib/assessmentReceipt';
 import {BURST_LIMITS,clientIp,consumeUsage,placementDailyGlobal,refundUsage,type UsageLimitEnv} from './usageLimits';
 
 export type PlacementLimitEnv=LearnerEnv&UsageLimitEnv;
@@ -24,5 +25,15 @@ export async function placementWithLimits(request:Request,env:PlacementLimitEnv,
  catch(error){if(error instanceof AiError)return json({error:error.message},error.status);throw error;}
  const response=await handler(request).catch(async error=>{await refundUsage(db,taken);throw error;});
  if(!response.ok)await refundUsage(db,taken);
+ else if(learnerId)await recordReceipt(db,learnerId,response);
  return response;
+}
+
+/** Keeps a fingerprint of a successful assessment so a certificate can trust its scores. Never blocks the reply. */
+async function recordReceipt(db:NonNullable<PlacementLimitEnv['LEARNERS_DB']>,learnerId:string,response:Response){
+ try{
+  const data=await response.clone().json() as {assessment?:Parameters<typeof assessmentFingerprint>[0]};
+  if(!data.assessment)return;
+  await db.prepare('INSERT OR IGNORE INTO cloud_assessment_receipts(learner_id,fingerprint,created_at) VALUES(?,?,?)').bind(learnerId,await assessmentFingerprint(data.assessment),Math.floor(Date.now()/1000)).run();
+ }catch{/* Table missing or response not JSON: the learner still gets the assessment. */}
 }
