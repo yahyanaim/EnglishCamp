@@ -332,7 +332,7 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessio
                   <section><h3>Course lesson</h3><p><b>{session.lesson.course.title}</b></p><p><Link href={session.lesson.href} onClick={onClose}>{session.lesson.title}</Link></p><p className="camp-cal-muted">{ROUTE_COMPONENT_LABEL[session.lesson.component]} · done when you mark the lesson complete.</p></section>
                 )}
                 {!!session.parts?.length && <section><h3>Session steps</h3><ol className="camp-cal-steps">{session.parts.filter(p => p.minutes > 0).map((p, i) => <li key={i}><span>{p.label}</span><b>{duration(p.minutes)}</b></li>)}</ol></section>}
-                {session.output && <section><h3>This week's output</h3><p>{session.output}</p></section>}
+                {session.output && <section><h3>This week&rsquo;s output</h3><p>{session.output}</p></section>}
                 {session.check && <section><h3>How to check</h3><p>{session.check}</p></section>}
                 <section><h3>Level and skill</h3><p>{session.level} · {sessionSkill(session)}</p></section>
                 {phaseAim && <section><h3>{phaseNoun} {session.phase} aim</h3><p>{phaseAim}</p></section>}
