@@ -410,11 +410,6 @@
 .camp-workspace .camp-cal-drawer-body a { font-weight: 700; color: var(--camp-control-ink); text-underline-offset: 3px; }
 .camp-workspace .camp-cal-drawer-body .camp-cal-muted { font-size: 12.5px; color: var(--color-text-secondary); }
 @media (prefers-reduced-motion: reduce) { .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item) { transition: none; } .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item):hover { transform: none; } }
-.camp-route-paused { display: grid; gap: 10px; }
-.camp-route-paused h2 { font-size: 17px; }
-.camp-route-paused p { color: var(--color-text-secondary); line-height: 1.65; }
-.camp-route-paused a { justify-self: start; font-weight: 600; color: var(--g-tint, var(--color-primary)); text-decoration: underline; text-underline-offset: 3px; }
-
 /* Plan preview: weeks after week 1 show titles only until the learner subscribes. */
 .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item, .camp-cal-mini)[data-locked] { opacity: .62; background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--color-text-secondary) 8%, transparent) 6px 7px); }
 .camp-frame main.camp-content .camp-cal-lock { flex: none; color: var(--color-text-secondary); }

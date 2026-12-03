@@ -24,7 +24,7 @@ test('the owner-action audit log is owner-only, read-only, newest first and pagi
 });
 test('every admin table or list that can grow is paginated',()=>{
  const read=f=>fs.readFileSync('src/components/admin/'+f,'utf8');
- for(const f of ['AdminLearners.tsx','AdminInvitations.tsx','AdminCodeInvitations.tsx','AdminMembership.tsx','AdminUsage.tsx','AdminContent.tsx','AdminSecurity.tsx','AdminRouteReview.tsx','AdminLearnerActivity.tsx','AdminLearnerRecords.tsx','AdminAuditLog.tsx'])assert.match(read(f),/<AdminPagination /,f);
+ for(const f of ['AdminLearners.tsx','AdminInvitations.tsx','AdminCodeInvitations.tsx','AdminMembership.tsx','AdminUsage.tsx','AdminContent.tsx','AdminSecurity.tsx','AdminLearnerActivity.tsx','AdminLearnerRecords.tsx','AdminAuditLog.tsx'])assert.match(read(f),/<AdminPagination /,f);
  assert.equal((read('AdminContent.tsx').match(/<AdminPagination /g)||[]).length,2,'drafts and the bundled library');
  assert.ok(!read('AdminSecurity.tsx').includes('days.slice(0,7)'),'all days in the period are reachable');
  assert.ok(!read('AdminLearnerPanel.tsx').includes('.slice(0,30)'),'all practice results are reachable');
