@@ -299,7 +299,7 @@
     },
     "cloudflare/invitationAdmin.ts": {
       "before": "0e60427e35d5017839f3fb47408342035d3acfda46da3792f54626f0529e3209",
-      "after": "341cc8b60e5d2ceae6b0b7c89462d7450274332da2dca63c4d77baad4c632d55"
+      "after": "572df94f145139a267435583f60a7fde782625fa728bc203559b64d5bf091ab5"
     },
     "src/app/admin/login/page.tsx": {
       "before": "c55a960abc4e50c33204b80d075b74bb69e0d9a34bb9be006758223b0b4f2e19",

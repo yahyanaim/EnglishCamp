@@ -24,9 +24,24 @@ export function useAdminResource<T=any>(action:string|null){
 export function AdminFeedback({error}:{error:string}){return error?<p role="alert" className="admin-feedback">{error}</p>:null;}
 export function AdminRefresh({busy,onClick}:{busy:boolean;onClick:()=>void}){return <Button variant="outline" disabled={busy} onClick={onClick}><AdminIcon name="refresh" size={15} className={busy?'animate-spin':''}/>{busy?'Refreshing…':'Refresh'}</Button>;}
 export function AdminStatus({children,tone='quiet'}:{children:ReactNode;tone?:'good'|'quiet'|'warning'}){return <span className={'admin-state admin-state-'+tone}><i/>{children}</span>;}
-export function AdminPagination({page,total,onChange,busy=false}:{page:number;total:number;onChange:(n:number)=>void;busy?:boolean}){
- const pages=Math.max(1,Math.ceil(total/25)),start=Math.max(1,Math.min(page-2,pages-4));
- return <div className="admin-data-pagination"><span>Showing <strong>{total?(page-1)*25+1:0}–{Math.min(total,page*25)}</strong> of <strong>{total.toLocaleString()}</strong></span><div><button disabled={busy||page<=1} onClick={()=>onChange(page-1)}><AdminIcon name="chevron-left" size={12}/>Prev</button>{Array.from({length:Math.min(5,pages)},(_,i)=>start+i).map(n=><button key={n} disabled={busy} aria-label={'Page '+n} aria-current={n===page?'page':undefined} onClick={()=>onChange(n)}>{n}</button>)}<button disabled={busy||page>=pages} onClick={()=>onChange(page+1)}>Next<AdminIcon name="chevron-right" size={12}/></button></div></div>;
+/** Pager for every admin table and list. Server-paged lists pass the server total; client lists use useClientPage. */
+export function AdminPagination({page,total,onChange,busy=false,pageSize=25,label='Pages'}:{page:number;total:number;onChange:(n:number)=>void;busy?:boolean;pageSize?:number;label?:string}){
+ const pages=Math.max(1,Math.ceil(total/pageSize)),start=Math.max(1,Math.min(page-2,pages-4));
+ return <nav className="admin-data-pagination" aria-label={label}><span>Showing <strong>{total?(page-1)*pageSize+1:0}–{Math.min(total,page*pageSize)}</strong> of <strong>{total.toLocaleString()}</strong></span>{pages>1&&<div><button type="button" disabled={busy||page<=1} onClick={()=>onChange(page-1)}><AdminIcon name="chevron-left" size={12}/>Prev</button>{Array.from({length:Math.min(5,pages)},(_,i)=>start+i).map(n=><button type="button" key={n} disabled={busy} aria-label={'Page '+n} aria-current={n===page?'page':undefined} onClick={()=>onChange(n)}>{n}</button>)}<button type="button" disabled={busy||page>=pages} onClick={()=>onChange(page+1)}>Next<AdminIcon name="chevron-right" size={12}/></button></div>}</nav>;
+}
+/** Pages a list that is already loaded. The page resets when resetKey changes and is clamped when the list shrinks. */
+export function useClientPage<T>(items:readonly T[],pageSize=25,resetKey:unknown=null){
+ const[page,setPage]=useState(1),pages=Math.max(1,Math.ceil(items.length/pageSize)),current=Math.min(page,pages);
+ useEffect(()=>setPage(1),[resetKey]);
+ return{page:current,setPage,total:items.length,pageSize,items:items.slice((current-1)*pageSize,current*pageSize)};
+}
+/** Keeps a filter or page in the address bar so views can be shared and survive a reload. Defaults are left out of the URL. */
+export function useAdminUrlState(key:string,fallback:string,allowed?:readonly string[]):[string,(v:string)=>void]{
+ const read=()=>{if(typeof window==='undefined')return fallback;const v=new URLSearchParams(window.location.search).get(key);return v!==null&&v.length<=80&&(!allowed||allowed.includes(v))?v:fallback;};
+ const[value,setValue]=useState(fallback);
+ useEffect(()=>{setValue(read());},[]);// eslint-disable-line react-hooks/exhaustive-deps
+ const update=(v:string)=>{setValue(v);const url=new URL(window.location.href);if(v===fallback)url.searchParams.delete(key);else url.searchParams.set(key,v);window.history.replaceState(window.history.state,'',url.pathname+url.search+url.hash);};
+ return[value,update];
 }
 export function AdminConfirm({open,onClose,onConfirm,title,description,confirmLabel,busy,error}:{open:boolean;onClose:()=>void;onConfirm:()=>void;title:string;description:string;confirmLabel:string;busy:boolean;error?:string}){
  return <Dialog open={open} onOpenChange={v=>{if(!v&&!busy)onClose();}}><DialogContent className="admin-confirm-dialog"><DialogTitle>{title}</DialogTitle><DialogDescription>{description}</DialogDescription><AdminFeedback error={error||''}/><div className="admin-dialog-actions"><Button variant="outline" disabled={busy} onClick={onClose}>Cancel</Button><Button disabled={busy} onClick={onConfirm}>{busy?'Saving…':confirmLabel}</Button></div></DialogContent></Dialog>;

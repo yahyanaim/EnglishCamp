@@ -26,12 +26,16 @@ async function report(url:URL,env:LearnerEnv){
  const used=new Map<string,number>();
  const rows=JSON.parse((await db.prepare("SELECT json_group_array(json_array(bucket,used)) payload FROM cloud_ai_limits WHERE expires_at IN (?,?)").bind(day,month).first<{payload:string}>())?.payload||'[]') as [string,number][];
  for(const[bucket,value]of rows)used.set(bucket,value);
- const read=async(raw:string)=>used.get(await accessHash(raw))||0;
+ let unmatched:Set<string>|null=null;
+ const read=async(raw:string)=>{const h=await accessHash(raw);unmatched?.delete(h);return used.get(h)||0;};
  const site={coach:await read(`coach:global:86400:${day}`),pronunciation:await read(`pronunciation:global:86400:${day}`),pronunciationMonth:await read(`pronunciation:invited-month:${month}`),
   placementSpeaking:await read(`usage:placement-speaking:global:all:86400:${day}`),placementWriting:await read(`usage:placement-writing:global:all:86400:${day}`),speechChars:0,activeLearners:0};
  const people=JSON.parse((await db.prepare("SELECT json_group_array(json_object('id',id,'name',name,'number',number)) payload FROM (SELECT id,name,number FROM cloud_learners ORDER BY number LIMIT 1000)").first<{payload:string}>())?.payload||'[]') as {id:string;name:string;number:number}[];
  const learners=[];
+ // Each read() removes a matched counter; once none are left, the remaining learners used nothing today.
+ unmatched=new Set(used.keys());for(const raw of[`coach:global:86400:${day}`,`pronunciation:global:86400:${day}`,`pronunciation:invited-month:${month}`,`usage:placement-speaking:global:all:86400:${day}`,`usage:placement-writing:global:all:86400:${day}`])unmatched.delete(await accessHash(raw));
  for(const p of people){
+  if(!unmatched.size)break;
   const b=learnerBuckets(p.id,day),u={coach:await read(b.coach),pronunciation:await read(b.pronunciation),speech:await read(b.speech),placement:await read(b.placementSpeaking)+await read(b.placementWriting)};
   site.speechChars+=u.speech;if(u.coach||u.pronunciation||u.speech||u.placement){site.activeLearners++;learners.push({...p,usage:u});}
  }
