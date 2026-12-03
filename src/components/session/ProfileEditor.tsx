@@ -113,12 +113,15 @@ export function ProfileEditor({ profile }: { profile: SessionProfile }) {
           {restDay !== null ? (
             <div className="camp-profile-field">
               <label htmlFor={`${ids}-rest`}>Rest day</label>
-              <select id={`${ids}-rest`} className="camp-profile-select" value={rest} onChange={event => setRest(Number(event.target.value))}>
+              <select id={`${ids}-rest`} className="camp-profile-select flex min-h-10 w-full items-center rounded-[var(--radius-md)] border border-input bg-background px-3 py-2 text-sm text-foreground" value={rest} onChange={event => setRest(Number(event.target.value))}>
                 {WEEKDAYS.map((day, index) => <option key={day} value={index}>{day}</option>)}
               </select>
             </div>
           ) : (
-            <p className="camp-profile-note">Your plan uses {schedule.days.length} study days. Change them in <Link href="/study-plan">your study plan</Link>.</p>
+            <div className="camp-profile-field">
+              <span className="camp-profile-label">Study days</span>
+              <p className="camp-profile-static flex min-h-10 w-full items-center rounded-[var(--radius-md)] border border-input bg-background px-3 py-2 text-sm text-foreground">{schedule.days.length} days a week <Link href="/study-plan">Change</Link></p>
+            </div>
           )}
         </div>
       ) : (
