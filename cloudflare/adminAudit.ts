@@ -2,7 +2,7 @@ import {accessJson} from './access';
 import type {LearnerEnv} from './learners';
 
 /** Owner-only, read-only audit log of changes made from the admin workspace, newest first, 25 per page. */
-const PAGE=25,ACTIONS=['all','membership-extend','membership-refresh','usage-limit','usage-reset','learner-profile'] as const;
+const PAGE=25,ACTIONS=['all','membership-extend','membership-refresh','membership-settings','usage-limit','usage-reset','learner-profile'] as const;
 export async function auditAdmin(request:Request,env:LearnerEnv){
  if(request.method!=='GET')return accessJson({error:'Not found.'},404);
  const url=new URL(request.url),page=Number(url.searchParams.get('page')||1),action=(url.searchParams.get('action')||'all') as typeof ACTIONS[number];

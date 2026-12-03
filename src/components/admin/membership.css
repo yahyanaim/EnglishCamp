@@ -43,3 +43,23 @@
 .admin-extend-note{font-size:11px;color:var(--color-text-secondary);line-height:1.6}
 @media(max-width:900px){.admin-membership-audit li{grid-template-columns:minmax(0,1fr) auto;row-gap:3px}.admin-membership-audit li>span:nth-child(3){grid-column:1}}
 @media(max-width:540px){.admin-membership-split{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.admin-offer-price strong{font-size:29px}.admin-extend-summary{grid-template-columns:1fr}}
+
+.admin-funnel-window button{font-size:10.5px}
+.admin-plan-funnel{display:grid;gap:10px;margin:0 0 14px;padding:0;list-style:none}
+.admin-plan-funnel li{display:grid;grid-template-columns:minmax(96px,max-content) minmax(0,1fr) 44px 40px;gap:12px;align-items:center;font-size:12px}
+.admin-plan-funnel-label{font-weight:600;color:var(--color-text-primary)}
+.admin-plan-funnel-bar{height:10px;border-radius:99px;background:var(--color-surface-alt);overflow:hidden}
+.admin-plan-funnel-bar i{display:block;height:100%;min-width:2px;border-radius:inherit;background:var(--color-primary);transition:width .25s ease}
+.admin-plan-funnel strong{text-align:end;font-variant-numeric:tabular-nums}
+.admin-plan-funnel small{text-align:end;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.admin-plan-lock{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:2px 0 14px;border-bottom:1px solid var(--color-border-default)}
+.admin-plan-lock strong{font-size:13px}
+.admin-plan-lock p{margin:6px 0 0;font-size:11.5px;line-height:1.6;color:var(--color-text-secondary)}
+.admin-plan-lock-note{margin-top:12px;font-size:11px;line-height:1.6;color:var(--color-text-secondary)}
+.admin-switch{flex:none;position:relative;width:44px;height:26px;border-radius:99px;border:1px solid var(--color-border-default);background:var(--color-surface-alt);transition:background .15s,border-color .15s}
+.admin-switch span{position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:var(--color-surface);box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .15s}
+.admin-switch[aria-checked=true]{background:var(--color-primary);border-color:var(--color-primary)}
+.admin-switch[aria-checked=true] span{transform:translateX(18px)}
+[dir=rtl] .admin-switch[aria-checked=true] span{transform:translateX(-18px)}
+.admin-switch:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.admin-switch span,.admin-plan-funnel-bar i{transition:none}}

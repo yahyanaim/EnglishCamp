@@ -72,5 +72,5 @@ test('refresh from PayPal reuses webhook reconciliation, records the result and 
 test('membership page is registered in the admin navigation with confirmations for every change',()=>{
  const nav=fs.readFileSync('src/components/admin/adminNavigation.ts','utf8'),page=fs.readFileSync('src/components/admin/AdminMembership.tsx','utf8');
  assert.match(nav,/id:'membership'.*group:'Operations'/);assert.ok(fs.existsSync('src/app/admin/membership/page.tsx'));
- assert.match(page,/membership-extend/);assert.match(page,/membership-refresh/);assert.match(page,/randomUUID/);assert.equal((page.match(/<Dialog /g)||[]).length+(page.match(/<AdminConfirm /g)||[]).length,2);
+ assert.match(page,/membership-extend/);assert.match(page,/membership-refresh/);assert.match(page,/randomUUID/);assert.match(page,/membership-settings/);assert.equal((page.match(/<Dialog /g)||[]).length+(page.match(/<AdminConfirm /g)||[]).length,3,'extend, refresh and the plan payment switch each confirm first');
 });

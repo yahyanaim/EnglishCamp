@@ -35,6 +35,32 @@ function ExtendDialog({member,options,asOf,onClose,onDone}:{member:Member|null;o
  </DialogContent></Dialog>;
 }
 
+type FunnelRow={days:number;signedUp:number;planned:number;subscribed:number;duringTrial:number;paid:number};
+const pct=(n:number,d:number)=>d?Math.round(n/d*100):0;
+function PlanFunnel({rows}:{rows:FunnelRow[]}){
+ const[days,setDays]=useState(30),row=rows.find(r=>r.days===days)||rows[0];
+ if(!row)return null;
+ const steps=[{label:'Signed up',value:row.signedUp},{label:'Built a plan',value:row.planned},{label:'Subscribed',value:row.subscribed},{label:'Paid',value:row.paid}];
+ return <section className="admin-insight-panel"><AdminSectionTitle title="Plan to payment" description="New trial profiles in the period, by how far they got.">
+   <div className="admin-filter-pills admin-funnel-window" role="group" aria-label="Period">{rows.map(r=><button key={r.days} type="button" aria-pressed={days===r.days} onClick={()=>setDays(r.days)}>{r.days} days</button>)}</div></AdminSectionTitle>
+  <ol className="admin-plan-funnel">{steps.map((s,i)=><li key={s.label}><span className="admin-plan-funnel-label">{s.label}</span><span className="admin-plan-funnel-bar" aria-hidden="true"><i style={{width:pct(s.value,row.signedUp)+'%'}}/></span><strong>{adminNumber(s.value)}</strong><small>{i===0?'100%':pct(s.value,row.signedUp)+'%'}</small></li>)}</ol>
+  <dl className="admin-insight-definitions"><div><dt>Subscribed during the free trial</dt><dd>{adminNumber(row.duringTrial)}{row.subscribed?<small> · {pct(row.duringTrial,row.subscribed)}% of subscribers</small>:null}</dd></div></dl>
+ </section>;
+}
+
+function PlanLockSetting({value,onSaved}:{value:boolean;onSaved:(on:boolean)=>void}){
+ const[confirm,setConfirm]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function save(){if(busy)return;setBusy(true);setError('');try{await adminRequest('membership-settings',{body:{planPreviewLock:!value}});setConfirm(false);onSaved(!value);}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
+ return <section className="admin-insight-panel"><AdminSectionTitle title="Plan payment" description="What a tested learner on the free trial sees after building the six-month plan."/>
+  <div className="admin-plan-lock">
+   <div><strong id="plan-lock-label">Require payment to unlock the full plan</strong><p id="plan-lock-help">{value?'On: week 1 is fully open; weeks 2–26 show titles only until the learner subscribes. Subscribing during the trial keeps the remaining free days.':'Off: the whole plan is open during the free trial, as before.'}</p></div>
+   <button type="button" role="switch" aria-checked={value} aria-labelledby="plan-lock-label" aria-describedby="plan-lock-help" className="admin-switch" onClick={()=>{setError('');setConfirm(true);}}><span/></button>
+  </div>
+  <p className="admin-plan-lock-note">Applies only while PayPal checkout is open. Grandfathered profiles, learners without a finished test and paid members are never affected.</p>
+  <AdminConfirm open={confirm} onClose={()=>setConfirm(false)} onConfirm={()=>void save()} busy={busy} error={error} title={value?'Open the full plan during the trial?':'Require payment for weeks 2–26?'} description={value?'Learners on the free trial will see all 26 weeks without subscribing. The change is recorded in Recent changes.':'Learners on the free trial keep week 1 and see the rest as titles until they subscribe. Nobody loses progress. The change is recorded in Recent changes.'} confirmLabel={value?'Turn off':'Turn on'}/>
+ </section>;
+}
+
 export function AdminMembership(){
  const[draft,setDraft]=useState(''),[query,setQuery]=useState(''),[status,setStatus]=useAdminUrlState('status','all',FILTERS.map(f=>f.key)),[page,setPage]=useState(1);
  const[extend,setExtend]=useState<Member|null>(null),[refresh,setRefresh]=useState<Member|null>(null),[refreshing,setRefreshing]=useState(false),[refreshError,setRefreshError]=useState(''),[notice,setNotice]=useState('');
@@ -67,6 +93,7 @@ export function AdminMembership(){
     <dl className="admin-insight-definitions"><div><dt>Cancelled renewals</dt><dd>{adminNumber(counts.cancelled||0)}</dd></div><div><dt>Awaiting PayPal approval</dt><dd>{adminNumber(counts.pending||0)}</dd></div><div><dt>Suspended by PayPal</dt><dd>{adminNumber(counts.suspended||0)}</dd></div><div><dt>Refunded or reversed payments</dt><dd>{adminNumber(counts.reversals||0)}</dd></div></dl>
    </section>
   </div>
+  <div className="admin-insight-columns">{data.funnel?.length?<PlanFunnel rows={data.funnel}/>:null}{data.settings&&<PlanLockSetting value={!!data.settings.planPreviewLock?.value} onSaved={on=>{setNotice(on?'Weeks 2–26 now need a subscription during the trial.':'The full plan is open during the trial.');reload();}}/>}</div>
   <div className="admin-filter-row"><div className="admin-filter-pills" aria-label="Membership filters">{FILTERS.map(t=><button key={t.key} aria-pressed={status===t.key} onClick={()=>{setPage(1);setStatus(t.key);}}>{t.label}<span>({counts[t.count]??0})</span></button>)}</div></div>
   <section className="admin-data-card" aria-label="Members" aria-busy={busy}><header className="admin-data-header"><div><h2>Members</h2><p>Profiles on a free trial or with a PayPal checkout. Grandfathered profiles never pay and are not listed.</p></div><div className="admin-data-tools"><label className="admin-search"><AdminIcon name="search" size={15}/><Input type="search" aria-label="Search members" placeholder="Search name, ID or PayPal ID…" maxLength={80} value={draft} onChange={e=>setDraft(e.target.value)}/></label></div></header>
    <div className="admin-data-scroll"><table className="admin-data-table admin-membership-table"><thead><tr><th>ID</th><th>Learner</th><th>Access</th><th>PayPal</th><th>Last payment</th><th className="align-right">Actions</th></tr></thead><tbody>{busy&&!data.items.length?<tr><td colSpan={6} className="admin-data-empty">Loading members…</td></tr>:data.items.length?data.items.map((m:Member)=>{const s=STATE[m.state],until=m.paidUntil>data.asOf?m.paidUntil:m.trialUntil;return <tr key={m.id}>
@@ -79,7 +106,7 @@ export function AdminMembership(){
    </tr>;}):<tr><td colSpan={6} className="admin-data-empty">{query||status!=='all'?'No members match these filters.':'No trials or PayPal checkouts yet.'}</td></tr>}</tbody></table></div>
    <AdminPagination page={data.page||page} total={data.total||0} onChange={setPage} busy={busy}/>
   </section>
-  <section className="admin-insight-panel"><AdminSectionTitle title="Recent changes" description="Membership actions taken from this workspace."/>{data.audit.length?<ol className="admin-membership-audit">{data.audit.map((a:any,i:number)=><li key={i}><span className="admin-membership-audit-kind">{a.action==='membership-extend'?'Free access extended':'Refreshed from PayPal'}</span><span>{a.learner?<>{a.learner} <code>{idLabel(a.number)}</code></>:'Deleted profile'}</span><span>{a.detail}</span><time dateTime={new Date(a.at*1000).toISOString()}>{stamp(a.at)}</time></li>)}</ol>:<p className="admin-membership-empty">No membership changes yet.</p>}</section>
+  <section className="admin-insight-panel"><AdminSectionTitle title="Recent changes" description="Membership actions taken from this workspace."/>{data.audit.length?<ol className="admin-membership-audit">{data.audit.map((a:any,i:number)=><li key={i}><span className="admin-membership-audit-kind">{a.action==='membership-extend'?'Free access extended':a.action==='membership-settings'?'Plan payment setting':'Refreshed from PayPal'}</span><span>{a.learner?<>{a.learner} <code>{idLabel(a.number)}</code></>:'Deleted profile'}</span><span>{a.detail}</span><time dateTime={new Date(a.at*1000).toISOString()}>{stamp(a.at)}</time></li>)}</ol>:<p className="admin-membership-empty">No membership changes yet.</p>}</section>
   <MetricScope><p>Paid access comes only from payments PayPal confirmed and EnglishCamp verified; an ACTIVE status alone grants nothing. Refresh re-reads one subscription from PayPal with the same checks as the webhook.</p><p>Extending free access changes only the trial end date of that profile. It never charges, refunds or cancels anything in PayPal. Refunds and cancellations are made in PayPal.</p></MetricScope>
  </>}
   <ExtendDialog member={extend} options={data?.extendOptions||[7,14,30]} asOf={data?.asOf||Math.floor(Date.now()/1000)} onClose={()=>setExtend(null)} onDone={()=>{setNotice(`${extend?.name}: free access extended.`);setExtend(null);reload();}}/>

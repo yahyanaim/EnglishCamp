@@ -410,3 +410,34 @@
 .camp-workspace .camp-cal-drawer-body a { font-weight: 700; color: var(--camp-control-ink); text-underline-offset: 3px; }
 .camp-workspace .camp-cal-drawer-body .camp-cal-muted { font-size: 12.5px; color: var(--color-text-secondary); }
 @media (prefers-reduced-motion: reduce) { .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item) { transition: none; } .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item):hover { transform: none; } }
+/* Plan preview: weeks after week 1 show titles only until the learner subscribes. */
+.camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item, .camp-cal-mini)[data-locked] { opacity: .62; background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--color-text-secondary) 8%, transparent) 6px 7px); }
+.camp-frame main.camp-content .camp-cal-lock { flex: none; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-cal-locknote { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600; color: var(--camp-control-ink); background: var(--g-control, var(--color-surface-alt)); box-shadow: 0 0 0 1px var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-cal-locknote a { margin-inline-start: auto; font-weight: 750; color: var(--g-tint, var(--color-primary)); text-decoration: underline; text-underline-offset: 3px; }
+.camp-workspace .camp-cal-chip-state[data-locked] { color: var(--color-text-secondary); }
+.camp-workspace .camp-cal-drawer-lock { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; margin: 14px 20px; padding: 16px; border-radius: 18px; background: var(--g-control); box-shadow: 0 0 0 1px var(--g-hair), inset 0 1px 0 var(--g-shine); }
+.camp-workspace .camp-cal-drawer-lock > span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--camp-control-ink); background: var(--g-pill); }
+.camp-workspace .camp-cal-drawer-lock h3 { margin: 0; font: 800 15px/1.35 var(--font-display), Nunito, sans-serif; }
+.camp-workspace .camp-cal-drawer-lock p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--color-text-secondary); }
+.camp-workspace .camp-cal-drawer-lock .camp-cal-primary { grid-column: 1 / -1; justify-self: start; text-decoration: none; color: #fff; }
+.camp-route-lesson-locked { display: inline-flex; align-items: center; gap: 5px; color: var(--color-text-secondary); }
+.camp-plan-pay { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(220px, auto); gap: 18px; align-items: start; padding: 20px; border-radius: 22px; background: var(--g-panel, var(--color-surface)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--g-tint, var(--color-primary)) 35%, transparent), inset 0 1px 0 var(--g-shine, transparent); }
+.camp-plan-pay-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #fff; background: var(--g-primary, var(--color-primary)); }
+.camp-plan-pay-main h3 { margin: 2px 0 6px; font: 800 19px/1.3 var(--font-display), Nunito, sans-serif; letter-spacing: -.01em; }
+.camp-plan-pay-main > p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--color-text-secondary); }
+.camp-plan-pay-main b { color: var(--color-text-primary); }
+.camp-plan-pay-main ul { display: grid; gap: 4px; margin: 10px 0 0; padding-inline-start: 18px; font-size: 13px; line-height: 1.5; }
+.camp-plan-pay-offer { display: grid; gap: 10px; justify-items: stretch; padding: 14px; border-radius: 18px; background: var(--g-control, var(--color-surface-alt)); box-shadow: 0 0 0 1px var(--g-hair, var(--color-border-default)); }
+.camp-plan-pay-offer strong { font: 800 30px/1 var(--font-display), Nunito, sans-serif; }
+.camp-plan-pay-offer strong span { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--color-text-secondary); }
+.camp-plan-pay-cta, .camp-frame main.camp-content a.camp-plan-pay-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 750; font-size: 14px; color: #fff; background: var(--g-primary, var(--color-primary)); box-shadow: var(--g-primary-shadow, none); text-decoration: none; }
+.camp-frame main.camp-content a.camp-plan-pay-cta:hover { color: #fff; filter: brightness(1.06); }
+.camp-plan-pay-cta:focus-visible { outline: 2px solid var(--g-tint, var(--color-primary)); outline-offset: 3px; }
+.camp-plan-pay-offer small { display: flex; gap: 6px; align-items: flex-start; font-size: 11.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.camp-plan-pay-done { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 600; background: rgba(16, 185, 129, .12); box-shadow: inset 0 0 0 1px rgba(16, 185, 129, .3); }
+.camp-plan-pay-done svg { color: #047857; }
+.dark .camp-plan-pay-done svg { color: #6ee7b7; }
+.camp-plan-pay-done a { margin-inline-start: auto; font-weight: 700; color: var(--g-tint, var(--color-primary)); }
+@media (max-width: 760px) { .camp-plan-pay { grid-template-columns: auto minmax(0, 1fr); } .camp-plan-pay-offer { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .camp-plan-pay { grid-template-columns: minmax(0, 1fr); } }

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, ExternalLink, Flag, X } from "lucide-react";
+import { CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, ExternalLink, Flag, Lock, X } from "lucide-react";
 import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, type RouteComponent } from "@/lib/sixMonthRouteData";
 import type { RouteCourseLesson } from "@/lib/routeCourses";
 import { localDateKey } from "@/lib/studyPlanner";
@@ -12,6 +12,8 @@ export type CalendarSession = { id: string; week: number; phase: number; start: 
 /** What the calendar draws: sessions, the plan's blocks (months or 4-week cycles) and its checkpoints. */
 export type CalendarPlan = { sessions: CalendarSession[]; phases: { index: number; from: number; to: number; title: string; aim: string }[]; checkpoints: { date: Date; week: number; kind: string }[]; weeks: number; subtitle: string; phaseShort: string; phaseNoun: string };
 type RouteSession = CalendarSession;
+/** Preview mode: sessions after `afterWeek` show their title and date only, with a way to unlock the plan. */
+export type CalendarLock = { afterWeek: number; href: string; title: string; detail: string; action: string };
 
 /* Study calendar for every study plan (4, 8, 12 weeks and the 6-month route), built on the AIHubTools career-chat calendar:
    Week / Day / Month views, an hour grid with session blocks, phase pills, a progress ribbon,
@@ -40,7 +42,8 @@ export function googleCalendarUrl(s: RouteSession, origin: string) {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, onExport, notice }: { route: CalendarPlan; startDate: string; currentWeek: number; done: Set<string>; onToggle: (id: string) => void; onExport: () => void; notice?: string }) {
+export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, onExport, notice, lock }: { route: CalendarPlan; startDate: string; currentWeek: number; done: Set<string>; onToggle: (id: string) => void; onExport?: () => void; notice?: string; lock?: CalendarLock | null }) {
+  const isLocked = (s: RouteSession) => !!lock && s.week > lock.afterWeek;
   const WEEKS = route.weeks;
   const today = localDateKey(new Date());
   const [view, setView] = useState<View>("week");
@@ -92,8 +95,8 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
   const block = (s: RouteSession) => {
     const top = ((minutesOf(s.start) - from * 60) / 60) * HOUR_PX + 2, height = Math.max(60, (s.minutes / 60) * HOUR_PX - 4), isDone = done.has(s.id);
     return (
-      <button key={s.id} type="button" className="camp-cal-event" data-component={s.component} data-kind={s.kind} data-done={isDone} style={{ top, height }} onClick={() => setOpenId(s.id)} aria-label={`${s.title}, ${sessionSkill(s)}, ${clock(s.start)}, ${duration(s.minutes)}${isDone ? ", done" : ""}`}>
-        <span className="camp-cal-event-top"><b>{s.title}</b>{isDone ? <span className="camp-cal-event-check"><Check size={10} strokeWidth={3} aria-hidden="true" /></span> : <i>{sessionCode(s)}</i>}</span>
+      <button key={s.id} type="button" className="camp-cal-event" data-component={s.component} data-kind={s.kind} data-done={isDone} data-locked={isLocked(s) || undefined} style={{ top, height }} onClick={() => setOpenId(s.id)} aria-label={`${s.title}, ${sessionSkill(s)}, ${clock(s.start)}, ${duration(s.minutes)}${isDone ? ", done" : ""}${isLocked(s) ? ", locked" : ""}`}>
+        <span className="camp-cal-event-top"><b>{s.title}</b>{isDone ? <span className="camp-cal-event-check"><Check size={10} strokeWidth={3} aria-hidden="true" /></span> : isLocked(s) ? <Lock size={11} aria-hidden="true" className="camp-cal-lock" /> : <i>{sessionCode(s)}</i>}</span>
         <small>{clock(s.start)} · {s.minutes}m</small>
         {height >= 76 && <small className="camp-cal-event-sub">{s.lesson ? s.lesson.course.title : s.kind === "study" ? `${ROUTE_COMPONENT_LABEL[s.component]} · ${s.level}` : sessionSkill(s)}</small>}
       </button>
@@ -132,7 +135,7 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
           <div className="camp-cal-views" role="group" aria-label="Calendar view">
             {(["week", "day", "month"] as const).map(v => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v === "week" ? "Week" : v === "day" ? "Day" : "Month"}</button>)}
           </div>
-          <button type="button" className="camp-cal-export" onClick={onExport}><CalendarPlus size={15} aria-hidden="true" />Add to calendar</button>
+          {onExport && <button type="button" className="camp-cal-export" onClick={onExport}><CalendarPlus size={15} aria-hidden="true" />Add to calendar</button>}
         </div>
       </header>
 
@@ -154,6 +157,7 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
           {route.phases.map(p => <button key={p.index} type="button" aria-pressed={p.index === phase.index} onClick={() => go(p.from)}>{route.phaseShort}{p.index}: {p.title} <span>(W{p.from}–{p.to})</span></button>)}
         </div>
         {notice && <p className="camp-cal-toast" role="status">{notice}</p>}
+        {lock && week > lock.afterWeek && <p className="camp-cal-locknote"><Lock size={14} aria-hidden="true" /><span>{lock.detail}</span><Link href={lock.href}>{lock.action}</Link></p>}
       </div>
 
       <div className="camp-cal-canvas">
@@ -192,8 +196,8 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
                 <ul className="camp-cal-list">
                   {byDay(days[day]).map(s => (
                     <li key={s.id}>
-                      <button type="button" className="camp-cal-item" data-component={s.component} data-kind={s.kind} data-done={done.has(s.id)} onClick={() => setOpenId(s.id)}>
-                        <span className="camp-cal-item-meta"><i>{sessionCode(s)}</i>{clock(s.start)} – {clock(s.end)} ({duration(s.minutes)})</span>
+                      <button type="button" className="camp-cal-item" data-component={s.component} data-kind={s.kind} data-done={done.has(s.id)} data-locked={isLocked(s) || undefined} onClick={() => setOpenId(s.id)}>
+                        <span className="camp-cal-item-meta">{isLocked(s) ? <Lock size={12} aria-label="Locked" className="camp-cal-lock" /> : <i>{sessionCode(s)}</i>}{clock(s.start)} – {clock(s.end)} ({duration(s.minutes)})</span>
                         <b>{s.title}</b>
                         <small>{s.lesson ? `${s.lesson.course.title} · ${ROUTE_COMPONENT_LABEL[s.component]}` : sessionSkill(s)}</small>
                         {done.has(s.id) && <span className="camp-cal-event-check camp-cal-item-check"><Check size={13} strokeWidth={3} aria-label="Done" /></span>}
@@ -220,7 +224,7 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
                       return (
                         <button key={iso} type="button" className="camp-cal-month-cell" data-today={iso === today} onClick={() => { setWeek(w); setDay(i); setView("week"); }} aria-label={`${asDate(iso).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}: ${items.length ? items.map(s => s.title).join(", ") : "no session"}`}>
                           <span className="camp-cal-month-date">{asDate(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" })}{cp && <Flag size={11} aria-hidden="true" />}</span>
-                          {items.slice(0, 3).map(s => <span key={s.id} className="camp-cal-mini" data-component={s.component} data-kind={s.kind} data-done={done.has(s.id)}>{s.title}</span>)}
+                          {items.slice(0, 3).map(s => <span key={s.id} className="camp-cal-mini" data-component={s.component} data-kind={s.kind} data-done={done.has(s.id)} data-locked={isLocked(s) || undefined}>{s.title}</span>)}
                           {items.length > 3 && <small>+{items.length - 3} more</small>}
                         </button>
                       );
@@ -241,12 +245,12 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
         </ul>
       </footer>
 
-      <SessionDrawer session={active} done={active ? done.has(active.id) : false} phaseAim={active ? route.phases.find(p => p.index === active.phase)?.aim : undefined} phaseNoun={route.phaseNoun} onClose={() => setOpenId(null)} onToggle={() => active && onToggle(active.id)} />
+      <SessionDrawer session={active} lock={active && isLocked(active) ? lock! : null} done={active ? done.has(active.id) : false} phaseAim={active ? route.phases.find(p => p.index === active.phase)?.aim : undefined} phaseNoun={route.phaseNoun} onClose={() => setOpenId(null)} onToggle={() => active && onToggle(active.id)} />
     </section>
   );
 }
 
-function SessionDrawer({ session, done, phaseAim, phaseNoun, onClose, onToggle }: { session: RouteSession | null; done: boolean; phaseAim?: string; phaseNoun: string; onClose: () => void; onToggle: () => void }) {
+function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, onClose, onToggle }: { session: RouteSession | null; lock: CalendarLock | null; done: boolean; phaseAim?: string; phaseNoun: string; onClose: () => void; onToggle: () => void }) {
   const origin = typeof window === "undefined" ? "https://englishcamp.invalid" : window.location.origin;
   // Portal into the workspace so the drawer keeps the liquid-glass tokens and theme.
   const [host, setHost] = useState<HTMLElement | null>(null);
@@ -262,7 +266,7 @@ function SessionDrawer({ session, done, phaseAim, phaseNoun, onClose, onToggle }
                 <div>
                   <p className="camp-cal-drawer-chips">
                     <span className="camp-cal-chip-skill"><i aria-hidden="true" />{sessionSkill(session)} · {sessionCode(session)}</span>
-                    <span className="camp-cal-chip-state" data-done={done}>{done ? "Done" : "To do"}</span>
+                    <span className="camp-cal-chip-state" data-done={done} data-locked={!!lock || undefined}>{lock ? "Locked" : done ? "Done" : "To do"}</span>
                   </p>
                   <DialogPrimitive.Title className="camp-cal-drawer-title">{session.title}</DialogPrimitive.Title>
                   <DialogPrimitive.Description className="camp-cal-drawer-when">
@@ -271,6 +275,13 @@ function SessionDrawer({ session, done, phaseAim, phaseNoun, onClose, onToggle }
                 </div>
                 <DialogPrimitive.Close className="camp-cal-round" aria-label="Close"><X size={16} aria-hidden="true" /></DialogPrimitive.Close>
               </div>
+              {lock ? (
+                <div className="camp-cal-drawer-lock">
+                  <span aria-hidden="true"><Lock size={18} /></span>
+                  <div><h3>{lock.title}</h3><p>{lock.detail}</p></div>
+                  <Link className="camp-cal-primary" href={lock.href} onClick={onClose}>{lock.action}</Link>
+                </div>
+              ) : <>
               <div className="camp-cal-drawer-actions">
                 <button type="button" className="camp-cal-primary" data-done={done} onClick={onToggle}>{done ? <>Done · undo</> : <><Check size={15} aria-hidden="true" />Mark session done</>}</button>
                 {session.external
@@ -287,6 +298,7 @@ function SessionDrawer({ session, done, phaseAim, phaseNoun, onClose, onToggle }
                 {session.check && <section><h3>How to check</h3><p>{session.check}</p></section>}
                 {phaseAim && <section><h3>{phaseNoun} {session.phase} aim</h3><p>{phaseAim}</p></section>}
               </div>
+              </>}
             </>
           )}
         </DialogPrimitive.Content>
