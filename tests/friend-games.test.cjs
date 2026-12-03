@@ -42,7 +42,7 @@ test('friend game links round-trip, hide the answers and reject tampered or over
 
 test('the challenge page offers Hangman and Crossword links and plays them from ?g=',()=>{
  const page=src('src/app/challenge/page.tsx');
- assert.match(page,/<FriendGameCreator \/>/);assert.match(page,/decodeFriendGame\(params\.get\("d"\)\)/);assert.match(page,/<FriendGamePlay /);
+ assert.match(page,/<FriendGameCreator\b/);assert.match(page,/decodeFriendGame\(params\.get\("d"\)\)/);assert.match(page,/<FriendGamePlay /);
  const games=src('src/components/challenge/FriendGames.tsx');
  for(const text of ['Hangman duel','Crossword · mots croisés','Random word','Create crossword link','Copy link','Send a game back'])assert.ok(games.includes(text),text);
  const hangman=src('src/components/challenge/FriendHangman.tsx');assert.match(hangman,/window\.addEventListener\("keydown"/,'physical keyboard works');assert.match(hangman,/aria-label=\{`Letter \$\{letter\}/);

@@ -31,7 +31,7 @@
     },
     "src/app/challenge/page.tsx": {
       "before": "b3220fcd691193ad2ae4731d5dc9af4c85bde9f0edd50ad7724c92741128235f",
-      "after": "7ebc339b9ca992f9f7095be564a2789fc76315785d92c7037c37cffb33ac4f52"
+      "after": "55bf1c78096d653b580154079fd47d6bb0566379a4c850b6d381994f46853553"
     },
     "src/app/conjugaise/page.tsx": {
       "before": "ff008e3f5c12b2fc2ee61790247bd8160357c29b69ca0b9af8db12d6e1c98450",
