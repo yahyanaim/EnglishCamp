@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, ExternalLink, Flag, Lock, X } from "lucide-react";
+import { CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, ExternalLink, Flag, Lock, NotebookPen, X } from "lucide-react";
 import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, type RouteComponent } from "@/lib/sixMonthRouteData";
 import type { RouteCourseLesson } from "@/lib/routeCourses";
 import { localDateKey } from "@/lib/studyPlanner";
+import { learnerStorage } from "@/lib/learnerStorage";
 
 /** One session as the calendar needs it. The 6-month route's sessions fit as they are; shorter plans are mapped to it. */
-export type CalendarSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: string; kind: "study" | "mock" | "retest"; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; check?: string };
+export type CalendarSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: string; kind: "study" | "mock" | "retest"; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; check?: string; output?: string; parts?: { label: string; minutes: number }[] };
 /** What the calendar draws: sessions, the plan's blocks (months or 4-week cycles) and its checkpoints. */
 export type CalendarPlan = { sessions: CalendarSession[]; phases: { index: number; from: number; to: number; title: string; aim: string }[]; checkpoints: { date: Date; week: number; kind: string }[]; weeks: number; subtitle: string; phaseShort: string; phaseNoun: string };
 type RouteSession = CalendarSession;
@@ -245,12 +246,48 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
         </ul>
       </footer>
 
-      <SessionDrawer session={active} lock={active && isLocked(active) ? lock! : null} done={active ? done.has(active.id) : false} phaseAim={active ? route.phases.find(p => p.index === active.phase)?.aim : undefined} phaseNoun={route.phaseNoun} onClose={() => setOpenId(null)} onToggle={() => active && onToggle(active.id)} />
+      <SessionDrawer session={active} lock={active && isLocked(active) ? lock! : null} done={active ? done.has(active.id) : false} phaseAim={active ? route.phases.find(p => p.index === active.phase)?.aim : undefined} phaseNoun={route.phaseNoun} phase={active ? route.phases.find(p => p.index === active.phase) : undefined} sessions={route.sessions} doneIds={done} onOpen={setOpenId} onClose={() => setOpenId(null)} onToggle={() => active && onToggle(active.id)} />
     </section>
   );
 }
 
-function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, onClose, onToggle }: { session: RouteSession | null; lock: CalendarLock | null; done: boolean; phaseAim?: string; phaseNoun: string; onClose: () => void; onToggle: () => void }) {
+/** Session notes stay on this device, in the learner's own storage, keyed by session id. */
+const NOTES_KEY = "englishcamp-study-notes";
+function readNotes(): Record<string, string> {
+  try { const v = JSON.parse(learnerStorage.getItem(NOTES_KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; }
+}
+function writeNote(id: string, text: string) {
+  const all = readNotes();
+  if (text.trim()) all[id] = text.slice(0, 5000); else delete all[id];
+  try { learnerStorage.setItem(NOTES_KEY, JSON.stringify(all)); return true; } catch { return false; }
+}
+
+function SessionNotes({ id }: { id: string }) {
+  const [text, setText] = useState("");
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
+  useEffect(() => { setText(readNotes()[id] || ""); setState("idle"); }, [id]);
+  useEffect(() => {
+    if (state !== "saving") return;
+    const t = window.setTimeout(() => setState(writeNote(id, text) ? "saved" : "failed"), 500);
+    return () => window.clearTimeout(t);
+  }, [id, text, state]);
+  return (
+    <section className="camp-cal-notes">
+      <h3><label htmlFor={`notes-${id}`}><NotebookPen size={13} aria-hidden="true" />My notes</label></h3>
+      <textarea id={`notes-${id}`} value={text} maxLength={5000} placeholder="New words, mistakes to fix, questions for later…" onChange={e => { setText(e.target.value); setState("saving"); }} />
+      <p className="camp-cal-muted" aria-live="polite">{state === "saving" ? "Saving…" : state === "saved" ? "Saved on this device" : state === "failed" ? "Could not save on this device" : "Notes are kept on this device for this session."}</p>
+    </section>
+  );
+}
+
+function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessions, doneIds, onOpen, onClose, onToggle }: { session: RouteSession | null; lock: CalendarLock | null; done: boolean; phaseAim?: string; phaseNoun: string; phase?: CalendarPlan["phases"][number]; sessions: RouteSession[]; doneIds: Set<string>; onOpen: (id: string) => void; onClose: () => void; onToggle: () => void }) {
+  const weekSessions = session ? sessions.filter(s => s.week === session.week) : [];
+  const weekDone = weekSessions.filter(s => doneIds.has(s.id)).length;
+  const skillSessions = session ? sessions.filter(s => s.kind === session.kind && s.component === session.component) : [];
+  const skillDone = skillSessions.filter(s => doneIds.has(s.id)).length;
+  const next = session ? sessions.find(s => s.start.getTime() > session.start.getTime()) : undefined;
+  const phaseWeeks = phase ? phase.to - phase.from + 1 : 0;
+  const phaseAt = phase && session ? session.week - phase.from + 1 : 0;
   const origin = typeof window === "undefined" ? "https://englishcamp.invalid" : window.location.origin;
   // Portal into the workspace so the drawer keeps the liquid-glass tokens and theme.
   const [host, setHost] = useState<HTMLElement | null>(null);
@@ -294,9 +331,23 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, onClose, onTo
                 {session.lesson && (
                   <section><h3>Course lesson</h3><p><b>{session.lesson.course.title}</b></p><p><Link href={session.lesson.href} onClick={onClose}>{session.lesson.title}</Link></p><p className="camp-cal-muted">{ROUTE_COMPONENT_LABEL[session.lesson.component]} · done when you mark the lesson complete.</p></section>
                 )}
-                <section><h3>Level and skill</h3><p>{session.level} · {sessionSkill(session)}</p></section>
+                {!!session.parts?.length && <section><h3>Session steps</h3><ol className="camp-cal-steps">{session.parts.filter(p => p.minutes > 0).map((p, i) => <li key={i}><span>{p.label}</span><b>{duration(p.minutes)}</b></li>)}</ol></section>}
+                {session.output && <section><h3>This week's output</h3><p>{session.output}</p></section>}
                 {session.check && <section><h3>How to check</h3><p>{session.check}</p></section>}
+                <section><h3>Level and skill</h3><p>{session.level} · {sessionSkill(session)}</p></section>
                 {phaseAim && <section><h3>{phaseNoun} {session.phase} aim</h3><p>{phaseAim}</p></section>}
+                <section className="camp-cal-progress">
+                  <h3>Your progress</h3>
+                  <div className="camp-cal-progress-row"><span>Week {session.week}</span><b>{weekDone} / {weekSessions.length} sessions done</b></div>
+                  <ol className="camp-cal-week-dots" aria-label={`Week ${session.week} sessions`}>
+                    {weekSessions.map(s => <li key={s.id}><button type="button" data-component={s.component} data-kind={s.kind} data-done={doneIds.has(s.id)} aria-current={s.id === session.id ? "true" : undefined} aria-label={`${s.start.toLocaleDateString(undefined, { weekday: "long" })}: ${s.title}${doneIds.has(s.id) ? ", done" : ""}`} onClick={() => onOpen(s.id)}>{s.start.toLocaleDateString(undefined, { weekday: "narrow" })}</button></li>)}
+                  </ol>
+                  <div className="camp-cal-progress-row"><span>{sessionSkill(session)} sessions</span><b>{skillDone} / {skillSessions.length} done</b></div>
+                  <div className="camp-cal-bar" aria-hidden="true"><i style={{ width: `${skillSessions.length ? Math.round(skillDone / skillSessions.length * 100) : 0}%` }} /></div>
+                  {phase && <div className="camp-cal-progress-row"><span>{phaseNoun} {phase.index}</span><b>week {phaseAt} of {phaseWeeks}</b></div>}
+                </section>
+                {next && <section><h3>Next session</h3><p><button type="button" className="camp-cal-linkish" onClick={() => onOpen(next.id)}>{next.title}</button></p><p className="camp-cal-muted">{next.start.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} · {clock(next.start)} · {sessionSkill(next)}</p></section>}
+                <SessionNotes id={session.id} />
               </div>
               </>}
             </>

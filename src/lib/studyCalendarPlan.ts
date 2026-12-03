@@ -17,7 +17,7 @@ export function shortPlanCalendar(schedule: StudySchedule, sessions: StudySessio
   const calendarSessions: CalendarSession[] = sessions.map(s => ({
     id: s.id, week: s.week, phase: Math.ceil(s.week / 4), start: s.start, end: s.end, minutes: s.minutes,
     component: DOMAIN_COMPONENT[s.resource.domain], level: s.level, kind: 'study', title: s.resource.title,
-    task: s.practice, href: s.resource.href, check: s.success,
+    task: s.practice, href: s.resource.href, check: s.success, output: s.task, parts: s.parts,
   }));
   return {
     sessions: calendarSessions,

@@ -54,3 +54,10 @@
 .camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label { position: relative; }
 .camp-frame main.camp-content .camp-placement-hub .camp-placement-choices input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label:focus-within { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; }
+
+/* The CEFR certificate preview uses the full width of the result column; the downloaded PDF is unchanged. */
+.camp-placement-hub .camp-certificate-document{max-width:none}
+.camp-placement-hub .camp-cert-emblem{max-width:34rem}
+.camp-placement-hub .camp-cert-assessed{max-width:38rem}
+.camp-placement-hub .camp-cert-results>p{max-width:44rem}
+.camp-placement-hub .camp-cert-results>footer{max-width:40rem}
