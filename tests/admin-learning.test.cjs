@@ -45,3 +45,23 @@ test('both pages are registered under Learning',()=>{
  assert.match(nav,/id:'vocabulary'.*group:'Learning'/);assert.match(nav,/id:'review'.*group:'Learning'/);
  for(const p of ['vocabulary','review'])assert.ok(fs.existsSync(`src/app/admin/${p}/page.tsx`));
 });
+test('bulk approval is validated and audited per lesson; Needs fix pauses a lesson for learners through a public, note-free status',async()=>{
+ const f=fixture();try{
+  const c=await f.login(),[a,b,x]=ROUTE_LESSONS.map(l=>l.id);
+  for(const bad of [{ids:[]},{ids:[a,a]},{ids:[a,'nope']},{ids:'x'}])assert.equal((await f.call('route-review-bulk',bad,c)).status,400,JSON.stringify(bad));
+  assert.equal((await f.call('route-review-bulk',{ids:[a,b]},c,'https://other.test')).status,403);
+  await f.call('route-review',{id:a,status:'needs-fix',note:'Keep this note'},c);
+  assert.equal((await f.call('route-review-bulk',{ids:[a,b]},c)).status,200);
+  const r=await(await f.call('route-reviews',undefined,c)).json(),byId=Object.fromEntries(r.lessons.map(l=>[l.id,l]));
+  assert.equal(byId[a].status,'approved');assert.equal(byId[a].note,'Keep this note','notes are kept');assert.equal(byId[b].status,'approved');
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM cloud_admin_audit WHERE detail LIKE '%: approved'").get().n,2);
+  const open={...f.env,INVITATION_REQUIRED:'false'},status=()=>worker.fetch(new Request('https://camp.test/api/content/route-status'),open);
+  assert.equal((await worker.fetch(new Request('https://camp.test/api/content/route-status'),f.env)).status,401,'learners only, like the catalogue');
+  assert.deepEqual((await(await status()).json()).paused,[]);
+  await f.call('route-review',{id:x,status:'needs-fix',note:'PRIVATE owner note'},c);
+  const res=await status(),body=await res.text();assert.equal(res.status,200);assert.deepEqual(JSON.parse(body).paused,[x]);
+  assert.ok(!body.includes('PRIVATE'),'notes never leave the admin');assert.match(res.headers.get('cache-control'),/max-age=60/);
+  assert.equal((await worker.fetch(new Request('https://camp.test/api/content/route-status',{method:'POST',headers:{origin:'https://camp.test'}}),open)).status,405);
+  const view=fs.readFileSync('src/components/placement/RouteLessonView.tsx','utf8');assert.match(view,/useRouteLessonPaused\(lesson\.id\)/);assert.match(view,/This lesson is being updated/);
+ }finally{f.sql.close()}
+});

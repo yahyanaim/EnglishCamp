@@ -13,6 +13,7 @@ import {requestInvitation} from './invitationEmail';
 import {recordSecurity} from './adminSecurity';
 import {voaListeningResponse} from './voaListening';
 import {contentCatalogueResponse} from './learningContent';
+import {routeStatusResponse} from './adminLearning';
 import {withSecurityHeaders} from './securityHeaders';
 import { gatedCacheControl } from './cachePolicy';
 import { placementWithLimits, type PlacementLimitEnv } from './placementLimits';
@@ -36,6 +37,7 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
       // /api/vocabulary/listening stays for cached clients from before Listening became its own section.
       if(url.pathname==='/api/listening/audio'||url.pathname==='/api/vocabulary/listening')return voaListeningResponse(request);
       if(url.pathname==='/api/content/catalogue')return contentCatalogueResponse(request,env);
+      if(url.pathname==='/api/content/route-status')return routeStatusResponse(request,env);
       if (url.pathname.startsWith('/api/learners/')) return learnerResponse(request,env);
       if (url.pathname === '/api/speech') return request.method === 'POST' ? speechWithQuota(request, env) : json({ error: 'Method not allowed.' }, 405);
       const endpoint = url.pathname === '/api/placement/speaking' ? { GET: speakingStatus, POST: speakingAssessment } : url.pathname === '/api/placement/writing' ? { GET: writingStatus, POST: writingAssessment } : undefined;

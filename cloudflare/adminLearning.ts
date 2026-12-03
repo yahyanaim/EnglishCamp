@@ -68,11 +68,36 @@ async function learnerRecords(url:URL,env:LearnerEnv){
  return row?{consent:true,updatedAt:row.updated_at,records:cleanLearningRecords(JSON.parse(row.records_json))}:{consent:false,updatedAt:null,records:null};
 }
 
+/** Approve several lessons at once. Notes are kept; "Needs fix" always goes one by one because it needs a note. */
+async function bulkApprove(env:LearnerEnv,body:Record<string,unknown>){
+ const db=env.LEARNERS_DB!,ids=Array.isArray(body.ids)?body.ids:[];
+ if(!ids.length||ids.length>ROUTE_LESSONS.length||new Set(ids).size!==ids.length||!ids.every(id=>typeof id==='string'&&ROUTE_LESSONS.some(l=>l.id===id)))throw new LearningAdminError('Choose route lessons to approve.');
+ const at=Math.floor(Date.now()/1000);
+ await db.batch((ids as string[]).flatMap(id=>[
+  db.prepare("INSERT INTO learning_route_reviews(lesson_id,status,note,updated_at) VALUES(?,'approved','',?) ON CONFLICT(lesson_id) DO UPDATE SET status='approved',updated_at=excluded.updated_at").bind(id,at),
+  db.prepare("INSERT INTO cloud_admin_audit(at,action,detail) VALUES(?,'route-review',?)").bind(at,`${id}: approved`),
+ ]));
+ return{ok:true,approved:ids.length,updatedAt:at};
+}
+
+/** Public: IDs of route lessons paused for learners because the owner marked them "Needs fix". No notes. */
+export async function routeStatusResponse(request:Request,env:LearnerEnv){
+ if(request.method!=='GET')return accessJson({error:'Method not allowed.'},405);
+ const headers={'Cache-Control':'private, max-age=60','X-Content-Type-Options':'nosniff'};
+ if(!env.LEARNERS_DB)return Response.json({paused:[]},{headers});
+ try{
+  const row=await env.LEARNERS_DB.prepare("SELECT json_group_array(lesson_id) payload FROM learning_route_reviews WHERE status='needs-fix'").first<{payload:string}>();
+  const known=new Set(ROUTE_LESSONS.map(l=>l.id));
+  return Response.json({paused:(JSON.parse(row?.payload||'[]') as string[]).filter(id=>known.has(id))},{headers});
+ }catch{return Response.json({paused:[]},{headers:{...headers,'Cache-Control':'no-store'}});}
+}
+
 export async function learningAdmin(action:string,request:Request,env:LearnerEnv,body?:Record<string,unknown>){
  try{
   if(action==='vocabulary-report'&&request.method==='GET')return accessJson(await vocabularyReport(env));
   if(action==='learner-records'&&request.method==='GET')return accessJson(await learnerRecords(new URL(request.url),env));
   if(action==='route-reviews'&&request.method==='GET')return accessJson(await routeReviews(env));
+  if(action==='route-review-bulk'&&request.method==='POST')return accessJson(await bulkApprove(env,body||{}));
   if(action==='route-review'&&request.method==='POST')return accessJson(await saveReview(env,body||{}));
   return accessJson({error:'Not found.'},404);
  }catch(e){
