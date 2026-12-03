@@ -5,6 +5,9 @@ export async function eraseLearner(db:LearnerDatabase,id:string){
  await db.batch([
   db.prepare('DELETE FROM cloud_invitation_requests WHERE invitation_id IN (SELECT id FROM cloud_invitations WHERE redeemed_by=?) AND '+safe).bind(id,id),
   db.prepare('UPDATE cloud_invitations SET recipient_name=NULL,recipient_email=NULL WHERE redeemed_by=? AND '+safe).bind(id,id),
+  // Bank transfers: an unchecked receipt is removed; a decided one stays as an anonymous record without receipt or reference.
+  db.prepare("DELETE FROM cloud_transfer_requests WHERE learner_id=? AND status='pending' AND "+safe).bind(id,id),
+  db.prepare('UPDATE cloud_transfer_requests SET receipt=NULL,reference=NULL WHERE learner_id=? AND '+safe).bind(id,id),
   db.prepare('DELETE FROM cloud_learners WHERE id=? AND '+safe).bind(id,id),
  ]);
  // D1 counts cascaded deletes in meta.changes. Check the actual postcondition;

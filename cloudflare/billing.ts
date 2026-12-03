@@ -2,6 +2,7 @@ import {accessHash,accessJson,approvedLearner} from './access';
 import {billingConfigured,billingEnabled,membership} from './membership';
 import {BillingError,paidThrough,paypal,paypalApproval,planOffer,validSixMonthPlan} from './paypal';
 import type {LearnerEnv} from './learners';
+import {submitTransfer,TransferError} from './transfers';
 const now=()=>Math.floor(Date.now()/1000),paypalTime=(seconds:number)=>new Date(seconds*1000).toISOString().replace(/\.\d{3}Z$/,'Z'),idOk=(id:unknown)=>typeof id==='string'&&/^I-[A-Z0-9]+$/.test(id);
 async function input(request:Request,max=4096){
  const reader=request.body?.getReader();let text='',size=0;const decoder=new TextDecoder();if(reader){while(true){const c=await reader.read();if(c.done)break;size+=c.value.length;if(size>max){await reader.cancel();throw new BillingError('Request is too large.',413);}text+=decoder.decode(c.value,{stream:true});}text+=decoder.decode();}
@@ -62,11 +63,19 @@ export async function billingResponse(request:Request,env:LearnerEnv){
  try{
   if(action==='webhook')return request.method==='POST'?await webhook(request,env):accessJson({error:'Method not allowed.'},405);
   if(!['GET','POST'].includes(request.method))return accessJson({error:'Method not allowed.'},405);
-  if(request.method==='POST'&&(request.headers.get('origin')!==url.origin||!request.headers.get('content-type')?.startsWith('application/json')))return accessJson({error:'Use EnglishCamp to manage your membership.'},403);
+  // The receipt upload is multipart; every other POST is JSON. Both must come from EnglishCamp itself.
+  const multipart=action==='transfer'&&request.headers.get('content-type')?.startsWith('multipart/form-data');
+  if(request.method==='POST'&&(request.headers.get('origin')!==url.origin||(!multipart&&!request.headers.get('content-type')?.startsWith('application/json'))))return accessJson({error:'Use EnglishCamp to manage your membership.'},403);
   const id=await approvedLearner(request,db);if(!id)return accessJson({error:'Restore your profile to manage membership.',code:'invitation_required'},401);
   if(action==='status'&&request.method==='GET')return accessJson(await membership(db,id,env));
   if(!billingEnabled(env))return accessJson({error:'Subscriptions are not open yet. No payment is required.'},503);
   if(request.method!=='POST')return accessJson({error:'Method not allowed.'},405);
+  if(action==='transfer'){
+   const member=await membership(db,id,env);
+   if(member.mode==='legacy')throw new BillingError('Your existing access does not require a payment.',409);
+   try{await submitTransfer(request,db,id);}catch(e){if(e instanceof TransferError)return accessJson({error:e.message},e.status);throw e;}
+   return accessJson(await membership(db,id,env));
+  }
   if(!['start','refresh','cancel'].includes(action))return accessJson({error:'Not found.'},404);
   const body=await input(request);await rate(env,id);
   const member=await membership(db,id,env);

@@ -445,3 +445,5 @@
 /* A locked session has little to show: the drawer fits its content instead of running the full height. */
 .camp-workspace .camp-cal-drawer[data-locked] { bottom: auto; max-height: calc(100% - 24px); }
 .camp-workspace .camp-cal-drawer[data-locked] .camp-cal-drawer-lock { margin-bottom: 20px; }
+.camp-plan-pay-alt, .camp-frame main.camp-content a.camp-plan-pay-alt { justify-self: center; font-size: 13px; font-weight: 700; color: var(--g-tint, var(--color-primary)); text-decoration: underline; text-underline-offset: 3px; }
+.camp-plan-pay-pending { margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.5; background: color-mix(in srgb, var(--g-tint, var(--color-primary)) 10%, transparent); }
