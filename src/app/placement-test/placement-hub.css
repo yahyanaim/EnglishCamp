@@ -15,3 +15,42 @@
 @media (max-width: 760px) {
   .camp-frame main.camp-content .camp-placement-hub .camp-placement-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Intro: the four parts as numbered rows with their time. */
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0 14px; padding: 0; list-style: none; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-parts li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--g-control, var(--color-surface-alt)); border: 1px solid var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-parts li > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; font-weight: 800; color: #fff; background: var(--camp-purple); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-parts strong { display: block; font-size: 14.5px; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-parts small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-parts em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--camp-control-ink); white-space: nowrap; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-notes { display: grid; gap: 6px; margin: 0; padding-inline-start: 18px; font-size: 13.5px; line-height: 1.6; color: var(--color-text-secondary); }
+
+/* Result: one tile per skill, then language use. */
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-summary { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-grid li { display: grid; gap: 6px; align-content: start; padding: 14px; border-radius: 16px; background: color-mix(in srgb, var(--camp-purple) 6%, var(--color-surface)); border: 1px solid color-mix(in srgb, var(--camp-purple) 14%, transparent); min-width: 0; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-grid li[data-assessed="false"] { background: var(--g-control, var(--color-surface-alt)); border-color: var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-name { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-grid strong { font: 800 22px/1.15 var(--font-display), Nunito, sans-serif; color: var(--color-text-primary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-grid li[data-assessed="false"] strong { font-size: 15px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-grid small { font-size: 11.5px; line-height: 1.45; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-howscored { margin: 4px 0 0; padding: 10px 14px; border-radius: 14px; background: var(--g-control, var(--color-surface-alt)); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-howscored summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--camp-control-ink); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-howscored p { margin: 8px 0 0; }
+
+/* Questions: answer rows carry a letter. */
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-choices { counter-reset: choice; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label { counter-increment: choice; min-height: 52px; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label::after { content: counter(choice, upper-alpha); order: -1; display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px; font-size: 12px; font-weight: 800; color: var(--camp-control-ink); background: var(--camp-purple-soft); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label.is-selected::after { color: #fff; background: var(--camp-purple); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label:last-of-type::after { content: "?"; }
+
+@media (max-width: 1100px) { .camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .camp-frame main.camp-content .camp-placement-hub .camp-placement-parts { grid-template-columns: 1fr; }
+  .camp-frame main.camp-content .camp-placement-hub .camp-placement-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* The letter badge shows the choice; the radio stays for keyboards and screen readers. */
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label { position: relative; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-choices input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label:focus-within { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; }
