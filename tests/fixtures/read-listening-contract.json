@@ -431,7 +431,7 @@
     },
     "src/app/challenge/page.tsx": {
       "before": "7ebc339b9ca992f9f7095be564a2789fc76315785d92c7037c37cffb33ac4f52",
-      "after": "0be56a4db9ffede142c2618b00afa41eb28042339ce9c1fed7c1f735c30ab283"
+      "after": "55bf1c78096d653b580154079fd47d6bb0566379a4c850b6d381994f46853553"
     },
     "src/components/shadowing/ShadowRecorder.tsx": {
       "before": "2733e6b72b22bae9c49ef296c00883648949ca27ac59a7ad60e9949d7809f321",

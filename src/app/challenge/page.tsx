@@ -6,6 +6,7 @@ import { encodeChallenge, decodeChallenge, matchesChallengeMeaning, type Partner
 import { decodeFriendGame, type FriendGame } from "@/lib/friendGames";
 import { FriendGameCreator, FriendGamePlay } from "@/components/challenge/FriendGames";
 import { PageBanner } from "@/components/ui/PageBanner";
+import { Button } from "@/components/ui/shadcn/button";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
@@ -285,35 +286,15 @@ export default function ChallengePage() {
         <PageBanner><h1>Partner Challenges</h1><p>Play English games with a friend: a vocabulary race, a Hangman duel or a crossword.</p></PageBanner>
 
         {linkError && <p role="alert" className="camp-challenge-link-note">This link is invalid or incomplete. Create a new game below.</p>}
-        <Card>
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-lg)] bg-[var(--color-primary-subtle)] flex items-center justify-center">
-                <Share2 className="w-5 h-5 text-[var(--color-text-link)]" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-[var(--color-text-primary)]">Create a Challenge</p>
-                <p className="text-xs text-[var(--color-text-secondary)]">Generate a 10-word vocab challenge and share the link</p>
-              </div>
-            </div>
-            <button onClick={handleCreate} className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[var(--color-primary)] text-[var(--color-on-brand)] rounded-[var(--radius-lg)] font-semibold hover:bg-[var(--color-primary-hover)] transition-colors">
-              <LearningArt name="Zap" size={16} className="w-4 h-4" /> Create & Copy Link
-            </button>
-
+        <FriendGameCreator lead={
+          <article className="camp-fg-game">
+            <header><span className="camp-fg-game-icon" aria-hidden="true"><Zap size={22} /></span><div><h3>Vocabulary race</h3><p>Ten English words from the word list. Your friend writes the Arabic meaning of each one.</p></div></header>
+            <ul className="camp-fg-points"><li>10 words, English to Arabic</li><li>Accepted alternative meanings count as correct</li><li>Compare scores and see who remembers more</li></ul>
             {createdLink && <label className="camp-challenge-share-link">Challenge link<input readOnly value={createdLink} onFocus={event => event.target.select()} /></label>}
-            {copied && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2 p-3 bg-[var(--color-success-bg)] text-[var(--color-text-success)] rounded-[var(--radius-lg)] text-xs text-[var(--color-text-success)] font-medium"
-              >
-                <Check className="w-4 h-4" /> Link copied! Share it with a friend.
-              </motion.div>
-            )}
-          </div>
-        </Card>
-
-        <FriendGameCreator />
+            {copied && <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="camp-fg-race-ok" role="status"><Check className="w-4 h-4" aria-hidden="true" /> Link copied! Share it with a friend.</motion.p>}
+            <div className="camp-fg-game-actions"><Button onClick={handleCreate}><Share2 size={15} aria-hidden="true" />{createdLink ? "Make another race" : "Create & copy link"}</Button></div>
+          </article>
+        } />
 
         <Card>
           <div className="space-y-4">
@@ -323,27 +304,15 @@ export default function ChallengePage() {
               </div>
               <div>
                 <p className="text-sm font-bold text-[var(--color-text-primary)]">How it works</p>
-                <p className="text-xs text-[var(--color-text-secondary)]">Quick guide to partner challenges</p>
+                <p className="text-xs text-[var(--color-text-secondary)]">The same four steps for every game</p>
               </div>
             </div>
-            <ul className="space-y-2 text-xs text-[var(--color-text-secondary)]">
-              <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-[var(--camp-purple)] text-white flex items-center justify-center flex-shrink-0 text-[10px] font-bold">1</span>
-                Click &ldquo;Create &amp; Copy Link&rdquo; to generate a challenge
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-[var(--camp-purple)] text-white flex items-center justify-center flex-shrink-0 text-[10px] font-bold">2</span>
-                Share the link with a friend via chat or email
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-[var(--camp-purple)] text-white flex items-center justify-center flex-shrink-0 text-[10px] font-bold">3</span>
-                They open the link and translate 10 English words into Arabic
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-[var(--camp-purple)] text-white flex items-center justify-center flex-shrink-0 text-[10px] font-bold">4</span>
-                Compare scores and see who remembers more vocabulary!
-              </li>
-            </ul>
+            <ol className="camp-fg-steps">
+              <li><b>Pick a game</b>Vocabulary race, Hangman duel or crossword.</li>
+              <li><b>Create the link</b>Each link holds one game, ready to play.</li>
+              <li><b>Send it to a friend</b>Share it by chat or email.</li>
+              <li><b>Compare results</b>See the score, then send a new game back.</li>
+            </ol>
           </div>
         </Card>
 
