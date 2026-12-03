@@ -147,7 +147,7 @@
     },
     "cloudflare/learners.ts": {
       "before": "7b8daf41e94884732af0f33e9c47040cfe70a0a107c751b20f34878adec1461b",
-      "after": "e554cd93913e8826606be0602a9dd7d844f16ee3704006e6af4f5537afc9c81e"
+      "after": "8be6c708b67d8e0068014e321a654270daab23b2e1d77e88783c58ab6339ef69"
     },
     "src/app/mobile.css": {
       "before": "6051a0a6d017eb3d3fdae26cb5abebd36d875243c1f62f50f1b509cd358c3034",
@@ -187,7 +187,7 @@
     },
     "src/app/mock-exam/page.tsx": {
       "before": "9afd93cd48c09852fc1542ffefbb29f12c094ba56ca2c3687a032b81cff0c592",
-      "after": "2472b115ff10961b687e224f987696a17adcbe5311ed682bc3d6824ab70695d7"
+      "after": "eb32d5f32021a5dd6f2489fa4b2120077cbfd2b8319d74a6daa270a0bbc2f77d"
     },
     "src/components/learn/FalseFriendsUebersetzer.tsx": {
       "before": "a434ac297a2135f5b00999de2afdb8b0f042575e378f5aed93cad3bf7118ea3c",
@@ -299,7 +299,7 @@
     },
     "cloudflare/invitationAdmin.ts": {
       "before": "0e60427e35d5017839f3fb47408342035d3acfda46da3792f54626f0529e3209",
-      "after": "45dc9d4a61c70d7e056daabae906d6e37d00eca076bf2542fa4f3f153d9609ef"
+      "after": "341cc8b60e5d2ceae6b0b7c89462d7450274332da2dca63c4d77baad4c632d55"
     },
     "src/app/admin/login/page.tsx": {
       "before": "c55a960abc4e50c33204b80d075b74bb69e0d9a34bb9be006758223b0b4f2e19",
