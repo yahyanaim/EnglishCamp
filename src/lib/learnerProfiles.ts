@@ -54,3 +54,13 @@ export function deleteLearnerSession(session: Storage, profile: SessionProfile, 
   if(profile.cloudId&&device){const prefix=cloudLearnerPrefix(profile.cloudId),keys:string[]=[];for(let i=0;i<device.length;i++){const key=device.key(i);if(key?.startsWith(prefix))keys.push(key);}keys.forEach(key=>device.removeItem(key));}
   session.removeItem(PROFILE_KEY);
 }
+
+/** Apply a renamed or re-avatared online profile to the signed-in session and the device directory. */
+export function updateCloudLearner(session:Storage,account:CloudAccount):SessionProfile|null{
+ const current=readSessionProfile(session);
+ if(!current?.cloudId||current.cloudId!==account.id)return null;
+ const profile:SessionProfile={...current,name:account.name,fruit:account.fruit as SessionProfile['fruit']};
+ const directory=readLearnerDirectory(session);
+ directory.profiles=directory.profiles.map(p=>p.cloudId===account.id?{...p,name:profile.name,fruit:profile.fruit}:p);
+ session.setItem(PROFILE_DIRECTORY_KEY,JSON.stringify(directory));saveSessionProfile(session,profile);return profile;
+}

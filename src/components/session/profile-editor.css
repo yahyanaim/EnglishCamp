@@ -1,0 +1,35 @@
+/* Profile editor inside the session panel. */
+.camp-profile-edit-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.camp-profile-edit-saved { margin: 0; font-size: 0.875rem; }
+.camp-profile-editor {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 18px;
+}
+.camp-profile-editor h2 { margin: 0; font-size: 1.05rem; }
+.camp-profile-field { display: grid; gap: 0.35rem; min-width: 0; border: 0; padding: 0; margin: 0; }
+.camp-profile-field > label, .camp-profile-field > legend { font-weight: 600; font-size: 0.9rem; padding: 0; }
+.camp-profile-field small { font-size: 0.8rem; opacity: 0.85; }
+.camp-profile-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.camp-profile-avatars { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.camp-profile-avatar { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; border: 2px solid transparent; cursor: pointer; }
+.camp-profile-avatar input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.camp-profile-avatar:has(input:checked) { border-color: var(--primary, #9333ea); background: color-mix(in srgb, var(--primary, #9333ea) 12%, transparent); }
+.camp-profile-avatar:has(input:focus-visible) { outline: 3px solid var(--primary, #9333ea); outline-offset: 2px; }
+.camp-profile-select {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: transparent;
+  color: inherit;
+  padding: 0 0.75rem;
+  font: inherit;
+}
+.camp-profile-select option { color: #1c1426; }
+.camp-profile-note { margin: 0; font-size: 0.85rem; opacity: 0.85; }
+.camp-profile-error { color: #e11d48; font-size: 0.85rem; margin: 0; }
+.dark .camp-profile-error { color: #fb7185; }
+.camp-profile-warning { margin: 0; padding: 0.75rem 1rem; border-radius: 12px; background: color-mix(in srgb, #f59e0b 14%, transparent); font-size: 0.9rem; }
+.camp-profile-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }

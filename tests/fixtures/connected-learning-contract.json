@@ -531,11 +531,11 @@
     },
     "src/components/session/SessionDialog.tsx": {
       "before": "27052946f7c3695ac329da3ad0416c22ed01b87dc64bba1773b7a44cb27d40c2",
-      "after": "7a1b4395ff5a38ae24301190b98b701f481d1666891e9790459b541e82b8c691"
+      "after": "be2918a169322dc52afefdda558ce59d835ba01413041e7a4cba7ff5c23f8698"
     },
     "src/components/session/SessionProvider.tsx": {
       "before": "67c21a786e9b1cf0fdfb8fa9d61473a881fbdcf7aac3d90f400865829bd438f2",
-      "after": "d6969e4cdc071017fc81e369318db782c2fb53414f1e35cbcfeb146234a6120f"
+      "after": "27cf1f40a52a94b8006e575aba2fa111705caab9ebdc36aeea57f58922d055f1"
     },
     "src/components/shadowing/ShadowVideo.tsx": {
       "before": "43383c7954587c9eafd19f1c423eacc069cec2d2ccd0c477c654601f6e369f39",

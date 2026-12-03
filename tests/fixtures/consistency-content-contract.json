@@ -835,7 +835,7 @@
     },
     "src/components/session/SessionDialog.tsx": {
       "before": "38eff5e4d826c3b89f84482b8dcdd53a182e604ac5eecd360fc1ca81608a14ce",
-      "after": "f5afc93adc706ab3a84ab4c6cf39a025dc28e80633ce3c6f92a512abc81f0969",
+      "after": "be2918a169322dc52afefdda558ce59d835ba01413041e7a4cba7ff5c23f8698",
       "note": "Preserve the existing named-session UI and storage behavior; pass the required invitation code from the added field when creating online profiles."
     },
     "src/components/session/SessionEntry.tsx": {
@@ -844,7 +844,7 @@
     },
     "src/components/session/SessionProvider.tsx": {
       "before": "99f785a510b7788f2cb36cd4290b444364144f99bb7ea5227956a055b60ecf18",
-      "after": "5513352874bf40ab26c19a2dec1829003bac0bd56ad8ccbb385b77e56964be01"
+      "after": "27cf1f40a52a94b8006e575aba2fa111705caab9ebdc36aeea57f58922d055f1"
     },
     "src/components/ui/ActivityChart.tsx": {
       "before": "d79e5ede0d1bb70546327ea32c91916a5a5ba22a201181224782a1be233d3df2",
@@ -1136,7 +1136,7 @@
     },
     "src/lib/learnerProfiles.ts": {
       "before": "fcc995ae9875de9ffed50f0f99bd8b585b93a5ffd734d3f31cf611f38b0c0fe6",
-      "after": "e247aa790387145210dd4d03711b54568fd29279df7d8f325b0b53cebcf47ac0"
+      "after": "28f1bb3016236e06384bc1d021a1fa07c8cfc0bd4b98961959eaa40f21ac9c03"
     },
     "src/lib/learnerStorage.ts": {
       "before": "ebf54c2c56443a7362f5ac925bcef31e7c14f4cf57bf0659c47655fe57c1f183",
