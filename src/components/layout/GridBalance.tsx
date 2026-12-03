@@ -1,9 +1,11 @@
 "use client";
 import { useEffect } from "react";
 import { watchGridBalance } from "@/lib/gridBalance";
+import { watchTableScrollers } from "@/lib/tableScroll";
 import "./symmetry.css";
 import "./page-polish.css";
 import "./liquid-glass.css";
+import "./glass-tables.css";
 import "./practice-design.css";
 import "../practice/practice-hub.css";
 import "../course/course-v2.css";
@@ -17,7 +19,9 @@ import "./desktop-scale.css";
 export function GridBalance() {
   useEffect(() => {
     const main = document.querySelector<HTMLElement>("main.camp-content");
-    return main ? watchGridBalance(main) : undefined;
+    if (!main) return undefined;
+    const stopGrid = watchGridBalance(main), stopTables = watchTableScrollers(main);
+    return () => { stopGrid?.(); stopTables(); };
   }, []);
   return null;
 }
