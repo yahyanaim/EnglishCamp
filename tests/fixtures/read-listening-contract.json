@@ -47,7 +47,7 @@
     },
     "cloudflare/aiShared.ts": {
       "before": "915aa9828f3934983dced7a45ef2e8ce9dddec675e2a921eee844d8f03b03484",
-      "after": "749e0979b3366b6714138d9028777fd1fb082821cfc440470c1921203d67f9e4"
+      "after": "4668c2c5773a7bbac40792e1ac61d8c58e651c289aacde26125929f2cf2a2ed1"
     },
     "src/app/english-coach/page.tsx": {
       "before": "3bbe48ccd10d50133aec8cc59e3c2da5a0c4c0b90590480b98eeeaa7d45f255d",
@@ -299,7 +299,7 @@
     },
     "cloudflare/invitationAdmin.ts": {
       "before": "0e60427e35d5017839f3fb47408342035d3acfda46da3792f54626f0529e3209",
-      "after": "db9db7583623e736af3ad7fe4c4419eebbd078315109b76cb1e9799fae448524"
+      "after": "7af698e073f1245f3febdf8124eb5c7c02f6d899fda4636643b81196139dbefb"
     },
     "src/app/admin/login/page.tsx": {
       "before": "c55a960abc4e50c33204b80d075b74bb69e0d9a34bb9be006758223b0b4f2e19",

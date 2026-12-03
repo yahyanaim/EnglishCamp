@@ -6,6 +6,7 @@ export const adminNavigation = [
   {id:'achievements',label:'Achievements',group:'Learning',icon:'trophy',description:'Understand earned badges and recorded awards across the platform.'},
   {id:'invitations',label:'Invitations',group:'Operations',icon:'ticket',description:'Welcome learners at a pace your platform can support.'},
   {id:'membership',label:'Membership',group:'Operations',icon:'card',description:'Track paid members, free trials and PayPal renewals, and extend free access when needed.'},
+  {id:'usage',label:'Usage limits',group:'Operations',icon:'gauge',description:'See today’s coach, pronunciation and audio usage, and set the daily caps that protect your free tiers.'},
   {id:'infrastructure',label:'Infrastructure',group:'Operations',icon:'server',description:'Check the database, configured services and available request counters.'},
   {id:'security',label:'Security',group:'Security',icon:'shield',description:'Review access protections, response counters and administrator sessions.'},
   {id:'settings',label:'Settings',group:'Security',icon:'settings',description:'Manage your administrator profile, admissions and workspace preferences.'},
