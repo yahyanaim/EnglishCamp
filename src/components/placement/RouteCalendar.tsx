@@ -343,7 +343,7 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessio
                     {weekSessions.map(s => <li key={s.id}><button type="button" data-component={s.component} data-kind={s.kind} data-done={doneIds.has(s.id)} aria-current={s.id === session.id ? "true" : undefined} aria-label={`${s.start.toLocaleDateString(undefined, { weekday: "long" })}: ${s.title}${doneIds.has(s.id) ? ", done" : ""}`} onClick={() => onOpen(s.id)}>{s.start.toLocaleDateString(undefined, { weekday: "narrow" })}</button></li>)}
                   </ol>
                   <div className="camp-cal-progress-row"><span>{sessionSkill(session)} sessions</span><b>{skillDone} / {skillSessions.length} done</b></div>
-                  <div className="camp-cal-bar" aria-hidden="true"><i style={{ width: `${skillSessions.length ? Math.round(skillDone / skillSessions.length * 100) : 0}%` }} /></div>
+                  <div className="camp-cal-meter" aria-hidden="true"><i style={{ width: `${skillSessions.length ? Math.round(skillDone / skillSessions.length * 100) : 0}%` }} /></div>
                   {phase && <div className="camp-cal-progress-row"><span>{phaseNoun} {phase.index}</span><b>week {phaseAt} of {phaseWeeks}</b></div>}
                 </section>
                 {next && <section><h3>Next session</h3><p><button type="button" className="camp-cal-linkish" onClick={() => onOpen(next.id)}>{next.title}</button></p><p className="camp-cal-muted">{next.start.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} · {clock(next.start)} · {sessionSkill(next)}</p></section>}

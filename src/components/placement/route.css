@@ -471,8 +471,8 @@
 .camp-workspace .camp-cal-week-dots button[data-done="true"] { background: var(--c); color: #fff; }
 .camp-workspace .camp-cal-week-dots button[aria-current="true"] { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--c); }
 .camp-workspace .camp-cal-week-dots button:focus-visible, .camp-workspace .camp-cal-linkish:focus-visible { outline: 2px solid var(--camp-focus); outline-offset: 2px; }
-.camp-workspace .camp-cal-bar { height: 6px; border-radius: 999px; background: var(--g-hair); overflow: hidden; }
-.camp-workspace .camp-cal-bar i { display: block; height: 100%; border-radius: inherit; background: var(--c); }
+.camp-workspace .camp-cal-meter { height: 6px; border-radius: 999px; background: var(--g-hair); overflow: hidden; }
+.camp-workspace .camp-cal-meter i { display: block; height: 100%; border-radius: inherit; background: var(--c); }
 .camp-workspace .camp-cal-linkish { padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--camp-control-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
 .camp-workspace .camp-cal-steps { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .camp-workspace .camp-cal-steps li { counter-increment: step; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 13.5px; line-height: 1.5; }
