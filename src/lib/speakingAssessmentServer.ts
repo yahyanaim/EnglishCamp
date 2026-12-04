@@ -44,8 +44,10 @@ Each language score is an integer 0-6 using these ordinal can-do anchors, not pe
 Score intelligibility from actual sounds and listener effort, fluency from actual pacing/pauses/coherence, grammar from actual forms/control, vocabulary from actual range/precision. Do not use transcript punctuation as evidence of fluency. For each dimension give specific evidence (max 600 characters), quoting a short actual phrase where useful. Do not quote inaudible words or pretend to perform phoneme alignment. Judge only ability elicited by this task, with no claims about untested interaction. Provide 1-3 strengths and 1-3 concrete next steps, each max 400 characters. Transcript max 10000 characters.`;
 
 /** No files, learner names, answers or account records are sent. Results stay in the named tab after the request. */
-export async function assessSpeakingAudio(taskId: string, bytes: Uint8Array, fetcher: typeof fetch = fetch, signal?: AbortSignal): Promise<SpeakingAssessment> {
-  const task = [...PLACEMENT_SPEAKING,...CEFR_SPEAKING].find(t => t.id === taskId);
+/** `override` lets the end-of-programme exam assess its own tasks with the same assessor. */
+export type SpeakingTaskSpec = { id: string; title: string; prompt: string; targets: readonly string[]; seconds: number };
+export async function assessSpeakingAudio(taskId: string, bytes: Uint8Array, fetcher: typeof fetch = fetch, signal?: AbortSignal, override?: SpeakingTaskSpec): Promise<SpeakingAssessment> {
+  const task = override?.id === taskId ? override : [...PLACEMENT_SPEAKING,...CEFR_SPEAKING].find(t => t.id === taskId);
   if (!task) throw new AssessmentError('Choose a valid speaking task.', 400);
   const { audioHash } = inspectSpeakingWav(bytes, task.seconds);
   if (!speakingServiceReady()) throw new AssessmentError('Automatic speaking assessment is not configured on this server. Your recording remains available locally.', 503);

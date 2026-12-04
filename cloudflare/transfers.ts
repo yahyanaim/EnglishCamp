@@ -26,7 +26,7 @@ export const transferReady=(s:TransferSettings)=>s.priceMad>0&&!!s.holder&&!!s.r
 export async function learnerTransfer(db:LearnerDatabase,learnerId:string){
  const s=await transferSettings(db);
  let latest=null;
- try{latest=await db.prepare('SELECT id,status,amount_mad amountMad,created_at createdAt,decided_at decidedAt,decision_note note,paid_until paidUntil FROM cloud_transfer_requests WHERE learner_id=? ORDER BY created_at DESC,id DESC LIMIT 1').bind(learnerId).first();}catch{/* table not migrated yet */}
+ try{latest=await db.prepare('SELECT id,status,amount_mad amountMad,created_at createdAt,decided_at decidedAt,decision_note note,paid_until paidUntil FROM cloud_transfer_requests WHERE learner_id=? AND purpose=\'membership\' ORDER BY created_at DESC,id DESC LIMIT 1').bind(learnerId).first();}catch{/* table not migrated yet */}
  return{ready:transferReady(s),priceMad:s.priceMad,months:TRANSFER_MONTHS,holder:s.holder,bank:s.bank,rib:s.rib,instructions:s.instructions,latest};
 }
 
@@ -48,14 +48,16 @@ async function rate(db:LearnerDatabase,key:string,period:number,max:number){
 }
 
 /** Learner: POST /api/billing/transfer as multipart form data with `receipt` (file) and optional `reference`. */
-export async function submitTransfer(request:Request,db:LearnerDatabase,learnerId:string){
- const s=await transferSettings(db);
- if(!transferReady(s))throw new TransferError('Bank transfer is not available right now.',503);
+/** What a receipt pays for: membership (default) or one end-of-programme exam (`exam-<level>`, months 0). */
+export type TransferOffer={purpose:string;amountMad:number;months:number};
+export async function submitTransfer(request:Request,db:LearnerDatabase,learnerId:string,offer?:TransferOffer){
+ const s=await transferSettings(db),purpose=offer?.purpose||'membership',amount=offer?offer.amountMad:s.priceMad,months=offer?offer.months:TRANSFER_MONTHS;
+ if(!s.holder||!s.rib||!(amount>0)||(!offer&&!transferReady(s)))throw new TransferError('Bank transfer is not available right now.',503);
  const size=Number(request.headers.get('content-length')||0);
  if(!size||size>RECEIPT_MAX_BYTES+64_000)throw new TransferError('The receipt must be a file of at most 1.5 MB.',413);
  if(!request.headers.get('content-type')?.startsWith('multipart/form-data'))throw new TransferError('Attach your payment receipt.');
  await rate(db,'transfer:'+learnerId,3600,5);
- if(await db.prepare("SELECT id FROM cloud_transfer_requests WHERE learner_id=? AND status='pending'").bind(learnerId).first())throw new TransferError('Your previous receipt is still being checked. You will see the result here.',409);
+ if(await db.prepare("SELECT id FROM cloud_transfer_requests WHERE learner_id=? AND purpose=? AND status='pending'").bind(learnerId,purpose).first())throw new TransferError('Your previous receipt is still being checked. You will see the result here.',409);
  let form:FormData;try{form=await request.formData();}catch{throw new TransferError('Attach your payment receipt.');}
  const file=form.get('receipt');
  if(!file||typeof file==='string'||!file.size)throw new TransferError('Attach your payment receipt (PNG, JPG, WEBP or PDF).');
@@ -64,10 +66,10 @@ export async function submitTransfer(request:Request,db:LearnerDatabase,learnerI
  if(!mime)throw new TransferError('Use a PNG, JPG, WEBP or PDF receipt.',415);
  const reference=clean(form.get('reference'),120)||null,id=crypto.randomUUID(),at=now();
  try{
-  await db.prepare("INSERT INTO cloud_transfer_requests(id,learner_id,status,amount_mad,months,reference,receipt,receipt_mime,receipt_size,created_at) VALUES(?,?,'pending',?,?,?,?,?,?,?)")
-   .bind(id,learnerId,s.priceMad,TRANSFER_MONTHS,reference,bytes,mime,bytes.length,at).run();
+  await db.prepare("INSERT INTO cloud_transfer_requests(id,learner_id,status,amount_mad,months,reference,receipt,receipt_mime,receipt_size,created_at,purpose) VALUES(?,?,'pending',?,?,?,?,?,?,?,?)")
+   .bind(id,learnerId,amount,months,reference,bytes,mime,bytes.length,at,purpose).run();
  }catch{throw new TransferError('Your previous receipt is still being checked. You will see the result here.',409);}
- return{id,status:'pending',amountMad:s.priceMad,createdAt:at};
+ return{id,status:'pending',amountMad:amount,createdAt:at,purpose};
 }
 
 // ---- Owner ----
@@ -80,8 +82,8 @@ export async function transferReport(url:URL,db:LearnerDatabase){
  const counts=await db.prepare("SELECT COALESCE(SUM(status='pending'),0) pending,COALESCE(SUM(status='approved'),0) approved,COALESCE(SUM(status='rejected'),0) rejected,COUNT(*) total,COALESCE(SUM(CASE WHEN status='approved' THEN amount_mad END),0) approvedMad FROM cloud_transfer_requests").first<Record<string,number>>();
  const total=status==='all'?counts?.total||0:counts?.[status]||0,current=Math.min(page,Math.max(1,Math.ceil(total/PAGE)));
  const row=await db.prepare(`SELECT json_group_array(json_object('id',id,'learnerId',learner_id,'name',name,'number',number,'status',status,'amountMad',amount_mad,'months',months,'reference',reference,
-   'receipt',has_receipt,'receiptMime',receipt_mime,'receiptSize',receipt_size,'createdAt',created_at,'decidedAt',decided_at,'note',decision_note,'paidFrom',paid_from,'paidUntil',paid_until)) payload FROM (
-   SELECT t.id,t.learner_id,l.name,l.number,t.status,t.amount_mad,t.months,t.reference,t.receipt IS NOT NULL has_receipt,t.receipt_mime,t.receipt_size,t.created_at,t.decided_at,t.decision_note,t.paid_from,t.paid_until
+   'receipt',has_receipt,'receiptMime',receipt_mime,'receiptSize',receipt_size,'createdAt',created_at,'decidedAt',decided_at,'note',decision_note,'paidFrom',paid_from,'paidUntil',paid_until,'purpose',purpose)) payload FROM (
+   SELECT t.id,t.learner_id,l.name,l.number,t.status,t.amount_mad,t.months,t.reference,t.receipt IS NOT NULL has_receipt,t.receipt_mime,t.receipt_size,t.created_at,t.decided_at,t.decision_note,t.paid_from,t.paid_until,t.purpose
    FROM cloud_transfer_requests t LEFT JOIN cloud_learners l ON l.id=t.learner_id WHERE ${where}
    ORDER BY CASE t.status WHEN 'pending' THEN 0 ELSE 1 END,CASE t.status WHEN 'pending' THEN t.created_at ELSE -COALESCE(t.decided_at,t.created_at) END LIMIT ${PAGE} OFFSET ?2)`)
   .bind(status==='all'?'':status,(current-1)*PAGE).first<{payload:string}>();
@@ -109,7 +111,7 @@ export async function decideTransfer(db:LearnerDatabase,body:Record<string,unkno
  const id=typeof body.id==='string'&&/^[0-9a-f-]{36}$/.test(body.id)?body.id:'',action=body.action,note=clean(body.note,300);
  if(!id||!['approve','reject'].includes(action as string))throw new TransferError('Choose a receipt and approve or reject it.');
  if(action==='reject'&&!note)throw new TransferError('Add a short reason. The learner sees it.');
- const t=await db.prepare('SELECT learner_id,status,months FROM cloud_transfer_requests WHERE id=?').bind(id).first<{learner_id:string|null;status:string;months:number}>();
+ const t=await db.prepare('SELECT learner_id,status,months,purpose,amount_mad FROM cloud_transfer_requests WHERE id=?').bind(id).first<{learner_id:string|null;status:string;months:number;purpose:string;amount_mad:number}>();
  if(!t)throw new TransferError('Receipt not found.',404);
  if(t.status!=='pending')throw new TransferError('This receipt was already decided. Refresh to see it.',409);
  if(!t.learner_id)throw new TransferError('This profile was deleted. Nothing was changed.',409);
@@ -121,6 +123,17 @@ export async function decideTransfer(db:LearnerDatabase,body:Record<string,unkno
   ]);
   if(!r?.meta?.changes)throw new TransferError('This receipt was already decided. Refresh to see it.',409);
   return{ok:true,status:'rejected'};
+ }
+ // An exam receipt unlocks one exam at that level instead of adding paid months.
+ const exam=/^exam-(A1|A2|B1|B2|C1|C2)$/.exec(t.purpose||'');
+ if(exam){
+  const[r]=await db.batch([
+   db.prepare("UPDATE cloud_transfer_requests SET status='approved',decided_at=?,decision_note=? WHERE id=? AND status='pending'").bind(at,note||null,id),
+   db.prepare("INSERT INTO cloud_exam_unlocks(id,learner_id,level,method,status,reference,amount,created_at,paid_at) SELECT ?,?,?,'transfer','paid',?,?,?,? WHERE changes()>0").bind(crypto.randomUUID(),t.learner_id,exam[1],id,t.amount_mad+' MAD',at,at),
+   db.prepare("INSERT INTO cloud_admin_audit(at,action,learner_id,detail) SELECT ?,'membership-transfer',?,? WHERE changes()>0").bind(at,t.learner_id,`Bank transfer approved: ${exam[1]} end-of-programme exam`),
+  ]);
+  if(!r?.meta?.changes)throw new TransferError('This receipt was already decided. Refresh to see it.',409);
+  return{ok:true,status:'approved',exam:exam[1]};
  }
  const m=await db.prepare("SELECT COALESCE((SELECT trial_until FROM cloud_memberships WHERE learner_id=?1),0) trial,MAX((SELECT COALESCE(MAX(p.paid_until),0) FROM cloud_subscription_payments p JOIN cloud_subscriptions s ON s.id=p.subscription_id WHERE s.learner_id=?1 AND p.state='paid' AND NOT EXISTS(SELECT 1 FROM cloud_billing_reversals r WHERE r.sale_id=p.id)),(SELECT COALESCE(MAX(paid_until),0) FROM cloud_transfer_requests WHERE learner_id=?1 AND status='approved')) paid").bind(t.learner_id).first<{trial:number;paid:number}>();
  const from=Math.max(at,m?.trial||0,m?.paid||0),until=paidThrough(new Date(from*1000).toISOString(),t.months||TRANSFER_MONTHS);

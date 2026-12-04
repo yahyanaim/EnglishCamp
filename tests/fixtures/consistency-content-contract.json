@@ -1052,7 +1052,7 @@
     },
     "src/lib/speakingAssessmentServer.ts": {
       "before": "601044ed9559e86e09e61c8ee1f93eb0622f5f627b166b5fd5262e9d617a2f14",
-      "after": "2b86264e26669ba7733aab0ab4899a5318e4e2e42ed99c5af9ee494b88e72d0c"
+      "after": "cb716949fda6372c2a71abdfb41f14575a8e9f697d6e6a1c1c17b75d2238bf71"
     },
     "package-lock.json": {
       "before": "90b5d6216d19e3dabb4a2281265f5ab96841eb2fd8b4e285ee35e88476298f0f",
@@ -1116,7 +1116,7 @@
     },
     "cloudflare/worker.ts": {
       "before": "7d6da51677884a4087d9b9726461de5814651ff930922efea40a586f49f89b28",
-      "after": "c84780af8c4450280ffc72bf4e12530ce3e5f43e7fd7767b6194bc3cb04cb6a1"
+      "after": "cd37d7bbadddaf2e0ce08f238f60a77b63edb070f9beca65801328f0f0ad1fda"
     },
     "src/app/practice-polish.css": {
       "before": "5faf385352e78ded7cb8f4949608bd4fbd9438044f3556e47104e54a344d1047",

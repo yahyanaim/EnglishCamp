@@ -1,0 +1,124 @@
+require('./register.cjs');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
+const worker=require('../cloudflare/worker.ts').default;
+const {EXAM_PAPERS,paperItems}=require('../cloudflare/exams/index.ts');
+const {scoreAttempt,productivePercent}=require('../cloudflare/finalExam.ts');
+const DAY=86400,now=()=>Math.floor(Date.now()/1000);
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex'),plan={id:'P-TEST',status:'ACTIVE',billing_cycles:[{tenure_type:'REGULAR',total_cycles:0,frequency:{interval_unit:'MONTH',interval_count:6},pricing_scheme:{fixed_price:{currency_code:'USD',value:'20.00'}}}],payment_preferences:{setup_fee:{value:'0'}},taxes:{percentage:'0'}};
+function fixture(){
+ const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');for(const f of fs.readdirSync('migrations').filter(f=>f.endsWith('.sql')).sort())sql.exec(fs.readFileSync('migrations/'+f,'utf8'));
+ function prepare(q){let v=[];const execute=()=>({meta:{changes:Number(sql.prepare(q).run(...v).changes)}});return{bind(...a){v=a;return this},async first(){return sql.prepare(q).get(...v)||null},async run(){return execute()},execute}}
+ const env={LEARNERS_DB:{prepare,async batch(s){sql.exec('BEGIN');try{const r=s.map(x=>x.execute());sql.exec('COMMIT');return r}catch(e){sql.exec('ROLLBACK');throw e}}},INVITATION_REQUIRED:'true',BILLING_ENABLED:'true',PAYPAL_ENV:'sandbox',PAYPAL_PLAN_ID:'P-TEST',PAYPAL_CLIENT_ID:'synthetic-id',PAYPAL_CLIENT_SECRET:'synthetic-secret',PAYPAL_WEBHOOK_ID:'test-webhook',INVITATION_ADMIN_HASH:hash('test-admin-key'),ASSETS:{fetch:async()=>new Response('EnglishCamp')}};
+ const call=(path,body,cookie='',origin='https://camp.test',headers={})=>worker.fetch(new Request('https://camp.test'+path,{method:body?'POST':'GET',headers:{origin,cookie,...headers,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);
+ async function learner(tag='c'){const code='ECI-'+tag.repeat(32);sql.prepare("INSERT INTO cloud_invitations(id,code_hash,display_code,label,created_at,expires_at) VALUES(?,?,'masked','Fixture',unixepoch(),9999999999)").run('inv-'+tag,hash(code));const r=await call('/api/learners/create',{name:'Synthetic billing learner',invitationCode:code,progress:{xp:150},badges:{'first-login':{unlockedAt:new Date().toISOString()}}});assert.equal(r.status,201);const {account}=await r.json();return{id:account.id,cookie:r.headers.get('set-cookie').split(';')[0]};}
+ function expire(id){sql.prepare('UPDATE cloud_memberships SET trial_until=0 WHERE learner_id=?').run(id);}
+ function paypalMock(id){let status='APPROVAL_PENDING',transactions=[],valid=true,requests=[];return{setStatus:v=>status=v,setTransactions:v=>transactions=v,setSignature:v=>valid=v,requests,fetch:async(url,options={})=>{const u=new URL(url);assert.equal(u.origin,'https://api-m.sandbox.paypal.com');requests.push({path:u.pathname,method:options.method||'GET',requestId:options.headers?.['PayPal-Request-Id'],body:options.body?String(options.body):''});if(u.pathname.endsWith('/oauth2/token'))return Response.json({access_token:'test-oauth'});if(u.pathname==='/v1/billing/plans/P-TEST')return Response.json(plan);if(u.pathname==='/v1/billing/subscriptions'&&options.method==='POST'){const b=JSON.parse(options.body);assert.equal(b.plan_id,'P-TEST');assert.equal(b.custom_id,id);assert.equal(b.quantity,'1');return Response.json({id:'I-TEST',status:'APPROVAL_PENDING',links:[{rel:'approve',href:'https://www.sandbox.paypal.com/webapps/billing/subscriptions?ba_token=test'}]});}if(u.pathname==='/v1/notifications/verify-webhook-signature')return Response.json({verification_status:valid?'SUCCESS':'FAILURE'});if(u.pathname.endsWith('/cancel')){status='CANCELLED';return new Response(null,{status:204});}if(u.pathname.endsWith('/transactions'))return Response.json({transactions});if(u.pathname==='/v1/billing/subscriptions/I-TEST')return Response.json({id:'I-TEST',plan_id:'P-TEST',custom_id:id,status,quantity:'1',plan_overridden:false});throw Error('Unexpected mock path: '+u.pathname);}};}
+ const headers={'paypal-auth-algo':'SHA256withRSA','paypal-cert-url':'https://api.paypal.com/v1/notifications/certs/test','paypal-transmission-id':'transmission','paypal-transmission-sig':'test','paypal-transmission-time':new Date().toISOString()};
+ return{sql,env,call,learner,expire,paypalMock,headers};
+}
+
+const PNG=Buffer.concat([Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]),Buffer.alloc(40,1)]);
+const RIB='181810211112345678901234';
+async function upload(f,cookie,{bytes=PNG,type='image/png',name='receipt.png',reference='Sara ref 42',origin='https://camp.test'}={}){
+ const form=new FormData();form.append('receipt',new Blob([bytes],{type}),name);if(reference)form.append('reference',reference);
+ const draft=new Request('https://camp.test/api/billing/transfer',{method:'POST',body:form}),body=await draft.arrayBuffer();
+ return worker.fetch(new Request('https://camp.test/api/billing/transfer',{method:'POST',headers:{origin,cookie,'content-type':draft.headers.get('content-type'),'content-length':String(body.byteLength)},body}),f.env);
+}
+const admin=(f,path,body,cookie='')=>worker.fetch(new Request('https://camp.test/api/invitations/admin/'+path,{method:body?'POST':'GET',headers:{origin:'https://camp.test',cookie,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),f.env);
+const owner=async f=>(await admin(f,'login',{password:'test-admin-key'})).headers.get('set-cookie').split(';')[0];
+const status=async(f,cookie)=>(await f.call('/api/billing/status',undefined,cookie)).json();
+const configure=async(f,c,over={})=>admin(f,'membership-transfer-settings',{priceMad:200,holder:'Yahia Naim',bank:'CIH Bank',rib:RIB,instructions:'Write your EnglishCamp name in the reason.',...over},c);
+
+
+const approve=(f,c,level='B1')=>admin(f,'exam-paper-decide',{paperId:EXAM_PAPERS[level].id,version:EXAM_PAPERS[level].version,action:'approve'},c);
+const exam=(f,path,body,cookie)=>f.call('/api/exam/'+path,body,cookie);
+const keys=level=>Object.fromEntries(paperItems(EXAM_PAPERS[level]).filter(x=>x.item.kind==='choice'||x.item.kind==='gap').map(x=>[x.item.id,x.item.kind==='choice'?x.item.answer:x.item.answers[0]]));
+function setPlan(f,id,startDate){f.sql.prepare("INSERT INTO cloud_study_plans(learner_id,id,kind,starting_level,weeks,start_date,days_per_week,minutes,tested,created_at,updated_at) VALUES(?,'plan-1','six-month','A2',26,?,6,90,1,unixepoch(),unixepoch())").run(id,startDate);}
+const isoDaysAgo=d=>new Date(Date.now()-d*DAY*1000).toISOString().slice(0,10);
+function paypalOrders(){const calls=[];let captured=null;return{calls,fetch:async(url,o={})=>{const u=new URL(url);calls.push({path:u.pathname,method:o.method||'GET',body:o.body&&String(o.body).startsWith('{')?JSON.parse(String(o.body)):null,requestId:o.headers?.['PayPal-Request-Id']});
+ if(u.pathname==='/v1/oauth2/token')return Response.json({access_token:'t'});
+ if(u.pathname==='/v2/checkout/orders'){captured=JSON.parse(String(o.body)).purchase_units[0].custom_id;return Response.json({id:'ORDER12345',status:'PAYER_ACTION_REQUIRED',links:[{rel:'payer-action',href:'https://www.sandbox.paypal.com/checkoutnow?token=ORDER12345'}]});}
+ if(u.pathname==='/v2/checkout/orders/ORDER12345/capture')return Response.json({id:'ORDER12345',status:'COMPLETED',purchase_units:[{custom_id:captured,payments:{captures:[{status:'COMPLETED',custom_id:captured,amount:{currency_code:'USD',value:'5.00'}}]}}]});
+ throw new Error('unexpected '+u.pathname);}};}
+
+test('a paper is hidden until the owner approves it; only the owner can approve',async()=>{
+ const f=fixture();try{
+  const{cookie}=await f.learner();
+  let s=await(await exam(f,'status',undefined,cookie)).json();
+  assert.deepEqual(s.levels.filter(l=>!l.upcoming).map(l=>[l.level,l.available]),[['A1',false],['A2',false],['B1',false]]);
+  assert.deepEqual(s.levels.filter(l=>l.upcoming).map(l=>l.level),['B2','C1','C2']);
+  assert.equal((await approve(f,'')).status,401);
+  const c=await owner(f);assert.equal((await approve(f,c)).status,200);
+  s=await(await exam(f,'status',undefined,cookie)).json();assert.equal(s.levels.find(l=>l.level==='B1').available,true);
+  assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,402,'not paid');
+ }finally{}
+});
+
+test('PayPal checkout, server-side capture, week-26 lock, server scoring and owner confirmation with certificate',async()=>{
+ const f=fixture(),original=global.fetch;try{
+  const{id,cookie}=await f.learner();const c=await owner(f);await approve(f,c);
+  const pp=paypalOrders();global.fetch=pp.fetch;
+  const r=await exam(f,'checkout',{level:'B1'},cookie);assert.equal(r.status,200,await r.clone().text());assert.match((await r.json()).approvalUrl,/^https:\/\/www\.sandbox\.paypal\.com\/checkoutnow/);
+  const order=pp.calls.find(x=>x.path==='/v2/checkout/orders');assert.equal(order.body.purchase_units[0].amount.value,'5.00');
+  assert.equal((await exam(f,'capture',{orderId:'ORDER12345'},'')).status,401);
+  const other=await f.learner('d');assert.equal((await exam(f,'capture',{orderId:'ORDER12345'},other.cookie)).status,404,'another learner cannot claim the order');
+  assert.equal((await exam(f,'capture',{orderId:'ORDER12345'},cookie)).status,200);
+  global.fetch=original;
+  assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,409,'no six-month plan: not open');
+  setPlan(f,id,isoDaysAgo(100));assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,409,'before week 26');
+  f.sql.prepare('UPDATE cloud_study_plans SET start_date=? WHERE learner_id=?').run(isoDaysAgo(180),id);
+  const started=await exam(f,'start',{level:'B1'},cookie);assert.equal(started.status,201);const {attemptId}=await started.json();
+  assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,409,'one attempt in progress');
+  const view=await(await f.call('/api/exam/paper?attempt='+attemptId,undefined,cookie)).json();
+  assert.ok(!/"answer"|"explanation"|"turns"/.test(JSON.stringify(view.paper)),'no keys before submission');
+  assert.equal((await f.call('/api/exam/result?attempt='+attemptId,undefined,cookie)).status,409,'no review before submission');
+  assert.equal((await f.call('/api/exam/paper?attempt='+attemptId,undefined,other.cookie)).status,404,'not someone else’s attempt');
+  const answers=keys('B1');answers['b1-r1-1']='A';answers['b1-w1']='My answer text';answers['unknown-item']='x';
+  assert.equal((await exam(f,'save',{attemptId,answers},cookie)).status,200);
+  assert.equal((await exam(f,'assess-writing',{attemptId,taskId:'b1-w1',text:'hello',consent:'wrong'},cookie)).status,403);
+  assert.equal((await exam(f,'submit',{attemptId},cookie)).status,200);
+  assert.equal((await exam(f,'save',{attemptId,answers},cookie)).status,409,'closed after submission');
+  const result=await(await f.call('/api/exam/result?attempt='+attemptId,undefined,cookie)).json();
+  assert.equal(result.provisional,true);assert.equal(result.score.sections.reading,97);assert.equal(result.score.sections.listening,100);
+  assert.equal(result.score.sections.writing,0);assert.equal(result.passed,false,'writing and speaking not assessed');
+  assert.equal(result.writing['b1-w1'].text,'My answer text');assert.ok(!('unknown-item' in result.answers));
+  // The owner reviews the productive work and confirms; a pass issues the end-of-programme certificate.
+  const confirmed=await(await admin(f,'exam-confirm',{attemptId,writing:70,speaking:65,note:'Checked'},c)).json();
+  assert.equal(confirmed.score.passed,true);assert.match(confirmed.certificateId,/^[A-HJ-NP-Z2-9]{16}$/);
+  const cert=f.sql.prepare('SELECT kind,level,start_level,result_id FROM cloud_certificates WHERE id=?').get(confirmed.certificateId);
+  assert.deepEqual({...cert},{kind:'achievement',level:'B1',start_level:'A2',result_id:attemptId});
+  const again=await(await admin(f,'exam-confirm',{attemptId,writing:70,speaking:65},c)).json();assert.equal(again.certificateId,confirmed.certificateId,'no second certificate');
+  assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,402,'one payment, one attempt');
+ }finally{global.fetch=original;}
+});
+
+test('a bank transfer can pay for an exam; approval unlocks it without adding membership months',async()=>{
+ const f=fixture();try{
+  const{id,cookie}=await f.learner();const c=await owner(f);await approve(f,c,'A2');await configure(f,c);
+  await admin(f,'exam-settings',{priceMad:50,passOverall:60,passSection:40},c);
+  const form=new FormData();form.append('receipt',new Blob([PNG],{type:'image/png'}),'r.png');
+  const draft=new Request('https://camp.test/api/exam/transfer?level=A2',{method:'POST',body:form}),buf=await draft.arrayBuffer();
+  const sent=await worker.fetch(new Request('https://camp.test/api/exam/transfer?level=A2',{method:'POST',headers:{origin:'https://camp.test',cookie,'content-type':draft.headers.get('content-type'),'content-length':String(buf.byteLength)},body:buf}),f.env);
+  assert.equal(sent.status,201);
+  const row=f.sql.prepare("SELECT id,purpose,amount_mad FROM cloud_transfer_requests WHERE learner_id=?").get(id);assert.equal(row.purpose,'exam-A2');assert.equal(row.amount_mad,50);
+  assert.equal((await upload(f,cookie)).status,200,'a membership receipt can still be sent while the exam one is pending');
+  assert.equal((await admin(f,'membership-transfer-decide',{id:row.id,action:'approve'},c)).status,200);
+  assert.equal(f.sql.prepare("SELECT status FROM cloud_exam_unlocks WHERE learner_id=? AND level='A2'").get(id).status,'paid');
+  assert.equal(f.sql.prepare("SELECT paid_until FROM cloud_transfer_requests WHERE id=?").get(row.id).paid_until,null,'no membership months');
+  // The owner can also open an exam at once, before week 26.
+  await approve(f,c,'A1');const n=f.sql.prepare('SELECT number FROM cloud_learners WHERE id=?').get(id).number;
+  assert.equal((await admin(f,'exam-grant',{number:n,level:'A1'},c)).status,200);
+  assert.equal((await exam(f,'start',{level:'A1'},cookie)).status,201);
+ }finally{}
+});
+
+test('productive scores reward work at the exam level and the pass rule needs every skill',()=>{
+ const a={taskAchievement:4,dimensions:{grammar:{score:3},vocabulary:{score:3},coherence:{score:2},register:{score:4}}};
+ assert.equal(productivePercent(a,'B1'),Math.round(100*(.4+.6*(3.5/4))));
+ assert.equal(productivePercent({taskAchievement:0,dimensions:{g:{score:0}}},'B1'),0);
+ const paper=EXAM_PAPERS.A2,all=keys('A2');
+ const strong=scoreAttempt(paper,all,{writing:{},speaking:{}},{priceMad:0,passOverall:60,passSection:40},{writing:80,speaking:80});
+ assert.equal(strong.overall,90);assert.equal(strong.passed,true);
+ const weak=scoreAttempt(paper,all,{writing:{},speaking:{}},{priceMad:0,passOverall:60,passSection:40},{writing:90,speaking:30});
+ assert.equal(weak.passed,false,'one skill under the minimum fails even with a high total');
+});

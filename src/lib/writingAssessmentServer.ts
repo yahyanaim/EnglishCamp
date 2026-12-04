@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
-import { CEFR_WRITING } from '@/data/placement/cefr';
+import { CEFR_WRITING,type CefrWritingTask } from '@/data/placement/cefr';
 import { WRITING_ASSESSMENT_VERSION,validWritingAssessment,type WritingAssessment } from './cefrPlacement';
 import { AssessmentError,speakingServiceReady } from './speakingAssessmentServer';
-export async function assessPlacementWriting(taskId:string,text:string,fetcher:typeof fetch=fetch,signal?:AbortSignal):Promise<WritingAssessment>{
- const task=CEFR_WRITING.find(t=>t.id===taskId);if(!task||typeof text!=='string'||text.length>12000||text.trim().split(/\s+/).length<3)throw new AssessmentError('Write at least a short meaningful response to this task.',400);
+/** `override` lets the end-of-programme exam assess its own tasks with the same assessor. */
+export async function assessPlacementWriting(taskId:string,text:string,fetcher:typeof fetch=fetch,signal?:AbortSignal,override?:CefrWritingTask):Promise<WritingAssessment>{
+ const task=override?.id===taskId?override:CEFR_WRITING.find(t=>t.id===taskId);if(!task||typeof text!=='string'||text.length>12000||text.trim().split(/\s+/).length<3)throw new AssessmentError('Write at least a short meaningful response to this task.',400);
  if(!speakingServiceReady())throw new AssessmentError('Automatic writing assessment needs server configuration. Your draft stays in this tab.',503);
  const model=process.env.ENGLISHCAMP_SPEAKING_MODEL?.trim()||'gpt-audio-1.5',controller=new AbortController(),abort=()=>controller.abort(),timer=setTimeout(abort,75000);signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
  try{
