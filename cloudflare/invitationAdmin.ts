@@ -1,6 +1,7 @@
 import {membershipAdmin} from './adminMembership';
 import {usageAdmin} from './adminUsage';
 import {certificateAdmin} from './certificates';
+import {examAdmin} from './finalExam';
 import {learningAdmin} from './adminLearning';
 import {auditAdmin} from './adminAudit';
 import type { LearnerEnv, LearnerDatabase } from './learners';
@@ -74,6 +75,7 @@ export async function invitationAdmin(request: Request, env: LearnerEnv): Promis
     if(request.method==='POST'&&['create','revoke','admissions','learner','profile','revoke-sessions','email-invitation','decline-request','reopen-request','email-learner','delete-learner','membership-refresh','membership-extend','membership-settings','certificate-revoke','membership-transfer-decide','membership-transfer-settings','usage-limits','usage-reset'].includes(action)){const expiry=(Math.floor(now()/600)+1)*600;const used=await db.prepare('INSERT INTO cloud_auth_limits(bucket,attempts,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 WHERE attempts<120 RETURNING attempts').bind(await accessHash(`admin-write:${session}:${expiry}`),expiry).first();if(!used)throw new AdminError('Too many changes. Wait a few minutes.',429);}
     if(action==='audit')return auditAdmin(request,env);
     if(action==='learner-records')return learningAdmin(action,request,env);
+    if(action==='exams'||action.startsWith('exam-'))return examAdmin(action,request,env.LEARNERS_DB!,request.method==='POST'?await input(request):undefined);
     if(['certificates','certificate-revoke'].includes(action))return certificateAdmin(action,request,env.LEARNERS_DB!,request.method==='POST'?await input(request):undefined);
     if(action==='usage'||action.startsWith('usage-'))return usageAdmin(action,request,env,request.method==='POST'?await input(request):undefined);
     if(action==='membership'||action.startsWith('membership-'))return membershipAdmin(action,request,env,request.method==='POST'?await input(request):undefined);
