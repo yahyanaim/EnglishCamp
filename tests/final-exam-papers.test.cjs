@@ -1,0 +1,80 @@
+require('./register.cjs');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const {EXAM_PAPERS,UPCOMING_LEVELS,publicPaper,scoreObjective,itemCorrect,paperItems}=require('../cloudflare/exams/index.ts');
+
+// Published formats the papers follow (parts and number of marked questions per section).
+const FORMAT={
+ A1:{listening:[7,7,6,6],reading:[6,5,7,8],writing:2,speaking:4},
+ A2:{reading:[6,7,5,6,6],listening:[5,5,5,5,5],writing:2,speaking:2},
+ B1:{reading:[5,5,5,5,6,6],listening:[7,6,6,6],writing:3,speaking:4},
+};
+
+test('each paper follows the published format of its model exam',()=>{
+ for(const [level,paper] of Object.entries(EXAM_PAPERS)){
+  const f=FORMAT[level];assert.equal(paper.level,level);
+  for(const s of ['listening','reading']){const sec=paper.sections.find(x=>x.id===s);assert.deepEqual(sec.parts.map(p=>p.items.length),f[s],level+' '+s);}
+  assert.equal(paper.sections.find(x=>x.id==='writing').parts.flatMap(p=>p.items).length,f.writing,level+' writing');
+  assert.equal(paper.sections.find(x=>x.id==='speaking').parts.flatMap(p=>p.items).length,f.speaking,level+' speaking');
+  assert.equal(paper.sections.reduce((n,s)=>n+s.weight,0),100,level+' weights');
+  assert.match(paper.modelledOn.formatSource,/^https:\/\//);
+ }
+ assert.deepEqual([...UPCOMING_LEVELS],['B2','C1','C2']);
+});
+
+test('every question has a valid key and an explanation, and ids are unique',()=>{
+ const ids=new Set();
+ for(const paper of Object.values(EXAM_PAPERS))for(const {item,part} of paperItems(paper)){
+  assert.ok(!ids.has(item.id),'duplicate '+item.id);ids.add(item.id);
+  if(item.kind==='choice'){
+   const options=item.choices||part.options;assert.ok(options&&options.length>=3,item.id+' options');
+   assert.ok(options.some(o=>o.id===item.answer),item.id+' key');assert.equal(new Set(options.map(o=>o.text)).size,options.length,item.id+' duplicate option');
+   assert.ok(item.explanation.length>8,item.id);
+  }else if(item.kind==='gap'){assert.ok(item.answers.length>0&&item.explanation.length>8,item.id);}
+  else if(item.kind==='writing'){assert.ok(item.minWords>0&&item.points.length>0,item.id);}
+  else{assert.ok(item.speakSeconds>0&&item.questions.length>0,item.id);}
+ }
+});
+
+test('listening parts have recordings and every text gap is asked about',()=>{
+ for(const paper of Object.values(EXAM_PAPERS))for(const section of paper.sections)for(const part of section.parts){
+  if(section.id==='listening'){assert.ok(part.recordings?.length,part.id);assert.equal(part.plays,2,part.id);
+   if(part.recordings.length>1)assert.equal(part.recordings.length,part.items.length,part.id+' one recording per question');}
+  for(const text of part.texts||[]){const gaps=[...text.body.matchAll(/\((\d)\)/g)].map(m=>m[1]);
+   if(gaps.length&&section.id!=='writing')assert.equal(gaps.length,part.items.length,part.id+' gaps');}
+ }
+});
+
+test('matching parts leave extra options, as in the official tasks',()=>{
+ for(const paper of Object.values(EXAM_PAPERS))for(const section of paper.sections)for(const part of section.parts){
+  if(!part.options||section.id==='speaking')continue;
+  const used=new Set(part.items.map(i=>i.answer));
+  if(part.options.length>part.items.length)assert.ok(used.size<part.options.length,part.id);
+  if(part.id==='a1-r4'||part.id==='b1-r2'||part.id==='b1-r4'||part.id==='a2-l5'||part.id==='a1-r2')assert.equal(used.size,part.items.length,part.id+' each option used once');
+ }
+});
+
+test('the public paper hides keys, explanations and listening scripts',()=>{
+ for(const paper of Object.values(EXAM_PAPERS)){
+  const json=JSON.stringify(publicPaper(paper));
+  assert.ok(!/"answer"|"answers"|"explanation"|"turns"/.test(json),paper.id);
+  for(const {item} of paperItems(paper))if(item.kind==='gap')for(const a of item.answers)if(a.length>5)assert.ok(!json.includes('"'+a+'"'),paper.id+' leaks '+a);
+ }
+});
+
+test('objective scoring counts each skill and accepts gap spellings',()=>{
+ const paper=EXAM_PAPERS.A2;const answers={};
+ for(const {item} of paperItems(paper)){if(item.kind==='choice')answers[item.id]=item.answer;if(item.kind==='gap')answers[item.id]=' '+item.answers[0].toUpperCase()+'. ';}
+ const all=scoreObjective(paper,answers);
+ assert.deepEqual(all.sections.reading,{correct:30,total:30});assert.deepEqual(all.sections.listening,{correct:25,total:25});
+ assert.equal(all.skills.grammar.total,6);assert.equal(all.skills.vocabulary.total,6);
+ const none=scoreObjective(paper,{});assert.equal(none.sections.reading.correct,0);
+ const gap=paperItems(paper).find(x=>x.item.id==='a2-l2-2').item;
+ for(const v of ['7:45','quarter to eight','A quarter to eight'])assert.ok(itemCorrect(gap,v),v);
+ assert.ok(!itemCorrect(gap,'8:00'));assert.ok(!itemCorrect(gap,undefined));
+});
+
+test('papers live only in the Worker bundle, never under src/',()=>{
+ const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+ for(const file of walk(path.join(__dirname,'..','src')).filter(f=>/\.(ts|tsx)$/.test(f)))
+  assert.ok(!/cloudflare\/exams/.test(fs.readFileSync(file,'utf8')),file+' imports exam papers');
+});
