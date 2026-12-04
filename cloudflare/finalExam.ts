@@ -268,6 +268,37 @@ export async function attemptReview(db:LearnerDatabase,learnerId:string|null,id:
   speaking:Object.fromEntries(Object.entries(productive.speaking).map(([k,v])=>[k,{assessment:v.assessment}]))};
 }
 
+/**
+ * Listening audio, made on the server from the script with Microsoft neural voices (the same Azure service as
+ * /api/speech) and cached, so the script never reaches the browser before submission. Labelled as a computer voice.
+ */
+const MALE=/^(Man|Ben|Brother|Presenter|Omar|Samir|Tom|Hugo)$/,VOICES={male:['en-GB-RyanNeural','en-GB-ThomasNeural'],female:['en-GB-SoniaNeural','en-GB-LibbyNeural']};
+const RATE:Record<Level,string>={A1:'-15%',A2:'-8%',B1:'-3%'};
+const xml=(t:string)=>t.replace(/[<>&'"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]!));
+export function recordingSsml(level:Level,turns:{speaker:string;text:string}[]){
+ const voice=new Map<string,string>(),used={male:0,female:0};
+ for(const t of turns)if(!voice.has(t.speaker)){const g=MALE.test(t.speaker)?'male':'female';voice.set(t.speaker,VOICES[g][used[g]++%2]);}
+ return `<speak version="1.0" xml:lang="en-GB">${turns.map(t=>`<voice name="${voice.get(t.speaker)}"><prosody rate="${RATE[level]}">${xml(t.text)}</prosody><break time="600ms"/></voice>`).join('')}</speak>`;
+}
+let ttsWindow=0,ttsUsed=0;
+async function audio(request:Request,db:LearnerDatabase,learnerId:string,env:LearnerEnv&{AZURE_SPEECH_KEY?:string;AZURE_SPEECH_REGION?:string}){
+ const url=new URL(request.url),{paper}=await attempt(db,learnerId,url.searchParams.get('attempt')||''),recId=url.searchParams.get('rec')||'';
+ const rec=paper.sections.flatMap(s=>s.parts.flatMap(p=>p.recordings||[])).find(r=>r.id===recId);if(!rec)throw new ExamError('Recording not found.',404);
+ const ssml=recordingSsml(paper.level as Level,rec.turns),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ssml))),b=>b.toString(16).padStart(2,'0')).join('').slice(0,16);
+ const cache=typeof caches!=='undefined'?(caches as unknown as {default?:Cache}).default:undefined,key=new Request(`https://exam-audio.englishcamp.internal/${paper.id}/${paper.version}/${rec.id}-${hash}.mp3`);
+ const headers={'Content-Type':'audio/mpeg','Cache-Control':'private, max-age=86400','X-Content-Type-Options':'nosniff'};
+ const hit=await cache?.match(key);if(hit)return new Response(hit.body,{headers});
+ if(!env.AZURE_SPEECH_KEY?.trim()||!/^[a-z0-9-]{2,40}$/.test(env.AZURE_SPEECH_REGION||''))throw new ExamError('Listening audio is not configured on this server.',503);
+ if(Date.now()-ttsWindow>60_000){ttsWindow=Date.now();ttsUsed=0;}
+ if(ttsUsed>=15)throw new ExamError('The audio is being prepared. Try again in a minute.',429);ttsUsed++;
+ await rate(db,'exam-audio:'+learnerId,3600,120);
+ const response=await fetch(`https://${env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`,{method:'POST',headers:{'Ocp-Apim-Subscription-Key':env.AZURE_SPEECH_KEY,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3','User-Agent':'EnglishCamp'},body:ssml,signal:AbortSignal.timeout(60_000)});
+ if(!response.ok){await response.body?.cancel();throw new ExamError('The audio could not be prepared. Try again shortly.',503);}
+ const bytes=await response.arrayBuffer();if(bytes.byteLength>8_000_000)throw new ExamError('The audio could not be prepared.',503);
+ await cache?.put(key,new Response(bytes,{headers:{'Content-Type':'audio/mpeg','Cache-Control':'public, max-age=31536000'}}));
+ return new Response(bytes,{headers});
+}
+
 async function transfer(request:Request,db:LearnerDatabase,learnerId:string){
  const url=new URL(request.url),level=url.searchParams.get('level');
  if(!isLevel(level))throw new ExamError('Choose an exam level.');
@@ -287,6 +318,7 @@ export async function finalExamResponse(request:Request,env:LearnerEnv){
    if(action==='status')return accessJson(await examStatus(db,learnerId,env));
    if(action==='paper')return accessJson(await paperView(db,learnerId,url.searchParams.get('attempt')||''));
    if(action==='result')return accessJson(await attemptReview(db,learnerId,url.searchParams.get('attempt')||''));
+   if(action==='audio')return await audio(request,db,learnerId,env);
    return accessJson({error:'Not found.'},404);
   }
   if(request.method!=='POST')return accessJson({error:'Method not allowed.'},405);

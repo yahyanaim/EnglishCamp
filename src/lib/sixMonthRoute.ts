@@ -7,7 +7,7 @@ import { routeCourseLessons, type RouteCourseLesson } from './routeCourses';
 import type { StudyAdaptation, StudyPriority, StudySchedule } from './placement';
 
 export type RouteLink = { label: string; href: string; external?: boolean };
-export type RouteSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: PlacementLevel; kind: 'study' | 'mock' | 'retest'; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; /** the skill the weighted mix gave this slot, before a course lesson was placed */ allocated: RouteComponent };
+export type RouteSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: PlacementLevel; kind: 'study' | 'mock' | 'retest' | 'final'; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; /** the skill the weighted mix gave this slot, before a course lesson was placed */ allocated: RouteComponent };
 export type RouteCheckpoint = { week: number; kind: RouteCheckpointKind; title: string; date: Date; tasks: RouteLink[]; canDo: string[] };
 export type RouteReview = { week: number; weakSkills: RouteComponent[] };
 export type SixMonthRoute = {
@@ -106,6 +106,8 @@ export function buildSixMonthRoute(schedule: StudySchedule, adaptation?: StudyAd
     const slot = used.get(phase) ?? 0; used.set(phase, slot + 1);
     const component = phaseSlots.get(phase)![slot], n = counters[component] = (counters[component] ?? -1) + 1;
     const base = { id: `${schedule.id}-route-${index}`, week, phase, start: startAt, end, minutes: schedule.minutes };
+    // The last study day of week 26 is the end-of-programme exam. It stays locked until the learner pays for it.
+    if (lastWeekDays.length > 1 && lastWeekDays[lastWeekDays.length - 1].day === day) { sessions.push({ ...base, component: 'reading', allocated: component, level: target, kind: 'final', title: `Final exam · ${target}`, task: `Your end-of-programme exam at ${target}: reading, listening, writing, speaking, grammar and vocabulary. Unlock it for US$5 to sit it and get your certificate.`, href: '/final-exam' }); return; }
     if (lastWeekDays[0]?.day === day) { sessions.push({ ...base, component: 'reading', allocated: component, level: target, kind: 'retest', title: 'Retake the CEFR check', task: 'Take the full CEFR check again and compare each skill with your starting profile.', href: '/placement-test' }); return; }
     if (mockWeekDays[0]?.day === day) {
       const inApp = target === 'B2';
