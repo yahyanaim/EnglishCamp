@@ -122,3 +122,19 @@ test('productive scores reward work at the exam level and the pass rule needs ev
  const weak=scoreAttempt(paper,all,{writing:{},speaking:{}},{priceMad:0,passOverall:60,passSection:40},{writing:90,speaking:30});
  assert.equal(weak.passed,false,'one skill under the minimum fails even with a high total');
 });
+
+test('listening audio is made on the server for the attempt owner only, from the script with distinct voices',async()=>{
+ const f=fixture(),original=global.fetch;try{
+  const{id,cookie}=await f.learner();const c=await owner(f);await approve(f,c,'A1');
+  const n=f.sql.prepare('SELECT number FROM cloud_learners WHERE id=?').get(id).number;await admin(f,'exam-grant',{number:n,level:'A1'},c);
+  const {attemptId}=await(await exam(f,'start',{level:'A1'},cookie)).json();
+  const get=(q,ck=cookie)=>f.call('/api/exam/audio?'+q,undefined,ck);
+  assert.equal((await get(`attempt=${attemptId}&rec=a1-l4`)).status,503,'no speech key configured');
+  f.env.AZURE_SPEECH_KEY='synthetic';f.env.AZURE_SPEECH_REGION='westeurope';let sent='';
+  global.fetch=async(url,o)=>{assert.match(String(url),/westeurope\.tts\.speech\.microsoft\.com/);sent=String(o.body);return new Response(new Uint8Array([0xff,0xfb,1,2]),{headers:{'Content-Type':'audio/mpeg'}});};
+  const r=await get(`attempt=${attemptId}&rec=a1-l4`);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'audio/mpeg');
+  assert.match(sent,/en-GB-SoniaNeural/);assert.match(sent,/en-GB-RyanNeural/);assert.match(sent,/Omar Benali/);
+  assert.equal((await get(`attempt=${attemptId}&rec=b1-l4`)).status,404,'only recordings of this paper');
+  const other=await f.learner('d');assert.equal((await get(`attempt=${attemptId}&rec=a1-l4`,other.cookie)).status,404,'not another learner');
+ }finally{global.fetch=original;}
+});
