@@ -20,7 +20,9 @@ const STATE:Record<Member['state'],{label:string;tone:'good'|'quiet'|'warning'}>
 const FILTERS=[{key:'all',label:'All',count:'total'},{key:'paid',label:'Paid',count:'paid'},{key:'trial',label:'Free trial',count:'trial'},{key:'ended',label:'Trial ended',count:'ended'},{key:'renewing',label:'Renewing in 30 days',count:'renewing'},{key:'cancelled',label:'Cancelled',count:'cancelled'},{key:'attention',label:'Needs attention',count:'attention'}];
 const paypalStatus=(s:string|null)=>s?s.toLowerCase().replaceAll('_',' '):'No checkout';
 
-function ExtendDialog({member,options,asOf,onClose,onDone}:{member:Member|null;options:number[];asOf:number;onClose:()=>void;onDone:()=>void}){
+/** Also used from the Learners table, so it needs only the fields shown here. */
+export type ExtendTarget=Pick<Member,'id'|'name'|'number'|'trialUntil'>;
+export function ExtendDialog({member,options,asOf,onClose,onDone}:{member:ExtendTarget|null;options:number[];asOf:number;onClose:()=>void;onDone:()=>void}){
  const[days,setDays]=useState(14),[busy,setBusy]=useState(false),[error,setError]=useState(''),[requestId,setRequestId]=useState('');
  useEffect(()=>{if(member){setDays(14);setError('');setRequestId(crypto.randomUUID());}},[member]);
  const until=member?Math.max(member.trialUntil,asOf)+days*86400:0;
