@@ -74,3 +74,9 @@ test('membership page is registered in the admin navigation with confirmations f
  assert.match(nav,/id:'membership'.*group:'Operations'/);assert.ok(fs.existsSync('src/app/admin/membership/page.tsx'));
  assert.match(page,/membership-extend/);assert.match(page,/membership-refresh/);assert.match(page,/randomUUID/);assert.match(page,/membership-settings/);assert.equal((page.match(/<Dialog /g)||[]).length+(page.match(/<AdminConfirm /g)||[]).length,3,'extend, refresh and the plan payment switch each confirm first');
 });
+test('the learners table can extend a free trial with the same audited action',()=>{
+ const page=fs.readFileSync('src/components/admin/AdminLearners.tsx','utf8');
+ assert.match(page,/ExtendDialog/);assert.match(page,/Extend free trial/);
+ assert.match(page,/payment\.mode==='trial'&&payment\.paidUntil<=billing\.asOf/,'only trial profiles without paid access');
+ assert.match(fs.readFileSync('src/components/admin/AdminMembership.tsx','utf8'),/membership-extend/);
+});
