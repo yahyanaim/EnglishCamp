@@ -83,7 +83,7 @@
     },
     "src/app/flashcards/page.tsx": {
       "before": "a81686f4548bdcb201fc6f9dc3a099f99ff13462d4d824e616bcc74760610461",
-      "after": "99288cc486b182263bdba75bff7b01825498d1080eca98ab6e705cbd7f55deae"
+      "after": "d61333d4f46faa895754180136544c0e1596ad5ff05da914b85026724cb1d286"
     },
     "src/app/fragen/page.tsx": {
       "before": "28445c425e05658cf21d7110e40fd005f0ccff9205ab061804bf8fd8733c92fa",
@@ -467,7 +467,7 @@
     },
     "src/components/flashcard/FlashcardDeck.tsx": {
       "before": "c5b83eb4e2c306859d6e126c049b69c27b87a36530ba069c8f8470ea603c11e0",
-      "after": "88e6859b7cb82cfdd943cff6d4e2990404230b5e60242b07ec6a5dc869bcabd8"
+      "after": "1be75e86723854c4003ff6c25d7a5fe96ef3b706ad220aa92ab2712754209784"
     },
     "src/components/flashcard/FlashcardQuiz.tsx": {
       "before": "1c7c9de9cdf1f2b31f6f07d69bc0e62a23caa9b363816a8dfcba0bf31fd2bc75",
