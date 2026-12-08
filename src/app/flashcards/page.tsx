@@ -1,24 +1,27 @@
 "use client";
 import { FLASHCARDS } from "@/data/flashcards";
-import { LearningArt } from "@/components/brand/LearningArt";
-import { PageBanner as PageHeadingCard } from "@/components/ui/PageBanner";
+import { EVERYDAY_FLASHCARDS } from "@/data/flashcards-everyday";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import { HubHero } from "@/components/learn/HubHero";
 import { FlashcardDeck } from "@/components/flashcard/FlashcardDeck";
-import { Sparkles } from "lucide-react";
+
+const total = FLASHCARDS.length + EVERYDAY_FLASHCARDS.length;
+const categories = new Set([...FLASHCARDS, ...EVERYDAY_FLASHCARDS].map(card => card.cat)).size;
 
 export default function FlashcardsPage() {
   return (
     <PageWrapper>
-      <PageHeadingCard className="mb-5 px-4 py-4 sm:px-5 border-l-4 border-l-[var(--color-primary)] shadow-none">
-        <div className="flex items-center gap-3 mb-1">
-          <div className="inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-md)] bg-[var(--color-primary-subtle)]">
-            <LearningArt name="Sparkles" className="w-4.5 h-4.5" />
-          </div>
-          <h1 className="font-display font-extrabold text-[var(--color-text-primary)]" style={{ fontSize: "24px" }}>Flashcards</h1>
-        </div>
-        <p className="font-body text-sm text-[var(--color-text-secondary)]">Build vocabulary with spaced repetition · {FLASHCARDS.length} cards across {new Set(FLASHCARDS.map(card => card.cat)).size} categories</p>
-      </PageHeadingCard>
-      <FlashcardDeck />
+      <div className="camp-hub-v2 space-y-6">
+        <HubHero eyebrow="Vocabulary" title="Flashcards" art="Sparkles"
+          description="Everyday English for General English learners and an IELTS & academic deck. Each card has British pronunciation, the Arabic meaning and an example."
+          stats={[
+            { label: "Cards", value: total },
+            { label: "Everyday English", value: EVERYDAY_FLASHCARDS.length },
+            { label: "IELTS & academic", value: FLASHCARDS.length },
+            { label: "Categories", value: categories },
+          ]} />
+        <FlashcardDeck />
+      </div>
     </PageWrapper>
   );
 }

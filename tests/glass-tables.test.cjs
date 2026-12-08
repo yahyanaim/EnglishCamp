@@ -43,3 +43,13 @@ test('the irregular verb tables cover 200 distinct verbs with every form filled 
  for(const v of MORE_IRREGULAR_VERBS)for(const k of ['infinitive','pastSimple','pastParticiple','thirdPerson','presentParticiple','meaning','arabic'])assert.ok(v[k]&&v[k].trim(),v.infinitive+' '+k);
  for(const v of MORE_IRREGULAR_VERBS)assert.ok(!(v.pastSimple===v.infinitive+'ed'&&v.pastParticiple===v.infinitive+'ed'),v.infinitive+' is regular');
 });
+
+test('everyday flashcards cover the 20 planned categories with IPA, Arabic and an example',()=>{
+ const {EVERYDAY_FLASHCARDS}=require('../src/data/flashcards-everyday.ts'),{FLASHCARDS}=require('../src/data/flashcards.ts');
+ const cats=new Set(EVERYDAY_FLASHCARDS.map(c=>c.cat));assert.equal(cats.size,20);assert.ok(EVERYDAY_FLASHCARDS.length>=430);
+ const ids=new Set([...EVERYDAY_FLASHCARDS,...FLASHCARDS].map(c=>c.id));assert.equal(ids.size,EVERYDAY_FLASHCARDS.length+FLASHCARDS.length,'ids are unique across both decks');
+ for(const c of EVERYDAY_FLASHCARDS){
+  assert.match(c.phonetic,/^\/.+\/$/,c.id);assert.match(c.ar,/[؀-ۿ]/,c.id);assert.equal(c.en,c.ar,c.id);
+  assert.ok(c.example.de.length>3&&/[؀-ۿ]/.test(c.example.ar),c.id+' example');assert.ok(['A1','A2','B1'].includes(c.level),c.id);
+ }
+});

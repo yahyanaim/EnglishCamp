@@ -6,7 +6,8 @@ import { motion } from "framer-motion";
 import { FlashCard } from "./FlashCard";
 import { FlashcardQuiz } from "./FlashcardQuiz";
 import { FlashcardWrite } from "./FlashcardWrite";
-import { FLASHCARDS } from "@/data/flashcards";
+import { FLASHCARDS as EXAM_FLASHCARDS } from "@/data/flashcards";
+import { EVERYDAY_FLASHCARDS } from "@/data/flashcards-everyday";
 import type { FlashcardData } from "@/data/flashcards";
 import { Search, X, BookOpen, Clock, BarChart3, Brain, PenLine, Eye, Target } from "lucide-react";
 
@@ -18,7 +19,15 @@ const MODES: { id: Mode; label: string; icon: typeof Eye }[] = [
   { id: "write", label: "Write", icon: PenLine },
 ];
 
-const ALL_CATEGORIES = Array.from(new Set(FLASHCARDS.map((c) => c.cat))).sort();
+/** Everyday English (General English, A1–B1) first, then the IELTS / academic deck. */
+const FLASHCARDS: FlashcardData[] = [...EVERYDAY_FLASHCARDS, ...EXAM_FLASHCARDS];
+type Deck = "all" | "everyday" | "exam";
+const DECKS: { id: Deck; label: string; cards: FlashcardData[] }[] = [
+  { id: "all", label: "All cards", cards: FLASHCARDS },
+  { id: "everyday", label: "Everyday English", cards: EVERYDAY_FLASHCARDS },
+  { id: "exam", label: "IELTS & academic", cards: EXAM_FLASHCARDS },
+];
+const categoriesOf = (cards: FlashcardData[]) => Array.from(new Set(cards.map(c => c.cat)));
 
 const STATS_CONFIG = [
   { label: "Cards", icon: BookOpen, fg: "var(--color-primary-dark)", bg: "var(--color-primary-subtle)", border: "var(--color-primary)" },
@@ -30,24 +39,27 @@ const STATS_CONFIG = [
 export function FlashcardDeck({ initialCategory = "All" }: { initialCategory?: string }) {
   const [index, setIndex] = useState(0);
   const [category, setCategory] = useState(initialCategory);
+  const [deck, setDeck] = useState<Deck>(() => initialCategory === "All" ? "all" : EVERYDAY_FLASHCARDS.some(c => c.cat === initialCategory) ? "everyday" : "exam");
+  const deckCards = DECKS.find(d => d.id === deck)!.cards;
+  const ALL_CATEGORIES = useMemo(() => categoriesOf(deckCards), [deckCards]);
   const [search, setSearch] = useState("");
   const [mode, setMode] = useState<Mode>("browse");
   const [session, setSession] = useState({ correct: 0, incorrect: 0, total: 0 });
 
   const filtered = useMemo(() => {
-    let cards = category === "All" ? FLASHCARDS : FLASHCARDS.filter((c) => c.cat === category);
+    let cards = category === "All" ? deckCards : deckCards.filter((c) => c.cat === category);
     if (search.trim()) {
       const q = search.toLowerCase();
       cards = cards.filter((c) => c.de.toLowerCase().includes(q) || c.en.toLowerCase().includes(q));
     }
     return cards;
-  }, [category, search]);
+  }, [category, search, deckCards]);
 
   const card = filtered[index] || null;
-  const totalCards = FLASHCARDS.length;
-  const currentCatCount = category === "All" ? totalCards : FLASHCARDS.filter((c) => c.cat === category).length;
+  const totalCards = deckCards.length;
+  const currentCatCount = category === "All" ? totalCards : deckCards.filter((c) => c.cat === category).length;
 
-  useEffect(() => { setIndex(0); setSession({ correct: 0, incorrect: 0, total: 0 }); }, [category, search, mode]);
+  useEffect(() => { setIndex(0); setSession({ correct: 0, incorrect: 0, total: 0 }); }, [category, search, mode, deck]);
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === "ArrowLeft" && mode === "browse") setIndex((i) => Math.max(i - 1, 0));
@@ -98,6 +110,9 @@ export function FlashcardDeck({ initialCategory = "All" }: { initialCategory?: s
 
   return (
     <div className="camp-flashcard-deck space-y-5">
+      <div className="camp-hub-chips" role="group" aria-label="Deck">
+        {DECKS.map(d => <button key={d.id} type="button" aria-pressed={deck === d.id} onClick={() => { setDeck(d.id); setCategory("All"); }}>{d.label} <span className="camp-topic-count">{d.cards.length}</span></button>)}
+      </div>
       {/* Mode switcher */}
       <div className="flex gap-1.5 bg-[var(--color-neutral-100)] rounded-[var(--radius-lg)] p-1 w-fit">
         {MODES.map((m) => {
