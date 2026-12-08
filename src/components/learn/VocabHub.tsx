@@ -1,26 +1,30 @@
 "use client";
 import type { ReactNode } from "react";
-import { ChevronRight, Search, X } from "lucide-react";
+import { CheckCircle2, ChevronRight, Search, X } from "lucide-react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { BackButton } from "@/components/ui/BackButton";
 import { LearningArt } from "@/components/brand/LearningArt";
-import { HubHero, type HubStat } from "./HubHero";
+import { HubContinue, HubHero, type HubStat } from "./HubHero";
 import "./vocab-hub.css";
 
 /**
  * Vocab & Speaking pages in the Practice hub style: the hub hero, a search and chip toolbar,
  * grouped glass cards. The pages keep their own data; only the shell is shared.
  */
-export function VocabHubPage({ title, description, art, stats, eyebrow = "Vocab & Speaking", progress, action, onBack, backLabel = "Back", className = "", children }: {
-  title: string; description: ReactNode; art: string; stats: HubStat[]; eyebrow?: string;
-  progress?: { value: number; total: number; label: string }; action?: ReactNode;
+export type HubNext = { kicker: string; title: string; meta?: string; art: string; onClick: () => void };
+
+/** Same hero as the Practice, Grammar and Writing hubs: four numbers, the next step and a progress bar. */
+export function VocabHubPage({ title, description, art, stats, eyebrow = "Vocab & Speaking", progress, next, onBack, backLabel = "Back", className = "", children }: {
+  title: string; description: ReactNode; art: string; stats: [HubStat, HubStat, HubStat, HubStat]; eyebrow?: string;
+  progress: { value: number; total: number; label: string }; next: HubNext;
   onBack?: () => void; backLabel?: string; className?: string; children: ReactNode;
 }) {
   const back = onBack ? <nav className="camp-page-back" aria-label="Return navigation"><BackButton onClick={onBack}>{backLabel}</BackButton></nav> : undefined;
   return (
     <PageWrapper back={back}>
       <div className={`camp-hub-v2 camp-vocab-hub space-y-6 ${className}`.trim()}>
-        <HubHero eyebrow={eyebrow} title={title} description={description} art={art} stats={stats} progress={progress} action={action} />
+        <HubHero eyebrow={eyebrow} title={title} description={description} art={art} stats={stats} progress={progress}
+          action={<HubContinue kicker={next.kicker} title={next.title} meta={next.meta} art={next.art} onClick={next.onClick} />} />
         {children}
       </div>
     </PageWrapper>
@@ -91,7 +95,7 @@ export function LibraryCard({ art, title, lines, meta, onClick, done }: {
       <span className="camp-library-card-copy">
         <strong>{title}</strong>
         {lines?.filter(Boolean).map((line, i) => <span key={i} className="camp-vocab-card-line">{line}</span>)}
-        {meta && meta.length > 0 && <span className="camp-hub-meta">{meta.map((m, i) => <span key={i}>{m}</span>)}</span>}
+        {(meta?.length || done) ? <span className="camp-hub-meta">{meta?.map((m, i) => <span key={i}>{m}</span>)}{done && <span className="camp-hub-done"><CheckCircle2 size={12} aria-hidden="true" />Studied</span>}</span> : null}
       </span>
       <ChevronRight className="camp-library-card-arrow" size={18} aria-hidden="true" />
     </button>

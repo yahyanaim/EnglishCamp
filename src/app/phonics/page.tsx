@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Volume2 } from "lucide-react";
 import { EntryCard, HubGroup, HubToolbar, VocabHubPage } from "@/components/learn/VocabHub";
 import { speak } from "@/lib/audio";
+import { nextToStudy, useStudied } from "@/lib/studyVisits";
 
 type Phoneme = { ipa: string; name: string; example: string; desc: string; type: "vowel" | "consonant" };
 type MinimalPair = { a: string; b: string; ipaA: string; ipaB: string };
@@ -156,15 +157,21 @@ const Listen = ({ word }: { word: string }) => <button type="button" className="
 
 export default function PhonicsPage() {
   const [section, setSection] = useState<SectionId>("phonemes");
+  const { studied, mark, has } = useStudied("phonics");
+  const choose = (id: SectionId) => { mark(id); setSection(id); };
+  const done = SECTIONS.filter(s => has(s.id)).length;
+  const up = nextToStudy([...SECTIONS], s => s.id, studied)!;
   const [kind, setKind] = useState<"all" | "vowel" | "consonant">("all");
   const phonemes = PHONEMES.filter(p => kind === "all" || p.type === kind);
   const current = SECTIONS.find(s => s.id === section)!;
   return (
     <VocabHubPage title="English phonics" art="mic"
       description="The sounds of English with their IPA symbols, minimal pairs to train your ear, word stress and intonation. Tap a word to hear it."
-      stats={[{ label: "Phonemes", value: PHONEMES.length }, { label: "Vowels", value: PHONEMES.filter(p => p.type === "vowel").length }, { label: "Consonants", value: PHONEMES.filter(p => p.type === "consonant").length }]}>
+      stats={[{ label: "Phonemes", value: PHONEMES.length }, { label: "Vowels", value: PHONEMES.filter(p => p.type === "vowel").length }, { label: "Consonants", value: PHONEMES.filter(p => p.type === "consonant").length }, { label: "Topics studied", value: `${done}/${SECTIONS.length}` }]}
+      progress={{ value: done, total: SECTIONS.length, label: "Phonics topics studied" }}
+      next={{ kicker: up.allDone ? "Review" : done ? "Next topic" : "Start here", title: up.item.label, meta: `${up.item.count} items · tap a word to hear it`, art: "mic", onClick: () => choose(up.item.id) }}>
       <HubToolbar label="Choose a phonics topic"
-        chips={{ label: "Phonics topics", value: section, onChange: setSection, options: SECTIONS.map(s => ({ value: s.id, label: s.label, count: s.count })) }}
+        chips={{ label: "Phonics topics", value: section, onChange: choose, options: SECTIONS.map(s => ({ value: s.id, label: s.label, count: s.count })) }}
         count={{ shown: section === "phonemes" ? phonemes.length : current.count, noun: "item", active: false, onClear: () => undefined }} />
 
       {section === "phonemes" && <>

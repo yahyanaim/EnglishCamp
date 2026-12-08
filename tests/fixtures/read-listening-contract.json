@@ -79,7 +79,7 @@
     },
     "src/app/false-friends/page.tsx": {
       "before": "5e21746cd50b952e945da9e4f011409c1bcb194172def040de3abff60c6d5f1d",
-      "after": "5b2a3586ca8a208ae36edf2592334a2a9e3bdb442f5bd47a911150484fa5a409"
+      "after": "53eeea402a8c3f65fb7ef86c81914357d174d2b754ca3e2947332dc46f94aceb"
     },
     "src/app/my-notes/page.tsx": {
       "before": "0c9cf8fce7f9d6f9a0b41a6f3853176173d5098ef21f9892d01c60cabee44963",
@@ -492,7 +492,7 @@
       "initialState": "5138cd046a012a6652033936861e5733eec2e088bd8e632166c54586fad4eaff"
     },
     "src/app/verb-tables/page.tsx": {
-      "handlers": "7b72beee48670e6df5dafbc0c703c24d7f2c70dace206a9619b5c9b790d93858",
+      "handlers": "2690340cd433761894370a6d4188971d0adb84ae5c031059d5e0ef39c9681e57",
       "initialState": "66a1e03643f73f9cb89e2093582cb014ea0f30316d7699a35e33a21613a79909",
       "reason": "Verb Tables: hub layout, pattern filter chips and a sortable table of 200 verbs (adds a pattern filter state)."
     }
@@ -572,7 +572,7 @@
     },
     "src/components/learn/BriefeSchreiben.tsx": {
       "before": "dbe52f94b5424fe1aa3886d756c1561c08b03b2789ed20643f1cc57871a18ac4",
-      "after": "c40d60792628363cf924687d81172e62019b344af576b55d14ff69c059951f26",
+      "after": "0d31fd7fa37a86234cfffc38f181e0774c5b8f599e08e03f2a85abbfb76dde11",
       "reason": "Letter list moved to hub library cards; completed letters persist per learner (writingProgress)."
     }
   },
