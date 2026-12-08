@@ -241,3 +241,17 @@
 /* A notice or message inside a question sits in a tinted box. */
 .camp-fx-qtext[data-stimulus] { padding: 10px 14px; border-radius: 14px; background: var(--fx-tint); }
 @media (max-width: 640px) { .camp-fx-q > .camp-fx-options { grid-column: 1 / -1; } .camp-fx-qtext[data-stimulus] { padding: 8px 10px; } }
+
+/* Certificate preview: what the learner earns by passing (motivates the purchase). */
+.camp-fx-cert { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: center; }
+.camp-fx-cert-copy { display: grid; gap: 10px; align-content: start; }
+.camp-frame main.camp-content .camp-fx-cert-copy h2 { margin: 0; font: 800 clamp(20px, 2.2vw, 26px)/1.25 var(--font-display), Nunito, sans-serif; color: var(--color-text-primary); }
+.camp-fx-cert-copy p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); }
+.camp-fx-cert-points { display: grid; gap: 8px; margin: 4px 0; padding: 0; list-style: none; }
+.camp-fx-cert-points li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 14.5px; line-height: 1.5; color: var(--color-text-primary); }
+.camp-fx-cert-points svg { margin-top: 2px; color: var(--camp-control-ink, var(--camp-purple)); }
+.camp-fx-cert-preview { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.camp-fx-cert-preview figcaption { font-size: 12.5px; color: var(--color-text-secondary); text-align: center; }
+/* The sheet keeps its own print typography inside the app frame. */
+.camp-frame main.camp-content .camp-fx-cert-preview .camp-cert-name { margin: 0; }
+@media (max-width: 860px) { .camp-fx-cert { grid-template-columns: minmax(0, 1fr); } .camp-fx-cert-preview { order: -1; } }
