@@ -21,20 +21,20 @@ const FILTERS=[{key:'all',label:'All',count:'total'},{key:'paid',label:'Paid',co
 const paypalStatus=(s:string|null)=>s?s.toLowerCase().replaceAll('_',' '):'No checkout';
 
 /** Also used from the Learners table, so it needs only the fields shown here. */
-export type ExtendTarget=Pick<Member,'id'|'name'|'number'|'trialUntil'>;
+export type ExtendTarget=Pick<Member,'id'|'name'|'number'|'trialUntil'>&{legacy?:boolean};
 export function ExtendDialog({member,options,asOf,onClose,onDone}:{member:ExtendTarget|null;options:number[];asOf:number;onClose:()=>void;onDone:()=>void}){
  const[days,setDays]=useState(14),[busy,setBusy]=useState(false),[error,setError]=useState(''),[requestId,setRequestId]=useState('');
  useEffect(()=>{if(member){setDays(14);setError('');setRequestId(crypto.randomUUID());}},[member]);
- const until=member?Math.max(member.trialUntil,asOf)+days*86400:0;
- async function save(){if(!member||busy)return;setBusy(true);setError('');try{await adminRequest('membership-extend',{body:{id:member.id,days,requestId}});onDone();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
+ const legacy=!!member?.legacy,until=member?(legacy?asOf:Math.max(member.trialUntil,asOf))+days*86400:0;
+ async function save(){if(!member||busy)return;setBusy(true);setError('');try{await adminRequest('membership-extend',{body:{id:member.id,days,requestId,...(legacy?{fromLegacy:true}:{})}});onDone();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  return <Dialog open={!!member} onOpenChange={v=>{if(!v&&!busy)onClose();}}><DialogContent className="admin-confirm-dialog admin-extend-dialog">
-  <DialogTitle>Extend free access</DialogTitle>
-  <DialogDescription>{member?<>Give <strong>{member.name}</strong> ({idLabel(member.number)}) more free days. Their progress and any PayPal subscription stay unchanged.</>:null}</DialogDescription>
+  <DialogTitle>{legacy?'Start a dated free trial':'Extend free access'}</DialogTitle>
+  <DialogDescription>{member?legacy?<><strong>{member.name}</strong> ({idLabel(member.number)}) has free access with no end date. After this change it becomes a free trial that ends on the date below; then the learner needs to pay to keep full access. Their progress stays saved.</>:<>Give <strong>{member.name}</strong> ({idLabel(member.number)}) more free days. Their progress and any PayPal subscription stay unchanged.</>:null}</DialogDescription>
   <div className="admin-extend-options" role="group" aria-label="Free days to add">{options.map(n=><button key={n} type="button" aria-pressed={days===n} disabled={busy} onClick={()=>setDays(n)}><strong>{n}</strong><span>days</span></button>)}</div>
-  {member&&<dl className="admin-extend-summary"><div><dt>Free access now ends</dt><dd>{member.trialUntil>asOf?day(member.trialUntil):'Ended'}</dd></div><div><dt>After this change</dt><dd>{day(until)}</dd></div></dl>}
+  {member&&<dl className="admin-extend-summary"><div><dt>Free access now ends</dt><dd>{legacy?'No end date':member.trialUntil>asOf?day(member.trialUntil):'Ended'}</dd></div><div><dt>After this change</dt><dd>{day(until)}</dd></div></dl>}
   <p className="admin-extend-note">Free access can reach at most 90 days ahead. This change is recorded in Recent changes.</p>
   <AdminFeedback error={error}/>
-  <div className="admin-dialog-actions"><Button variant="outline" disabled={busy} onClick={onClose}>Cancel</Button><Button disabled={busy||!requestId} onClick={()=>void save()}>{busy?'Saving…':`Add ${days} days`}</Button></div>
+  <div className="admin-dialog-actions"><Button variant="outline" disabled={busy} onClick={onClose}>Cancel</Button><Button disabled={busy||!requestId} onClick={()=>void save()}>{busy?'Saving…':legacy?`Start ${days}-day trial`:`Add ${days} days`}</Button></div>
  </DialogContent></Dialog>;
 }
 

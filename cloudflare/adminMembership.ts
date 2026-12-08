@@ -132,7 +132,12 @@ async function extend(env:LearnerEnv,body:Record<string,unknown>){
  const done=await db.prepare("SELECT detail FROM cloud_admin_audit WHERE request_id=? AND action='membership-extend' AND learner_id=?").bind(request,learner).first();
  if(done){const row=await db.prepare('SELECT trial_until FROM cloud_memberships WHERE learner_id=?').bind(learner).first<{trial_until:number}>();return{ok:true,trialUntil:row?.trial_until||0,repeated:true};}
  const row=await db.prepare('SELECT mode,trial_until FROM cloud_memberships WHERE learner_id=?').bind(learner).first<{mode:string;trial_until:number|null}>();
- if(!row)throw new MembershipAdminError('Learner not found.',404);
+ // A grandfathered profile (legacy mode, or no membership row from before billing) has free access with no end date.
+ // Only an explicit fromLegacy request moves it to a dated free trial; its progress is not touched.
+ if(!row||row.mode==='legacy'){
+  if(body.fromLegacy!==true)throw new MembershipAdminError(row?'This profile already has free access. Nothing was changed.':'Learner not found.',row?409:404);
+  return startTrial(db,learner,days,request,!!row);
+ }
  if(row.mode!=='trial')throw new MembershipAdminError('This profile already has free access. Nothing was changed.',409);
  const at=now(),previous=row.trial_until||0,until=Math.max(previous,at)+days*DAY;
  if(until>at+MAX_AHEAD)throw new MembershipAdminError('Free access can be extended up to 90 days ahead. Nothing was changed.',409);
@@ -144,6 +149,21 @@ async function extend(env:LearnerEnv,body:Record<string,unknown>){
  if(!updated?.meta?.changes)throw new MembershipAdminError('This profile changed while you were editing. Refresh and try again.',409);
  await pruneAudit(db);
  return{ok:true,trialUntil:until};
+}
+
+/** Moves a grandfathered profile to a free trial ending in `days` days. Guarded so a double click applies once. */
+async function startTrial(db:LearnerDatabase,learner:string,days:number,request:string,hasRow:boolean){
+ const at=now(),until=at+days*DAY;
+ const exists=await db.prepare('SELECT 1 FROM cloud_learners WHERE id=?').bind(learner).first();
+ if(!exists)throw new MembershipAdminError('Learner not found.',404);
+ const[updated]=await db.batch([
+  hasRow?db.prepare("UPDATE cloud_memberships SET mode='trial',trial_until=? WHERE learner_id=? AND mode='legacy'").bind(until,learner)
+   :db.prepare("INSERT INTO cloud_memberships(learner_id,mode,trial_until,created_at) SELECT ?,'trial',?,? WHERE NOT EXISTS(SELECT 1 FROM cloud_memberships WHERE learner_id=?)").bind(learner,until,at,learner),
+  db.prepare("INSERT INTO cloud_admin_audit(request_id,at,action,learner_id,detail) SELECT ?,?,'membership-extend',?,? WHERE (SELECT trial_until FROM cloud_memberships WHERE learner_id=? AND mode='trial')=?").bind(request,at,learner,`grandfathered → trial, ${days} days`,learner,until),
+ ]);
+ if(!updated?.meta?.changes)throw new MembershipAdminError('This profile changed while you were editing. Refresh and try again.',409);
+ await pruneAudit(db);
+ return{ok:true,trialUntil:until,fromLegacy:true};
 }
 
 export async function membershipAdmin(action:string,request:Request,env:LearnerEnv,body?:Record<string,unknown>){
