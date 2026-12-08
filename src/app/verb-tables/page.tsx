@@ -1,65 +1,60 @@
 "use client";
 
-
-import { BackButton } from "@/components/ui/BackButton";
-import { LearningArt } from "@/components/brand/LearningArt";
-import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
-import { PageBanner } from "@/components/ui/PageBanner";
-import { PageWrapper } from "@/components/layout/PageWrapper";
-import { VERB_TABLES } from "@/data/verb-tables";
+import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
+import { PageWrapper } from "@/components/layout/PageWrapper";
+import { BackButton } from "@/components/ui/BackButton";
+import { HubHero } from "@/components/learn/HubHero";
+import { VERB_TABLES, type VerbTable } from "@/data/verb-tables";
+import { MORE_IRREGULAR_VERBS } from "@/data/irregular-verbs-more";
+
+const ALL_VERBS: VerbTable[] = [...VERB_TABLES, ...MORE_IRREGULAR_VERBS].sort((a, b) => a.infinitive.localeCompare(b.infinitive));
+
+/** Groups that make irregular verbs easier to learn: which of the three forms are the same. */
+type Pattern = "aaa" | "abb" | "aba" | "abc";
+const PATTERNS: { id: Pattern; label: string; example: string }[] = [
+  { id: "aaa", label: "All three the same", example: "cut – cut – cut" },
+  { id: "abb", label: "Past = participle", example: "buy – bought – bought" },
+  { id: "aba", label: "Base = participle", example: "come – came – come" },
+  { id: "abc", label: "All different", example: "go – went – gone" },
+];
+const first = (form: string) => form.split("/")[0].trim();
+function pattern(v: VerbTable): Pattern {
+  const base = v.infinitive, past = first(v.pastSimple), part = first(v.pastParticiple);
+  if (base === past && past === part) return "aaa";
+  if (past === part) return "abb";
+  if (base === part) return "aba";
+  return "abc";
+}
 
 export default function VerbTablesPage() {
   const [search, setSearch] = useState("");
-  const [selectedVerb, setSelectedVerb] = useState<string | null>(null);
+  const [group, setGroup] = useState<Pattern | "all">("all");
+  const [selected, setSelected] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
-    if (!search.trim()) return VERB_TABLES;
-    const q = search.toLowerCase();
-    return VERB_TABLES.filter(
-      (v) =>
-        v.infinitive.toLowerCase().includes(q) ||
-        v.meaning.toLowerCase().includes(q) ||
-        v.arabic.includes(q)
-    );
-  }, [search]);
-
-  const verb = selectedVerb ? VERB_TABLES.find((v) => v.infinitive === selectedVerb) : null;
+    const q = search.trim().toLowerCase();
+    return ALL_VERBS.filter(v => (group === "all" || pattern(v) === group) &&
+      (!q || [v.infinitive, v.pastSimple, v.pastParticiple, v.meaning].some(f => f.toLowerCase().includes(q)) || v.arabic.includes(search.trim())));
+  }, [search, group]);
+  const counts = useMemo(() => Object.fromEntries(PATTERNS.map(p => [p.id, ALL_VERBS.filter(v => pattern(v) === p.id).length])), []);
+  const verb = selected ? ALL_VERBS.find(v => v.infinitive === selected) : null;
 
   if (verb) {
+    const p = PATTERNS.find(x => x.id === pattern(verb))!;
     return (
       <PageWrapper className="camp-grammar-page">
-        <PageBanner>
-          <h1 className="font-display text-2xl font-extrabold text-[var(--color-text-primary)]">Irregular Verb Tables</h1>
-          <p className="text-sm text-[var(--color-text-secondary)] mt-1">Essential English irregular verbs with all principal parts — for B2 learners</p>
-        </PageBanner>
-
-        <BackButton onClick={() => setSelectedVerb(null)}>Back to all verbs</BackButton>
-
-        <div className="camp-grammar-panel bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-6 border border-[var(--color-border-default)] mb-6" style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}>
-          <h2 className="font-display text-2xl font-extrabold text-[var(--color-text-primary)] font-mono mb-4">{verb.infinitive}</h2>
-          <p className="text-sm text-[var(--color-text-secondary)] mb-1">→ {verb.meaning}</p>
-          <p className="text-sm text-[var(--color-text-secondary)] italic font-arabic mb-4" lang="ar" dir="rtl">→ {verb.arabic}</p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-            <div className="camp-grammar-formation bg-[var(--color-surface-alt)] rounded-[var(--radius-md)] p-4">
-              <p className="text-[10px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">Past Simple</p>
-              <p className="text-lg font-mono font-bold text-[var(--color-text-primary)]">{verb.pastSimple}</p>
-            </div>
-            <div className="camp-grammar-formation bg-[var(--color-surface-alt)] rounded-[var(--radius-md)] p-4">
-              <p className="text-[10px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">Past Participle</p>
-              <p className="text-lg font-mono font-bold text-[var(--color-text-primary)]">{verb.pastParticiple}</p>
-            </div>
-            <div className="camp-grammar-formation bg-[var(--color-surface-alt)] rounded-[var(--radius-md)] p-4">
-              <p className="text-[10px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">Third Person</p>
-              <p className="text-lg font-mono font-bold text-[var(--color-text-primary)]">{verb.thirdPerson}</p>
-            </div>
-            <div className="camp-grammar-formation bg-[var(--color-surface-alt)] rounded-[var(--radius-md)] p-4">
-              <p className="text-[10px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">Present Participle</p>
-              <p className="text-lg font-mono font-bold text-[var(--color-text-primary)]">{verb.presentParticiple}</p>
-            </div>
-          </div>
+        <div className="camp-hub-v2 space-y-6">
+          <BackButton onClick={() => setSelected(null)}>Back to all verbs</BackButton>
+          <HubHero eyebrow="Irregular verb" title={verb.infinitive} art="BookOpen"
+            description={<>{verb.meaning} · <span lang="ar" dir="rtl">{verb.arabic}</span></>}
+            stats={[
+              { label: "Past simple", value: verb.pastSimple },
+              { label: "Past participle", value: verb.pastParticiple },
+              { label: "He / she / it", value: verb.thirdPerson },
+              { label: "-ing form", value: verb.presentParticiple },
+            ]} />
+          <p className="camp-hub-empty">Pattern: <strong>{p.label}</strong> — like {p.example}.</p>
         </div>
       </PageWrapper>
     );
@@ -67,40 +62,50 @@ export default function VerbTablesPage() {
 
   return (
     <PageWrapper className="camp-grammar-page">
-      <div className="space-y-6">
-        <PageBanner>
-          <h1 className="font-display text-2xl font-extrabold text-[var(--color-text-primary)]">Irregular Verb Tables</h1>
-          <p className="text-sm text-[var(--color-text-secondary)] mt-1">Essential English irregular verbs with all principal parts — for B2 learners</p>
-        </PageBanner>
+      <div className="camp-hub-v2 space-y-6">
+        <HubHero eyebrow="Grammar reference" title="Irregular Verb Tables" art="BookOpen"
+          description={`The ${ALL_VERBS.length} most useful English irregular verbs with their past simple, past participle, meaning and Arabic translation. Learn them by pattern.`}
+          stats={[
+            { label: "Verbs", value: ALL_VERBS.length },
+            ...PATTERNS.slice(0, 3).map(p => ({ label: p.label, value: counts[p.id] })),
+          ]} />
 
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-secondary)]" />
-          <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search verbs..."
-            className="w-full h-[52px] pl-11 pr-10 bg-[var(--color-surface)] rounded-[var(--radius-md)] border border-[var(--color-border-default)] text-[16px] font-body font-medium text-[var(--color-text-secondary)] placeholder:text-[var(--color-text-secondary)] placeholder:italic outline-none transition-all duration-150 focus:border-[var(--color-info)] focus:shadow-[0_0_0_3px_rgba(126,34,206,0.15)]"
-          />
-          {search && <button onClick={() => setSearch("")} className="camp-grammar-control absolute right-3 top-1/2 -translate-y-1/2" aria-label="Clear search"><X className="w-4 h-4 text-[var(--color-text-secondary)]" /></button>}
-        </div>
+        <section className="camp-hub-toolbar" aria-label="Find a verb">
+          <div className="camp-hub-toolbar-row">
+            <label className="camp-hub-search">
+              <Search size={16} aria-hidden="true" />
+              <span className="sr-only">Search verbs in English or Arabic</span>
+              <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search a verb, a form or a meaning…" />
+            </label>
+          </div>
+          <div className="camp-hub-toolbar-row">
+            <div className="camp-hub-chips" role="group" aria-label="Pattern">
+              <button type="button" aria-pressed={group === "all"} onClick={() => setGroup("all")}>All patterns</button>
+              {PATTERNS.map(p => <button key={p.id} type="button" aria-pressed={group === p.id} title={p.example} onClick={() => setGroup(p.id)}>{p.label} <span className="camp-topic-count">{counts[p.id]}</span></button>)}
+            </div>
+            <p className="camp-hub-count" role="status">{filtered.length} {filtered.length === 1 ? "verb" : "verbs"}{search || group !== "all" ? <> · <button type="button" onClick={() => { setSearch(""); setGroup("all"); }}><X size={13} aria-hidden="true" />Clear filters</button></> : null}</p>
+          </div>
+        </section>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {filtered.map((v) => (
-            <motion.button key={v.infinitive} onClick={() => setSelectedVerb(v.infinitive)}
-              whileHover={{ y: -2 }}
-              className="camp-grammar-topic-card bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-5 border border-[var(--color-border-default)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.10),0_2px_6px_rgba(0,0,0,0.06)] transition-all duration-200 text-left"
-            >
-              <span className="font-display text-lg font-extrabold text-[var(--color-text-primary)] font-mono block mb-1">{v.infinitive}</span>
-              <div className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)] mb-1">
-                <span>Past: {v.pastSimple}</span>
-                <span>·</span>
-                <span>PP: {v.pastParticiple}</span>
-              </div>
-              <p className="text-sm text-[var(--color-text-secondary)]">→ {v.meaning}</p>
-            </motion.button>
-          ))}
-          {filtered.length === 0 && (
-            <div className="col-span-full text-center py-16"><LearningArt name="🔍" size={36} className=" block mb-3" /><p className="text-sm text-[var(--color-text-secondary)]">No verbs found</p></div>
-          )}
-        </div>
+        {filtered.length === 0 ? <p className="camp-hub-empty">No verb matches. <button type="button" onClick={() => { setSearch(""); setGroup("all"); }}>Clear filters</button></p> : (
+          <div className="overflow-x-auto">
+            <table className="camp-verb-table">
+              <caption className="sr-only">Irregular verbs: base form, past simple, past participle, meaning and Arabic</caption>
+              <thead><tr><th scope="col">Base form</th><th scope="col">Past simple</th><th scope="col">Past participle</th><th scope="col">Meaning</th><th scope="col">Arabic</th></tr></thead>
+              <tbody>
+                {filtered.map(v => (
+                  <tr key={v.infinitive}>
+                    <td><button type="button" className="camp-verb-link" onClick={() => setSelected(v.infinitive)} aria-label={`${v.infinitive}: all forms`}>{v.infinitive}</button></td>
+                    <td>{v.pastSimple}</td>
+                    <td>{v.pastParticiple}</td>
+                    <td>{v.meaning}</td>
+                    <td><span lang="ar" dir="rtl" className="camp-verb-ar">{v.arabic}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </PageWrapper>
   );

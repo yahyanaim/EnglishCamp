@@ -219,3 +219,9 @@
 .camp-frame main.camp-content .camp-hub-v2 .camp-essay-tips li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; }
 .camp-frame main.camp-content .camp-hub-v2 .camp-essay-tips li svg { margin-top: 4px; }
 @media (max-width: 640px) { .camp-frame main.camp-content .camp-hub-v2 .camp-essay-body { padding: 0 14px; } }
+
+/* Irregular verb tables: the base form opens the verb's card. */
+.camp-frame main.camp-content .camp-verb-table td:nth-child(2), .camp-frame main.camp-content .camp-verb-table td:nth-child(3) { font-weight: 600; }
+.camp-frame main.camp-content .camp-verb-table .camp-verb-ar { font-family: var(--font-arabic, inherit); }
+.camp-frame main.camp-content .camp-verb-link { padding: 4px 0; border: 0; background: none; color: var(--camp-control-ink, var(--camp-purple)); font: inherit; font-weight: 700; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; cursor: pointer; min-height: 32px; }
+.camp-frame main.camp-content .camp-verb-link:focus-visible { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; border-radius: 4px; }
