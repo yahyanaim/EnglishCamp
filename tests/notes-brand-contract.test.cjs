@@ -22,7 +22,8 @@ test('all 14 migrated selectors retain their original values, option text and st
   assert.equal(hash(JSON.stringify(current)),readListening.selectors[file]?.after??consistency.selectors[file]?.after??digest,file);
  }
  // The Read restructure moved two article selectors from Vocabulary into the Read section.
- assert.equal(count,14-readListening.movedSelectors);
+ // Writing Practice later replaced its two selects with hub chips (see removedSelectors).
+ assert.equal(count,14-readListening.movedSelectors-(readListening.removedSelectors?.count??0));
 });
 
 test('the favicon is a real ICO with the new 32px PNG mark',()=>{

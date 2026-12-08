@@ -191,3 +191,31 @@
 .camp-frame main.camp-content .camp-topic-count { min-width: 20px; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.5; text-align: center; background: color-mix(in srgb, var(--camp-purple) 10%, transparent); color: var(--color-text-secondary); }
 .camp-frame main.camp-content .camp-topic-chips button[aria-pressed="true"] .camp-topic-count { background: rgba(255, 255, 255, .25); color: inherit; }
 .camp-frame main.camp-content .camp-topic-chips .camp-topic-more { border-style: dashed !important; color: var(--camp-control-ink, var(--camp-purple)) !important; font-weight: 700; }
+
+/* Writing hub: Arabic subtitle under an English task title. */
+.camp-frame main.camp-content .camp-hub-v2 .camp-writing-card-ar { display: block; font-family: var(--font-arabic, inherit); font-size: 13px; line-height: 1.6; color: var(--color-text-secondary); text-align: start; }
+
+/* Essay templates: library cards that open into a paragraph plan with its phrase bank. */
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); align-items: start; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-card { border-radius: 18px; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-card[data-open="true"] { grid-column: 1 / -1; border: 1px solid color-mix(in srgb, var(--camp-purple) 30%, var(--color-border-default)); background: var(--color-surface); }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-card[data-open="true"] > .camp-learning-library-card { border-color: transparent; box-shadow: none; transform: none; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-card .camp-learning-library-card { width: 100%; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-chevron { transition: transform .2s ease; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-card[data-open="true"] .camp-essay-chevron { transform: rotate(180deg); }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-body { overflow: hidden; padding: 0 20px; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-plan { list-style: none; margin: 0; padding: 4px 0 0; display: grid; gap: 16px; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-plan > li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding-top: 16px; border-top: 1px solid var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-step { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--camp-purple) 12%, transparent); color: var(--camp-control-ink, var(--camp-purple)); font-weight: 800; font-size: 13px; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-plan h3 { margin: 2px 0 2px; font-size: 15px; font-weight: 700; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-plan p { margin: 0; font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.55; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-phrases { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-phrases li { display: grid; gap: 2px; padding: 9px 12px; border-radius: 12px; background: color-mix(in srgb, var(--camp-purple) 5%, var(--color-surface)); border: 1px solid var(--g-hair, var(--color-border-default)); font-size: 13.5px; line-height: 1.5; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-phrases li strong { font-weight: 600; color: var(--color-text-primary); }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-phrases li > span:not([lang]) { color: var(--color-text-secondary); font-size: 12.5px; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-tips { margin: 18px 0 20px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--color-warning, #f59e0b) 10%, var(--color-surface)); }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-tips > p { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-weight: 700; font-size: 13.5px; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-tips ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.55; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-tips li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; }
+.camp-frame main.camp-content .camp-hub-v2 .camp-essay-tips li svg { margin-top: 4px; }
+@media (max-width: 640px) { .camp-frame main.camp-content .camp-hub-v2 .camp-essay-body { padding: 0 14px; } }

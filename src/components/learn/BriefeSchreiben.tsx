@@ -7,6 +7,7 @@ import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { StudyTips } from "@/components/ui/StudyTips";
 import { LETTER_PROMPTS } from "@/data/letter-prompts";
 import { useState } from "react";
+import { useWritingDone } from "@/lib/writingProgress";
 import { motion, AnimatePresence } from "framer-motion";
 import { useProgress } from "@/store/useProgress";
 import { BRIEFE, ASTUCES_BRIEFE, BRIEF_PHRASES } from "@/data/briefe";
@@ -17,7 +18,8 @@ export function BriefeSchreiben() {
   const [drafts, setDrafts] = useState<Record<string,string>>({});
   const [selected, setSelected] = useState<string | null>(null);
   const [showAnswer, setShowAnswer] = useState(false);
-  const [completed, setCompleted] = useState<string[]>([]);
+  const { done, mark } = useWritingDone();
+  const completed = done.filter(id => id.startsWith("letter-")).map(id => id.slice(7));
   const [expandedAstuce, setExpandedAstuce] = useState<string | null>(null);
 
   const brief = selected ? BRIEFE.find((b) => b.id === selected) : null;
@@ -25,7 +27,7 @@ export function BriefeSchreiben() {
   function handleComplete() {
     if (!brief || completed.includes(brief.id) || !drafts[brief.id]?.trim()) return;
     completeExercise(`letter-${brief.id}`, 15);
-    setCompleted((c) => [...c, brief.id]);
+    mark(`letter-${brief.id}`);
     setShowAnswer(true);
   }
 
@@ -126,53 +128,44 @@ export function BriefeSchreiben() {
   const formal = BRIEFE.filter((b) => b.type === "formal");
   const informal = BRIEFE.filter((b) => b.type === "informal");
 
+  const groups = [
+    { id: "formal", title: "Formal letters", art: "document", list: formal },
+    { id: "informal", title: "Informal letters", art: "chat", list: informal },
+  ];
+
   return (
-    <div className="space-y-6 camp-letter-topics">
-      <div className="camp-letter-intro"><LearningArt name="note" size={24}/><div><h2>Choose a writing task</h2><p>Write a response, then compare it with the model.</p></div></div>
-
-      <div className="camp-letter-topic-grid">
-      <div>
-        <h3 className="text-sm font-bold text-[var(--color-text-secondary)] mb-2 flex items-center gap-2">
-          <span className="w-5 h-5 rounded bg-[var(--color-primary-subtle)] text-[var(--color-text-info)] flex items-center justify-center text-[10px] font-bold">F</span>
-          Formal Letters
-        </h3>
-        <div className="space-y-2">
-          {formal.map((b) => (
-            <PracticeButton key={b.id} onClick={() => { setSelected(b.id); setShowAnswer(false); }}
-              className="flex items-center gap-3 w-full text-left bg-[var(--color-surface)] rounded-[14px] border border-[var(--color-border-default)] p-4 hover:ring-[var(--color-primary)] hover:shadow-sm transition-all"
-            >
-              <div className="w-8 h-8 rounded-[10px] bg-[var(--color-info-bg)] text-[var(--color-text-info)]  flex items-center justify-center text-xs font-bold shrink-0">F</div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[var(--color-text-primary)] truncate">{b.subject}</p>
-                <p className="text-[11px] text-[var(--color-text-secondary)]">{LETTER_PROMPTS[b.id].slice(0, 100)}...</p>
-              </div>
-              <ChevronRight className="w-4 h-4 text-[var(--color-text-secondary)] shrink-0" />
-            </PracticeButton>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h3 className="text-sm font-bold text-[var(--color-text-secondary)] mb-2 flex items-center gap-2">
-          <span className="w-5 h-5 rounded bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] flex items-center justify-center text-[10px] font-bold">I</span>
-          Informal Letters
-        </h3>
-        <div className="space-y-2">
-          {informal.map((b) => (
-            <PracticeButton key={b.id} onClick={() => { setSelected(b.id); setShowAnswer(false); }}
-              className="flex items-center gap-3 w-full text-left bg-[var(--color-surface)] rounded-[14px] border border-[var(--color-border-default)] p-4 hover:ring-[var(--color-primary)] hover:shadow-sm transition-all"
-            >
-              <div className="w-8 h-8 rounded-[10px] bg-[var(--color-warning-bg)] text-[var(--color-text-warning)]  flex items-center justify-center text-xs font-bold shrink-0">I</div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[var(--color-text-primary)] truncate">{b.subject}</p>
-                <p className="text-[11px] text-[var(--color-text-secondary)]">{LETTER_PROMPTS[b.id].slice(0, 100)}...</p>
-              </div>
-              <ChevronRight className="w-4 h-4 text-[var(--color-text-secondary)] shrink-0" />
-            </PracticeButton>
-          ))}
-        </div>
-      </div>
-      </div>
+    <div className="camp-hub-v2 space-y-6 camp-letter-topics">
+      {groups.map(group => {
+        const written = group.list.filter(b => completed.includes(b.id)).length;
+        return (
+          <section key={group.id} className="camp-learning-library-group" aria-labelledby={`letters-${group.id}`}>
+            <div className="camp-hub-group-head">
+              <h2 id={`letters-${group.id}`}>{group.title} <span className="camp-hub-section-count">{group.list.length}</span></h2>
+              <span className="camp-hub-group-progress">{written}/{group.list.length} practised<span className="camp-level-rail-bar" aria-hidden="true"><span style={{ width: `${group.list.length ? written / group.list.length * 100 : 0}%` }} /></span></span>
+            </div>
+            <div className="camp-trainer-grid">
+              {group.list.map(b => {
+                const isDone = completed.includes(b.id);
+                return (
+                  <button key={b.id} type="button" data-done={isDone} className="camp-learning-library-card" onClick={() => { setSelected(b.id); setShowAnswer(false); }}>
+                    <span className="camp-library-card-icon"><LearningArt name={group.art} size={23} /></span>
+                    <span className="camp-library-card-copy">
+                      <strong>{b.subject}</strong>
+                      <span>{LETTER_PROMPTS[b.id].length > 110 ? LETTER_PROMPTS[b.id].slice(0, 107).trimEnd() + "…" : LETTER_PROMPTS[b.id]}</span>
+                      <span className="camp-hub-meta">
+                        <span className="camp-hub-level">{group.id === "formal" ? "Formal" : "Informal"}</span>
+                        <span>140–190 words</span>
+                        {isDone && <span className="camp-hub-done"><CheckCircle2 size={12} aria-hidden="true" />Practised</span>}
+                      </span>
+                    </span>
+                    <ChevronRight className="camp-library-card-arrow" size={18} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
       <StudyTips title="Writing tips" items={ASTUCES_BRIEFE} />
     </div>
   );

@@ -1,23 +1,28 @@
 "use client";
 
-import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeFrame } from "@/components/ui/PracticeFrame";
-import { PracticeBanner as PageHeadingCard } from "@/components/ui/PracticeBanner";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { BriefeSchreiben } from "@/components/learn/BriefeSchreiben";
-import { FileText } from "lucide-react";
+import { HubHero } from "@/components/learn/HubHero";
+import { BRIEFE } from "@/data/briefe";
+import { useWritingDone } from "@/lib/writingProgress";
 
 export default function BriefeSchreibenPage() {
+  const { done } = useWritingDone();
+  const practised = BRIEFE.filter(b => done.includes(`letter-${b.id}`)).length;
   return (
     <PageWrapper>
-      <PageHeadingCard className="mb-5 px-4 py-4 sm:px-5 border-l-4 border-l-[var(--color-primary)] shadow-none">
-        <div className="flex items-center gap-3 mb-1">
-          <LearningArt name="FileText" className="w-6 h-6 text-[var(--color-primary)]" />
-          <h1 className="font-display text-2xl font-extrabold text-[var(--color-text-primary)]">Letter Writing</h1>
-        </div>
-        <p className="text-sm text-[var(--color-text-secondary)]">Practice writing formal and informal letters for the B2 exam</p>
-      </PageHeadingCard>
-      <PracticeFrame illustration="none" layout="writing"><BriefeSchreiben /></PracticeFrame>
+      <div className="camp-hub-v2 space-y-6">
+        <HubHero eyebrow="Writing" title="Letter Writing" art="FileText"
+          description="Formal and informal letters and emails for B2-style tasks. Write your own, then compare it with the model and the useful phrases."
+          stats={[
+            { label: "Letters", value: BRIEFE.length },
+            { label: "Practised", value: practised },
+            { label: "Formal", value: BRIEFE.filter(b => b.type === "formal").length },
+            { label: "Informal", value: BRIEFE.filter(b => b.type === "informal").length },
+          ]}
+          progress={{ value: practised, total: BRIEFE.length, label: "Letters practised" }} />
+        <BriefeSchreiben />
+      </div>
     </PageWrapper>
   );
 }
