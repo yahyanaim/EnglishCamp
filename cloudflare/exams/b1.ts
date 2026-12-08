@@ -10,7 +10,7 @@ import type { ExamPaper } from './types';
 export const B1_PAPER: ExamPaper = {
   id: 'b1-form-1',
   level: 'B1',
-  version: 1,
+  version: 2,
   title: 'B1 end-of-programme exam',
   modelledOn: { exam: 'Cambridge English B1 Preliminary', formatSource: 'https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/' },
   sections: [
@@ -124,8 +124,8 @@ export const B1_PAPER: ExamPaper = {
         {
           id: 'b1-w1', section: 'writing', title: 'Part 1',
           instructions: 'You must answer this question. Write about 100 words.',
-          texts: [{ id: 'b1-w1-email', label: 'Email from your English friend, Sam', body: 'Hi! I’m so happy you’re coming to stay with me next month! I’ve got some ideas for what we can do. There’s a music festival on Saturday, or we could go to the coast for the day — which would you prefer? [note: tell Sam] Also, is there any food you don’t eat? [note: explain] And what would you like to see in my city? [note: suggest…] Let me know! Sam' }],
-          items: [{ id: 'b1-w1', kind: 'writing', skill: 'writing', prompt: 'Read Sam’s email and the notes. Write your email to Sam using all the notes.', points: ['Tell Sam which day out you prefer and why.', 'Explain what food you don’t eat (or that you eat everything).', 'Suggest something you would like to see in Sam’s city.'], minWords: 90, maxWords: 130, marks: 20 }],
+          texts: [{ id: 'b1-w1-email', label: 'Email from your English friend, Sam', body: 'Hi!\n\nI’m so happy you’re coming to stay with me next month! [note: Great!]\n\nThere’s a music festival on Saturday, or we could go to the coast for the day. Which would you prefer? [note: Tell Sam]\n\nAlso, is there any food you don’t eat? [note: Explain]\n\nAnd what would you like to see in my city? [note: Suggest…]\n\nLet me know!\nSam' }],
+          items: [{ id: 'b1-w1', kind: 'writing', skill: 'writing', prompt: 'Read Sam’s email and the notes. Write your email to Sam using all the notes.', points: ['Say you are happy about the visit.', 'Tell Sam which day out you prefer and why.', 'Explain what food you don’t eat (or that you eat everything).', 'Suggest something you would like to see in Sam’s city.'], minWords: 90, maxWords: 130, marks: 20 }],
         },
         {
           id: 'b1-w2', section: 'writing', title: 'Part 2', chooseOne: true,
@@ -147,7 +147,7 @@ export const B1_PAPER: ExamPaper = {
             { id: 'b1-l1-1', turns: [{ speaker: 'Man', text: 'Are you driving to the conference?' }, { speaker: 'Woman', text: 'I was going to, but parking there costs a fortune. The train’s too slow, so I’ll take the coach — it goes straight to the door.' }] },
             { id: 'b1-l1-2', turns: [{ speaker: 'Woman', text: 'Hi, it’s me. I’m at the supermarket. They haven’t got any lemons, so I’ve got limes instead. I already have the rice and the chicken, so that’s everything.' }] },
             { id: 'b1-l1-3', turns: [{ speaker: 'Man', text: 'What did you think of the new sports centre?' }, { speaker: 'Woman', text: 'The pool’s lovely and the gym is huge, but the changing rooms are tiny. You can hardly move in there!' }] },
-            { id: 'b1-l1-4', turns: [{ speaker: 'Woman', text: 'When’s your brother’s wedding? Next month?' }, { speaker: 'Man', text: 'It was going to be in June, but they’ve moved it to July because the hotel was full. The twelfth.' }] },
+            { id: 'b1-l1-4', turns: [{ speaker: 'Woman', text: 'When’s your brother’s wedding? Next month?' }, { speaker: 'Man', text: 'It was going to be on the twelfth of June, but the hotel was full, so they’ve moved it to July. Same date — the twelfth. Just before my birthday on the twentieth!' }] },
             { id: 'b1-l1-5', turns: [{ speaker: 'Man', text: 'Good afternoon. This is a message for passengers on flight two-four-six to Lisbon. The flight is now leaving from gate eighteen, not gate eight. Boarding will begin in twenty minutes.' }] },
             { id: 'b1-l1-6', turns: [{ speaker: 'Woman', text: 'How did you get that cut on your hand?' }, { speaker: 'Man', text: 'I was cooking, and I was chopping onions while I talked on the phone. Stupid of me!' }] },
             { id: 'b1-l1-7', turns: [{ speaker: 'Man', text: 'Which flat did you decide on?' }, { speaker: 'Woman', text: 'Not the one by the park — it was lovely but too expensive. The one above the bakery was noisy. I chose the one near my office in the end. I can walk to work.' }] },
@@ -156,7 +156,7 @@ export const B1_PAPER: ExamPaper = {
             { id: 'b1-l1-1', kind: 'choice', skill: 'listening', prompt: 'How will the woman travel to the conference?', choices: [{ id: 'A', text: 'by car' }, { id: 'B', text: 'by train' }, { id: 'C', text: 'by coach' }], answer: 'C', explanation: 'Parking is expensive and the train is slow, so she takes the coach.' },
             { id: 'b1-l1-2', kind: 'choice', skill: 'listening', prompt: 'What did the woman buy instead of what she wanted?', choices: [{ id: 'A', text: 'limes' }, { id: 'B', text: 'rice' }, { id: 'C', text: 'chicken' }], answer: 'A', explanation: 'There were no lemons, so she got limes.' },
             { id: 'b1-l1-3', kind: 'choice', skill: 'listening', prompt: 'What does the woman not like about the sports centre?', choices: [{ id: 'A', text: 'the pool' }, { id: 'B', text: 'the gym' }, { id: 'C', text: 'the changing rooms' }], answer: 'C', explanation: 'The changing rooms are tiny.' },
-            { id: 'b1-l1-4', kind: 'choice', skill: 'listening', prompt: 'When is the wedding?', choices: [{ id: 'A', text: '12 June' }, { id: 'B', text: '12 July' }, { id: 'C', text: 'next month' }], answer: 'B', explanation: 'It moved from June to July, the twelfth.' },
+            { id: 'b1-l1-4', kind: 'choice', skill: 'listening', prompt: 'When is the wedding?', choices: [{ id: 'A', text: '12 June' }, { id: 'B', text: '12 July' }, { id: 'C', text: '20 July' }], answer: 'B', explanation: 'It moved from 12 June to 12 July. The twentieth is his birthday.' },
             { id: 'b1-l1-5', kind: 'choice', skill: 'listening', prompt: 'Which gate does the flight leave from now?', choices: [{ id: 'A', text: 'gate 8' }, { id: 'B', text: 'gate 18' }, { id: 'C', text: 'gate 20' }], answer: 'B', explanation: '“Now leaving from gate eighteen, not gate eight.”' },
             { id: 'b1-l1-6', kind: 'choice', skill: 'listening', prompt: 'How did the man hurt his hand?', choices: [{ id: 'A', text: 'while he was cooking' }, { id: 'B', text: 'when he dropped his phone' }, { id: 'C', text: 'while he was shopping' }], answer: 'A', explanation: 'He was chopping onions while on the phone.' },
             { id: 'b1-l1-7', kind: 'choice', skill: 'listening', prompt: 'Which flat did the woman choose?', choices: [{ id: 'A', text: 'the one by the park' }, { id: 'B', text: 'the one above the bakery' }, { id: 'C', text: 'the one near her office' }], answer: 'C', explanation: 'The park flat was too expensive and the bakery flat noisy.' },

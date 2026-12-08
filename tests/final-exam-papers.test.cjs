@@ -78,3 +78,28 @@ test('papers live only in the Worker bundle, never under src/',()=>{
  for(const file of walk(path.join(__dirname,'..','src')).filter(f=>/\.(ts|tsx)$/.test(f)))
   assert.ok(!/cloudflare\/exams/.test(fs.readFileSync(file,'utf8')),file+' imports exam papers');
 });
+
+test('writing tasks match the length and type of each level’s official task',()=>{
+ const tasks=l=>EXAM_PAPERS[l].sections.find(s=>s.id==='writing').parts.flatMap(p=>p.items);
+ // A1 (LanguageCert): four sentences of about 30 words, then a 20–30 word message.
+ for(const t of tasks('A1')){assert.ok(t.minWords>=20&&t.maxWords<=40,t.id);}
+ // A2 (Key): an email of 25+ words and a picture story of 35+ words.
+ assert.deepEqual(tasks('A2').map(t=>t.minWords),[25,35]);
+ assert.match(EXAM_PAPERS.A2.sections.find(s=>s.id==='writing').parts[1].texts[0].body,/^Picture 1:/);
+ // B1 (Preliminary): a ~100-word email answering notes, then an article or a story.
+ for(const t of tasks('B1'))assert.ok(t.minWords>=90&&t.maxWords<=140,t.id);
+ const email=EXAM_PAPERS.B1.sections.find(s=>s.id==='writing').parts[0];
+ assert.equal((email.texts[0].body.match(/\[note: /g)||[]).length,email.items[0].points.length);
+});
+
+test('gapped texts number every gap once, and listening recordings give enough to listen for',()=>{
+ for(const paper of Object.values(EXAM_PAPERS))for(const s of paper.sections)for(const p of s.parts){
+  const body=(p.texts||[]).map(t=>t.body).join('\n'),gaps=[...body.matchAll(/\((\d+)\)/g)].map(m=>+m[1]);
+  if(gaps.length&&p.items.every(i=>/^Gap \(\d+\)$/.test(i.prompt)))assert.deepEqual(gaps,p.items.map((_,n)=>n+1),p.id);
+  // Short-reply items (A1 Part 2) are single sentences by design.
+  if(s.id==='listening')for(const i of p.items)if(i.kind==='choice'&&i.choices&&i.prompt!=='Choose the best reply.'){
+   const rec=(p.recordings.length>1?p.recordings[p.items.indexOf(i)]:p.recordings[0]).turns.map(t=>t.text).join(' ');
+   assert.ok(rec.split(/\s+/).length>=8,i.id+' recording too short to test listening');
+  }
+ }
+});
