@@ -182,6 +182,7 @@ export function ExamRunner({ view, consent, onSubmitted }: { view: PaperView; co
           <div><dt>Answered</dt><dd>{answeredHere} of {totalHere}</dd></div>
           <div><dt>Reference</dt><dd>{attemptId.slice(0, 8).toUpperCase()}</dd></div>
         </dl>
+        <div className="camp-fx-progress" role="progressbar" aria-label={`${section.title}: answered`} aria-valuemin={0} aria-valuemax={totalHere} aria-valuenow={answeredHere}><span style={{ width: `${totalHere ? Math.round(answeredHere / totalHere * 100) : 0}%` }} /></div>
         <div className="camp-fx-rules"><b>Instructions to candidates</b><ul>
           <li>Answer {section.id === "writing" && section.parts.some(p => p.chooseOne) ? "Part 1 and ONE question from Part 2" : "all the questions"}.</li>
           {section.id === "listening" && <li>You will hear each recording twice. Press play when you are ready.</li>}
