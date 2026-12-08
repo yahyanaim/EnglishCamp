@@ -5,14 +5,15 @@ import type { RouteComponent } from './sixMonthRouteData';
 
 /**
  * Which EnglishCamp lessons each month of the 6-month route uses.
- * B2 and above use the existing course modules; A2 Key and B1 Preliminary routes use the route lessons
- * (the courses start at B2, so those lessons were written to fill that gap).
+ * The A2 Key and B1 Preliminary routes use the route lessons (with A1 foundation lessons in months 1–2).
+ * The B2 First route starts each month with its General English route lessons, then the course modules.
+ * C1 and C2 use the existing course modules.
  */
 type Ref = { course: string; id: string; component: RouteComponent } | { route: string };
 const c = (course: string, component: RouteComponent, ...ids: string[]): Ref[] => ids.map(id => ({ course, id, component }));
 const r = (...ids: string[]): Ref[] => ids.map(route => ({ route }));
 const B2F = 'band4-5', ACAD = 'band5-6', TOEFL = 'band6-7', HIGH = 'band7-8';
-const routeByPhase = (target: 'A2' | 'B1') => [1, 2, 3, 4, 5, 6].map(phase => r(...ROUTE_LESSONS.filter(l => l.target === target && l.phase === phase).map(l => l.id)));
+const routeByPhase = (target: 'A2' | 'B1' | 'B2') => [1, 2, 3, 4, 5, 6].map(phase => r(...ROUTE_LESSONS.filter(l => l.target === target && l.phase === phase).map(l => l.id)));
 
 const C2_PLAN: Ref[][] = [
   c(HIGH, 'language', 'band4-grammar-inversion', 'band4-grammar-participles', 'band4-vocab-awl4'),
@@ -23,17 +24,20 @@ const C2_PLAN: Ref[][] = [
   c(HIGH, 'language', 'band4-exam-day-strategies', 'band4-review'),
 ];
 
+/** Puts a route's own lessons first in each month, before the course modules. */
+const withRoute = (target: 'B2', plan: Ref[][]) => routeByPhase(target).map((refs, i) => [...refs, ...(plan[i] ?? [])]);
+
 export const ROUTE_COURSE_PLAN: Record<Exclude<PlacementLevel, 'A1'>, Ref[][]> = {
   A2: routeByPhase('A2'),
   B1: routeByPhase('B1'),
-  B2: [
+  B2: withRoute('B2', [
     [...r('b1-present-perfect', 'b1-opinions', 'b1-conditionals'), ...c(B2F, 'language', 'band1-ielts-vs-toefl', 'band1-grammar-articles')],
     c(B2F, 'language', 'band1-ielts-intro', 'band1-toefl-intro', 'band1-grammar-agreement', 'band1-vocab-awl1', 'band1-vocab-synonyms'),
     [...c(B2F, 'reading', 'band1-reading-skimming', 'band1-reading-scanning', 'band1-reading-completion'), ...c(B2F, 'listening', 'band1-listening-format', 'band1-listening-gist', 'band1-listening-attitude')],
     [...c(B2F, 'writing', 'band1-writing-task1-overview', 'band1-writing-trends', 'band1-writing-integrated', 'band1-writing-essay-structure', 'band1-writing-brainstorming'), ...c(B2F, 'speaking', 'band1-speaking-part1-intro', 'band1-speaking-independent', 'band1-speaking-hometown')],
     [...c(B2F, 'reading', 'band1-time-reading'), ...c(B2F, 'writing', 'band1-time-writing'), ...c(B2F, 'listening', 'band1-practice-listening')],
     c(B2F, 'language', 'band1-review'),
-  ],
+  ]),
   C1: [
     c(ACAD, 'language', 'band2-grammar-tenses', 'band2-grammar-complex', 'band2-vocab-collocations'),
     c(HIGH, 'language', 'band4-grammar-inversion', 'band4-grammar-participles', 'band4-vocab-awl4', 'band4-writing-lexical-resource'),

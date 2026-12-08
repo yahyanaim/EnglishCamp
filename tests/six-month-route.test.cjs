@@ -229,23 +229,28 @@ test('with three or more sessions a week every course lesson gets a date; lesson
  for(const p of sparse.phases)assert.ok(p.scheduled<=p.lessons.length);
 });
 
-test('route lessons: 12 per exam route, two each month, five checked questions, a task with a checklist',()=>{
- assert.equal(ROUTE_LESSONS.length,24);assert.equal(new Set(ROUTE_LESSONS.map(l=>l.id)).size,24);
- for(const target of ['A2','B1'])for(let phase=1;phase<=6;phase++)assert.equal(ROUTE_LESSONS.filter(l=>l.target===target&&l.phase===phase).length,2,`${target} month ${phase}`);
+test('route lessons: A1 foundation, A2 Key, B1 Preliminary and B2 First routes, five checked questions, a task with a checklist',()=>{
+ assert.equal(ROUTE_LESSONS.length,42);assert.equal(new Set(ROUTE_LESSONS.map(l=>l.id)).size,42);
+ // A1 learners get four extra foundation lessons in months 1 and 2 of the A2 Key route.
+ const perMonth={A2:[6,6,2,2,2,2],B1:[2,2,2,2,2,2],B2:[2,2,2,2,1,1]};
+ for(const [target,counts] of Object.entries(perMonth))counts.forEach((n,i)=>assert.equal(ROUTE_LESSONS.filter(l=>l.target===target&&l.phase===i+1).length,n,`${target} month ${i+1}`));
+ assert.equal(ROUTE_LESSONS.filter(l=>l.level==='A1').length,10,'ten A1 lessons');
  for(const l of ROUTE_LESSONS){
-  assert.match(l.id,/^(a2|b1)-[a-z0-9-]+$/);assert.ok(l.title.length>10&&l.canDo.startsWith('I can'));
+  assert.match(l.id,/^(a1|a2|b1|b2)-[a-z0-9-]+$/);assert.ok(l.title.length>10&&l.canDo.startsWith('I can'));
   assert.ok(l.learn.length>=3&&l.examples.length>=3);assert.ok(l.minutes>=30&&l.minutes<=45);
   assert.equal(l.practice.length,5);
   for(const q of l.practice){assert.ok(q.options.length>=2&&q.options.length<=4);assert.equal(new Set(q.options).size,q.options.length,l.id+' distinct options');assert.ok(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);assert.ok(q.why.length>8);}
   assert.equal(l.task.checklist.length,3);assert.ok(l.task.prompt.length>30);
-  assert.equal(l.level,l.phase===1?(l.target==='A2'?'A1':'A2'):l.target,l.id+' month 1 strengthens the level below');
-  if(/Key|Preliminary/.test(l.title))assert.ok(l.exam&&l.exam.length>40,l.id+' exam lessons describe the exam');
+  const below={A2:'A1',B1:'A2',B2:'B1'}[l.target];
+  if(l.id.startsWith('a1-'))assert.ok(l.level==='A1'&&l.phase<=2,l.id+' A1 foundation in months 1–2');
+  else assert.equal(l.level,l.phase===1?below:l.target,l.id+' month 1 strengthens the level below');
+  if(/Key|Preliminary|B2 First/.test(l.title))assert.ok(l.exam&&l.exam.length>40,l.id+' exam lessons describe the exam');
   assert.equal(routeLessonExerciseId(l.id),'route-lesson:'+l.id);
  }
  // Facts that must match the published Cambridge formats.
  const text=JSON.stringify(ROUTE_LESSONS);
  assert.match(text,/at least 25 words/);assert.match(text,/at least 35 words/);assert.match(text,/about 100 words/);
- assert.match(text,/six parts and 32 questions in 45 minutes/);assert.match(text,/four parts and 25 questions; you hear each recording twice/);
+ assert.match(text,/six parts and 32 questions in 45 minutes/);assert.match(text,/seven parts and 52 questions/);assert.match(text,/140–190 words/);assert.match(text,/four parts and 30 questions, and you hear each recording twice/);assert.match(text,/four parts and 25 questions; you hear each recording twice/);
  const page=fs.readFileSync(path.join(__dirname,'../src/app/study-plan/lesson/[id]/page.tsx'),'utf8');
  assert.match(page,/export const dynamicParams = false/);assert.match(page,/generateStaticParams\(\) \{ return ROUTE_LESSONS\.map/);
  const view=fs.readFileSync(path.join(__dirname,'../src/components/placement/RouteLessonView.tsx'),'utf8');
