@@ -243,7 +243,7 @@
     },
     "src/app/writing/page.tsx": {
       "before": "6c100b732726bd5d284799ad43e1d3a0cb3e1d45ed182db1579609d5d80c32ba",
-      "after": "9bd74c0cfc7193657e6bc02f9f9c801ac21b2e2aa418d16bb73186b930b959cd"
+      "after": "c74d5e6e74042e5345a151a4335cca1677762e059b420b8d44167fd45d4376d2"
     },
     "src/app/zweiteilige-konnektoren/page.tsx": {
       "before": "447458b3a3acf980a372c56020f1b6eafa227cdba253cac283d725b826602f95",
@@ -299,7 +299,7 @@
     },
     "src/components/learn/BriefeSchreiben.tsx": {
       "before": "dd1094e0fe30cb9cfe09a0562941e30e07dce55def50b886916430d8c56de9ee",
-      "after": "cf3f39fe96670bc153b273bf10097e2096b1d41bb91a72c006ccdd0aaf4f4f5b"
+      "after": "3d8c5fe2a583d648662668fd879f2f3430acbbf3ac6dfc742961289e359f0610"
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "a77bbcbd716912df9479db692785eae3b4dedb216e8fe3c8ce4854c9194a9dc3",

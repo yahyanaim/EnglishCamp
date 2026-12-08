@@ -1,11 +1,11 @@
 "use client";
 
 
-import { PageBanner } from "@/components/ui/PageBanner";
+import { HubContinue, HubHero } from "@/components/learn/HubHero";
+import { useWritingDone } from "@/lib/writingProgress";
 import { ArabicText } from "@/components/ui/ArabicText";
 import { BackButton } from "@/components/ui/BackButton";
 import { LearningArt } from "@/components/brand/LearningArt";
-import { SelectField } from "@/components/ui/shadcn/select-field";
 import { Button } from "@/components/ui/shadcn/button";
 import { Textarea } from "@/components/ui/shadcn/textarea";
 import { useState, useMemo } from "react";
@@ -13,9 +13,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { WRITING_PROMPTS, type WritingPrompt } from "@/data/writing";
 import { useProgress } from "@/store/useProgress";
-import { levels } from "@/data/content";
 import { playCorrect, playXP } from "@/lib/audio";
-import { RotateCcw, Send, ChevronDown, ChevronUp, CheckCircle2, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { RotateCcw, Send, ChevronDown, ChevronUp, CheckCircle2, ChevronRight, Search, X } from "lucide-react";
 
 const TYPE_LABELS: Record<string, string> = {
   essay: "Essays", email: "Emails", letter: "Letters", description: "Descriptions",
@@ -47,19 +46,23 @@ export default function WritingPage() {
   const [selectedPrompt, setSelectedPrompt] = useState<WritingPrompt | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [showCorrection, setShowCorrection] = useState(false);
-  const [levelFilter, setLevelFilter] = useState<string>("all");
+  const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<string>("all");
+  const { done, mark } = useWritingDone();
   const [showHints, setShowHints] = useState(true);
 
   const types = Array.from(new Set(WRITING_PROMPTS.map((p) => p.type)));
 
   const filtered = useMemo(() => {
     return WRITING_PROMPTS.filter((p) => {
-      if (levelFilter !== "all" && p.levelId !== levelFilter) return false;
       if (typeFilter !== "all" && p.type !== typeFilter) return false;
-      return true;
+      const q = query.trim().toLowerCase();
+      return !q || [p.titleEn, p.instructions, ...p.tags].some(t => t.toLowerCase().includes(q));
     });
-  }, [levelFilter, typeFilter]);
+  }, [query, typeFilter]);
+  const groups = types.map(t => ({ type: t, prompts: filtered.filter(p => p.type === t) })).filter(g => g.prompts.length);
+  const next = WRITING_PROMPTS.find(p => !done.includes(p.id)) ?? WRITING_PROMPTS[0];
+  const band = (id: string) => id.replace("band", "Band ").replace("-", "–");
 
   const wordCount = countWords(text);
   const wordStatus = selectedPrompt
@@ -87,6 +90,7 @@ export default function WritingPage() {
     playXP();
     const baseXP = selectedPrompt.levelId === "band4-5" ? 20 : selectedPrompt.levelId === "band5-6" ? 30 : selectedPrompt.levelId === "band6-7" ? 40 : 50;
     addXP(baseXP);
+    mark(selectedPrompt.id);
   }
 
   function handleReset() {
@@ -97,70 +101,83 @@ export default function WritingPage() {
 
   return (
     <PageWrapper>
-      <motion.div variants={container} initial="hidden" animate="show" className="camp-writing space-y-6">
-        <PageBanner><h1>Writing Practice</h1><p>Practise English writing with guided prompts.</p></PageBanner>
-
+      <motion.div variants={container} initial="hidden" animate="show" className="camp-hub-v2 camp-writing space-y-6">
         {!selectedPrompt ? (
           <>
-            {/* Filters */}
-            <motion.div variants={itemAnim} className="camp-writing-filters">
-              <SelectField value={levelFilter} onValueChange={value => setLevelFilter(value)}
-                aria-label="Filter writing prompts by level">
-                <option value="all">All Levels</option>
-                {levels.map((lv) => <option key={lv.id} value={lv.id}>{lv.title}</option>)}
-              </SelectField>
-              <SelectField value={typeFilter} onValueChange={value => setTypeFilter(value)}
-                aria-label="Filter writing prompts by type">
-                <option value="all">All Types</option>
-                {types.map((t) => <option key={t} value={t}>{TYPE_LABELS[t] || t}</option>)}
-              </SelectField>
-              <span className="camp-writing-count" aria-live="polite">{filtered.length} prompts</span>
-            </motion.div>
+            <HubHero eyebrow="Writing" title="Writing Practice" art="FileText"
+              description={`${WRITING_PROMPTS.length} guided tasks — essays, reports, letters, emails and stories. Each has hints and a model answer to compare with.`}
+              stats={[
+                { label: "Tasks", value: WRITING_PROMPTS.length },
+                { label: "Written", value: done.filter(id => WRITING_PROMPTS.some(p => p.id === id)).length },
+                { label: "Task types", value: types.length },
+                { label: "Length", value: `${Math.min(...WRITING_PROMPTS.map(p => p.wordCount.min))}+ words` },
+              ]}
+              progress={{ value: done.filter(id => WRITING_PROMPTS.some(p => p.id === id)).length, total: WRITING_PROMPTS.length, label: "Tasks written" }}
+              action={<HubContinue art={TYPE_ICONS[next.type] || "document"} kicker={done.length ? "Next task" : "Start here"} title={next.titleEn} meta={`${TYPE_LABELS[next.type] || next.type} · ${next.wordCount.min}–${next.wordCount.max} words`} onClick={() => handleSelect(next)} />} />
 
-            {/* Prompts grid */}
-            <motion.div variants={itemAnim} className="camp-writing-grid">
-              {filtered.map((prompt, i) => (
-                <motion.button
-                  key={prompt.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.03 }}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => handleSelect(prompt)}
-                  className="camp-writing-card"
-                >
-                  <div className="camp-writing-card-top">
-                    <span className="camp-writing-kind"><LearningArt name={TYPE_ICONS[prompt.type] || "document"} size={22} />{TYPE_LABELS[prompt.type]}</span>
-                    <span className="camp-writing-level">{prompt.levelId.replace("band", "Band ").replace("-", "–")}</span>
+            <section className="camp-hub-toolbar" aria-label="Find a writing task">
+              <div className="camp-hub-toolbar-row">
+                <label className="camp-hub-search">
+                  <Search size={16} aria-hidden="true" />
+                  <span className="sr-only">Search writing tasks</span>
+                  <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search writing tasks…" />
+                </label>
+              </div>
+              <div className="camp-hub-toolbar-row">
+                <div className="camp-hub-chips" role="group" aria-label="Task type">
+                  <button type="button" aria-pressed={typeFilter === "all"} onClick={() => setTypeFilter("all")}>All types</button>
+                  {types.map(t => <button key={t} type="button" aria-pressed={typeFilter === t} onClick={() => setTypeFilter(t)}>{TYPE_LABELS[t] || t}</button>)}
+                </div>
+                <p className="camp-hub-count" role="status">{filtered.length} {filtered.length === 1 ? "task" : "tasks"}{query || typeFilter !== "all" ? <> · <button type="button" onClick={() => { setQuery(""); setTypeFilter("all"); }}><X size={13} aria-hidden="true" />Clear filters</button></> : null}</p>
+              </div>
+            </section>
+
+            {groups.length === 0 && <p className="camp-hub-empty">No writing task matches. <button type="button" onClick={() => { setQuery(""); setTypeFilter("all"); }}>Clear filters</button></p>}
+            {groups.map(group => {
+              const written = group.prompts.filter(p => done.includes(p.id)).length;
+              return (
+                <section key={group.type} className="camp-learning-library-group" aria-labelledby={`writing-${group.type}`}>
+                  <div className="camp-hub-group-head">
+                    <h2 id={`writing-${group.type}`}>{TYPE_LABELS[group.type] || group.type} <span className="camp-hub-section-count">{group.prompts.length}</span></h2>
+                    <span className="camp-hub-group-progress">{written}/{group.prompts.length} written<span className="camp-level-rail-bar" aria-hidden="true"><span style={{ width: `${written / group.prompts.length * 100}%` }} /></span></span>
                   </div>
-                  <div className="camp-writing-card-copy">
-                    <h3>{prompt.titleEn}</h3>
-                    {prompt.titleAr && <ArabicText text={prompt.titleAr} />}
+                  <div className="camp-trainer-grid">
+                    {group.prompts.map(prompt => {
+                      const isDone = done.includes(prompt.id);
+                      return (
+                        <button key={prompt.id} type="button" data-done={isDone} className="camp-learning-library-card" onClick={() => handleSelect(prompt)}>
+                          <span className="camp-library-card-icon"><LearningArt name={TYPE_ICONS[prompt.type] || "document"} size={23} /></span>
+                          <span className="camp-library-card-copy">
+                            <strong>{prompt.titleEn}</strong>
+                            {prompt.titleAr && <span className="camp-writing-card-ar" lang="ar" dir="rtl">{prompt.titleAr}</span>}
+                            <span className="camp-hub-meta">
+                              <span className="camp-hub-level">{band(prompt.levelId)}</span>
+                              <span>{prompt.wordCount.min}–{prompt.wordCount.max} words</span>
+                              {prompt.tags.slice(0, 2).map(t => <span key={t}>{t}</span>)}
+                              {isDone && <span className="camp-hub-done"><CheckCircle2 size={12} aria-hidden="true" />Written</span>}
+                            </span>
+                          </span>
+                          <ChevronRight className="camp-library-card-arrow" size={18} aria-hidden="true" />
+                        </button>
+                      );
+                    })}
                   </div>
-                  <div className="camp-writing-tags">
-                    {prompt.tags.slice(0, 3).map((t) => <span key={t}>{t}</span>)}
-                  </div>
-                  <div className="camp-writing-card-footer">
-                    <span>{prompt.wordCount.min}–{prompt.wordCount.max} words</span>
-                    <span>Open prompt <ArrowUpRight size={14} aria-hidden="true" /></span>
-                  </div>
-                </motion.button>
-              ))}
-            </motion.div>
+                </section>
+              );
+            })}
           </>
         ) : (
           <AnimatePresence mode="wait">
             <motion.div key={selectedPrompt.id} variants={itemAnim} className="camp-writing-detail space-y-5">
-              <BackButton onClick={handleReset}>Back to prompts</BackButton>
-              {/* Prompt title */}
-              <div className="camp-writing-detail-heading">
-                <div className="min-w-0">
-                  <h2 className="font-display font-extrabold text-lg text-[var(--color-text-primary)]">{selectedPrompt.titleEn}</h2>
-                  {selectedPrompt.titleAr && <ArabicText text={selectedPrompt.titleAr} className="text-sm text-[var(--color-text-secondary)] mt-2" />}
-                </div>
-                <span className="camp-writing-level">{selectedPrompt.levelId.replace("band", "Band ").replace("-", "–")}</span>
-              </div>
+              <BackButton onClick={handleReset}>Back to writing tasks</BackButton>
+              <HubHero eyebrow={`Writing · ${TYPE_LABELS[selectedPrompt.type] || selectedPrompt.type}`} title={selectedPrompt.titleEn} art={TYPE_ICONS[selectedPrompt.type] || "document"}
+                description={selectedPrompt.titleAr ? <span lang="ar" dir="rtl">{selectedPrompt.titleAr}</span> : "Read the task, plan with the hints, then write."}
+                stats={[
+                  { label: "Level", value: band(selectedPrompt.levelId) },
+                  { label: "Length", value: `${selectedPrompt.wordCount.min}–${selectedPrompt.wordCount.max} words` },
+                  { label: "Hints", value: selectedPrompt.hints.length },
+                  { label: "Status", value: done.includes(selectedPrompt.id) ? "Written" : "To write" },
+                ]} />
 
               {/* Instructions */}
               <div className="camp-writing-panel camp-writing-instructions">

@@ -855,7 +855,7 @@
     "src/data/course-instruction/types.ts": "964ba53a71412a25df725f523683d1b83f31d1c1f13823f0c68b31716c656af6",
     "src/data/da-komposita.ts": "fc7903f775fe7e5b41b03cc703d210077ec2ecbd48538a69ad06e8ff28419c4f",
     "src/data/declensions.ts": "31005e27577e3e58abc32128a022c9667af121f81301696fc514a9a63e10347f",
-    "src/data/essay-templates.ts": "78ee796b2e90adeab722b41006422d6b7532903ff77fff42e2b6b31552aca9d1",
+    "src/data/essay-templates.ts": "bef93b17a67e23314464feef44704bee379c21e136dc5a54804cdc3efda2ea9f",
     "src/data/exercises.ts": "759ca750f29bbdab62a7b86459a1b84b4ee0bbadad3407dea0b47b1829f46b10",
     "src/data/false-friends.ts": "0b4054c874641e3243770c24d267c2a688f4c263b3213f16644bd69f55eef95b",
     "src/data/flashcards.ts": "92aa339b35e73e3e884d6eb6f6c782e12eebe68011e481e34df5838ba2ac28a0",

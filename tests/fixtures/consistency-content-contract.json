@@ -19,7 +19,7 @@
     },
     "src/app/briefe-schreiben/page.tsx": {
       "before": "41f83e79266ff31bed70253fd3b443024b4bb62c28e6c905da4aa8bfae2d9e8c",
-      "after": "9c4bb95399b512405bc5e9ebc828e08e4528a6ba290318d57e0207f958aa23fc"
+      "after": "1b9128bc5312595fca85869ccb8b91fcca9fbae5260228b8585983f30a36a493"
     },
     "src/app/british-vs-american/page.tsx": {
       "before": "8124c510838877ac19717d5ffd5ed580df900f45fc305380fdcb58d6ed1f67d5",
@@ -71,7 +71,7 @@
     },
     "src/app/essay-templates/page.tsx": {
       "before": "88b141f4574d39578f88202e65fe55878b752d0981a4904a35ecdf535e7fed71",
-      "after": "bd01dbbcbad9d17b1570daca23f02583c6a3282a1d3421065043d9d9df4f04d2"
+      "after": "ff83b6e577e032df7bc376adc39084681e6cb24297ceafbb1b2c37fa7a665e3a"
     },
     "src/app/false-friends/page.tsx": {
       "before": "246c292596d397ee5a3980fa77c8d224b2292774db4778decc3f3408d58a6c52",
@@ -407,7 +407,7 @@
     },
     "src/app/writing/page.tsx": {
       "before": "488f6b543d54dd171fcb0afae2573ad3b40c2dc64e7e2df49fdd50657e69f2c1",
-      "after": "9bd74c0cfc7193657e6bc02f9f9c801ac21b2e2aa418d16bb73186b930b959cd"
+      "after": "c74d5e6e74042e5345a151a4335cca1677762e059b420b8d44167fd45d4376d2"
     },
     "src/app/zweiteilige-konnektoren/page.tsx": {
       "before": "447458b3a3acf980a372c56020f1b6eafa227cdba253cac283d725b826602f95",
@@ -519,7 +519,7 @@
     },
     "src/components/learn/BriefeSchreiben.tsx": {
       "before": "ecf358aebfdcc98ffd3549025a0e86e6a125c5d5d9cabeb0c5ee4c27a36aad9f",
-      "after": "cf3f39fe96670bc153b273bf10097e2096b1d41bb91a72c006ccdd0aaf4f4f5b"
+      "after": "3d8c5fe2a583d648662668fd879f2f3430acbbf3ac6dfc742961289e359f0610"
     },
     "src/components/learn/Buchstabensalat.tsx": {
       "before": "7b4ce6afef9e4d093780c0c27cbe3e5047d2ce9d9a4c4ef2d189460d2590f253",
@@ -1516,7 +1516,7 @@
     "src/data/course-instruction/toefl.ts": "9dc310d96cd6acaa4950ac53f493da9ecc4d851910fdea3c6e45c4d0303ee368",
     "src/data/course-instruction/types.ts": "964ba53a71412a25df725f523683d1b83f31d1c1f13823f0c68b31716c656af6",
     "src/data/da-komposita.ts": "fc7903f775fe7e5b41b03cc703d210077ec2ecbd48538a69ad06e8ff28419c4f",
-    "src/data/essay-templates.ts": "78ee796b2e90adeab722b41006422d6b7532903ff77fff42e2b6b31552aca9d1",
+    "src/data/essay-templates.ts": "bef93b17a67e23314464feef44704bee379c21e136dc5a54804cdc3efda2ea9f",
     "src/data/exercises.ts": "759ca750f29bbdab62a7b86459a1b84b4ee0bbadad3407dea0b47b1829f46b10",
     "src/data/false-friends.ts": "0b4054c874641e3243770c24d267c2a688f4c263b3213f16644bd69f55eef95b",
     "src/data/flashcards.ts": "92aa339b35e73e3e884d6eb6f6c782e12eebe68011e481e34df5838ba2ac28a0",

@@ -123,7 +123,7 @@
     },
     "src/data/speech-catalogue.json": {
       "before": "3597f0ff04aaa2abc53cbf4f94728147685e1ed45b55f33d156f3057b4ab5578",
-      "after": "92c397d7df55ff8bdaec3f73a08595c6544d2eaa478849b86959b15906849ed3"
+      "after": "f82987a70721d795eaa1f632830b77663869ffce31742f9f51ccfa152ef1ce37"
     },
     "src/components/layout/LayoutShell.tsx": {
       "before": "1a03fb08cd1508dbc056b67ddf7dcf6cbff0e9bedb34e4ef2ed68e11ed8c18bd",
@@ -455,6 +455,10 @@
       "before": "947fc863a86084f469fbb1b1a90a7f22d656f1abc585d204efc8797829622452",
       "after": "42f4ef7c73a2be2901e2f724a619cf094d6ff03e096d63ee155607d6983fd112",
       "kept": 2
+    },
+    "src/app/writing/page.tsx": {
+      "before": "7fa20b0c1e2380125ff82e506120ea724d533c73cc6663ccb4908b78a4ebcb50",
+      "after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
   },
   "movedSelectors": 2,
@@ -552,6 +556,15 @@
     "src/components/learn/WortpaareQuiz.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",
       "after": "8f0e7c0e1cc3adbc6c4d3a6ea0ffc64d9cf36f1218856b464c71ad3c7fc54733"
+    },
+    "src/components/learn/BriefeSchreiben.tsx": {
+      "before": "dbe52f94b5424fe1aa3886d756c1561c08b03b2789ed20643f1cc57871a18ac4",
+      "after": "c40d60792628363cf924687d81172e62019b344af576b55d14ff69c059951f26",
+      "reason": "Letter list moved to hub library cards; completed letters persist per learner (writingProgress)."
     }
+  },
+  "removedSelectors": {
+    "count": 2,
+    "reason": "Writing Practice moved to the Practice hub layout: the level and type selects became search and type chips (all prompts share one level)."
   }
 }

@@ -37,7 +37,7 @@ export const ESSAY_TEMPLATES: EssayTemplate[] = [
         descriptionAr: "قدّم الموضوع واذكر أن الآراء تختلف",
         phrases: [
           { de: "The issue of ... has become increasingly controversial in recent years.", en: "The issue of ... has become increasingly controversial in recent years.", ar: "أصبحت قضية ... مثيرة للجدل بشكل متزايد في السنوات الأخيرة." },
-          { de: "There is no doubt that ... is a topic that divides opinion.", en: "There is no doubt that ... is a topic that divides opinion.", ar: "لا شك أن ... موضوع ي divide الآراء." },
+          { de: "There is no doubt that ... is a topic that divides opinion.", en: "There is no doubt that ... is a topic that divides opinion.", ar: "لا شك أن ... موضوع يقسم الآراء." },
           { de: "Many people believe that ..., while others argue that ...", en: "Many people believe that ..., while others argue that ...", ar: "يعتقد الكثير من الناس أن ...، بينما يجادل آخرون بأن ..." },
           { de: "In this essay, I will examine both sides of the argument before giving my view.", en: "In this essay, I will examine both sides of the argument before giving my view.", ar: "في هذا المقال، سأفحص جانبي الحجة قبل إبداء رأيي." },
           { de: "The question of whether ... has sparked widespread debate.", en: "The question of whether ... has sparked widespread debate.", ar: "أثارت مسألة ما إذا كان ... جدلاً واسع النطاق." },
