@@ -144,10 +144,14 @@ test('J6: after the CEFR check, the study plan builds a 26-week route to the nex
  // Store a B1 placement result for this learner exactly where the app keeps it.
  await p.evaluate(rec=>{const profile=JSON.parse(sessionStorage.getItem('englishcamp-session-profile-v1'));const key=profile.cloudId?`englishcamp-cloud-learner-v1:${profile.cloudId}:englishcamp-placement-v1`:`englishcamp-learner-v1:${profile.number}:englishcamp-placement-v1`;(profile.cloudId?localStorage:sessionStorage).setItem(key,JSON.stringify(rec));},record);
  await p.goto(base+'study-plan',{waitUntil:'networkidle'});
- assert.match(await p.locator('button[aria-label="Planning window"]').innerText(),/6 months · CEFR route/,'learners with a CEFR result start on the 6-month route');
+ // M4: every new plan is 26 weeks × 6 days × 90 minutes; the learner picks the start, the time and a rest day.
+ assert.equal(await p.locator('button[aria-label="Planning window"]').count(),0,'no planning window to choose');
+ assert.equal(await p.locator('button[aria-label="Session length"]').count(),0,'no session length to choose');
+ assert.match(await p.locator('button[aria-label="Rest and catch-up day"]').innerText(),/Sunday/);
+ assert.match(await p.locator('.camp-plan-format').innerText(),/156 sessions, 234 hours/);
  assert.match(await p.locator('button[aria-label="Plan level"]').innerText(),/B1/);
- await p.locator('button[aria-label="Session length"]').click();await p.getByRole('option',{name:'90 minutes'}).click();
- const saturday=p.locator('.camp-study-days label',{hasText:'Sat'}).locator('input');if(!(await saturday.isChecked()))await saturday.click();
+ // Start today so this week's grid holds sessions (the form suggests tomorrow).
+ await p.locator('input[name="startDate"]').fill(await p.evaluate(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}));
  await p.getByRole('button',{name:'Save my study timetable'}).click();
  await p.locator('#route-heading').waitFor({timeout:10000});
  assert.match(await p.locator('#route-heading').innerText(),/B1\s*→?\s*(to\s*)?B2/);

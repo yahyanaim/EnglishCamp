@@ -1016,11 +1016,11 @@
     },
     "src/components/placement/StudyTimetable.tsx": {
       "before": "47ef66a3b09f0d9250708ba2d872bbdfcbf39def07b812064daeff28be864099",
-      "after": "da71c3e48a2138321ddc04d3b8f81d7e8a3c3b8c67d8a0a42324bc1c0e85c752"
+      "after": "bfc7384f4bb0b6d4506926a9842974c739eaac50a68a80cfc56265d25544a641"
     },
     "src/lib/placement.ts": {
       "before": "cb1d2f8b768e0ebda0192ee346a4696e85aea04833dd40295a48ed9516a77906",
-      "after": "6e5a8c50980b66f09bff671cef5654f694447c88c5e33daec56983fd84ddc877"
+      "after": "b9de7847e62d458a5b5f6f2eb9fb470f9b99937002063c30f19f387ec6315ab1"
     },
     "src/lib/placementCertificate.ts": {
       "before": "4c06ed84282a8fc61ed7bc0d84cf0092f17cb8579839a671f80f92938725c901",

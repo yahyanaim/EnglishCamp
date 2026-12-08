@@ -4,10 +4,10 @@ import { LEVEL_STUDY_PLANS } from '@/data/level-study-plans';
 import { HOURS_PER_LEVEL, ROUTE_CHECKPOINT_WEEKS, ROUTE_COMPONENTS, ROUTE_EXAMS, ROUTE_LANGUAGE, ROUTE_PHASES, ROUTE_WEEKS, type RouteCheckpointKind, type RouteComponent, type RouteExam, type RoutePhase } from '@/lib/sixMonthRouteData';
 import { localDateKey, parseStudyDate } from './studyPlanner';
 import { routeCourseLessons, type RouteCourseLesson } from './routeCourses';
-import type { StudyAdaptation, StudyPriority, StudySchedule } from './placement';
+import { SESSION_BLOCKS, isFixedPlan, type StudyAdaptation, type StudyPriority, type StudySchedule } from './placement';
 
 export type RouteLink = { label: string; href: string; external?: boolean };
-export type RouteSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: PlacementLevel; kind: 'study' | 'mock' | 'retest' | 'final'; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; /** the skill the weighted mix gave this slot, before a course lesson was placed */ allocated: RouteComponent };
+export type RouteSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: PlacementLevel; kind: 'study' | 'mock' | 'retest' | 'final'; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; /** M4: the four timed blocks of a 90-minute session (fixed-format plans) */ parts?: { label: string; minutes: number }[]; /** the skill the weighted mix gave this slot, before a course lesson was placed */ allocated: RouteComponent };
 export type RouteCheckpoint = { week: number; kind: RouteCheckpointKind; title: string; date: Date; tasks: RouteLink[]; canDo: string[] };
 export type RouteReview = { week: number; weakSkills: RouteComponent[] };
 export type SixMonthRoute = {
@@ -89,6 +89,7 @@ export function buildSixMonthRoute(schedule: StudySchedule, adaptation?: StudyAd
     return { ...phase, weights: routeWeights(phase, target, boosted), boosted, sessions: 0, lessons: routeCourseLessons(target, phase.index), scheduled: 0 };
   });
   const sessions: RouteSession[] = [], counters: Record<string, number> = {};
+  const blocks = isFixedPlan(schedule) ? SESSION_BLOCKS.map(b => ({ label: b.name, minutes: b.minutes })) : null;
   const phaseSlots = new Map<number, RouteComponent[]>(), used = new Map<number, number>();
   // Count the study days in each phase first, then allocate across the whole phase for a smooth mix.
   const days: { day: number; week: number; phase: number }[] = [];
@@ -115,7 +116,7 @@ export function buildSixMonthRoute(schedule: StudySchedule, adaptation?: StudyAd
       return;
     }
     const material = phase === 1 ? skillLevel(component) : CEFR_LEVELS[Math.max(levelIndex(skillLevel(component)), levelIndex(target))];
-    sessions.push({ ...base, component, allocated: component, level: material, kind: 'study', ...studySession(component, phase, material, target, n) });
+    sessions.push({ ...base, component, allocated: component, level: material, kind: 'study', ...studySession(component, phase, material, target, n), ...(blocks ? { parts: blocks } : {}) });
   });
   // Course lessons: each month's lessons take study sessions of their own skill first, then any free study session,
   // so every lesson gets a date when the month has enough sessions. Lesson order within the month is kept.
@@ -164,7 +165,8 @@ export function routeCalendar(route: SixMonthRoute, name: string, origin = "http
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EnglishCamp//Six-month route//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:EnglishCamp 6-month route"];
   for (const s of route.sessions) {
     const url = s.external ? s.href : new URL(s.href, base).href;
-    const description = `${name}: ${route.start} to ${route.target} · week ${s.week} of 26\n${s.task}`;
+    const steps = s.parts?.length ? `\n${s.parts.map(p => `${p.minutes} min · ${p.label}`).join('\n')}` : '';
+    const description = `${name}: ${route.start} to ${route.target} · week ${s.week} of 26\n${s.task}${steps}`;
     lines.push("BEGIN:VEVENT", `UID:${s.id}@englishcamp.local`, `DTSTAMP:${utc(now)}`, `DTSTART:${utc(s.start)}`, `DTEND:${utc(s.end)}`, `SUMMARY:${escapeICS(`EnglishCamp: ${s.title}`)}`, `DESCRIPTION:${escapeICS(description)}`, `URL:${url}`, "STATUS:CONFIRMED", "TRANSP:TRANSPARENT", "END:VEVENT");
   }
   lines.push("END:VCALENDAR");

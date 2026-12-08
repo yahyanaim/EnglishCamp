@@ -116,6 +116,11 @@ export async function adminReport(action:string,url:URL,env:LearnerEnv){
     EXISTS(SELECT 1 FROM cloud_study_plans p WHERE p.learner_id=l.id AND p.archived_at IS NULL AND p.kind<>'exam') cefr,
     EXISTS(SELECT 1 FROM cloud_study_plans p WHERE p.learner_id=l.id AND p.archived_at IS NULL AND p.kind='exam') exam
    FROM cloud_learners l)`).first().catch(()=>null);
+ // M4: average sessions done per week on 6-month plans, from the summaries learners chose to share (#94).
+ const pace=await db.prepare(`SELECT COUNT(*) plans,AVG(done/MAX(1.0,MIN(26.0,(julianday(date('now'))-julianday(start))/7.0))) perWeek FROM (
+   SELECT CAST(json_extract(records_json,'$.studyPlan.lessonsDone') AS REAL) done,json_extract(records_json,'$.studyPlan.startDate') start
+   FROM cloud_learning_records WHERE json_extract(records_json,'$.studyPlan.weeks')=26) WHERE julianday(start)<=julianday('now')`).first<{plans:number;perWeek:number|null}>().catch(()=>null);
+ if(paths)(paths as Record<string,unknown>).pace={plans:pace?.plans||0,perWeek:pace?.perWeek==null?null:Math.round(pace.perWeek*10)/10};
  const invitations=await db.prepare(`SELECT COUNT(*) total,COALESCE(SUM(redeemed_at IS NOT NULL),0) used,COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NULL AND expires_at>unixepoch()),0) pending,COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NOT NULL),0) revoked,COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NULL AND expires_at<=unixepoch()),0) expired FROM cloud_invitations`).first();
  const cached=await rows(db,`SELECT summary_json row FROM cloud_admin_summaries ORDER BY learner_id LIMIT 201`),quizzes=cached.flatMap((s:any)=>s.quizzes).filter((q:any)=>Date.parse(q.takenAt)>=Date.parse(since)&&Date.parse(q.takenAt)<Date.parse(until)),allBadges=cached.flatMap((s:any)=>s.badges);
  const awardDays=new Map<string,number>();for(const badge of allBadges){if(Date.parse(badge.at)>=Date.parse(since)&&Date.parse(badge.at)<Date.parse(until)){const day=badge.at.slice(0,10);awardDays.set(day,(awardDays.get(day)||0)+1);}}

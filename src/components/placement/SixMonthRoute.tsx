@@ -14,7 +14,7 @@ import { localDateKey } from "@/lib/studyPlanner";
 import { downloadLocalFile } from "@/lib/localDownload";
 import { routeCourses, type RouteCourseLesson } from "@/lib/routeCourses";
 import { useProgress } from "@/store/useProgress";
-import type { PlacementRecord, StudyAdaptation, StudySchedule } from "@/lib/placement";
+import { isFixedPlan, type PlacementRecord, type StudyAdaptation, type StudySchedule } from "@/lib/placement";
 
 const VERDICT = {
   "on-track": "This plan gives about the time Cambridge suggests for one CEFR level. Complete the sessions and checks to stay on track.",
@@ -50,16 +50,16 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
   const toggle = (id: string) => { let xp = 0; if (update(r => { const next = toggleStudySession(r, id); xp = next.xp; return next.record; }) && xp) useProgress.getState().addXP(xp); };
   const review = (week: number) => record.studyReviews?.[routeReviewKey(schedule.id, week)] ?? emptyStudyReview();
   const saveReview = (week: number, change: (r: ReturnType<typeof emptyStudyReview>) => ReturnType<typeof emptyStudyReview>) => update(r => ({ ...r, studyReviews: { ...r.studyReviews, [routeReviewKey(schedule.id, week)]: change(r.studyReviews?.[routeReviewKey(schedule.id, week)] ?? emptyStudyReview()) } }));
-  const language = ROUTE_LANGUAGE[route.target];
+  const language = ROUTE_LANGUAGE[route.target], fixed = isFixedPlan(schedule);
   const exportCalendar = () => { downloadLocalFile(new Blob([routeCalendar(route, learnerName, window.location.origin)], { type: "text/calendar;charset=utf-8" }), "englishcamp-6-month-route.ics"); setNotice("Calendar file downloaded. Import it once to avoid duplicates."); };
 
   return (
     <section className="camp-route" aria-labelledby="route-heading">
       <header className="camp-route-hero">
         <div className="camp-route-hero-main">
-          <p className="camp-route-eyebrow">Your 6-month CEFR route</p>
+          <p className="camp-route-eyebrow">Your 6-month CEFR route{fixed ? "" : " · Custom plan"}</p>
           <h2 id="route-heading">{route.start === route.target ? `${route.start} · keep and refine` : <>{route.start} <span aria-hidden="true">→</span><span className="sr-only">to</span> {route.target}</>}</h2>
-          <p>{ROUTE_WEEKS} weeks · {schedule.days.length} {schedule.days.length === 1 ? "session" : "sessions"} a week · {schedule.minutes} minutes · starts {new Date(schedule.startDate + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</p>
+          <p>{ROUTE_WEEKS} weeks · {schedule.days.length} {schedule.days.length === 1 ? "session" : "sessions"} a week · {schedule.minutes} minutes{fixed ? ` · rest day ${new Date(2026, 10, 1 + (schedule.restDay ?? 0)).toLocaleDateString(undefined, { weekday: "long" })}` : ""} · starts {new Date(schedule.startDate + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</p>
           <div className="camp-route-progress" role="progressbar" aria-label="Route sessions completed" aria-valuemin={0} aria-valuemax={route.sessions.length} aria-valuenow={completed}><span style={{ width: `${(completed / Math.max(1, route.sessions.length)) * 100}%` }} /></div>
           <p className="camp-route-progress-label">{completed} of {route.sessions.length} sessions done · week {currentWeek} of {ROUTE_WEEKS}</p>
         </div>

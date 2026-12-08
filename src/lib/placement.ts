@@ -10,7 +10,14 @@ export const PLACEMENT_KEY='englishcamp-placement-v1';
 export type PlacementAnswers=Record<string,number>;
 export type PlacementResult={id:string;completedAt:string;version:typeof PLACEMENT_VERSION;answers:PlacementAnswers;communication?:CommunicationCheck};
 export type StudyGoal='everyday'|'ielts'|'toefl'|'b2-first';
-export type StudySchedule={id:string;updatedAt:string;startDate:string;time:string;days:number[];minutes:15|25|40|60|90;goal:StudyGoal;startingLevel:PlacementLevel;weeks?:4|8|12|26};
+export type StudySchedule={id:string;updatedAt:string;startDate:string;time:string;days:number[];minutes:15|25|40|60|90;goal:StudyGoal;startingLevel:PlacementLevel;weeks?:4|8|12|26;format?:typeof FIXED_PLAN_FORMAT;restDay?:number};
+/** M4: every new CEFR plan is 26 weeks × 6 study days × 90 minutes; the seventh day is for rest and catch-up. */
+export const FIXED_PLAN_FORMAT='fixed-26x6x90' as const;
+export const FIXED_PLAN={weeks:26 as const,daysPerWeek:6,minutes:90 as const,sessions:156,hours:234};
+/** The four blocks of a 90-minute session, in order. */
+export const SESSION_BLOCKS=[{name:'Warm-up and review',minutes:10},{name:'Main lesson',minutes:35},{name:'Practice',minutes:35},{name:'Wrap-up: recap and a speaking or writing check',minutes:10}] as const;
+export const isFixedPlan=(s:StudySchedule|null|undefined):boolean=>!!s&&s.format===FIXED_PLAN_FORMAT;
+export const studyDaysWithout=(restDay:number)=>[0,1,2,3,4,5,6].filter(d=>d!==restDay);
 export type ArchivedStudyPlan={id:string;startDate:string;startingLevel:PlacementLevel;weeks:number;done:number;total:number;archivedAt:string};
 export type PlacementRecord={version:1;status:'new'|'skipped'|'in-progress'|'complete';answers:PlacementAnswers;startedAt:string;results:PlacementResult[];schedule:StudySchedule|null;communication?:CommunicationCheck;studyDone?:string[];studyReviews?:Record<string,StudyReview>;cefr?:CefrRecord;studyXp?:Record<string,string>;archivedPlans?:ArchivedStudyPlan[]};
 export const emptyPlacement=():PlacementRecord=>({version:1,status:'new',answers:{},startedAt:'',results:[],schedule:null});
@@ -29,7 +36,8 @@ export function gradePlacement(answers:PlacementAnswers){
 const isDate=(s:unknown)=>typeof s==='string'&&Number.isFinite(Date.parse(s));
 export function validStudySchedule(value:unknown):value is StudySchedule{
  if(!value||typeof value!=='object')return false;const s=value as StudySchedule;
- return typeof s.id==='string'&&/^[\w-]{6,80}$/.test(s.id)&&isDate(s.updatedAt)&&typeof s.startDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.startDate)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s.time)&&Array.isArray(s.days)&&s.days.length>0&&s.days.length<=7&&new Set(s.days).size===s.days.length&&s.days.every(n=>Number.isInteger(n)&&n>=0&&n<=6)&&[15,25,40,60,90].includes(s.minutes)&&['everyday','ielts','toefl','b2-first'].includes(s.goal)&&CEFR_LEVELS.includes(s.startingLevel)&&(s.weeks===undefined||[4,8,12,26].includes(s.weeks));
+ return typeof s.id==='string'&&/^[\w-]{6,80}$/.test(s.id)&&isDate(s.updatedAt)&&typeof s.startDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.startDate)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s.time)&&Array.isArray(s.days)&&s.days.length>0&&s.days.length<=7&&new Set(s.days).size===s.days.length&&s.days.every(n=>Number.isInteger(n)&&n>=0&&n<=6)&&[15,25,40,60,90].includes(s.minutes)&&['everyday','ielts','toefl','b2-first'].includes(s.goal)&&CEFR_LEVELS.includes(s.startingLevel)&&(s.weeks===undefined||[4,8,12,26].includes(s.weeks))
+  &&(s.format===undefined||(s.format===FIXED_PLAN_FORMAT&&s.weeks===26&&s.minutes===90&&Number.isInteger(s.restDay)&&s.restDay!>=0&&s.restDay!<=6&&s.days.length===6&&!s.days.includes(s.restDay!)));
 }
 export function readPlacement(storage:SessionStorage):PlacementRecord{
  try{const data=JSON.parse(storage.getItem(PLACEMENT_KEY)||'null');if(data?.version!==1)return emptyPlacement();const results=Array.isArray(data.results)?data.results.filter((r:PlacementResult)=>r&&typeof r.id==='string'&&/^[\w-]{6,80}$/.test(r.id)&&r.version===PLACEMENT_VERSION&&isDate(r.completedAt)&&placementComplete(validAnswers(r.answers))).map((r:PlacementResult)=>({...r,answers:validAnswers(r.answers),...(r.communication?{communication:validCommunication(r.communication)}:{})})):[];
