@@ -77,6 +77,23 @@ test('membership page is registered in the admin navigation with confirmations f
 test('the learners table can extend a free trial with the same audited action',()=>{
  const page=fs.readFileSync('src/components/admin/AdminLearners.tsx','utf8');
  assert.match(page,/ExtendDialog/);assert.match(page,/Extend free trial/);
- assert.match(page,/payment\.mode==='trial'&&payment\.paidUntil<=billing\.asOf/,'only trial profiles without paid access');
+ assert.match(page,/payment\.mode==='legacy'\|\|\(payment\.mode==='trial'&&payment\.paidUntil<=billing\.asOf\)/,'grandfathered profiles, and trial profiles without paid access');
+ assert.match(page,/legacy:l\.payment\.mode==='legacy'/);
  assert.match(fs.readFileSync('src/components/admin/AdminMembership.tsx','utf8'),/membership-extend/);
+});
+test('a grandfathered profile moves to a dated free trial only on an explicit request, once, with an audit row',async()=>{
+ const f=fixture();try{
+  f.learner('old','legacy',null);f.learner('bare','trial',0);f.sql.exec("DELETE FROM cloud_memberships WHERE learner_id='bare'");const c=await f.login();
+  assert.equal((await f.call('membership-extend',{id:'old',days:14,requestId:crypto.randomUUID()},c)).status,409,'plain extend leaves grandfathered access alone');
+  assert.equal(f.sql.prepare("SELECT mode FROM cloud_memberships WHERE learner_id='old'").get().mode,'legacy');
+  const body={id:'old',days:14,requestId:crypto.randomUUID(),fromLegacy:true};
+  const d=await(await f.call('membership-extend',body,c)).json();assert.equal(d.fromLegacy,true);assert.ok(Math.abs(d.trialUntil-(now()+14*DAY))<5);
+  const row=f.sql.prepare("SELECT mode,trial_until t FROM cloud_memberships WHERE learner_id='old'").get();assert.equal(row.mode,'trial');assert.equal(row.t,d.trialUntil);
+  const again=await(await f.call('membership-extend',body,c)).json();assert.equal(again.repeated,true);assert.equal(f.sql.prepare("SELECT trial_until t FROM cloud_memberships WHERE learner_id='old'").get().t,d.trialUntil);
+  // A profile from before billing has no membership row; it is grandfathered too and gets a row.
+  const bare=await(await f.call('membership-extend',{id:'bare',days:7,requestId:crypto.randomUUID(),fromLegacy:true},c)).json();assert.ok(Math.abs(bare.trialUntil-(now()+7*DAY))<5);
+  assert.equal(f.sql.prepare("SELECT mode FROM cloud_memberships WHERE learner_id='bare'").get().mode,'trial');
+  assert.equal((await f.call('membership-extend',{id:'ghost',days:7,requestId:crypto.randomUUID(),fromLegacy:true},c)).status,404);
+  const audit=f.sql.prepare("SELECT learner_id,detail FROM cloud_admin_audit ORDER BY at").all();assert.deepEqual(audit.map(a=>a.detail),['grandfathered → trial, 14 days','grandfathered → trial, 7 days']);
+ }finally{f.sql.close()}
 });
