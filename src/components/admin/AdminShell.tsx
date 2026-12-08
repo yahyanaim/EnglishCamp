@@ -10,9 +10,11 @@ import {Button} from '@/components/ui/shadcn/button';
 import {PageLoading} from '@/components/ui/PageLoading';
 import {AdminWorkspaceProvider,AdminEnvironment,AdminWorkspaceTools} from './AdminWorkspace';
 import {adminNavigation,adminGroups} from './adminNavigation';
+import {watchTableLabels} from '@/lib/tableLabels';
 import './admin.css';
 import './workspace.css';
 import './admin-glass.css';
+import './admin-tables.css';
 export const adminPages=adminNavigation.map(p=>p.id);
 
 export function AdminShell({children}:{children:ReactNode}){
@@ -30,6 +32,8 @@ export function AdminShell({children}:{children:ReactNode}){
     return()=>{active=false;};
   },[login,pathname]);
   useEffect(()=>{setOpen(false);},[pathname]);
+  // Tables turn into labelled cards on tablets and phones (see admin-tables.css).
+  useEffect(()=>{if(login||!ready)return;const root=document.querySelector<HTMLElement>('.camp-admin');return root?watchTableLabels(root):undefined;},[login,ready]);
   useEffect(()=>{
     if(login)return;
     const verify=()=>{void fetch('/api/invitations/admin/session',{cache:'no-store',signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(d=>{

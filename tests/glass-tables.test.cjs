@@ -19,3 +19,19 @@ test('learner tables share one liquid-glass style in light and dark, with a stic
  assert.match(css,/\.dark \.camp-workspace \{/);assert.match(css,/position: sticky;/);assert.match(css,/prefers-reduced-motion/);
  assert.ok(!/!important/.test(css));
 });
+
+const {labelTable}=require('../src/lib/tableLabels.ts');
+function cell(text,attrs={}){const a=new Map(Object.entries(attrs));return{textContent:text,getAttribute:k=>a.has(k)?a.get(k):null,setAttribute:(k,v)=>a.set(k,v),attrs:a};}
+function table(head,rows,attrs={}){const a=new Map(Object.entries(attrs));return{tHead:head?{rows:[{children:head}]}:null,tBodies:[{rows:rows.map(r=>({children:r}))}],hasAttribute:k=>a.has(k),setAttribute:(k,v)=>a.set(k,v),removeAttribute:k=>a.delete(k),attrs:a};}
+test('tables become labelled cards on narrow screens only when their structure allows it',()=>{
+ const rows=[[cell('EC-1'),cell('Sara'),cell('')],[cell('EC-2'),cell('Omar'),cell('')]];
+ const ok=table([cell('ID'),cell(' Learner\n '),cell('')],rows);
+ assert.equal(labelTable(ok),true);assert.ok(ok.attrs.has('data-stack'));
+ assert.deepEqual(rows[0].map(c=>c.attrs.get('data-label')),['ID','Learner',''],'header text, trimmed; unnamed action column stays empty');
+ const mergedRow=table([cell('A'),cell('B')],[[cell('x',{colspan:'2'})]]);assert.equal(labelTable(mergedRow),false);assert.ok(!mergedRow.attrs.has('data-stack'));
+ assert.equal(labelTable(table(null,rows)),false,'no header row');
+ assert.equal(labelTable(table([cell('A'),cell('B')],rows,{'data-no-stack':''})),false,'opt-out');
+ const css=fs.readFileSync('src/components/admin/admin-tables.css','utf8'),shell=fs.readFileSync('src/components/admin/AdminShell.tsx','utf8');
+ assert.match(css,/@media \(max-width: 900px\)/);assert.match(css,/content: attr\(data-label\)/);assert.match(shell,/watchTableLabels\(root\)/);
+ assert.match(fs.readFileSync('src/components/layout/glass-tables.css','utf8'),/table\[data-stack\]/);
+});

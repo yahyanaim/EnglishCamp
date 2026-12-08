@@ -12,10 +12,10 @@ import { Trophy, Lock } from "lucide-react";
 const categoryColors: Record<string, string> = {
   streak: "bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] font-extrabold shadow-sm border-[var(--color-warning)]",
   xp: "bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] font-extrabold shadow-sm border-[var(--color-warning)]",
-  exercises: "text-[#9B59B6] bg-[#9B59B6] text-white border-[#9B59B6]",
-  vocab: "bg-emerald-500 text-white font-bold border-[var(--color-success)]",
+  exercises: "bg-[#F3E8FF] text-[#6B21A8] font-bold border-[#9B59B6] dark:bg-[#3b2452] dark:text-[#e9d5ff]",
+  vocab: "bg-emerald-50 text-emerald-800 font-bold border-[var(--color-success)] dark:bg-emerald-950 dark:text-emerald-200",
   quiz: "text-[var(--color-text-info)] bg-[var(--color-info-bg)] text-[var(--color-text-info)] border-[var(--color-info)]",
-  errors: "bg-red-500 text-white font-bold border-[var(--color-error)]",
+  errors: "bg-red-50 text-red-800 font-bold border-[var(--color-error)] dark:bg-red-950 dark:text-red-200",
   special: "text-[var(--color-primary)] bg-[var(--color-primary-subtle)] border-[var(--color-primary)]",
 };
 
