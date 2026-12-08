@@ -45,8 +45,8 @@ test('a paper is hidden until the owner approves it; only the owner can approve'
  const f=fixture();try{
   const{cookie}=await f.learner();
   let s=await(await exam(f,'status',undefined,cookie)).json();
-  assert.deepEqual(s.levels.filter(l=>!l.upcoming).map(l=>[l.level,l.available]),[['A1',false],['A2',false],['B1',false],['B2',false]]);
-  assert.deepEqual(s.levels.filter(l=>l.upcoming).map(l=>l.level),['C1','C2']);
+  assert.deepEqual(s.levels.filter(l=>!l.upcoming).map(l=>[l.level,l.available]),[['A1',false],['A2',false],['B1',false],['B2',false],['C1',false],['C2',false]]);
+  assert.deepEqual(s.levels.filter(l=>l.upcoming).map(l=>l.level),[]);
   assert.equal((await approve(f,'')).status,401);
   const c=await owner(f);assert.equal((await approve(f,c)).status,200);
   s=await(await exam(f,'status',undefined,cookie)).json();assert.equal(s.levels.find(l=>l.level==='B1').available,true);

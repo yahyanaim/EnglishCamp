@@ -2,13 +2,15 @@ import { A1_PAPER } from './a1';
 import { A2_PAPER } from './a2';
 import { B1_PAPER } from './b1';
 import { B2_PAPER } from './b2';
+import { C1_PAPER } from './c1';
+import { C2_PAPER } from './c2';
 import type { ExamItem, ExamPaper, ExamPart, ExamSkill, SectionId } from './types';
 
 export type { ExamPaper, ExamLevel, ExamSkill, SectionId } from './types';
 
-/** Levels with a written paper. C1 and C2 are shown as "coming soon". */
-export const EXAM_PAPERS: Record<'A1' | 'A2' | 'B1' | 'B2', ExamPaper> = { A1: A1_PAPER, A2: A2_PAPER, B1: B1_PAPER, B2: B2_PAPER };
-export const UPCOMING_LEVELS = ['C1', 'C2'] as const;
+/** Every CEFR level has a written paper (each starts as a draft until the owner approves it). */
+export const EXAM_PAPERS: Record<'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2', ExamPaper> = { A1: A1_PAPER, A2: A2_PAPER, B1: B1_PAPER, B2: B2_PAPER, C1: C1_PAPER, C2: C2_PAPER };
+export const UPCOMING_LEVELS = [] as const;
 
 const objective = (item: ExamItem) => item.kind === 'choice' || item.kind === 'gap';
 
