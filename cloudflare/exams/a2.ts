@@ -10,7 +10,7 @@ import type { ExamPaper } from './types';
 export const A2_PAPER: ExamPaper = {
   id: 'a2-form-1',
   level: 'A2',
-  version: 1,
+  version: 2,
   title: 'A2 end-of-programme exam',
   modelledOn: { exam: 'Cambridge English A2 Key', formatSource: 'https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/' },
   sections: [
@@ -98,9 +98,9 @@ export const A2_PAPER: ExamPaper = {
         },
         {
           id: 'a2-w7', section: 'writing', title: 'Part 7',
-          instructions: 'Read about the three pictures. Write the story. Write 35 words or more.',
-          texts: [{ id: 'a2-w7-scenes', label: 'The pictures', body: 'Picture 1: A boy is at a bus stop in the rain. He is looking at his watch.\nPicture 2: The bus drives past the boy without stopping. The bus is full.\nPicture 3: A woman in a car stops next to the boy. She is smiling and opening the door.' }],
-          items: [{ id: 'a2-w7', kind: 'writing', skill: 'writing', prompt: 'Write the story shown in the three pictures.', points: ['Use all three pictures.', 'Say what happened and how the boy felt.'], minWords: 35, marks: 20 }],
+          instructions: 'Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.',
+          texts: [{ id: 'a2-w7-scenes', label: 'The pictures', body: 'Picture 1: bus stop · heavy rain · a boy · his watch · school bag\nPicture 2: a full bus · going past · the boy · no room\nPicture 3: a woman · her car · smiling · open door' }],
+          items: [{ id: 'a2-w7', kind: 'writing', skill: 'writing', prompt: 'Look at the three pictures. Write the story shown in the pictures.', points: ['Write about all three pictures.', 'Use the past tense: say what happened.', 'Say how the boy felt.'], minWords: 35, marks: 20 }],
         },
       ],
     },
@@ -114,14 +114,14 @@ export const A2_PAPER: ExamPaper = {
             { id: 'a2-l1-1', turns: [{ speaker: 'Woman', text: 'Did you get the train tickets?' }, { speaker: 'Man', text: 'Yes. The train was full at seven, so I got seats on the nine fifteen. It arrives at eleven.' }, { speaker: 'Woman', text: 'That’s OK. The meeting is at half past twelve.' }] },
             { id: 'a2-l1-2', turns: [{ speaker: 'Man', text: 'What would you like for your birthday? A book?' }, { speaker: 'Woman', text: 'I’ve got too many books! I’d really like a plant for my balcony. Or some flowers — but they die so quickly. A plant, please.' }] },
             { id: 'a2-l1-3', turns: [{ speaker: 'Woman', text: 'Where shall we have lunch? The café by the river?' }, { speaker: 'Man', text: 'It’s closed on Mondays. Let’s try the new place in the market. My sister says the soup is great.' }, { speaker: 'Woman', text: 'OK, the market then.' }] },
-            { id: 'a2-l1-4', turns: [{ speaker: 'Man', text: 'Excuse me, how much is this jacket?' }, { speaker: 'Woman', text: 'It was eighty pounds, but today everything is half price, so it’s forty.' }, { speaker: 'Man', text: 'Great, I’ll take it.' }] },
+            { id: 'a2-l1-4', turns: [{ speaker: 'Man', text: 'Excuse me, how much is this jacket?' }, { speaker: 'Woman', text: 'The blue one? It was eighty pounds, but today everything is half price, so it’s forty. The black one is sixty.' }, { speaker: 'Man', text: 'Sixty is too much. I’ll take the blue one.' }] },
             { id: 'a2-l1-5', turns: [{ speaker: 'Woman', text: 'What did you do at the weekend?' }, { speaker: 'Man', text: 'I wanted to play tennis, but it rained all day on Saturday. So I stayed at home and painted my bedroom. On Sunday I visited my grandparents.' }] },
           ],
           items: [
             { id: 'a2-l1-1', kind: 'choice', skill: 'listening', prompt: 'What time does their train leave?', choices: [{ id: 'A', text: '7:00' }, { id: 'B', text: '9:15' }, { id: 'C', text: '11:00' }], answer: 'B', explanation: 'The seven o’clock train was full; they have seats on the nine fifteen. It arrives at eleven.' },
             { id: 'a2-l1-2', kind: 'choice', skill: 'listening', prompt: 'What does the woman want for her birthday?', choices: [{ id: 'A', text: 'a book' }, { id: 'B', text: 'some flowers' }, { id: 'C', text: 'a plant' }], answer: 'C', explanation: 'She has too many books; flowers die quickly. “A plant, please.”' },
             { id: 'a2-l1-3', kind: 'choice', skill: 'listening', prompt: 'Where will they have lunch?', choices: [{ id: 'A', text: 'at the café by the river' }, { id: 'B', text: 'at a place in the market' }, { id: 'C', text: 'at his sister’s house' }], answer: 'B', explanation: 'The river café is closed on Mondays, so they go to the market.' },
-            { id: 'a2-l1-4', kind: 'choice', skill: 'listening', prompt: 'How much does the man pay for the jacket?', choices: [{ id: 'A', text: '£40' }, { id: 'B', text: '£80' }, { id: 'C', text: '£14' }], answer: 'A', explanation: 'It was £80 but today it is half price: £40.' },
+            { id: 'a2-l1-4', kind: 'choice', skill: 'listening', prompt: 'How much does the man pay for the jacket?', choices: [{ id: 'A', text: '£40' }, { id: 'B', text: '£80' }, { id: 'C', text: '£60' }], answer: 'A', explanation: 'The blue jacket was £80 but is half price today: £40. £60 is the black one, which he doesn’t buy.' },
             { id: 'a2-l1-5', kind: 'choice', skill: 'listening', prompt: 'What did the man do on Saturday?', choices: [{ id: 'A', text: 'He played tennis.' }, { id: 'B', text: 'He painted his room.' }, { id: 'C', text: 'He visited his grandparents.' }], answer: 'B', explanation: 'It rained, so he stayed home and painted his bedroom. He visited his grandparents on Sunday.' },
           ],
         },

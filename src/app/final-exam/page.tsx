@@ -73,7 +73,7 @@ export default function FinalExamPage() {
   }
 
   if (screen.kind === "exam") return <PageWrapper><div className="camp-hub-v2 camp-fx-page space-y-6" data-mode="exam">
-    <header className="camp-fx-examhead"><span className="camp-lesson-eyebrow">Final exam · {screen.view.paper.level}</span><h1>{screen.view.paper.title}</h1></header>
+    <h1 className="sr-only">{screen.view.paper.title}</h1>
     <ExamRunner view={screen.view} consent={consent || Object.values(screen.view.writing).some(w => w.assessed) || Object.values(screen.view.speaking).some(s => s.assessed) || (() => { try { return localStorage.getItem("final-" + screen.view.attemptId + "-consent") === "1"; } catch { return false; } })()} onSubmitted={() => { void load(); void openAttempt(screen.view.attemptId, true); }} />
   </div></PageWrapper>;
 
