@@ -35,3 +35,11 @@ test('tables become labelled cards on narrow screens only when their structure a
  assert.match(css,/@media \(max-width: 900px\)/);assert.match(css,/content: attr\(data-label\)/);assert.match(shell,/watchTableLabels\(root\)/);
  assert.match(fs.readFileSync('src/components/layout/glass-tables.css','utf8'),/table\[data-stack\]/);
 });
+
+test('the irregular verb tables cover 200 distinct verbs with every form filled in',()=>{
+ const {VERB_TABLES}=require('../src/data/verb-tables.ts'),{MORE_IRREGULAR_VERBS}=require('../src/data/irregular-verbs-more.ts');
+ const all=[...VERB_TABLES,...MORE_IRREGULAR_VERBS];
+ assert.equal(new Set(all.map(v=>v.infinitive)).size,200);
+ for(const v of MORE_IRREGULAR_VERBS)for(const k of ['infinitive','pastSimple','pastParticiple','thirdPerson','presentParticiple','meaning','arabic'])assert.ok(v[k]&&v[k].trim(),v.infinitive+' '+k);
+ for(const v of MORE_IRREGULAR_VERBS)assert.ok(!(v.pastSimple===v.infinitive+'ed'&&v.pastParticiple===v.infinitive+'ed'),v.infinitive+' is regular');
+});
