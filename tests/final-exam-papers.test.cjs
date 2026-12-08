@@ -7,6 +7,7 @@ const FORMAT={
  A1:{listening:[7,7,6,6],reading:[6,5,7,8],writing:2,speaking:4},
  A2:{reading:[6,7,5,6,6],listening:[5,5,5,5,5],writing:2,speaking:2},
  B1:{reading:[5,5,5,5,6,6],listening:[7,6,6,6],writing:3,speaking:4},
+ B2:{reading:[8,8,8,6,6,6,10],listening:[8,10,5,7],writing:4,speaking:4},
 };
 
 test('each paper follows the published format of its model exam',()=>{
@@ -18,7 +19,7 @@ test('each paper follows the published format of its model exam',()=>{
   assert.equal(paper.sections.reduce((n,s)=>n+s.weight,0),100,level+' weights');
   assert.match(paper.modelledOn.formatSource,/^https:\/\//);
  }
- assert.deepEqual([...UPCOMING_LEVELS],['B2','C1','C2']);
+ assert.deepEqual([...UPCOMING_LEVELS],['C1','C2']);
 });
 
 test('every question has a valid key and an explanation, and ids are unique',()=>{
