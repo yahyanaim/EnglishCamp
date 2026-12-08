@@ -75,9 +75,9 @@ html.dark .camp-frame main.camp-content .camp-rec-steps li[data-state="done"], h
 /* The Pronunciation page had its own spacing for the old recorder; the new card already has padding. */
 .camp-frame main.camp-content .camp-pronunciation-lab .camp-rec-feedback { margin: 0 !important; }
 
-/* Phones: the recorder steps stay small and on one row. */
+/* Phones: the recorder steps stay small; a step that does not fit wraps instead of hiding in a scroll area. */
 @container camp-main (max-width: 579px) {
-  .camp-frame main.camp-content .camp-rec-steps { flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .camp-frame main.camp-content .camp-rec-steps { flex-wrap: wrap; gap: 4px; overflow-x: visible; }
   .camp-frame main.camp-content .camp-rec-steps::-webkit-scrollbar { display: none; }
   .camp-frame main.camp-content .camp-rec-steps li { flex: none; gap: 4px; padding: 3px 7px 3px 3px; font-size: clamp(10px, 2.75vw, 11px); line-height: 1.2; white-space: nowrap; }
   .camp-frame main.camp-content .camp-rec-steps li > span { width: 17px; height: 17px; font-size: 10px; }

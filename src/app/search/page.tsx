@@ -169,7 +169,7 @@ className={`text-xs font-semibold px-4 py-1.5 rounded-[var(--radius-pill)] trans
                   <div className="flex items-center gap-2">
                     <LearningArt name="BookMarked" size={16} className="w-4 h-4 text-[#9B59B6]" />
                     <span className="text-sm font-semibold text-[var(--color-text-primary)]">{result.title}</span>
-                    <span className="text-[10px] font-medium text-[#9B59B6] bg-[#9B59B6] text-white px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold bg-[#F3E8FF] text-[#6B21A8] dark:bg-[#3b2452] dark:text-[#e9d5ff] px-2 py-0.5 rounded-full">
                       {result.sourceLabel}
                     </span>
                   </div>

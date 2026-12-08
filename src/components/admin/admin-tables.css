@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Admin tables on tablets and phones
+   Below 900px a data table no longer fits beside the card padding, so it used to be cut off at
+   the right edge with its last columns (often the actions) out of sight. Tables that
+   src/lib/tableLabels.ts can label (`data-stack`) become one card per row instead, each value
+   under its column name. Sortable column headers stay usable as a row of sort buttons.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .camp-admin table[data-stack] { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+  .camp-admin table[data-stack] thead { display: block; border: 0; }
+  .camp-admin table[data-stack] thead tr { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+  .camp-admin table[data-stack] thead th { display: none; padding: 0; border: 0; }
+  .camp-admin table[data-stack] thead th:has(button) { display: block; }
+  .camp-admin table[data-stack] thead th button { min-height: 36px; padding: 6px 10px; border: 1px solid var(--color-border-default); border-radius: 999px; background: var(--color-surface); }
+  .camp-admin table[data-stack] tbody { display: grid; gap: 10px; padding: 10px 12px 12px; }
+  .camp-admin table[data-stack] tbody tr { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--color-border-default); border-radius: 14px; background: var(--color-surface); }
+  .camp-admin table[data-stack] tbody tr:hover { background: var(--color-surface); }
+  .camp-admin table[data-stack] tbody td { display: grid; grid-template-columns: minmax(92px, 34%) minmax(0, 1fr); gap: 4px 12px; align-items: start; min-width: 0; padding: 6px 0 !important; border: 0; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+  .camp-admin table[data-stack] tbody td + td { border-top: 1px dashed color-mix(in srgb, var(--color-border-default) 70%, transparent); }
+  .camp-admin table[data-stack] tbody td::before { content: attr(data-label); color: var(--color-text-secondary); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.6; }
+  /* A column without a name (row actions) spans the card. */
+  .camp-admin table[data-stack] tbody td[data-label=""] { grid-template-columns: minmax(0, 1fr); }
+  .camp-admin table[data-stack] tbody td[data-label=""]::before { display: none; }
+  .camp-admin table[data-stack] tbody td > * { min-width: 0; max-width: 100%; justify-self: start; }
+  /* Empty and loading rows are single merged cells, so those tables keep their normal layout. */
+  .camp-admin .admin-data-scroll:has(> table[data-stack]),
+  .camp-admin .admin-table-wrap:has(> table[data-stack]) { overflow-x: visible; }
+  .camp-admin .admin-data-scroll:has(> table[data-stack]) + .admin-table-scroll-note,
+  .camp-admin .admin-table-wrap:has(> table[data-stack]) + .admin-table-scroll-note { display: none !important; }
+  /* An empty or loading table (one merged row) must not keep the desktop minimum width. */
+  .camp-admin table:not([data-stack]):has(tbody > tr:only-child > td[colspan]) { min-width: 0; }
+}
+
+/* Tablets: two values side by side in each card, so a row is not a long column. */
+@media (min-width: 600px) and (max-width: 900px) {
+  .camp-admin table[data-stack] tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .camp-admin table[data-stack] tbody td + td { border-top: 0; }
+  .camp-admin table[data-stack] tbody td { border-bottom: 1px dashed color-mix(in srgb, var(--color-border-default) 70%, transparent); }
+  .camp-admin table[data-stack] tbody td[data-label=""] { grid-column: 1 / -1; border-bottom: 0; }
+}

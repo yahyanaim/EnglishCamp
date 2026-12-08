@@ -110,6 +110,33 @@
   .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table thead th:first-child:not(#_):not(#__) { background: linear-gradient(var(--t-head), var(--t-head)), var(--t-sticky); }
 }
 
+/* Tablets: long column names may wrap, so a table fits its card instead of scrolling a few pixels. */
+@media (max-width: 1024px) {
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table th:not(#_):not(#__) { white-space: normal; }
+}
+
+/* Small phones: a table that tableLabels.ts could label (`data-stack`) becomes one card per row, each
+   value under its column name, so nothing hides past the right edge. Other tables keep the sticky
+   first column and sideways scroll above. */
+@media (max-width: 560px) {
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll):has(> table[data-stack]):not(#_):not(#__) { overflow-x: visible; background: var(--t-sheet); }
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack]:not(#_):not(#__) { display: block; min-width: 0; }
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack] thead:not(#_):not(#__) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack] tbody:not(#_):not(#__) { display: block; }
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack] tbody tr:not(#_):not(#__) { display: block; padding: 10px 14px; border-bottom: 1px solid var(--g-hair); }
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack] tbody tr:last-child:not(#_):not(#__) { border-bottom: 0; }
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack] :is(td, th):not(#_):not(#__) {
+    position: static; display: grid; grid-template-columns: minmax(84px, 36%) minmax(0, 1fr); gap: 10px;
+    min-width: 0; max-width: none; padding: 4px 0; border: 0; background: none; box-shadow: none; overflow-wrap: anywhere;
+  }
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack] :is(td, th)::before {
+    content: attr(data-label); color: var(--color-text-secondary); font: 600 11.5px/1.7 var(--font-body), sans-serif;
+  }
+  /* The first cell names the row: it reads as the card title, without a label. */
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack] tbody :is(td, th):first-child:not(#_):not(#__) { display: block; padding: 2px 0 6px; font-size: 14px; }
+  .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table[data-stack] tbody :is(td, th):first-child::before { content: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .camp-workspace :is(.overflow-x-auto, .camp-grammar-table-scroll) > table tbody tr:not(#_):not(#__) { transition: none; }
 }

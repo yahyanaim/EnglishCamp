@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { watchGridBalance } from "@/lib/gridBalance";
 import { watchTableScrollers } from "@/lib/tableScroll";
+import { watchTableLabels } from "@/lib/tableLabels";
 import "./symmetry.css";
 import "./page-polish.css";
 import "./liquid-glass.css";
@@ -20,8 +21,8 @@ export function GridBalance() {
   useEffect(() => {
     const main = document.querySelector<HTMLElement>("main.camp-content");
     if (!main) return undefined;
-    const stopGrid = watchGridBalance(main), stopTables = watchTableScrollers(main);
-    return () => { stopGrid?.(); stopTables(); };
+    const stopGrid = watchGridBalance(main), stopTables = watchTableScrollers(main), stopLabels = watchTableLabels(main);
+    return () => { stopGrid?.(); stopTables(); stopLabels(); };
   }, []);
   return null;
 }

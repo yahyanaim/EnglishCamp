@@ -167,7 +167,7 @@
     },
     "src/app/badges/page.tsx": {
       "before": "eb957c787dda6d09f76a2a4a0dcb8a17db954abea88497ff1d05c27d819076bb",
-      "after": "18663edfc44ca2a968583a7089c9051e4cfe26c3001e9386223b087f12d70346"
+      "after": "aa271bb6c8ce6fd5801d90362bf193f1dfa5870ea561378543793f7994661a04"
     },
     "src/app/ielts/page.tsx": {
       "before": "e1439f2673d2cef72cbe83cfd20f6ab5faf0fb24fc34462fb5bf3ecb1c550773",
@@ -291,7 +291,7 @@
     },
     "src/app/search/page.tsx": {
       "before": "c612fad439885ab28ecee13f8d082e152350564e00e454ed9eec556a2a6fd018",
-      "after": "62b20dbbb582796017bc756f99497110d15c6c25efce9a8c796f1d63ad324b0c"
+      "after": "fee99d01b7f926c93d8bdd83d668a9cda8e79fb23d1183d8211e1cc916311530"
     },
     "src/components/session/CloudNotesProvider.tsx": {
       "before": "2aff24b65ca26d1777061b422de6abfa5f4623207730da50af9d0255ad5f7658",

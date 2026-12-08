@@ -357,3 +357,6 @@ html.dark .camp-frame main.camp-content .camp-archify-open { color: #e9d5ff; }
   .camp-frame main.camp-content .camp-outline { top: 84px; }
   .camp-frame main.camp-content .camp-reader-body [id] { scroll-margin-top: 140px; }
 }
+
+/* The module title is the card's main link: give it a 44px touch target without changing the layout. */
+.camp-course-v2-card h3 > a { display: inline-block; padding-block: 11px; margin-block: -11px; }
