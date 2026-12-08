@@ -7,21 +7,25 @@ import type { RouteComponent } from './sixMonthRouteData';
  * Which EnglishCamp lessons each month of the 6-month route uses.
  * The A2 Key and B1 Preliminary routes use the route lessons (with A1 foundation lessons in months 1–2).
  * The B2 First route starts each month with its General English route lessons, then the course modules.
- * C1 and C2 use the existing course modules.
+ * C1 and C2 use the general High-Band course modules (no IELTS- or TOEFL-specific task lessons).
  */
 type Ref = { course: string; id: string; component: RouteComponent } | { route: string };
 const c = (course: string, component: RouteComponent, ...ids: string[]): Ref[] => ids.map(id => ({ course, id, component }));
 const r = (...ids: string[]): Ref[] => ids.map(route => ({ route }));
-const B2F = 'band4-5', ACAD = 'band5-6', TOEFL = 'band6-7', HIGH = 'band7-8';
+const B2F = 'band4-5', HIGH = 'band7-8';
+/** In the CEFR route the High-Band course is named for what it is used for here, not for the IELTS exam. */
+const ROUTE_COURSE_TITLE: Record<string, string> = { [HIGH]: 'High-Band Masterclass (C1–C2)' };
 const routeByPhase = (target: 'A2' | 'B1' | 'B2') => [1, 2, 3, 4, 5, 6].map(phase => r(...ROUTE_LESSONS.filter(l => l.target === target && l.phase === phase).map(l => l.id)));
 
+// C1 and C2 routes use the general High-Band modules only: lessons written for an IELTS or TOEFL task
+// (General Training letters, Writing Task 2, Speaking Part 2/3, exam mocks) stay on the exam pages.
 const C2_PLAN: Ref[][] = [
   c(HIGH, 'language', 'band4-grammar-inversion', 'band4-grammar-participles', 'band4-vocab-awl4'),
   c(HIGH, 'language', 'band4-writing-lexical-resource', 'band4-vocab-idioms', 'band4-vocab-science', 'band4-vocab-globalization'),
   [...c(HIGH, 'reading', 'band4-reading-writers-views', 'band4-reading-difficult-texts'), ...c(HIGH, 'listening', 'band4-listening-inference', 'band4-listening-distractors')],
-  [...c(HIGH, 'writing', 'band4-writing-sophisticated', 'band4-writing-complex-ideas', 'band4-writing-band8-essay'), ...c(HIGH, 'speaking', 'band4-speaking-storytelling', 'band4-speaking-abstract-topics', 'band4-speaking-pronunciation')],
-  [...c(HIGH, 'reading', 'band4-reading-time-pressure', 'band4-writing-complex-comparisons', 'band4-mock-toefl-reading'), ...c(HIGH, 'listening', 'band4-mock-ielts-listening')],
-  c(HIGH, 'language', 'band4-exam-day-strategies', 'band4-review'),
+  [...c(HIGH, 'writing', 'band4-writing-grammatical-range'), ...c(HIGH, 'speaking', 'band4-speaking-pronunciation'), ...c(HIGH, 'listening', 'band4-listening-accents')],
+  c(HIGH, 'reading', 'band4-reading-time-pressure'),
+  c(HIGH, 'language', 'band4-exam-day-strategies'),
 ];
 
 /** Puts a route's own lessons first in each month, before the course modules. */
@@ -39,12 +43,12 @@ export const ROUTE_COURSE_PLAN: Record<Exclude<PlacementLevel, 'A1'>, Ref[][]> =
     c(B2F, 'language', 'band1-review'),
   ]),
   C1: [
-    c(ACAD, 'language', 'band2-grammar-tenses', 'band2-grammar-complex', 'band2-vocab-collocations'),
-    c(HIGH, 'language', 'band4-grammar-inversion', 'band4-grammar-participles', 'band4-vocab-awl4', 'band4-writing-lexical-resource'),
+    c(HIGH, 'language', 'band4-grammar-inversion', 'band4-grammar-participles', 'band4-vocab-awl4'),
+    c(HIGH, 'writing', 'band4-writing-lexical-resource', 'band4-writing-grammatical-range'),
     [...c(HIGH, 'reading', 'band4-reading-writers-views', 'band4-reading-difficult-texts'), ...c(HIGH, 'listening', 'band4-listening-accents', 'band4-listening-inference')],
-    [...c(HIGH, 'writing', 'band4-writing-complex-ideas', 'band4-writing-grammatical-range'), ...c(ACAD, 'writing', 'band2-writing-opinion'), ...c(HIGH, 'speaking', 'band4-speaking-abstract-topics', 'band4-speaking-pronunciation'), ...c(ACAD, 'speaking', 'band2-speaking-integrated')],
-    [...c(HIGH, 'reading', 'band4-reading-time-pressure'), ...c(HIGH, 'listening', 'band4-listening-distractors'), ...c(HIGH, 'language', 'band4-vocab-idioms'), ...c(TOEFL, 'writing', 'band3-error-analysis')],
-    c(HIGH, 'language', 'band4-exam-day-strategies', 'band4-review'),
+    [...c(HIGH, 'speaking', 'band4-speaking-pronunciation'), ...c(HIGH, 'language', 'band4-vocab-idioms', 'band4-vocab-science')],
+    [...c(HIGH, 'reading', 'band4-reading-time-pressure'), ...c(HIGH, 'listening', 'band4-listening-distractors'), ...c(HIGH, 'language', 'band4-vocab-globalization')],
+    c(HIGH, 'language', 'band4-exam-day-strategies'),
   ],
   C2: C2_PLAN,
 };
@@ -62,7 +66,7 @@ export function routeCourseLessons(target: PlacementLevel, phase: number): Route
     }
     const course = courseCatalogue.find(x => x.id === ref.course), lesson = course?.lessons.find(l => l.id === ref.id);
     if (!course || !lesson) throw new Error(`Unknown course lesson ${ref.course}/${ref.id}`);
-    return { key: `course:${lesson.id}`, kind: 'course', title: lesson.title, href: `/levels/${course.id}/lessons/${lesson.id}`, component: ref.component, course: { id: course.id, title: course.title }, progressKey: lesson.id };
+    return { key: `course:${lesson.id}`, kind: 'course', title: lesson.title, href: `/levels/${course.id}/lessons/${lesson.id}`, component: ref.component, course: { id: course.id, title: ROUTE_COURSE_TITLE[course.id] ?? course.title }, progressKey: lesson.id };
   });
 }
 

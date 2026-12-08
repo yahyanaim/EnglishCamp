@@ -38,3 +38,11 @@
 }
 .admin-sync-figures strong { overflow-wrap: anywhere; }
 .admin-infrastructure .admin-sync-panel .admin-insight-footer { margin-top: 0; }
+
+/* Overview › Learner paths (M3) */
+.admin-learner-paths { display: grid; gap: 12px; }
+.admin-learner-paths dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.admin-learner-paths dl > div { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--camp-purple, #7c3aed) 6%, transparent); }
+.admin-learner-paths dt { font-size: 12px; color: var(--color-text-secondary); }
+.admin-learner-paths dd { margin: 4px 0 0; font: 800 24px/1.1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-text-primary); }
+@media (max-width: 700px) { .admin-learner-paths dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

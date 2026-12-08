@@ -18,3 +18,9 @@
   .camp-frame main.camp-content .camp-plan-activity-stats { grid-template-columns: 1fr; }
   .camp-frame main.camp-content .camp-plan-goals-v2 { grid-template-columns: 1fr; }
 }
+
+/* M3: the plan form shows the CEFR path and its Cambridge milestone instead of a goal picker. */
+.camp-schedule-form .camp-plan-path { grid-column: 1 / -1; display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--camp-purple, #7c3aed) 7%, transparent); font-size: 13.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.camp-schedule-form .camp-plan-path p { margin: 0; }
+.camp-schedule-form .camp-plan-path strong { color: var(--color-text-primary); }
+.camp-schedule-form .camp-plan-path a { color: var(--camp-control-ink, var(--camp-purple)); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

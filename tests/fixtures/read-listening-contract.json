@@ -403,7 +403,7 @@
     },
     "src/components/placement/PlacementOffer.tsx": {
       "before": "4d8025664837562a547abb18cb34a8efa9499622004a0b10e83a9f79c4bc487a",
-      "after": "c2f80e2a30578555ef342256d1444dda0a6fe425017c9880ba20382f33e12d68"
+      "after": "6830f5004ec7cba947fa450f459e908f83985ccbe2689f01cc96b7097e272587"
     },
     "next.config.mjs": {
       "before": "6ffdcfb3bd5bbae39879e23849f4e793d15d953df677fe597773063a89d089a1",
@@ -439,7 +439,7 @@
     },
     "src/components/placement/StudyTimetable.tsx": {
       "before": "eac76d7d2f601c0e20583618ddb5cee864102156aaa90d289711f770007bf7fd",
-      "after": "c57a76593df818e11f8267830cb1666e6a63a039da86ca3e4ee7378aa6c95442"
+      "after": "da71c3e48a2138321ddc04d3b8f81d7e8a3c3b8c67d8a0a42324bc1c0e85c752"
     },
     "src/lib/placement.ts": {
       "before": "eb46b65618d7b470f6a7765649cb73b6f13fa3e7afabeca5ab986d406bde3aa5",
