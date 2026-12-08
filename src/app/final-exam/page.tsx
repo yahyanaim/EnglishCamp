@@ -2,7 +2,9 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { BadgeCheck, CalendarClock, Clock, CreditCard, Landmark, Lock, PlayCircle } from "lucide-react";
-import { HubHero } from "@/components/learn/HubHero";
+import { HubContinue, HubHero } from "@/components/learn/HubHero";
+import { CERTIFICATE_LEVEL_NAME, CertificateSheet } from "@/components/certificate/CertificateSheet";
+import { useSessionProfile } from "@/components/session/SessionProvider";
 import { Button, buttonVariants } from "@/components/ui/shadcn/button";
 import { PageLoading } from "@/components/ui/PageLoading";
 import { PageWrapper } from "@/components/layout/PageWrapper";
@@ -35,6 +37,7 @@ function TransferForm({ level, status, onSent }: { level: string; status: ExamSt
 }
 
 export default function FinalExamPage() {
+  const { profile } = useSessionProfile();
   const [status, setStatus] = useState<ExamStatus | null>(null), [screen, setScreen] = useState<Screen>({ kind: "home" });
   const [error, setError] = useState(""), [notice, setNotice] = useState(""), [busy, setBusy] = useState(""), [consent, setConsent] = useState(false), [transferFor, setTransferFor] = useState("");
 
@@ -111,10 +114,23 @@ export default function FinalExamPage() {
     </div></PageWrapper>;
   }
 
+  // The level the certificate preview shows: the learner's target, or the first exam on offer.
+  const certLevel = target || status.levels.find(l => !l.upcoming)?.level || "B1";
+  const certExam = status.levels.find((l): l is Extract<typeof l, { upcoming?: false }> => l.level === certLevel && !l.upcoming);
+  const canPay = !!certExam && certExam.available && !certExam.paid && !certExam.transferPending && (status.paypal || !!status.transfer);
+  const showCertificate = () => document.getElementById("fx-certificate")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const heroNext = certExam?.paid && (certExam.adminGranted || (!!opens && opens <= now))
+    ? <HubContinue art="Trophy" kicker="Ready" title={`Start your ${certLevel} exam`} meta={`About ${certExam.minutes} minutes`} onClick={() => setScreen({ kind: "intro", level: certLevel })} />
+    : canPay && status.paypal
+      ? <HubContinue art="Trophy" kicker={`Unlock for US$${status.price.usd}`} title={`Your ${certLevel} certificate`} meta="Pass the exam to get it · see the certificate below" onClick={() => void pay(certLevel)} />
+      : <HubContinue art="Trophy" kicker="Your goal" title={`Level ${certLevel} certificate`} meta="See the certificate you can earn" onClick={showCertificate} />;
+  const sampleUrl = typeof location === "undefined" ? "https://englishcamp.example/certificate" : `${location.origin}/certificate`;
+
   return <PageWrapper><div className="camp-hub-v2 camp-fx-page space-y-6">
     <HubHero eyebrow="End of your programme" title="Final exam" art="Trophy"
       description="One exam at your target level that tests reading, listening, writing, speaking, grammar and vocabulary. Pass it to get your EnglishCamp certificate."
-      stats={[{ label: "Your target", value: target || "—" }, { label: "Opens", value: opens ? new Date(opens * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "Week 26" }, { label: "Price", value: `US$${status.price.usd}` }]} />
+      stats={[{ label: "Your target", value: target || "—" }, { label: "Opens", value: opens ? new Date(opens * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "Week 26" }, { label: "Price", value: `US$${status.price.usd}` }, { label: "Certificate", value: "Included" }]}
+      action={heroNext} />
 
     {notice && <p className="camp-fx-notice" role="status"><BadgeCheck size={15} aria-hidden="true" />{notice}</p>}
     {error && <p className="camp-fx-error" role="alert">{error}</p>}
@@ -125,11 +141,33 @@ export default function FinalExamPage() {
       ? <p className="camp-fx-card camp-fx-muted"><CalendarClock size={15} aria-hidden="true" /> The final exam is part of the six-month plan. <Link href="/study-plan">Build your plan</Link> and it opens in week 26.</p>
       : opens && opens > now && <p className="camp-fx-card camp-fx-muted"><CalendarClock size={15} aria-hidden="true" /> Your exam opens on <b>{day(opens)}</b> (week 26). You can pay for it now.</p>}
 
+    <section id="fx-certificate" className="camp-fx-card camp-fx-cert" aria-labelledby="fx-cert-title">
+      <div className="camp-fx-cert-copy">
+        <span className="camp-lesson-eyebrow">What you get</span>
+        <h2 id="fx-cert-title">Your Level {certLevel} certificate</h2>
+        <p>Pass the {certLevel} exam and this certificate is issued in your name, with the level you reached.</p>
+        <ul className="camp-fx-cert-points">
+          <li><BadgeCheck size={16} aria-hidden="true" />Your name, your level and the four skills you were tested on</li>
+          <li><BadgeCheck size={16} aria-hidden="true" />A certificate ID and a QR code anyone can check online</li>
+          <li><BadgeCheck size={16} aria-hidden="true" />Print it or save it as a PDF</li>
+        </ul>
+        {canPay && <div className="camp-fx-actions">
+          {status.paypal && <Button type="button" disabled={busy === "pay-" + certLevel} onClick={() => pay(certLevel)}><CreditCard size={15} aria-hidden="true" />{busy === "pay-" + certLevel ? "Opening PayPal…" : `Unlock the ${certLevel} exam for US$${status.price.usd}`}</Button>}
+          {status.transfer && <Button type="button" variant="outline" onClick={() => { setTransferFor(certLevel); requestAnimationFrame(() => document.getElementById("fx-level-" + certLevel)?.scrollIntoView({ behavior: "smooth", block: "center" })); }}><Landmark size={15} aria-hidden="true" />Bank transfer ({status.transfer.priceMad} MAD)</Button>}
+        </div>}
+      </div>
+      <figure className="camp-fx-cert-preview">
+        <CertificateSheet sample url={sampleUrl} c={{ id: "SAMPLE", kind: "achievement", name: profile?.name || "Your name", level: certLevel, levelName: CERTIFICATE_LEVEL_NAME[certLevel] || "", issuedAt: Math.floor((opens && opens > now ? opens : now)), revokedAt: null,
+          skills: { reading: { level: certLevel }, listening: { level: certLevel }, writing: { level: certLevel }, speaking: { level: certLevel } } }} />
+        <figcaption>Sample. Your real certificate has your own ID and date.</figcaption>
+      </figure>
+    </section>
+
     <section className="camp-fx-levels" aria-label="Exam levels">
       {status.levels.map(l => {
         if (l.upcoming) return <article key={l.level} className="camp-fx-level" data-upcoming><header><span className="camp-fx-badge">{l.level}</span><h2>{l.level} exam</h2></header><p className="camp-fx-muted">Coming soon.</p></article>;
         const isTarget = l.level === target, open = l.adminGranted || (!!opens && opens <= now);
-        return <article key={l.level} className="camp-fx-level" data-target={isTarget}>
+        return <article key={l.level} id={"fx-level-" + l.level} className="camp-fx-level" data-target={isTarget}>
           <header><span className="camp-fx-badge">{l.level}</span><h2>{l.title}</h2>{isTarget && <span className="camp-fx-tag">Your target</span>}</header>
           <p className="camp-fx-muted">Same parts, question types and timing as {l.modelledOn}. About {l.minutes} minutes.</p>
           <ul className="camp-fx-mini">{l.sections.map(s => <li key={s.id}>{s.title} · {s.minutes} min</li>)}</ul>

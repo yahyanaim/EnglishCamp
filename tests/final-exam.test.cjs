@@ -38,7 +38,7 @@ const isoDaysAgo=d=>new Date(Date.now()-d*DAY*1000).toISOString().slice(0,10);
 function paypalOrders(){const calls=[];let captured=null;return{calls,fetch:async(url,o={})=>{const u=new URL(url);calls.push({path:u.pathname,method:o.method||'GET',body:o.body&&String(o.body).startsWith('{')?JSON.parse(String(o.body)):null,requestId:o.headers?.['PayPal-Request-Id']});
  if(u.pathname==='/v1/oauth2/token')return Response.json({access_token:'t'});
  if(u.pathname==='/v2/checkout/orders'){captured=JSON.parse(String(o.body)).purchase_units[0].custom_id;return Response.json({id:'ORDER12345',status:'PAYER_ACTION_REQUIRED',links:[{rel:'payer-action',href:'https://www.sandbox.paypal.com/checkoutnow?token=ORDER12345'}]});}
- if(u.pathname==='/v2/checkout/orders/ORDER12345/capture')return Response.json({id:'ORDER12345',status:'COMPLETED',purchase_units:[{custom_id:captured,payments:{captures:[{status:'COMPLETED',custom_id:captured,amount:{currency_code:'USD',value:'5.00'}}]}}]});
+ if(u.pathname==='/v2/checkout/orders/ORDER12345/capture')return Response.json({id:'ORDER12345',status:'COMPLETED',purchase_units:[{custom_id:captured,payments:{captures:[{status:'COMPLETED',custom_id:captured,amount:{currency_code:'USD',value:'3.00'}}]}}]});
  throw new Error('unexpected '+u.pathname);}};}
 
 test('a paper is hidden until the owner approves it; only the owner can approve',async()=>{
@@ -59,7 +59,7 @@ test('PayPal checkout, server-side capture, week-26 lock, server scoring and own
   const{id,cookie}=await f.learner();const c=await owner(f);await approve(f,c);
   const pp=paypalOrders();global.fetch=pp.fetch;
   const r=await exam(f,'checkout',{level:'B1'},cookie);assert.equal(r.status,200,await r.clone().text());assert.match((await r.json()).approvalUrl,/^https:\/\/www\.sandbox\.paypal\.com\/checkoutnow/);
-  const order=pp.calls.find(x=>x.path==='/v2/checkout/orders');assert.equal(order.body.purchase_units[0].amount.value,'5.00');
+  const order=pp.calls.find(x=>x.path==='/v2/checkout/orders');assert.equal(order.body.purchase_units[0].amount.value,'3.00');
   assert.equal((await exam(f,'capture',{orderId:'ORDER12345'},'')).status,401);
   const other=await f.learner('d');assert.equal((await exam(f,'capture',{orderId:'ORDER12345'},other.cookie)).status,404,'another learner cannot claim the order');
   assert.equal((await exam(f,'capture',{orderId:'ORDER12345'},cookie)).status,200);
@@ -137,4 +137,16 @@ test('listening audio is made on the server for the attempt owner only, from the
   assert.equal((await get(`attempt=${attemptId}&rec=b1-l4`)).status,404,'only recordings of this paper');
   const other=await f.learner('d');assert.equal((await get(`attempt=${attemptId}&rec=a1-l4`,other.cookie)).status,404,'not another learner');
  }finally{global.fetch=original;}
+});
+
+test('the final exam costs US$3 and shows the certificate the learner can earn',()=>{
+ const fs=require('node:fs');
+ assert.match(fs.readFileSync('cloudflare/finalExam.ts','utf8'),/export const EXAM_PRICE=\{value:'3\.00',currency:'USD'\}/);
+ const page=fs.readFileSync('src/app/final-exam/page.tsx','utf8');
+ assert.match(page,/<CertificateSheet sample /,'a sample certificate at the learner\'s level');
+ assert.match(page,/name: profile\?\.name \|\| "Your name", level: certLevel/);
+ assert.match(page,/action=\{heroNext\}/,'the hero leads to paying, starting or the certificate');
+ const sheet=fs.readFileSync('src/components/certificate/CertificateSheet.tsx','utf8');
+ assert.match(sheet,/sample \? "XXXX XXXX XXXX"/,'a sample never shows a real-looking ID');
+ assert.match(fs.readFileSync('src/app/certificate/page.tsx','utf8'),/CertificateSheet as Sheet/,'the real certificate uses the same sheet');
 });

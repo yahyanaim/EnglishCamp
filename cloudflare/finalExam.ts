@@ -18,7 +18,7 @@ import {SPEAKING_CONSENT_VERSION} from '../src/lib/speakingAssessment';
  * that never leave the Worker. Writing and speaking use the same assessor as the CEFR test; those scores are
  * provisional until the owner confirms the attempt, and only a confirmed pass issues the certificate.
  */
-export const EXAM_PRICE={value:'5.00',currency:'USD'} as const;
+export const EXAM_PRICE={value:'3.00',currency:'USD'} as const;
 export const ASSESSMENTS_PER_TASK=2,LEVELS=['A1','A2','B1','B2','C1','C2'] as const;
 type Level=keyof typeof EXAM_PAPERS;
 const BAND:Record<Level,number>={A1:1,A2:2,B1:3,B2:4,C1:5,C2:6};

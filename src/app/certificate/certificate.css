@@ -80,3 +80,7 @@
 
 /* Entry pages centre their text; the certificate reads left to right. */
 .camp-cert-sheet .camp-cert-main, .camp-cert-sheet .camp-cert-main :is(p, h1, ul) { text-align: start; }
+
+/* A sample sheet (shown on the final exam page before the learner has a certificate). */
+.camp-cert-sheet[data-sample] { overflow: hidden; }
+.camp-cert-sheet[data-sample]::after { content: "Sample"; position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 900 11cqw/1 var(--font-display), Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(126, 34, 206, .09); transform: rotate(-18deg); }
