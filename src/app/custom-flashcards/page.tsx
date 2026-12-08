@@ -1,107 +1,80 @@
 "use client";
 
+import { useMemo, useState } from "react";
+import { Plus, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
-import { VocabularyPage } from "@/components/layout/VocabularyPage";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useCustomFlashcards } from "@/store/useCustomFlashcards";
-import { useVocabulary } from "@/store/useVocabulary";
-import { LearningArt } from "@/components/brand/LearningArt";
 import { SpeakerButton } from "@/components/ui/SpeakerButton";
-import { Plus, Trash2, Upload, RefreshCw } from "lucide-react";
+import { EntryCard, HubEmpty, HubGroup, HubToolbar, VocabHubPage } from "@/components/learn/VocabHub";
+import { useCustomFlashcards } from "@/store/useCustomFlashcards";
 
 export default function CustomFlashcardsPage() {
-  const { cards, addCard, removeCard, getAll, importFromVocab } = useCustomFlashcards();
+  const { addCard, removeCard, getAll, importFromVocab } = useCustomFlashcards();
   const [de, setDe] = useState("");
   const [en, setEn] = useState("");
   const [category, setCategory] = useState("custom");
   const [flipped, setFlipped] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [filter, setFilter] = useState("all");
+  const [search, setSearch] = useState("");
 
   function handleAdd() {
     if (!de.trim() || !en.trim()) return;
     addCard({ de: de.trim(), en: en.trim(), category });
-    setDe("");
-    setEn("");
-    setShowForm(false);
+    setDe(""); setEn(""); setShowForm(false);
   }
 
   const cardList = getAll();
+  const categories = useMemo(() => Array.from(new Set(cardList.map(c => c.category))), [cardList]);
+  const q = search.trim().toLowerCase();
+  const shown = cardList.filter(c => (filter === "all" || c.category === filter) && (!q || c.de.toLowerCase().includes(q) || c.en.toLowerCase().includes(q)));
+  const clear = () => { setFilter("all"); setSearch(""); };
 
-  return (<VocabularyPage title="My flashcards" description="Create and review words from your vocabulary bank."><div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between">
-
-        <div className="flex gap-2">
-          <Button variant="unstyled" size="unstyled" onClick={importFromVocab}
-            className="inline-flex items-center gap-1.5 text-xs font-medium bg-[var(--color-surface)] border border-[var(--color-border-default)] px-3 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-surface-alt)] transition-all">
-            <Upload className="w-3.5 h-3.5" /> From Vocab
-          </Button>
-          <Button variant="unstyled" size="unstyled" onClick={() => setShowForm(!showForm)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-3 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--camp-purple-soft)] transition-all">
-            <Plus className="w-3.5 h-3.5" /> New
-          </Button>
-        </div>
-      </motion.div>
-
-      <AnimatePresence>
-        {showForm && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
-            className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-4 shadow-sm overflow-hidden">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <input type="text" value={de} onChange={(e) => setDe(e.target.value)} aria-label="English word" placeholder="English word"
-                className="px-3 py-2 text-sm bg-[var(--color-surface-alt)] border border-[var(--color-border-default)] rounded-[var(--radius-lg)] outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-300" />
-              <input type="text" value={en} onChange={(e) => setEn(e.target.value)} aria-label="Meaning or Arabic translation" placeholder="Meaning or Arabic translation"
-                className="px-3 py-2 text-sm bg-[var(--color-surface-alt)] border border-[var(--color-border-default)] rounded-[var(--radius-lg)] outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-300" />
-              <input type="text" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Card category" placeholder="Category"
-                className="px-3 py-2 text-sm bg-[var(--color-surface-alt)] border border-[var(--color-border-default)] rounded-[var(--radius-lg)] outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-300" />
-            </div>
-            <Button variant="unstyled" size="unstyled" onClick={handleAdd} disabled={!de.trim() || !en.trim()}
-              className="mt-3 text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--camp-purple-soft)] transition-all disabled:opacity-50">
-              Add Card
-            </Button>
-          </motion.div>
+  return (
+    <VocabHubPage title="My flashcards" art="book"
+      description="Make your own cards or bring in words from your vocabulary bank. Tap a card to see the meaning."
+      stats={[{ label: "Cards", value: cardList.length }, { label: "Categories", value: categories.length }]}
+      action={<div className="camp-vocab-actions">
+        <Button onClick={() => setShowForm(v => !v)} aria-expanded={showForm}><Plus size={16} aria-hidden="true" />New card</Button>
+        <Button variant="outline" onClick={importFromVocab}><Upload size={16} aria-hidden="true" />Import from vocabulary</Button>
+      </div>}>
+      {showForm && (
+        <section className="camp-vocab-panel" aria-labelledby="new-card">
+          <h2 id="new-card">New card</h2>
+          <form className="camp-vocab-form" onSubmit={e => { e.preventDefault(); handleAdd(); }}>
+            <label>English word<input type="text" value={de} onChange={e => setDe(e.target.value)} placeholder="e.g. reliable" /></label>
+            <label>Meaning or Arabic<input type="text" value={en} onChange={e => setEn(e.target.value)} placeholder="e.g. can be trusted" /></label>
+            <label>Category<input type="text" value={category} onChange={e => setCategory(e.target.value)} /></label>
+            <Button type="submit" disabled={!de.trim() || !en.trim()}>Add card</Button>
+          </form>
+        </section>
+      )}
+      {cardList.length > 0 && (
+        <HubToolbar label="Find a card"
+          search={{ value: search, onChange: setSearch, placeholder: "Search your cards…", label: "Search my flashcards" }}
+          chips={categories.length > 1 ? { label: "Category", value: filter, onChange: setFilter, options: [{ value: "all", label: "All" }, ...categories.map(c => ({ value: c, label: c, count: cardList.filter(x => x.category === c).length }))] } : undefined}
+          count={{ shown: shown.length, noun: "card", active: !!q || filter !== "all", onClear: clear }} />
+      )}
+      {cardList.length === 0 ? <HubEmpty>No cards yet. Add one, or import the words saved in your vocabulary bank.</HubEmpty>
+        : shown.length === 0 ? <HubEmpty onClear={clear}>No card matches.</HubEmpty> : (
+          <HubGroup id="my-cards" title="Cards" count={shown.length}>
+            {shown.map(card => {
+              const isFlipped = flipped === card.id;
+              return (
+                <EntryCard key={card.id} className="camp-vocab-flash">
+                  <button type="button" className="camp-vocab-flash-face" aria-pressed={isFlipped} aria-label={`Flip card: ${card.de}`} onClick={() => setFlipped(isFlipped ? null : card.id)}>
+                    <small>{isFlipped ? "Meaning" : card.category}</small>
+                    <strong>{isFlipped ? card.en : card.de}</strong>
+                    {isFlipped && card.example && <span>{card.example}</span>}
+                  </button>
+                  <div className="camp-vocab-flash-foot">
+                    <SpeakerButton text={card.de} />
+                    <button type="button" className="camp-vocab-icon-btn" aria-label={`Remove card: ${card.de}`} onClick={() => removeCard(card.id)}><Trash2 size={16} aria-hidden="true" /></button>
+                  </div>
+                </EntryCard>
+              );
+            })}
+          </HubGroup>
         )}
-      </AnimatePresence>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {cardList.length === 0 && (
-          <div className="col-span-full text-center py-12 text-[var(--color-text-secondary)]">
-            <LearningArt name="book" size={24} className="mb-3" />
-            <p className="text-sm">No custom flashcards yet</p>
-            <p className="text-xs mt-1">Add cards or import from your vocabulary bank</p>
-          </div>
-        )}
-        {cardList.map((card) => {
-          const isFlipped = flipped === card.id;
-          return (
-            <motion.div key={card.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-              className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] shadow-[0_2px_8px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.05)] border border-[var(--color-border-default)] overflow-hidden"
-              style={{ perspective: "1000px" }}
-            >
-              <Button variant="unstyled" size="unstyled" aria-label={`Flip card: ${card.de}`} aria-pressed={isFlipped} onClick={() => setFlipped(isFlipped ? null : card.id)} className="cursor-pointer w-full min-h-[140px] flex flex-col items-center justify-center p-6 relative">
-                <AnimatePresence mode="wait">
-                  {!isFlipped ? (
-                    <motion.div key="front" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-center">
-                      <span className="text-xs text-[var(--color-text-secondary)] mb-2 block">{card.category}</span>
-                      <span className="text-xl font-bold text-[var(--color-text-primary)]">{card.de}</span>
-                    </motion.div>
-                  ) : (
-                    <motion.div key="back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-center">
-                      <span className="text-lg font-semibold text-[var(--color-text-success)]">{card.en}</span>
-                      {card.example && <p className="text-xs text-[var(--color-text-secondary)] mt-1">{card.example}</p>}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </Button>
-              <div className="flex items-center justify-between px-4 py-2 bg-[var(--color-surface-alt)] border-t border-[var(--color-border-default)]">
-                <SpeakerButton text={card.de} />
-                <Button variant="unstyled" size="unstyled" aria-label={`Remove card: ${card.de}`} onClick={() => removeCard(card.id)} className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-error)] transition-colors p-1">
-                  <Trash2 className="w-3.5 h-3.5" />
-                </Button>
-              </div>
-            </motion.div>
-          );
-        })}
-      </div>
-    </div></VocabularyPage>);
+    </VocabHubPage>
+  );
 }

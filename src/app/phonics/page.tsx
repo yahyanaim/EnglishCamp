@@ -1,8 +1,10 @@
 "use client";
 
-import { LearningArt } from "@/components/brand/LearningArt";
-import { motion } from "framer-motion";
-import { VocabularyPage } from "@/components/layout/VocabularyPage";
+import { useState } from "react";
+import Link from "next/link";
+import { Volume2 } from "lucide-react";
+import { EntryCard, HubGroup, HubToolbar, VocabHubPage } from "@/components/learn/VocabHub";
+import { speak } from "@/lib/audio";
 
 type Phoneme = { ipa: string; name: string; example: string; desc: string; type: "vowel" | "consonant" };
 type MinimalPair = { a: string; b: string; ipaA: string; ipaB: string };
@@ -139,167 +141,107 @@ const BRITISH_VS_AMERICAN: { word: string; british: string; american: string }[]
   { word: "leisure", british: "/ˈlɛʒə/", american: "/ˈliːʒər/" },
 ];
 
+const SECTIONS = [
+  { id: "phonemes", label: "44 phonemes", count: PHONEMES.length },
+  { id: "vowels", label: "Vowels", count: VOWEL_GROUPS.short.length + VOWEL_GROUPS.long.length + VOWEL_GROUPS.diphthongs.length },
+  { id: "voicing", label: "Voiced & unvoiced", count: VOICED_PAIRS.length },
+  { id: "pairs", label: "Minimal pairs", count: MINIMAL_PAIRS.length },
+  { id: "stress", label: "Word stress", count: STRESS_RULES.length },
+  { id: "intonation", label: "Intonation", count: INTONATION.length },
+  { id: "uk-us", label: "UK vs US", count: BRITISH_VS_AMERICAN.length },
+] as const;
+type SectionId = (typeof SECTIONS)[number]["id"];
+const say = (text: string) => speak(text, "en-US");
+const Listen = ({ word }: { word: string }) => <button type="button" className="camp-vocab-listen" aria-label={`Listen to ${word}`} onClick={() => say(word)}><Volume2 size={15} aria-hidden="true" />{word}</button>;
+
 export default function PhonicsPage() {
+  const [section, setSection] = useState<SectionId>("phonemes");
+  const [kind, setKind] = useState<"all" | "vowel" | "consonant">("all");
+  const phonemes = PHONEMES.filter(p => kind === "all" || p.type === kind);
+  const current = SECTIONS.find(s => s.id === section)!;
   return (
-    <VocabularyPage title="English phonics" description="Explore sounds, minimal pairs and stress patterns.">
+    <VocabHubPage title="English phonics" art="mic"
+      description="The sounds of English with their IPA symbols, minimal pairs to train your ear, word stress and intonation. Tap a word to hear it."
+      stats={[{ label: "Phonemes", value: PHONEMES.length }, { label: "Vowels", value: PHONEMES.filter(p => p.type === "vowel").length }, { label: "Consonants", value: PHONEMES.filter(p => p.type === "consonant").length }]}>
+      <HubToolbar label="Choose a phonics topic"
+        chips={{ label: "Phonics topics", value: section, onChange: setSection, options: SECTIONS.map(s => ({ value: s.id, label: s.label, count: s.count })) }}
+        count={{ shown: section === "phonemes" ? phonemes.length : current.count, noun: "item", active: false, onClear: () => undefined }} />
 
+      {section === "phonemes" && <>
+        <div className="camp-hub-chips" role="group" aria-label="Sound type">
+          {(["all", "vowel", "consonant"] as const).map(k => <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{k === "all" ? "All sounds" : k === "vowel" ? "Vowels (20)" : "Consonants (24)"}</button>)}
+        </div>
+        <HubGroup id="ph-phonemes" title="The 44 English phonemes" count={phonemes.length} note="24 consonants and 20 vowels">
+          {phonemes.map(p => <EntryCard key={p.ipa} className="camp-vocab-sound"><b>{p.ipa}</b><span>{p.name}</span><Listen word={p.example} /><small>{p.desc}</small></EntryCard>)}
+        </HubGroup>
+      </>}
 
-      <section className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-6 mb-8 ring-1 ring-brand-200">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-3 border-l-4 border-[var(--color-primary)] pl-3">The 44 English Phonemes</h2>
-        <p className="text-sm text-[var(--color-text-secondary)] mb-4">English has <strong>24 consonant</strong> and <strong>20 vowel</strong> phonemes — shown here with their IPA symbols.</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
-          {PHONEMES.map((p, i) => (
-            <motion.div
-              key={p.ipa}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.02 }}
-              className="bg-[var(--color-surface)] rounded-[var(--radius-md)] px-3 py-2.5 border border-[var(--color-border-default)] text-center group hover:border-[var(--color-primary)] transition-all"
-            >
-              <span className="font-display text-xl font-extrabold text-[var(--color-text-primary)] group-hover:text-[var(--color-text-link)] transition-colors">{p.ipa}</span>
-              <p className="text-xs font-medium text-[var(--color-text-link)]">{p.name}</p>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">{p.example}</p>
-            </motion.div>
+      {section === "vowels" && (
+        <HubGroup id="ph-vowels" title="Vowels" count={current.count} note="Short, long and gliding vowels">
+          {([["Short vowels", VOWEL_GROUPS.short], ["Long vowels", VOWEL_GROUPS.long], ["Diphthongs", VOWEL_GROUPS.diphthongs]] as const).map(([title, list]) => (
+            <EntryCard key={title}>
+              <h3>{title}</h3>
+              <ul className="camp-vocab-list">{list.map(v => <li key={v.ipa}><b>{v.ipa}</b><span><Listen word={v.example} /> <small>{v.asIn}</small></span></li>)}</ul>
+            </EntryCard>
           ))}
-        </div>
-      </section>
+        </HubGroup>
+      )}
 
-      <section className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-6 mb-8 ring-1 ring-brand-100 border border-[var(--color-border-default)]">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-4 border-l-4 border-[var(--color-primary)] pl-3">Vowels</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-4">
-            <h3 className="font-display font-bold text-sm text-[var(--color-text-primary)] mb-2">Short Vowels</h3>
-            <div className="space-y-1.5">
-              {VOWEL_GROUPS.short.map((v) => (
-                <div key={v.ipa} className="flex items-center gap-2 text-sm">
-                  <span className="font-display font-bold text-lg text-[var(--color-text-link)] w-8">{v.ipa}</span>
-                  <span className="text-[var(--color-text-primary)]">{v.example}</span>
-                  <span className="text-[var(--color-text-secondary)] text-xs">({v.asIn})</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-4">
-            <h3 className="font-display font-bold text-sm text-[var(--color-text-primary)] mb-2">Long Vowels</h3>
-            <div className="space-y-1.5">
-              {VOWEL_GROUPS.long.map((v) => (
-                <div key={v.ipa} className="flex items-center gap-2 text-sm">
-                  <span className="font-display font-bold text-lg text-[var(--color-text-link)] w-8">{v.ipa}</span>
-                  <span className="text-[var(--color-text-primary)]">{v.example}</span>
-                  <span className="text-[var(--color-text-secondary)] text-xs">({v.asIn})</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-4">
-            <h3 className="font-display font-bold text-sm text-[var(--color-text-primary)] mb-2">Diphthongs</h3>
-            <div className="space-y-1.5">
-              {VOWEL_GROUPS.diphthongs.map((v) => (
-                <div key={v.ipa} className="flex items-center gap-2 text-sm">
-                  <span className="font-display font-bold text-lg text-[var(--color-text-link)] w-10">{v.ipa}</span>
-                  <span className="text-[var(--color-text-primary)]">{v.example}</span>
-                  <span className="text-[var(--color-text-secondary)] text-xs">({v.asIn})</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-6 mb-8 ring-1 ring-brand-100 border border-[var(--color-border-default)]">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-4 border-l-4 border-[var(--color-primary)] pl-3">Consonants — Voiced vs Unvoiced Pairs</h2>
-        <p className="text-sm text-[var(--color-text-secondary)] mb-4">Feel the vibration in your throat for voiced sounds. Hold your larynx to check.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-          {VOICED_PAIRS.map((pair) => (
-            <div key={pair.vless} className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)]">
-              <div className="flex items-center justify-center gap-4 mb-2">
-                <div className="text-center">
-                  <div className="font-display font-extrabold text-2xl text-red-600">{pair.vless}</div>
-                  <span className="text-[10px] text-red-500 font-mono">unvoiced</span>
-                </div>
-                <span className="text-[var(--color-text-secondary)] text-lg">⇄</span>
-                <div className="text-center">
-                  <div className="font-display font-extrabold text-2xl text-[var(--camp-control-ink)]">{pair.voiced}</div>
-                  <span className="text-[10px] text-[var(--camp-control-ink)] font-mono">voiced</span>
-                </div>
-              </div>
-              <div className="text-xs text-[var(--color-text-secondary)] text-center space-y-0.5">
-                <p>{pair.vlessEx}</p>
-                <p>{pair.voicedEx}</p>
-              </div>
-            </div>
+      {section === "voicing" && (
+        <HubGroup id="ph-voicing" title="Voiced and unvoiced pairs" count={VOICED_PAIRS.length} note="Touch your throat: voiced sounds vibrate.">
+          {VOICED_PAIRS.map(pair => (
+            <EntryCard key={pair.vless}>
+              <div className="camp-vocab-pair" data-kind="voice"><span><b>{pair.vless}</b><small>unvoiced</small></span><i aria-hidden="true">⇄</i><span><b>{pair.voiced}</b><small>voiced</small></span></div>
+              <p>{pair.vlessEx}</p><p>{pair.voicedEx}</p>
+            </EntryCard>
           ))}
-        </div>
-      </section>
+        </HubGroup>
+      )}
 
-      <section className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-6 mb-8 ring-1 ring-brand-100 border border-[var(--color-border-default)]">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-4 border-l-4 border-[var(--color-primary)] pl-3">Minimal Pairs Trainer</h2>
-        <p className="text-sm text-[var(--color-text-secondary)] mb-4">Words that differ by only one sound. Great for ear training.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-          {MINIMAL_PAIRS.map((mp) => (
-            <div key={mp.a} className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)] text-center group hover:border-[var(--color-primary)] transition-all">
-              <div className="flex items-center justify-center gap-3 mb-2">
-                <div>
-                  <div className="font-display font-bold text-lg text-[var(--color-text-primary)]">{mp.a}</div>
-                  <div className="font-mono text-xs text-[var(--color-text-secondary)]">/{mp.ipaA}/</div>
-                </div>
-                <LearningArt name="↔" size={24} className="text-[var(--color-text-secondary)]" />
-                <div>
-                  <div className="font-display font-bold text-lg text-[var(--color-text-link)]">{mp.b}</div>
-                  <div className="font-mono text-xs text-[var(--color-text-secondary)]">/{mp.ipaB}/</div>
-                </div>
-              </div>
-            </div>
+      {section === "pairs" && (
+        <HubGroup id="ph-pairs" title="Minimal pairs" count={MINIMAL_PAIRS.length} note="Words that differ by one sound. Listen to both.">
+          {MINIMAL_PAIRS.map(mp => (
+            <EntryCard key={mp.a}>
+              <div className="camp-vocab-pair"><span><b>{mp.a}</b><small>/{mp.ipaA}/</small></span><i aria-hidden="true">vs</i><span><b>{mp.b}</b><small>/{mp.ipaB}/</small></span></div>
+              <div className="camp-vocab-row"><Listen word={mp.a} /><Listen word={mp.b} /></div>
+            </EntryCard>
           ))}
-        </div>
-      </section>
+        </HubGroup>
+      )}
 
-      <section className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-6 mb-8 ring-1 ring-brand-100 border border-[var(--color-border-default)]">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-4 border-l-4 border-[var(--color-primary)] pl-3">Word Stress Rules</h2>
-        <p className="text-sm text-[var(--color-text-secondary)] mb-4">Two-syllable words: <strong>nouns</strong> stress the first syllable, <strong>verbs</strong> stress the second.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-          {STRESS_RULES.map((s) => (
-            <div key={s.noun} className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-3 border border-[var(--color-border-default)] text-sm">
-              <div className="flex items-center gap-2 justify-center">
-                <span className="text-[var(--color-text-primary)] font-mono text-xs">{s.noun}</span>
-                <span className="text-[var(--color-text-secondary)]">⇄</span>
-                <span className="text-[var(--color-text-link)] font-mono text-xs">{s.verb}</span>
-              </div>
-            </div>
+      {section === "stress" && (
+        <HubGroup id="ph-stress" title="Word stress" count={STRESS_RULES.length} note="Two-syllable words: nouns stress the first syllable, verbs the second.">
+          {STRESS_RULES.map(s => (
+            <EntryCard key={s.noun}>
+              <div className="camp-vocab-uk-us"><div><small>Noun</small><b>{s.noun}</b></div><div><small>Verb</small><b>{s.verb}</b></div></div>
+            </EntryCard>
           ))}
-        </div>
-      </section>
+        </HubGroup>
+      )}
 
-      <section className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-6 mb-8 ring-1 ring-brand-100 border border-[var(--color-border-default)]">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-4 border-l-4 border-[var(--color-primary)] pl-3">Sentence Rhythm &amp; Intonation</h2>
-        <p className="text-sm text-[var(--color-text-secondary)] mb-4">Rising and falling pitch patterns change meaning in English.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {section === "intonation" && (
+        <HubGroup id="ph-intonation" title="Sentence rhythm and intonation" count={INTONATION.length} note="Rising and falling pitch changes the meaning.">
           {INTONATION.map((item, i) => (
-            <div key={i} className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-4 border border-[var(--color-border-default)]">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="font-mono text-xs font-bold text-[var(--color-text-link)]">{item.type}</span>
-              </div>
-              <p className="font-display font-bold text-[var(--color-text-primary)]">{item.example}</p>
-              <p className="text-xs text-[var(--color-text-secondary)] mt-1">{item.pattern} — {item.meaning}</p>
-            </div>
+            <EntryCard key={i}>
+              <span className="camp-vocab-tag">{item.type}</span>
+              <strong className="camp-vocab-term">{item.example}</strong>
+              <p>{item.pattern} · {item.meaning}</p>
+              <div><Listen word={item.example} /></div>
+            </EntryCard>
           ))}
-        </div>
-      </section>
+        </HubGroup>
+      )}
 
-      <section className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-6 mb-8 ring-1 ring-brand-100 border border-[var(--color-border-default)]">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-4 border-l-4 border-[var(--color-primary)] pl-3">British vs American Pronunciation</h2>
-        <p className="text-sm text-[var(--color-text-secondary)] mb-4">Key differences in vowel quality, rhoticity, and consonant sounds.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-          {BRITISH_VS_AMERICAN.map((item) => (
-            <div key={item.word} className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-md)] px-3 py-2.5 border border-[var(--color-border-default)] text-sm flex items-center gap-2">
-              <span className="font-display font-bold text-[var(--color-text-primary)] w-14">{item.word}</span>
-              <span className="font-mono text-xs text-[var(--camp-control-ink)]">{item.british}</span>
-              <span className="text-[var(--color-text-secondary)]">|</span>
-              <span className="font-mono text-xs text-red-600">{item.american}</span>
-            </div>
+      {section === "uk-us" && (
+        <HubGroup id="ph-uk-us" title="British vs American pronunciation" count={BRITISH_VS_AMERICAN.length} note={<>Vowels, the R sound and a few consonants. More in <Link href="/british-vs-american">British vs American</Link>.</>}>
+          {BRITISH_VS_AMERICAN.map(item => (
+            <EntryCard key={item.word}>
+              <strong className="camp-vocab-term">{item.word}</strong>
+              <div className="camp-vocab-uk-us"><div><small>British</small><b className="camp-vocab-ipa">{item.british}</b></div><div><small>American</small><b className="camp-vocab-ipa">{item.american}</b></div></div>
+            </EntryCard>
           ))}
-        </div>
-      </section>
-    </VocabularyPage>
+        </HubGroup>
+      )}
+    </VocabHubPage>
   );
 }
