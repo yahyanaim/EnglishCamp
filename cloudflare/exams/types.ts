@@ -7,7 +7,7 @@
  * copied from the providers. Papers start as drafts and are offered to learners only after the
  * owner approves them in the admin.
  */
-export type ExamLevel = 'A1' | 'A2' | 'B1';
+export type ExamLevel = 'A1' | 'A2' | 'B1' | 'B2';
 export type ExamSkill = 'reading' | 'listening' | 'writing' | 'speaking' | 'grammar' | 'vocabulary';
 export type SectionId = 'listening' | 'reading' | 'writing' | 'speaking';
 

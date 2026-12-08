@@ -21,7 +21,7 @@ import {SPEAKING_CONSENT_VERSION} from '../src/lib/speakingAssessment';
 export const EXAM_PRICE={value:'5.00',currency:'USD'} as const;
 export const ASSESSMENTS_PER_TASK=2,LEVELS=['A1','A2','B1','B2','C1','C2'] as const;
 type Level=keyof typeof EXAM_PAPERS;
-const BAND:Record<Level,number>={A1:1,A2:2,B1:3};
+const BAND:Record<Level,number>={A1:1,A2:2,B1:3,B2:4};
 const now=()=>Math.floor(Date.now()/1000);
 const DAY=86400,WEEK26=25*7;
 export class ExamError extends Error{constructor(message:string,readonly status=400){super(message);}}
@@ -273,7 +273,7 @@ export async function attemptReview(db:LearnerDatabase,learnerId:string|null,id:
  * /api/speech) and cached, so the script never reaches the browser before submission. Labelled as a computer voice.
  */
 const MALE=/^(Man|Ben|Brother|Presenter|Omar|Samir|Tom|Hugo)$/,VOICES={male:['en-GB-RyanNeural','en-GB-ThomasNeural'],female:['en-GB-SoniaNeural','en-GB-LibbyNeural']};
-const RATE:Record<Level,string>={A1:'-15%',A2:'-8%',B1:'-3%'};
+const RATE:Record<Level,string>={A1:'-15%',A2:'-8%',B1:'-3%',B2:'0%'};
 const xml=(t:string)=>t.replace(/[<>&'"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]!));
 export function recordingSsml(level:Level,turns:{speaker:string;text:string}[]){
  const voice=new Map<string,string>(),used={male:0,female:0};
