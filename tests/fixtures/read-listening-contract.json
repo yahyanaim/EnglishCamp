@@ -79,7 +79,7 @@
     },
     "src/app/false-friends/page.tsx": {
       "before": "5e21746cd50b952e945da9e4f011409c1bcb194172def040de3abff60c6d5f1d",
-      "after": "7d643ff3a09c48634c73ee0e61014a505ae85d8f8407da4fa3fdfa1b11da0c09"
+      "after": "5b2a3586ca8a208ae36edf2592334a2a9e3bdb442f5bd47a911150484fa5a409"
     },
     "src/app/my-notes/page.tsx": {
       "before": "0c9cf8fce7f9d6f9a0b41a6f3853176173d5098ef21f9892d01c60cabee44963",
@@ -459,6 +459,14 @@
     "src/app/writing/page.tsx": {
       "before": "7fa20b0c1e2380125ff82e506120ea724d533c73cc6663ccb4908b78a4ebcb50",
       "after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "src/app/redemittel/page.tsx": {
+      "before": "7386f07fc4ec448e3d17fc9e77360dface3851e5d86b21a9697df8e1c3045f83",
+      "after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "src/app/verben-mit-prapositionen/page.tsx": {
+      "before": "f82eab51ff98266d7f3691ad4dd076729f158d57cff10a1bb0a2cf604a5eace5",
+      "after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
   },
   "movedSelectors": 2,
@@ -569,7 +577,7 @@
     }
   },
   "removedSelectors": {
-    "count": 2,
-    "reason": "Writing Practice moved to the Practice hub layout: the level and type selects became search and type chips (all prompts share one level)."
+    "count": 4,
+    "reason": "Writing Practice moved to the Practice hub layout: the level and type selects became search and type chips (all prompts share one level). Useful phrases and Verbs and prepositions moved to the Vocab & Speaking hub layout: their category and preposition selects became chips with the same values."
   }
 }

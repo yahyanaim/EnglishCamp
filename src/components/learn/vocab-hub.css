@@ -1,0 +1,95 @@
+/* Vocab & Speaking pages in the Practice hub style (glass cards, purple accents). */
+.camp-frame main.camp-content .camp-vocab-hub { --vh-tint: color-mix(in srgb, var(--camp-purple, #7c3aed) 7%, transparent); --vh-tint-strong: color-mix(in srgb, var(--camp-purple, #7c3aed) 14%, transparent); --vh-ink: var(--camp-control-ink, var(--camp-purple, #7c3aed)); }
+
+/* Groups and grids */
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-group { display: grid; gap: 12px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-group-note { font-size: 13px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-grid[data-layout="list"] { grid-template-columns: minmax(0, 1fr); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-grid[data-layout="wide"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-chip-count { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--vh-tint-strong); font-size: 11px; font-weight: 800; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-hub-chips button[aria-pressed="true"] .camp-vocab-chip-count { background: rgba(255, 255, 255, .22); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-card-line { display: block; font-size: 13px; line-height: 1.45; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-hub-empty { padding: 28px 18px; border-radius: 18px; border: 1px dashed var(--color-border-default); text-align: center; color: var(--color-text-secondary); }
+
+/* Entry cards: read in place */
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-entry { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--g-rim, var(--color-border-default)); background: var(--g-card, var(--color-surface)); box-shadow: var(--g-sheen, 0 0 #0000), 0 10px 24px -22px rgba(76, 29, 149, .45); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-entry[data-tone="accent"] { background: var(--vh-tint); border-color: transparent; box-shadow: none; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-entry h3, .camp-frame main.camp-content .camp-vocab-hub .camp-vocab-entry strong.camp-vocab-term { margin: 0; font: 800 16px/1.35 var(--font-display), Nunito, sans-serif; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-entry p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-entry .camp-vocab-example { padding: 10px 12px; border-radius: 12px; background: var(--vh-tint); color: var(--color-text-primary); font-size: 14px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-entry .camp-vocab-example small { display: block; margin-top: 2px; color: var(--color-text-secondary); font-size: 12.5px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-tag { justify-self: start; padding: 2px 10px; border-radius: 999px; background: var(--vh-tint-strong); color: var(--vh-ink); font-size: 11.5px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-ar { display: block; font-family: var(--font-arabic, inherit); font-size: 14px; line-height: 1.6; color: var(--color-text-secondary); text-align: right; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-row > :first-child { min-width: 0; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pos { padding: 1px 8px; border-radius: 6px; background: var(--vh-tint); color: var(--vh-ink); font-size: 11.5px; font-weight: 700; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-prep { color: var(--vh-ink); }
+
+/* Detail panel (one entry opened from the list) */
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-panel { display: grid; gap: 12px; padding: clamp(16px, 3vw, 22px); border-radius: 22px; border: 1px solid var(--g-rim, var(--color-border-default)); background: var(--g-card, var(--color-surface)); box-shadow: var(--g-sheen, 0 0 #0000), 0 14px 32px -26px rgba(76, 29, 149, .5); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-panel h2 { margin: 0; font: 800 13px/1.3 var(--font-display), Nunito, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--vh-ink); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-panel p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--color-text-primary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-panel .camp-vocab-example { padding: 12px 14px; border-radius: 14px; background: var(--vh-tint); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-panel .camp-vocab-example small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pager button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--color-border-default); background: var(--color-surface); color: var(--color-text-primary); font-weight: 700; font-size: 14px; cursor: pointer; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pager button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--camp-purple) 45%, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pager button:disabled { opacity: .45; cursor: default; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pager button:focus-visible { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; }
+
+/* Found-in-topic hint (topic vocabulary search) */
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-hit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 12px 16px; border-radius: 16px; background: var(--vh-tint); font-size: 14px; color: var(--color-text-primary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-hit small { font-weight: 800; color: var(--vh-ink); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-hit button { border: 0; background: none; padding: 0; color: var(--vh-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* My flashcards */
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-form { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); align-items: end; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-form input { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--color-border-default); background: var(--color-surface); color: var(--color-text-primary); font: inherit; font-size: 15px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-flash { display: grid; grid-template-rows: 1fr auto; min-height: 170px; padding: 0; overflow: hidden; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-flash-face { display: grid; place-items: center; gap: 4px; width: 100%; padding: 22px 16px; border: 0; background: none; text-align: center; cursor: pointer; color: var(--color-text-primary); font: inherit; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-flash-face small { font-size: 12px; font-weight: 700; color: var(--vh-ink); text-transform: uppercase; letter-spacing: .05em; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-flash-face strong { font: 800 20px/1.3 var(--font-display), Nunito, sans-serif; overflow-wrap: anywhere; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-flash-face[aria-pressed="true"] { background: var(--vh-tint); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-flash-face[aria-pressed="true"] strong { color: var(--vh-ink); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-flash-face:focus-visible { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: -4px; border-radius: 18px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-flash-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--color-border-default); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--color-text-secondary); cursor: pointer; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-icon-btn:hover { background: var(--vh-tint); color: #b91c1c; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-icon-btn:focus-visible { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; }
+
+/* Phonics and pronunciation */
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-sounds { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-sound { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border-radius: 16px; border: 1px solid var(--g-rim, var(--color-border-default)); background: var(--g-card, var(--color-surface)); text-align: center; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-sound b { font: 800 22px/1.2 var(--font-display), "Noto Sans", sans-serif; color: var(--vh-ink); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-sound span { font-size: 12.5px; font-weight: 700; color: var(--color-text-primary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-sound small { font-size: 12px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--vh-ink); font-weight: 700; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline; gap: 10px; font-size: 14px; color: var(--color-text-primary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-list li b { font: 800 18px/1.2 var(--font-display), "Noto Sans", sans-serif; color: var(--vh-ink); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-list li small { color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; text-align: center; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pair > span { display: grid; gap: 2px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pair b { font: 800 18px/1.25 var(--font-display), "Noto Sans", sans-serif; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pair small { font-size: 12px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pair i { font-style: normal; color: var(--vh-ink); font-weight: 800; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pair[data-kind="voice"] > span:first-child b { color: #b91c1c; }
+.dark .camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pair[data-kind="voice"] > span:first-child b { color: #fca5a5; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-pair[data-kind="voice"] > span:last-child b { color: var(--vh-ink); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-listen { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--color-border-default); background: var(--color-surface); color: var(--vh-ink); font-size: 13px; font-weight: 700; cursor: pointer; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-listen:hover { background: var(--vh-tint); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-listen:focus-visible { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-intro { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--color-text-secondary); }
+
+/* British vs American */
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-uk-us { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-uk-us > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--vh-tint); min-width: 0; }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-uk-us small { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--vh-ink); }
+.camp-frame main.camp-content .camp-vocab-hub .camp-vocab-uk-us b { font: 800 16px/1.3 var(--font-display), "Noto Sans", sans-serif; color: var(--color-text-primary); overflow-wrap: anywhere; }
+
+@media (max-width: 560px) {
+  .camp-frame main.camp-content .camp-vocab-hub .camp-vocab-sounds { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+}
