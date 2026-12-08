@@ -439,11 +439,11 @@
     },
     "src/components/placement/StudyTimetable.tsx": {
       "before": "eac76d7d2f601c0e20583618ddb5cee864102156aaa90d289711f770007bf7fd",
-      "after": "da71c3e48a2138321ddc04d3b8f81d7e8a3c3b8c67d8a0a42324bc1c0e85c752"
+      "after": "bfc7384f4bb0b6d4506926a9842974c739eaac50a68a80cfc56265d25544a641"
     },
     "src/lib/placement.ts": {
       "before": "eb46b65618d7b470f6a7765649cb73b6f13fa3e7afabeca5ab986d406bde3aa5",
-      "after": "6e5a8c50980b66f09bff671cef5654f694447c88c5e33daec56983fd84ddc877"
+      "after": "b9de7847e62d458a5b5f6f2eb9fb470f9b99937002063c30f19f387ec6315ab1"
     },
     "src/lib/studyReadiness.ts": {
       "before": "b94dc2b49e693d290e5131d928857b4cdd1a770a67e87faf215bb769e8524bac",

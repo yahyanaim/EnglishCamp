@@ -24,3 +24,11 @@
 .camp-schedule-form .camp-plan-path p { margin: 0; }
 .camp-schedule-form .camp-plan-path strong { color: var(--color-text-primary); }
 .camp-schedule-form .camp-plan-path a { color: var(--camp-control-ink, var(--camp-purple)); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* M4: the fixed 26 × 6 × 90 format and the four blocks of a session. */
+.camp-schedule-form .camp-plan-format { grid-column: 1 / -1; display: grid; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--camp-purple, #7c3aed) 35%, var(--color-border-default)); font-size: 13.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.camp-schedule-form .camp-plan-format p { margin: 0; }
+.camp-schedule-form .camp-plan-format strong { color: var(--color-text-primary); }
+.camp-schedule-form .camp-plan-format ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.camp-schedule-form .camp-plan-format li { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--camp-purple, #7c3aed) 6%, transparent); color: var(--color-text-primary); font-weight: 600; }
+.camp-schedule-form .camp-plan-format li span { font-size: 12px; font-weight: 800; color: var(--camp-control-ink, var(--camp-purple)); }

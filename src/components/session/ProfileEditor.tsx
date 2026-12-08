@@ -8,6 +8,7 @@ import { FruitAvatar } from "./FruitAvatar";
 import { useCloudProgress } from "./CloudProgressProvider";
 import { usePlacementRecord } from "@/components/placement/usePlacementRecord";
 import { FRUITS, type Fruit, type SessionProfile } from "@/lib/sessionProfile";
+import { isFixedPlan } from "@/lib/placement";
 import "./profile-editor.css";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -62,7 +63,7 @@ export function ProfileEditor({ profile }: { profile: SessionProfile }) {
       const days = restDay !== null ? [0, 1, 2, 3, 4, 5, 6].filter(day => day !== rest) : schedule.days;
       const changedPlan = time !== schedule.time || days.join() !== schedule.days.join();
       // updatedAt is kept on purpose: it marks when the plan was built, which re-test checkpoints compare against.
-      if (changedPlan && !update(r => r.schedule ? { ...r, schedule: { ...r.schedule, time, days } } : r)) { setErrors({ form: "Your study time could not be saved on this device." }); return; }
+      if (changedPlan && !update(r => r.schedule ? { ...r, schedule: { ...r.schedule, time, days, ...(isFixedPlan(r.schedule) ? { restDay: rest } : {}) } } : r)) { setErrors({ form: "Your study time could not be saved on this device." }); return; }
     }
     setConfirmName(false); setOpen(false);
     setSaved(changes.name ? `Saved. Restore your profile with “${changes.name}” and your recovery code from now on.` : "Your profile is saved.");
