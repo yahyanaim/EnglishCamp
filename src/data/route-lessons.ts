@@ -1,14 +1,15 @@
 import type { PlacementLevel } from './placement/questions';
 
 /**
- * Route lessons fill the gap below the existing courses: EnglishCamp's four courses start at B2,
- * so learners on the A2 Key and B1 Preliminary routes get these lessons. Original EnglishCamp text;
+ * Route lessons are the General English lessons of the 6-month plan. EnglishCamp's four courses start at B2
+ * and lean towards IELTS/TOEFL, so the plan has its own lessons: A1 foundation lessons, the A2 Key and
+ * B1 Preliminary routes, and a B2 First route used alongside the course modules. Original EnglishCamp text;
  * exam descriptions summarise the public Cambridge exam formats.
  */
 export type RouteLessonComponent = 'language' | 'reading' | 'listening' | 'speaking' | 'writing';
 export type RouteLessonItem = { prompt: string; options: string[]; answer: number; why: string };
 export type RouteLesson = {
-  id: string; target: 'A2' | 'B1'; level: PlacementLevel; phase: 1 | 2 | 3 | 4 | 5 | 6; component: RouteLessonComponent;
+  id: string; target: 'A2' | 'B1' | 'B2'; level: PlacementLevel; phase: 1 | 2 | 3 | 4 | 5 | 6; component: RouteLessonComponent;
   title: string; minutes: number; canDo: string; learn: string[]; examples: { text: string; note?: string }[];
   practice: RouteLessonItem[]; task: { prompt: string; checklist: string[] }; exam?: string;
 };
@@ -300,6 +301,191 @@ export const ROUTE_LESSONS: RouteLesson[] = [
     task: { prompt: 'Do one official A2 Key sample listening test, then record a 2-minute practice conversation with a friend or the English coach.', checklist: ['I used the second listening to check', 'I asked my partner questions', 'I gave reasons for my choices'] },
   },
 
+  // ---------------- A1 foundation (General English, before the A2 Key route) ----------------
+  {
+    id: 'a1-alphabet-numbers', target: 'A2', level: 'A1', phase: 1, component: 'listening', minutes: 30,
+    title: 'Letters, numbers and times: spell, count and tell the time',
+    canDo: 'I can spell my name, say phone numbers and prices, and understand the time.',
+    learn: [
+      'Say the letters that Arabic speakers often mix up slowly and clearly: e /iː/ and i /aɪ/, a /eɪ/ and r /ɑː/, g /dʒiː/ and j /dʒeɪ/.',
+      'Phone numbers are said one digit at a time: 0661 = “oh six six one”. Two same digits can be “double six”.',
+      'Time: 7:00 = seven o’clock, 7:15 = quarter past seven, 7:30 = half past seven, 7:45 = quarter to eight.',
+    ],
+    examples: [
+      { text: 'My name is Karim. That’s K-A-R-I-M.', note: 'spelling' }, { text: 'My number is oh six double six, two four eight.', note: 'phone' },
+      { text: 'It costs fifteen dirhams fifty.', note: 'price' }, { text: 'The bus leaves at quarter to nine.', note: '8:45' },
+      { text: 'Thirteen (13) — thirty (30)', note: 'stress: thir-TEEN / THIR-ty' },
+    ],
+    practice: [
+      { prompt: '“Half past six” is…', options: ['6:30', '6:15', '5:30'], answer: 0, why: 'Half past = 30 minutes after the hour.' },
+      { prompt: '“Quarter to eight” is…', options: ['8:15', '7:45', '8:45'], answer: 1, why: 'Quarter to = 15 minutes before the hour.' },
+      { prompt: 'How do we usually say 0522?', options: ['five hundred and twenty-two', 'oh five double two', 'zero fifty-twenty-two'], answer: 1, why: 'Phone numbers: one digit at a time; 22 = double two.' },
+      { prompt: 'Which number has the stress at the end: thir-TEEN?', options: ['13', '30'], answer: 0, why: 'Numbers 13–19 are stressed on -teen; 30, 40… on the first part.' },
+      { prompt: 'The letter “e” sounds like…', options: ['/iː/ as in see', '/aɪ/ as in my', '/eɪ/ as in day'], answer: 0, why: 'E is /iː/; i is /aɪ/; a is /eɪ/.' },
+    ],
+    task: { prompt: 'Record yourself saying your full name and spelling it, your phone number, today’s date and the time you start work or school. Listen back and check every letter and number.', checklist: ['I spelled my name letter by letter', 'I said my phone number digit by digit', 'I said a time with past or to'] },
+  },
+  {
+    id: 'a1-daily-routine', target: 'A2', level: 'A1', phase: 1, component: 'language', minutes: 35,
+    title: 'My day: the present simple and how often',
+    canDo: 'I can describe my daily routine and say how often I do things.',
+    learn: [
+      'Use the present simple for routines: I get up at seven. She works in a bank. With he, she and it, add -s: he works, she goes, it watches.',
+      'Negatives and questions use do / does: I don’t drive. Does he work on Saturday? — Yes, he does.',
+      'Frequency words go before the main verb but after be: I always walk to work. She is often late.',
+    ],
+    examples: [
+      { text: 'I get up at seven and have breakfast at half past seven.' }, { text: 'My brother works in a hotel.', note: 'he + -s' },
+      { text: 'We don’t work on Sunday.', note: 'negative' }, { text: 'Do you usually cook dinner?', note: 'question' },
+      { text: 'She is never late.', note: 'after be' },
+    ],
+    practice: [
+      { prompt: 'My sister ___ in Casablanca.', options: ['live', 'lives', 'living'], answer: 1, why: 'She + present simple takes -s: lives.' },
+      { prompt: '___ your father work at the weekend?', options: ['Do', 'Does', 'Is'], answer: 1, why: 'He/she/it questions use does.' },
+      { prompt: 'Choose the correct order.', options: ['I always drink tea.', 'I drink always tea.', 'Always I drink tea.'], answer: 0, why: 'Frequency words go before the main verb.' },
+      { prompt: 'We ___ go to school on Friday afternoon.', options: ['doesn’t', 'don’t', 'aren’t'], answer: 1, why: 'We + negative present simple = don’t.' },
+      { prompt: 'He ___ TV in the evening.', options: ['watchs', 'watches', 'watch'], answer: 1, why: 'Verbs ending in -ch add -es: watches.' },
+    ],
+    task: { prompt: 'Write eight sentences about a normal weekday from morning to night. Use at least three frequency words (always, usually, often, sometimes, never) and one sentence about a family member.', checklist: ['I used -s with he / she', 'I used three frequency words in the right place', 'I wrote one negative with don’t or doesn’t'] },
+  },
+  {
+    id: 'a1-there-is-places', target: 'A2', level: 'A1', phase: 1, component: 'reading', minutes: 30,
+    title: 'My home and my town: there is / there are and places',
+    canDo: 'I can say what there is in my home or town and where things are.',
+    learn: [
+      'There is + one thing: There is a park near my house. There are + more than one: There are two cafés in my street.',
+      'Questions and negatives: Is there a bank? — Yes, there is. There aren’t any shops here.',
+      'Say where with prepositions: in, on, under, next to, opposite, between, near.',
+    ],
+    examples: [
+      { text: 'There is a big kitchen in our flat.' }, { text: 'There are three bedrooms.' },
+      { text: 'Is there a pharmacy near here?', note: 'question' }, { text: 'The bank is opposite the post office.', note: 'place' },
+      { text: 'The café is between the school and the mosque.' },
+    ],
+    practice: [
+      { prompt: 'There ___ two supermarkets in my town.', options: ['is', 'are', 'be'], answer: 1, why: 'Two (plural) takes there are.' },
+      { prompt: '___ there a hospital near here?', options: ['Are', 'Is', 'Do'], answer: 1, why: 'One hospital: Is there…?' },
+      { prompt: 'The keys are ___ the table. (on top of it)', options: ['under', 'on', 'between'], answer: 1, why: 'On = on top of a surface.' },
+      { prompt: '“The bank is opposite the park.” Where is the bank?', options: ['Next to the park', 'On the other side of the street from the park', 'In the park'], answer: 1, why: 'Opposite = facing it, on the other side.' },
+      { prompt: 'There aren’t ___ shops in my village.', options: ['some', 'any', 'a'], answer: 1, why: 'Negatives with plural nouns use any.' },
+    ],
+    task: { prompt: 'Describe your home or your street in six to eight sentences: say what there is and where it is. Draw a simple map and check that every sentence matches it.', checklist: ['I used there is and there are correctly', 'I used three different place prepositions', 'I asked one question with Is there / Are there'] },
+  },
+  {
+    id: 'a1-can-abilities', target: 'A2', level: 'A1', phase: 1, component: 'speaking', minutes: 30,
+    title: 'What I can do: can, can’t and polite requests',
+    canDo: 'I can say what I can and can’t do, and ask for things politely.',
+    learn: [
+      'Can is the same for every person and is followed by the base verb: I can swim. She can drive. (not “she cans”, not “can to swim”)',
+      'Negative can’t /kɑːnt/; questions put can first: Can you cook? — Yes, I can. / No, I can’t.',
+      'Polite requests: Can I have a coffee, please? Can you help me, please? Could you… is more polite.',
+    ],
+    examples: [
+      { text: 'I can speak Arabic and French.' }, { text: 'My grandmother can’t use a computer.', note: 'negative' },
+      { text: 'Can you play the guitar?', note: 'question' }, { text: 'Can I pay by card, please?', note: 'request' },
+      { text: 'Could you speak more slowly, please?', note: 'very polite' },
+    ],
+    practice: [
+      { prompt: 'She ___ speak English well.', options: ['can', 'cans', 'can to'], answer: 0, why: 'Can never changes and has no to.' },
+      { prompt: '“Can you swim?” “No, I ___.”', options: ['don’t', 'can’t', 'not'], answer: 1, why: 'Short answer repeats can: No, I can’t.' },
+      { prompt: 'Which is the most polite?', options: ['Give me water.', 'Could you give me some water, please?', 'Water!'], answer: 1, why: 'Could you … please? is polite.' },
+      { prompt: 'Choose the correct question.', options: ['Can you drive?', 'Do you can drive?', 'You can drive?'], answer: 0, why: 'Questions put can before the subject.' },
+      { prompt: 'In a café you say: “___ a glass of orange juice, please?”', options: ['Can I have', 'I can have', 'Can I to have'], answer: 0, why: 'Can I have…, please? asks for something.' },
+    ],
+    task: { prompt: 'Speak for one minute: say four things you can do and two things you can’t do yet. Then role-play ordering in a café with three polite requests.', checklist: ['I used can + base verb (no -s, no to)', 'I said two sentences with can’t', 'I made three polite requests'] },
+  },
+  {
+    id: 'a1-food-shopping', target: 'A2', level: 'A1', phase: 2, component: 'language', minutes: 35,
+    title: 'Food and shopping: some, any, how much and how many',
+    canDo: 'I can buy food, ask about prices and quantities, and talk about what I eat.',
+    learn: [
+      'Countable nouns have a plural (an apple, two apples). Uncountable nouns have no plural (water, bread, rice, money).',
+      'Use some in positive sentences and any in questions and negatives: I need some eggs. Is there any milk? We haven’t got any bread.',
+      'How many + plural countable (How many eggs?). How much + uncountable or price (How much water? How much is it?).',
+    ],
+    examples: [
+      { text: 'Can I have a kilo of tomatoes, please?' }, { text: 'How much is the bread?', note: 'price' },
+      { text: 'How many oranges do you want?', note: 'countable' }, { text: 'There isn’t any sugar.', note: 'negative' },
+      { text: 'I’d like some rice and some chicken.' },
+    ],
+    practice: [
+      { prompt: 'How ___ apples do you want?', options: ['much', 'many'], answer: 1, why: 'Apples are countable: how many.' },
+      { prompt: 'Is there ___ milk in the fridge?', options: ['some', 'any', 'a'], answer: 1, why: 'Questions usually use any.' },
+      { prompt: 'Which word is uncountable?', options: ['egg', 'bread', 'banana'], answer: 1, why: 'Bread has no plural: some bread, a loaf of bread.' },
+      { prompt: '“How much is it?” asks about…', options: ['the price', 'the number', 'the size'], answer: 0, why: 'How much is it? = What does it cost?' },
+      { prompt: 'I need ___ eggs for the cake.', options: ['some', 'any', 'much'], answer: 0, why: 'Positive sentence + plural: some.' },
+    ],
+    task: { prompt: 'Write a shopping list for a family dinner (eight items with quantities), then write a short dialogue at the market where you ask about two prices and one quantity.', checklist: ['I used some / any correctly', 'I asked How much is…? and How many…?', 'My list has countable and uncountable food'] },
+  },
+  {
+    id: 'a1-right-now', target: 'A2', level: 'A1', phase: 2, component: 'language', minutes: 30,
+    title: 'Right now: the present continuous',
+    canDo: 'I can say what people are doing now and describe a simple picture.',
+    learn: [
+      'Present continuous = am / is / are + verb-ing, for actions happening now: I’m reading. They’re playing football.',
+      'Spelling: make → making (drop -e), sit → sitting (double the last letter), play → playing.',
+      'Compare: I work in a bank (every day — present simple). Today I’m working at home (now — present continuous).',
+    ],
+    examples: [
+      { text: 'Look! It’s raining.' }, { text: 'My mother is cooking dinner.', note: 'now' },
+      { text: 'Are you listening?', note: 'question' }, { text: 'The children aren’t sleeping.', note: 'negative' },
+      { text: 'In the picture, a man is sitting on a bench.', note: 'describe a picture' },
+    ],
+    practice: [
+      { prompt: 'Be quiet, the baby ___.', options: ['sleeps', 'is sleeping', 'sleeping'], answer: 1, why: 'Now → present continuous: is sleeping.' },
+      { prompt: 'Write the -ing form of “swim”.', options: ['swiming', 'swimming', 'swimeing'], answer: 1, why: 'Short verb ending consonant-vowel-consonant: double the m.' },
+      { prompt: '___ they watching TV?', options: ['Is', 'Are', 'Do'], answer: 1, why: 'They + are.' },
+      { prompt: 'Which sentence is about a habit?', options: ['I’m drinking tea.', 'I drink tea every morning.'], answer: 1, why: 'Every morning = routine → present simple.' },
+      { prompt: 'The -ing form of “write” is…', options: ['writeing', 'writing', 'writting'], answer: 1, why: 'Drop the final -e: writing.' },
+    ],
+    task: { prompt: 'Find a photo of a busy street or market. Write six sentences about what people are doing, and two sentences about what you usually do on a day like that.', checklist: ['I used am / is / are + -ing', 'I spelled the -ing forms correctly', 'I contrasted now and usually in two sentences'] },
+  },
+  {
+    id: 'a1-was-were', target: 'A2', level: 'A1', phase: 2, component: 'writing', minutes: 30,
+    title: 'Yesterday and last week: was and were',
+    canDo: 'I can say where I was and how things were in the past.',
+    learn: [
+      'Was with I, he, she, it; were with you, we, they: I was at home. They were tired.',
+      'Negatives: wasn’t / weren’t. Questions: Were you at work yesterday? — Yes, I was. / No, I wasn’t.',
+      'Past time words: yesterday, last night, last week, two days ago, in 2020.',
+    ],
+    examples: [
+      { text: 'I was at the beach yesterday.' }, { text: 'The weather was beautiful.', note: 'it → was' },
+      { text: 'My friends were very happy.', note: 'they → were' }, { text: 'Was the film good?', note: 'question' },
+      { text: 'We weren’t at home last night.', note: 'negative' },
+    ],
+    practice: [
+      { prompt: 'Where ___ you last night?', options: ['was', 'were', 'are'], answer: 1, why: 'You + were.' },
+      { prompt: 'The test ___ difficult.', options: ['was', 'were'], answer: 0, why: 'It (the test) + was.' },
+      { prompt: '“Were they at school?” “No, they ___.”', options: ['wasn’t', 'weren’t', 'didn’t'], answer: 1, why: 'They + weren’t.' },
+      { prompt: 'Choose the past time expression.', options: ['tomorrow', 'last week', 'now'], answer: 1, why: 'Last week is in the past.' },
+      { prompt: 'I ___ ill two days ago, but I’m fine now.', options: ['am', 'was', 'were'], answer: 1, why: 'I + past = was.' },
+    ],
+    task: { prompt: 'Write a short message (30–40 words) to a friend about last weekend: where you were, who you were with, and how it was.', checklist: ['I used was and were correctly', 'I used two past time expressions', 'My message has a greeting and an ending'] },
+  },
+  {
+    id: 'a1-people-things', target: 'A2', level: 'A1', phase: 2, component: 'speaking', minutes: 30,
+    title: 'People and things: describing, possessives and this / that',
+    canDo: 'I can describe people and objects and say whose things they are.',
+    learn: [
+      'Adjectives come before the noun and never take -s: a tall man, two small cars (not “smalls cars”).',
+      'Possessives: my, your, his, her, our, their; Sara’s phone (’s for people).',
+      'This / these = near me; that / those = far from me: This bag is mine. Those shoes are expensive.',
+    ],
+    examples: [
+      { text: 'My brother is tall with short black hair.' }, { text: 'This is Yasmine’s laptop.', note: '’s' },
+      { text: 'Those are their children.', note: 'far + plural' }, { text: 'She has got brown eyes and a lovely smile.' },
+      { text: 'Is this your pen? — No, it’s his.' },
+    ],
+    practice: [
+      { prompt: 'They have two ___ cars.', options: ['news', 'new', 'newes'], answer: 1, why: 'Adjectives never take -s.' },
+      { prompt: 'This is ___ book. (it belongs to Omar)', options: ['Omar', 'Omar’s', 'Omars'], answer: 1, why: 'Possession: Omar’s.' },
+      { prompt: '___ shoes over there are cheap.', options: ['This', 'These', 'Those'], answer: 2, why: 'Far + plural: those.' },
+      { prompt: 'Sara and Ali love ___ new flat.', options: ['their', 'there', 'they'], answer: 0, why: 'Possessive for they: their.' },
+      { prompt: 'Choose the correct order.', options: ['a car red', 'a red car'], answer: 1, why: 'The adjective goes before the noun.' },
+    ],
+    task: { prompt: 'Speak for one minute about a person in your family: what they look like, what they are like, and one thing that is theirs. Then describe three objects in your room with this / that.', checklist: ['My adjectives come before the noun', 'I used a possessive (his / her / ’s)', 'I used this or that correctly'] },
+  },
   // ---------------- B1 Preliminary route (from A2) ----------------
   {
     id: 'b1-past-stories', target: 'B1', level: 'A2', phase: 1, component: 'language', minutes: 40,
@@ -575,6 +761,245 @@ export const ROUTE_LESSONS: RouteLesson[] = [
       { prompt: 'In the last minutes of Writing, check…', options: ['the notes, word count and tenses', 'nothing', 'only your name'], answer: 0, why: 'Quick checks save marks.' },
     ],
     task: { prompt: 'Do an official B1 Preliminary sample Reading paper and Writing paper with exam timing (45 minutes each). Note your time per part and one thing to improve.', checklist: ['I followed the time plan', 'I answered every question', 'I checked my writing at the end'] },
+  },
+  // ---------------- B2 First route (from B1) ----------------
+  {
+    id: 'b2-narrative-tenses', target: 'B2', level: 'B1', phase: 1, component: 'language', minutes: 40,
+    title: 'Telling a story well: past perfect, past continuous, used to and would',
+    canDo: 'I can tell a story in the past and make the order of events clear.',
+    learn: [
+      'Past simple for the main events; past continuous for the background (I was walking home when it started to rain).',
+      'Past perfect (had + past participle) for something that happened before another past event: When I arrived, the film had already started.',
+      'Used to and would for past habits (We used to / would play in the street). Only used to works for states: I used to live in Fès (not “would live”).',
+    ],
+    examples: [
+      { text: 'While I was waiting for the bus, I saw an old friend.', note: 'background + event' },
+      { text: 'By the time we got to the station, the train had left.', note: 'earlier past' },
+      { text: 'My grandfather used to have a small shop in the medina.', note: 'past state' },
+      { text: 'Every summer we would spend a month by the sea.', note: 'past habit' },
+    ],
+    practice: [
+      { prompt: 'When I got home, my brother ___ all the cake.', options: ['ate', 'had eaten', 'was eating'], answer: 1, why: 'He ate it before I got home → past perfect.' },
+      { prompt: 'I ___ dinner when the phone rang.', options: ['cooked', 'was cooking', 'had cooked'], answer: 1, why: 'A longer background action interrupted by another → past continuous.' },
+      { prompt: 'Which is NOT correct?', options: ['I used to live in Rabat.', 'I would live in Rabat.', 'I lived in Rabat for five years.'], answer: 1, why: 'Would cannot describe a past state like live.' },
+      { prompt: 'She was tired because she ___ all night.', options: ['had worked', 'works', 'has worked'], answer: 0, why: 'The work came before the tiredness in the past.' },
+      { prompt: '“We used to go camping.” This means…', options: ['We go camping now.', 'We went camping regularly in the past.', 'We went camping once.'], answer: 1, why: 'Used to = a past habit that has stopped.' },
+    ],
+    task: { prompt: 'Write a story of 140–190 words that begins: “It was the worst journey of my life.” Use the past continuous for the background, at least two past perfect verbs and one used to or would.', checklist: ['My events are in a clear order', 'I used two past perfect verbs correctly', 'I used used to or would for a past habit'] },
+  },
+  {
+    id: 'b2-passive-causative', target: 'B2', level: 'B1', phase: 1, component: 'language', minutes: 35,
+    title: 'Passive and “have something done”',
+    canDo: 'I can focus on the action rather than the person and talk about services other people do for me.',
+    learn: [
+      'Passive = be + past participle, in any tense: The bridge was built in 1920. The results will be announced tomorrow. The road is being repaired.',
+      'Use by + agent only when it adds information: The novel was written by a Moroccan author.',
+      'Causative: have / get + object + past participle for services: I had my car repaired. She’s getting her hair cut on Friday.',
+    ],
+    examples: [
+      { text: 'English is spoken in many countries.', note: 'present passive' }, { text: 'The match has been cancelled because of the rain.', note: 'present perfect passive' },
+      { text: 'Our kitchen is being painted this week.', note: 'continuous passive' }, { text: 'I need to get my phone fixed.', note: 'causative' },
+    ],
+    practice: [
+      { prompt: 'The museum ___ in 1995.', options: ['opened by', 'was opened', 'has opened by'], answer: 1, why: 'Past passive: was + past participle.' },
+      { prompt: 'The new hospital ___ at the moment.', options: ['is building', 'is being built', 'builds'], answer: 1, why: 'Now + passive = is being + past participle.' },
+      { prompt: 'I didn’t cut my hair myself. I ___.', options: ['had it cut', 'had cut it', 'cut it had'], answer: 0, why: 'Causative: have + object + past participle.' },
+      { prompt: 'Choose the sentence where “by …” is useful.', options: ['The thief was arrested by the police.', 'The film was directed by Christopher Nolan.'], answer: 1, why: 'Police arrest thieves (obvious); the director’s name is new information.' },
+      { prompt: 'The results ___ next Monday.', options: ['will announce', 'will be announced', 'are announcing'], answer: 1, why: 'Future passive: will be + past participle.' },
+    ],
+    task: { prompt: 'Write a short report (about 120 words) on changes in your town or school: what has been built, what is being done now and what will be improved. Add two sentences about services you have done (have something done).', checklist: ['I used passives in three different tenses', 'I used by only when the person matters', 'I wrote two causative sentences'] },
+  },
+  {
+    id: 'b2-reported-speech', target: 'B2', level: 'B2', phase: 2, component: 'language', minutes: 40,
+    title: 'Reporting what people said, asked and suggested',
+    canDo: 'I can report statements, questions and requests accurately and use a range of reporting verbs.',
+    learn: [
+      'After a past reporting verb, tenses usually move back: “I’m tired” → She said she was tired. “I’ve finished” → He said he had finished.',
+      'Reported questions use statement word order and no do: “Where do you live?” → She asked me where I lived. Yes/no questions use if or whether.',
+      'Reporting verbs have patterns: advise / ask / tell someone to do; suggest doing or suggest that…; apologise for doing; refuse / agree / promise to do.',
+    ],
+    examples: [
+      { text: '“I’ll call you tomorrow.” → He promised to call me the next day.', note: 'promise to' },
+      { text: '“Why don’t we take a taxi?” → She suggested taking a taxi.', note: 'suggest -ing' },
+      { text: '“Are you coming?” → They asked if I was coming.', note: 'if + statement order' },
+      { text: '“Don’t touch it!” → He told me not to touch it.', note: 'negative command' },
+    ],
+    practice: [
+      { prompt: '“Where is the station?” → She asked me ___.', options: ['where was the station', 'where the station was', 'where is the station'], answer: 1, why: 'Reported questions use statement order: the station was.' },
+      { prompt: 'He suggested ___ the meeting.', options: ['to postpone', 'postponing', 'postpone'], answer: 1, why: 'Suggest + -ing (or suggest that we…).' },
+      { prompt: '“I’m sorry I’m late.” → She apologised ___ late.', options: ['to be', 'for being', 'that being'], answer: 1, why: 'Apologise for + -ing.' },
+      { prompt: '“Have you finished?” → He asked ___ I had finished.', options: ['that', 'if', 'what'], answer: 1, why: 'Yes/no questions are reported with if or whether.' },
+      { prompt: '“You should rest.” → The doctor ___ me to rest.', options: ['advised', 'suggested', 'said'], answer: 0, why: 'Advise someone to do; suggest and say do not take this pattern.' },
+    ],
+    task: { prompt: 'Report a real conversation (or invent one) in 120–150 words, using at least five different reporting verbs (e.g. promise, refuse, suggest, warn, admit, explain).', checklist: ['I moved tenses back where needed', 'My reported questions use statement word order', 'I used five reporting verbs with the right pattern'] },
+  },
+  {
+    id: 'b2-conditionals-wishes', target: 'B2', level: 'B2', phase: 2, component: 'language', minutes: 40,
+    title: 'Third and mixed conditionals, wish and if only',
+    canDo: 'I can talk about imaginary past situations, regrets and their results today.',
+    learn: [
+      'Third conditional for an imaginary past: If I had left earlier, I would have caught the train.',
+      'Mixed conditional for a past cause with a present result: If I had studied medicine, I would be a doctor now.',
+      'Wish / if only: + past simple for present regrets (I wish I lived nearer); + past perfect for past regrets (I wish I hadn’t said that); + would for annoying habits (I wish you would stop shouting).',
+    ],
+    examples: [
+      { text: 'If we hadn’t taken a wrong turn, we wouldn’t have missed the wedding.', note: 'third' },
+      { text: 'If she hadn’t moved to London, she wouldn’t speak English so well now.', note: 'mixed' },
+      { text: 'I wish I had more free time.', note: 'present regret' }, { text: 'If only I had listened to my teacher!', note: 'past regret' },
+    ],
+    practice: [
+      { prompt: 'If you ___ me, I would have helped you.', options: ['asked', 'had asked', 'would ask'], answer: 1, why: 'Third conditional: if + past perfect.' },
+      { prompt: 'If I had saved more money, I ___ a car now.', options: ['would have', 'would have had', 'had'], answer: 0, why: 'Past cause, present result → would + base verb.' },
+      { prompt: 'I wish I ___ taller. (present)', options: ['am', 'were', 'had been'], answer: 1, why: 'Wish + past simple (were) for the present.' },
+      { prompt: 'I wish I ___ that email. It was a mistake.', options: ['didn’t send', 'hadn’t sent', 'wouldn’t send'], answer: 1, why: 'Past regret: wish + past perfect.' },
+      { prompt: 'I wish my neighbours ___ so much noise!', options: ['wouldn’t make', 'didn’t made', 'hadn’t make'], answer: 0, why: 'Annoying habit: wish + would.' },
+    ],
+    task: { prompt: 'Write 8–10 sentences about a decision that changed your life: what would have happened if you had chosen differently, how your life would be different now, and two wishes.', checklist: ['I wrote at least two third conditionals', 'I wrote one mixed conditional', 'I used wish with the right tense'] },
+  },
+  {
+    id: 'b2-first-use-of-english', target: 'B2', level: 'B2', phase: 3, component: 'reading', minutes: 45,
+    title: 'B2 First Reading and Use of English: cloze, word formation and key word transformations',
+    canDo: 'I can choose the right word in a text, build words with prefixes and suffixes, and rewrite a sentence with a given word.',
+    exam: 'B2 First Reading and Use of English lasts 1 hour 15 minutes: seven parts and 52 questions. Parts 1–4 test language (multiple-choice cloze, open cloze, word formation and key word transformations); Parts 5–7 test reading. It is 40% of the total score.',
+    learn: [
+      'Multiple-choice cloze (Part 1) tests collocations and fixed phrases: make a decision, take part in, depend on. Read the words around the gap, not only the gap.',
+      'Word formation (Part 3): decide what kind of word the gap needs (noun, adjective, adverb, verb), then whether it needs a prefix (un-, dis-, im-), a plural or a negative.',
+      'Key word transformation (Part 4): use the given word without changing it, write two to five words, and keep the meaning exactly the same. Contractions count as two words.',
+    ],
+    examples: [
+      { text: 'She ___ part in the competition. → took', note: 'Part 1: collocation' },
+      { text: 'The film was ___ boring. (BELIEVE) → unbelievably', note: 'Part 3: prefix + suffix' },
+      { text: '“It’s a pity I didn’t go.” WISH → I wish I had gone.', note: 'Part 4' },
+      { text: 'There is no point ___ waiting. → in', note: 'Part 2: open cloze' },
+    ],
+    practice: [
+      { prompt: 'The decision will ___ on the weather.', options: ['rely', 'depend', 'count', 'trust'], answer: 1, why: 'Depend on is the collocation here; rely on needs a person or thing you trust.' },
+      { prompt: 'Word formation: Her ___ was surprising. (DECIDE)', options: ['deciding', 'decision', 'decisive'], answer: 1, why: 'After “her” we need a noun: decision.' },
+      { prompt: '“I haven’t seen him for years.” LAST → It is years ___ him.', options: ['since I last saw', 'since I have last seen', 'that I last see'], answer: 0, why: 'It is + time + since + past simple; LAST is used unchanged.' },
+      { prompt: 'Open cloze: I’m looking forward ___ hearing from you.', options: ['to', 'for', 'of'], answer: 0, why: 'Look forward to + -ing.' },
+      { prompt: 'In Part 4, how many words can you write?', options: ['one to three', 'two to five', 'up to eight'], answer: 1, why: 'Key word transformations: two to five words, including the given word.' },
+    ],
+    task: { prompt: 'Do one official B2 First sample Reading and Use of English Part 1–4 under timing (about 30 minutes). Mark it, and copy every collocation you got wrong into your error log with an example sentence.', checklist: ['I finished Parts 1–4 in about 30 minutes', 'I checked the word type before each word-formation answer', 'I added my errors to my error log'] },
+  },
+  {
+    id: 'b2-first-listening', target: 'B2', level: 'B2', phase: 3, component: 'listening', minutes: 40,
+    title: 'B2 First Listening: attitude, opinion and distractors',
+    canDo: 'I can follow speakers’ opinions and attitudes and avoid answers that only repeat words I hear.',
+    exam: 'B2 First Listening takes about 40 minutes: four parts and 30 questions, and you hear each recording twice. It is 20% of the total score.',
+    learn: [
+      'Many questions test opinion and attitude, not facts: listen for words like actually, to be honest, I was expecting…, but in the end….',
+      'Distractors: a speaker often mentions an option and then rejects or corrects it. The answer is what they finally say or mean.',
+      'Use the first listening to choose, the second to check the exact reason for your answer.',
+    ],
+    examples: [
+      { text: '“I thought the hotel would be noisy, but actually it was really peaceful.”', note: 'expectation vs reality' },
+      { text: '“Everyone told me the course was hard. To be honest, I found it quite manageable.”', note: 'opinion signal' },
+      { text: '“We were going to meet at six — no, wait, they changed it to seven.”', note: 'correction' },
+    ],
+    practice: [
+      { prompt: '“I expected the film to be boring, but I couldn’t stop watching.” What did the speaker think?', options: ['It was boring.', 'It was more interesting than expected.', 'It was too long.'], answer: 1, why: 'Expectation (boring) is contrasted with reality (couldn’t stop watching).' },
+      { prompt: '“The train was meant to leave at nine, but in the end we didn’t go until half ten.” When did they leave?', options: ['9:00', '10:30', '9:30'], answer: 1, why: 'In the end = what really happened.' },
+      { prompt: 'A distractor is…', options: ['a word that is hard to hear', 'an option the speaker mentions but rejects', 'background noise'], answer: 1, why: 'Distractors are mentioned but are not the answer.' },
+      { prompt: '“To be honest, I wasn’t that keen on the idea at first.” The speaker was…', options: ['very enthusiastic', 'not very interested at first', 'angry'], answer: 1, why: 'Not keen = not very interested.' },
+      { prompt: 'How many times do you hear each recording in B2 First?', options: ['once', 'twice', 'three times'], answer: 1, why: 'Every part is played twice.' },
+    ],
+    task: { prompt: 'Do one official B2 First sample Listening paper with exam timing. For every wrong answer, write down the words that tricked you (the distractor) and the words that gave the right answer.', checklist: ['I listened only twice to each part', 'I noted the distractor for each mistake', 'I noted the words that gave the right answer'] },
+  },
+  {
+    id: 'b2-first-essay', target: 'B2', level: 'B2', phase: 4, component: 'writing', minutes: 45,
+    title: 'B2 First Writing Part 1: the essay (140–190 words)',
+    canDo: 'I can write a balanced, well-organised essay that answers both notes and adds my own idea.',
+    exam: 'B2 First Writing lasts 1 hour 20 minutes. Part 1 is a compulsory essay of 140–190 words based on a question and two notes, to which you add a third idea of your own. Part 2 offers a choice of article, email or letter, report or review (140–190 words). Writing is 20% of the total score.',
+    learn: [
+      'Plan four paragraphs: introduction (rephrase the question), note 1, note 2, your own idea plus conclusion with your opinion.',
+      'Use linking words to organise ideas: Firstly, In addition, On the other hand, However, For instance, To sum up.',
+      'Stay in a neutral or formal style: no contractions, no very informal words, and give reasons and examples for each point.',
+    ],
+    examples: [
+      { text: 'It is often argued that young people spend too much time online.', note: 'introduction' },
+      { text: 'On the one hand, the internet makes learning easier. On the other hand, it can be addictive.', note: 'balance' },
+      { text: 'In my view, the advantages outweigh the disadvantages, provided that…', note: 'opinion' },
+    ],
+    practice: [
+      { prompt: 'How many words should a B2 First essay have?', options: ['80–100', '140–190', '250+'], answer: 1, why: 'Both Part 1 and Part 2 tasks are 140–190 words.' },
+      { prompt: 'In Part 1 you must write about…', options: ['the two notes only', 'the two notes and one idea of your own', 'any three ideas'], answer: 1, why: 'Two given notes + your own third idea.' },
+      { prompt: 'Which is best for an essay?', options: ['I think it’s kinda bad.', 'I believe it is harmful.', 'It’s bad, LOL.'], answer: 1, why: 'Neutral/formal style suits the essay.' },
+      { prompt: 'Which linker introduces a contrast?', options: ['Furthermore', 'However', 'For example'], answer: 1, why: 'However introduces an opposite idea.' },
+      { prompt: 'Where should your clear opinion appear?', options: ['Only in the title', 'In the conclusion (and can be signalled earlier)', 'Nowhere'], answer: 1, why: 'The conclusion states your view clearly.' },
+    ],
+    task: { prompt: 'Write an essay (140–190 words): “Some people say that every student should learn to cook at school. Do you agree?” Notes: 1) health, 2) cost; 3) your own idea. Count your words and check every linker.', checklist: ['I wrote about both notes and my own idea', 'I used four paragraphs and at least four linkers', 'I stayed between 140 and 190 words'] },
+  },
+  {
+    id: 'b2-first-speaking', target: 'B2', level: 'B2', phase: 4, component: 'speaking', minutes: 35,
+    title: 'B2 First Speaking: comparing photos and discussing together',
+    canDo: 'I can compare two photos for one minute and discuss options with a partner to reach a decision.',
+    exam: 'B2 First Speaking lasts about 14 minutes for two candidates and has four parts: interview, long turn (compare two photos for about one minute), collaborative task and discussion. It is 20% of the total score.',
+    learn: [
+      'Long turn: do not describe each photo in detail — compare them (Both photos show…, whereas…, In the first one… while in the second…) and answer the printed question.',
+      'Speculate with modals and phrases: They might be…, It looks as if…, I imagine that…, Perhaps they’re feeling….',
+      'Collaborative task: give an opinion, ask your partner (What do you think?), agree or disagree politely, and try to decide together at the end.',
+    ],
+    examples: [
+      { text: 'Both photos show people working, but in the first one they seem relaxed, whereas in the second they look stressed.', note: 'compare' },
+      { text: 'It looks as if they’ve been waiting for a long time.', note: 'speculate' },
+      { text: 'That’s a good point, but don’t you think…?', note: 'disagree politely' },
+    ],
+    practice: [
+      { prompt: 'In the long turn you should mainly…', options: ['describe every detail', 'compare the photos and answer the question', 'talk about yourself'], answer: 1, why: 'The task is to compare and answer the question above the photos.' },
+      { prompt: 'Which phrase is for speculating?', options: ['It might be…', 'I agree.', 'Firstly…'], answer: 0, why: 'Modals like might/could speculate about what we can’t be sure of.' },
+      { prompt: 'In the collaborative task, it is good to…', options: ['speak without stopping', 'ask your partner’s opinion and react', 'agree with everything'], answer: 1, why: 'Interaction is assessed: ask, respond, negotiate.' },
+      { prompt: 'How long is the long turn?', options: ['about 1 minute', 'about 5 minutes', '20 seconds'], answer: 0, why: 'Each candidate speaks for about one minute.' },
+      { prompt: '“whereas” is used to…', options: ['add a similar idea', 'contrast two things', 'give an example'], answer: 1, why: 'Whereas contrasts the two photos.' },
+    ],
+    task: { prompt: 'Choose two photos of people travelling (e.g. by plane and by bike). Record a one-minute comparison answering: “Why have these people chosen to travel this way?” Then discuss five options for a class trip with a partner or the English coach for two minutes.', checklist: ['I compared the photos instead of describing them', 'I used three speculation phrases', 'I asked my partner for their opinion and reached a decision'] },
+  },
+  {
+    id: 'b2-first-part2', target: 'B2', level: 'B2', phase: 5, component: 'writing', minutes: 45,
+    title: 'B2 First Writing Part 2: article, email, report or review',
+    canDo: 'I can choose the right task type and write it with the right layout and tone for the reader.',
+    exam: 'In B2 First Writing Part 2 you choose one task from three: an article, an email or letter, a report or a review, each 140–190 words.',
+    learn: [
+      'Article: catchy title, talk to the reader (Have you ever…?), lively examples, personal tone.',
+      'Report: title and headings, neutral language, facts and clear recommendations (I would recommend that…).',
+      'Review: describe and evaluate (what it is, what was good or bad) and finish with a recommendation; email/letter: fit the tone to the reader (formal or informal).',
+    ],
+    examples: [
+      { text: 'Have you ever wondered what life would be like without phones?', note: 'article opening' },
+      { text: 'Introduction / Current situation / Recommendations', note: 'report headings' },
+      { text: 'Although the plot is a little slow, the acting is superb, so I would definitely recommend it.', note: 'review' },
+    ],
+    practice: [
+      { prompt: 'Which task usually has headings?', options: ['Article', 'Report', 'Informal email'], answer: 1, why: 'Reports are organised with headings.' },
+      { prompt: 'Which opening suits an article?', options: ['Dear Sir or Madam,', 'Have you ever tried cooking for twenty people?', 'This report aims to…'], answer: 1, why: 'Articles engage the reader directly.' },
+      { prompt: 'A review should end with…', options: ['a recommendation', 'a question to the editor', 'your address'], answer: 0, why: 'Reviews evaluate and recommend.' },
+      { prompt: 'An email to the manager of a language school should be…', options: ['informal', 'formal', 'in note form'], answer: 1, why: 'Unknown reader in a professional context → formal.' },
+      { prompt: 'Part 2 length is…', options: ['140–190 words', '100 words', '250 words'], answer: 0, why: 'All B2 First writing tasks are 140–190 words.' },
+    ],
+    task: { prompt: 'Write a review (140–190 words) of a film, series or café for an English-language website. Describe it briefly, say what was good and what could be better, and recommend it (or not) to a specific type of reader.', checklist: ['I described and evaluated, not only described', 'I gave a clear recommendation', 'I stayed between 140 and 190 words'] },
+  },
+  {
+    id: 'b2-first-exam-day', target: 'B2', level: 'B2', phase: 6, component: 'reading', minutes: 45,
+    title: 'B2 First: timing, checking and exam day',
+    canDo: 'I can manage my time across the four papers and check my answers before the end.',
+    exam: 'B2 First has four papers: Reading and Use of English (1 hour 15 minutes, 40%), Writing (1 hour 20 minutes, 20%), Listening (about 40 minutes, 20%) and Speaking (about 14 minutes, 20%).',
+    learn: [
+      'Reading and Use of English: about 30 minutes for Parts 1–4 and 45 minutes for Parts 5–7. Never leave a question blank.',
+      'Writing: about 40 minutes per task — 5 to plan, 30 to write, 5 to check word count, linkers and verb forms.',
+      'Listening and Speaking: read ahead in the pauses; in Speaking, answer fully, react to your partner and ask the examiner to repeat if needed.',
+    ],
+    examples: [
+      { text: 'Reading and Use of English: 7 parts, 52 questions, 75 minutes.', note: 'pace' },
+      { text: 'Writing: Part 1 essay + one Part 2 task.', note: 'plan' },
+      { text: 'Could you repeat the question, please?', note: 'speaking strategy' },
+    ],
+    practice: [
+      { prompt: 'Which paper is worth 40%?', options: ['Writing', 'Reading and Use of English', 'Listening'], answer: 1, why: 'Reading and Use of English is 40%; the others are 20% each.' },
+      { prompt: 'How long is the Writing paper?', options: ['45 minutes', '1 hour 20 minutes', '2 hours'], answer: 1, why: 'Writing: 1 hour 20 minutes for two tasks.' },
+      { prompt: 'If you don’t know an answer in Reading, you should…', options: ['leave it blank', 'make your best guess', 'write two answers'], answer: 1, why: 'There is no penalty for a wrong answer.' },
+      { prompt: 'In Speaking, if you don’t understand the question you can…', options: ['stay silent', 'ask the examiner to repeat it', 'answer a different question'], answer: 1, why: 'Asking for repetition is allowed and natural.' },
+      { prompt: 'The last minutes of Writing are for…', options: ['starting a third task', 'checking word count and errors', 'copying the question'], answer: 1, why: 'Checking saves marks.' },
+    ],
+    task: { prompt: 'Take the B2 First practice paper in EnglishCamp (Mock exam) with exam timing. Write down your time for each part and the two parts where you lost the most marks, then plan your last week of study around them.', checklist: ['I followed the official timing', 'I found my two weakest parts', 'I wrote a plan for my last week'] },
   },
 ];
 
