@@ -228,3 +228,11 @@
 
 /* A count inside a selected chip stays readable on the filled chip. */
 .camp-frame main.camp-content .camp-hub-chips button[aria-pressed="true"] .camp-topic-count { background: rgba(255, 255, 255, .22); color: #fff; }
+
+/* ---------- Hero without a next-step card: no empty right column ---------- */
+.camp-frame main.camp-content .camp-hub-hero:not(:has(> .camp-hub-hero-action)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "stats" "progress"; }
+.camp-frame main.camp-content .camp-hub-hero:not(:has(> .camp-hub-hero-action)) .camp-hub-stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+/* Phones: an odd last number spans the row so the 2-column grid stays even. */
+@media (max-width: 760px) {
+  .camp-frame main.camp-content .camp-hub-stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

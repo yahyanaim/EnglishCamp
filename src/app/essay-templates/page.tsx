@@ -5,7 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { LearningArt } from "@/components/brand/LearningArt";
-import { HubHero } from "@/components/learn/HubHero";
+import { HubContinue, HubHero } from "@/components/learn/HubHero";
+import { nextToStudy, useStudied } from "@/lib/studyVisits";
 import { ESSAY_TEMPLATES } from "@/data/essay-templates";
 
 const ART: Record<string, string> = { "opinion-essay": "chat", "for-and-against": "compare", "problem-solution": "Lightbulb", "cause-effect": "plan" };
@@ -14,6 +15,11 @@ const phraseCount = ESSAY_TEMPLATES.reduce((n, t) => n + t.sections.reduce((m, s
 export default function EssayTemplatesPage() {
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
+  const { studied, mark, has } = useStudied("essay-templates");
+  const toggle = (id: string) => { mark(id); setExpanded(e => e === id ? null : id); };
+  const opened = ESSAY_TEMPLATES.filter(t => has(t.id)).length;
+  const up = nextToStudy(ESSAY_TEMPLATES, t => t.id, studied)!;
+  const openNext = () => { setSearch(""); mark(up.item.id); setExpanded(up.item.id); requestAnimationFrame(() => document.getElementById(`essay-card-${up.item.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })); };
   const q = search.trim().toLowerCase();
   const filtered = ESSAY_TEMPLATES.filter(t => !q || t.title.toLowerCase().includes(q) || t.task.toLowerCase().includes(q) ||
     t.sections.some(s => s.name.toLowerCase().includes(q) || s.phrases.some(p => p.de.toLowerCase().includes(q) || p.en.toLowerCase().includes(q))));
@@ -27,8 +33,10 @@ export default function EssayTemplatesPage() {
             { label: "Templates", value: ESSAY_TEMPLATES.length },
             { label: "Phrases", value: phraseCount },
             { label: "Paragraph plans", value: ESSAY_TEMPLATES.reduce((n, t) => n + t.sections.length, 0) },
-            { label: "Level", value: Array.from(new Set(ESSAY_TEMPLATES.map(t => t.level))).join(" · ") },
-          ]} />
+            { label: "Studied", value: `${opened}/${ESSAY_TEMPLATES.length}` },
+          ]}
+          progress={{ value: opened, total: ESSAY_TEMPLATES.length, label: "Templates studied" }}
+          action={<HubContinue art={ART[up.item.id] ?? "document"} kicker={up.allDone ? "Review" : opened ? "Next template" : "Start here"} title={up.item.title} meta={`${up.item.sections.length} paragraphs · ${up.item.level}`} onClick={openNext} />} />
 
         <section className="camp-hub-toolbar" aria-label="Find a template">
           <div className="camp-hub-toolbar-row">
@@ -55,8 +63,8 @@ export default function EssayTemplatesPage() {
               {filtered.map(template => {
                 const open = expanded === template.id;
                 return (
-                  <article key={template.id} className="camp-essay-card" data-open={open}>
-                    <button type="button" className="camp-learning-library-card" aria-expanded={open} aria-controls={`essay-${template.id}`} onClick={() => setExpanded(open ? null : template.id)}>
+                  <article key={template.id} id={`essay-card-${template.id}`} className="camp-essay-card" data-open={open}>
+                    <button type="button" className="camp-learning-library-card" aria-expanded={open} aria-controls={`essay-${template.id}`} onClick={() => toggle(template.id)}>
                       <span className="camp-library-card-icon"><LearningArt name={ART[template.id] ?? "document"} size={23} /></span>
                       <span className="camp-library-card-copy">
                         <strong>{template.title}</strong>

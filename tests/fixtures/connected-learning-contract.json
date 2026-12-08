@@ -7,7 +7,7 @@
     },
     "src/app/bildbeschreibung/page.tsx": {
       "before": "48c013fd791d75fa1c3ce8865d4cfa8ff8b1b8572190707283abeee1db4ba305",
-      "after": "74336ee532c1c6bb3f2076c1005183f5a7b9407fc1dbfb9a50cd96c2b2c56b1c"
+      "after": "e7f91344e0cb7faa87ff97bfbfdb800597fdc8f2f00e3d5c92a9d0606e705866"
     },
     "src/app/conjugaise/page.tsx": {
       "before": "c30808ee45da7a156298b1bea20e8578547384bf0a446a0ff86de061b59553af",
@@ -19,7 +19,7 @@
     },
     "src/app/custom-flashcards/page.tsx": {
       "before": "cdffb351277f08adc3b0bc36735074d832e873ca34f05f9cb205028268c26ce1",
-      "after": "e23f4acefefd63e40fd1e7890af71079c9aff4c2402084c85c339b1627a28a60"
+      "after": "eede803fce04b3e16242c251570fbd10dc7c3815d3e8878863dc22a42e7484d2"
     },
     "src/app/da-komposita/page.tsx": {
       "before": "4f2079a5d703362806de766d2eb2675cbf4a2952b8785a2ab48f7eca0bc16196",
@@ -79,7 +79,7 @@
     },
     "src/app/kollokationen/page.tsx": {
       "before": "5955053ee215cf3416c7ce5c6ec3b4a7420b4baa0d0166a170a44bad09e3b6d3",
-      "after": "580f326663e0bf9c82a8e221fb59601a61e8e0c7cc4552cf5de18c1b04530d5d"
+      "after": "d1487e484b56a03e65cae621da11aebc5c1b3276f176a93d67f563d4b99b2acf"
     },
     "src/app/konjunktiv-ii/page.tsx": {
       "before": "9bbfcfc3de5f5969b2bf417c468edb546bee2520aa28bbb7e988e08c4983cc47",
@@ -107,7 +107,7 @@
     },
     "src/app/nomen-verb-verbindungen/page.tsx": {
       "before": "898af78e3330d70f7016c264bdfc02a36afa13fea924ae64e6a1c8eb13b6e123",
-      "after": "03232f238513a3e87183e0d5a383ae23723b0fbeedde5a6b730218e7da57bd83"
+      "after": "4a10c0ba5abad9f1da10bd693aaaf3d8bd8c8413e92b9a79ed5a97a9e48e8a59"
     },
     "src/app/page.tsx": {
       "before": "07135bf72cc2a906c453457dc4d3a7c351ee2247ebd2f7c1c530a4ccfad32a63",
@@ -123,7 +123,7 @@
     },
     "src/app/phonics/page.tsx": {
       "before": "0017d947cd3c2273a2d8db8d4fa5e871a924733b64704c359e72e73262fefdd3",
-      "after": "492dc82548149a4b7f8810bd5da01ce47b32789ed61eadd3e72bbcb8e6d61177"
+      "after": "53c9e1ada284a207ced30f1e4c459dffb5cee5ac7e11142885121e794bb2897e"
     },
     "src/app/plusquamperfekt/page.tsx": {
       "before": "c9f714874bb7d0d974825a43709a314e14ee644b2d7f6c7bc0f08b3e0022f619",
@@ -147,11 +147,11 @@
     },
     "src/app/redemittel/page.tsx": {
       "before": "d4614ecc914954b9f35e6e43737614ea45532ca996e8dda28c1249a4a67e7bc6",
-      "after": "0721726ae580633cfbcc6670408744bc75d105860e69048a7dd8bc2638ce4a37"
+      "after": "c8b34010d2f9483f631009c929197e23c678326fc85a400d15c3d40351982de5"
     },
     "src/app/redewendungen/page.tsx": {
       "before": "fe681286b4871a1468db5600f9277ea6769454b36894f1ad948d82a6cd20bd06",
-      "after": "486ade3279531e2a1a74457411f61423f1c41f4d4fe7b141068ac65130309abd"
+      "after": "0bfaa6e3d5abb855f3613edefec569a9786ca06ee189564eb4baa454c1cd74a2"
     },
     "src/app/reference.css": {
       "before": "327a1749faf38cfb4bda927aa47d1905154ce284bb0d590159fa33b3ff9068ea",
@@ -199,7 +199,7 @@
     },
     "src/app/themen-wortschatz/page.tsx": {
       "before": "89bda2e475b9817816bef448cc4485f597a8bd2b5e5585ed87506287d41b488e",
-      "after": "7016c838e11d2e5a14665fc95c19a11c06dcde21ddcfe2ec0dec43b38319d140"
+      "after": "9983bd14eee9b3946bdbb22d43448677872215bbab011026e5efeb1ac0ed91ed"
     },
     "src/app/toefl/toefl-guide/page.tsx": {
       "before": "0f4d7615cda4903d0c935ee23ce93d639b741cc9861a2e3e6f87e8a01e1dd65d",
@@ -215,11 +215,11 @@
     },
     "src/app/verb-tables/page.tsx": {
       "before": "e2c843a357052448a1e48de8eee23697c13ed9c69f4935105ff96122bbf2b2bb",
-      "after": "a472e81471e48cdd26877bb0cc911d8cce3cd1f6eb1f0e594d0e31af2064325f"
+      "after": "8832e7f87b73873b268c43f09465afd3a6cfce0381200f80ccc4395c2265296c"
     },
     "src/app/verben-mit-prapositionen/page.tsx": {
       "before": "b271b8feacece1a8f090a63ada6b895aeededba125078f935ea89769008cd800",
-      "after": "3da896c87bf5b4554edce27422f1cee97f003764e97d98259cb370d36f1dbb16"
+      "after": "ea3db8296a863f6a7a2160894b202d6f27611b73f8ba62164b5ef7cf98a55e8e"
     },
     "src/app/vergleiche/page.tsx": {
       "before": "3161e3347ffa8532adbc3a364df0807aabdb3d788474f6e3fed0ea14cd9b0821",
@@ -299,7 +299,7 @@
     },
     "src/components/learn/BriefeSchreiben.tsx": {
       "before": "dd1094e0fe30cb9cfe09a0562941e30e07dce55def50b886916430d8c56de9ee",
-      "after": "3d8c5fe2a583d648662668fd879f2f3430acbbf3ac6dfc742961289e359f0610"
+      "after": "398e069dc26ae9e3bf4289dfbab76e6de485a6102ba61fe24859a6f6a0907bd8"
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "a77bbcbd716912df9479db692785eae3b4dedb216e8fe3c8ce4854c9194a9dc3",

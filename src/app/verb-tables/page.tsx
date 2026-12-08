@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { BackButton } from "@/components/ui/BackButton";
-import { HubHero } from "@/components/learn/HubHero";
+import { HubContinue, HubHero } from "@/components/learn/HubHero";
+import { nextToStudy, useStudied } from "@/lib/studyVisits";
 import { VERB_TABLES, type VerbTable } from "@/data/verb-tables";
 import { MORE_IRREGULAR_VERBS } from "@/data/irregular-verbs-more";
 
@@ -31,6 +32,10 @@ export default function VerbTablesPage() {
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState<Pattern | "all">("all");
   const [selected, setSelected] = useState<string | null>(null);
+  const { studied, mark, has } = useStudied("irregular-verbs");
+  const open = (inf: string) => { mark(inf); setSelected(inf); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const learned = ALL_VERBS.filter(v => has(v.infinitive)).length;
+  const progress = { value: learned, total: ALL_VERBS.length, label: "Verbs studied" };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -53,7 +58,11 @@ export default function VerbTablesPage() {
               { label: "Past participle", value: verb.pastParticiple },
               { label: "He / she / it", value: verb.thirdPerson },
               { label: "-ing form", value: verb.presentParticiple },
-            ]} />
+            ]}
+            progress={progress}
+            action={(() => { const list = filtered.includes(verb) ? filtered : ALL_VERBS, after = list[list.indexOf(verb) + 1];
+              return after ? <HubContinue art="BookOpen" kicker="Next verb" title={`${after.infinitive} – ${first(after.pastSimple)} – ${first(after.pastParticiple)}`} meta={after.meaning} onClick={() => open(after.infinitive)} />
+                : <HubContinue art="BookOpen" kicker="Done" title="Back to all verbs" onClick={() => setSelected(null)} />; })()} />
           <p className="camp-hub-empty">Pattern: <strong>{p.label}</strong> — like {p.example}.</p>
         </div>
       </PageWrapper>
@@ -67,8 +76,12 @@ export default function VerbTablesPage() {
           description={`The ${ALL_VERBS.length} most useful English irregular verbs with their past simple, past participle, meaning and Arabic translation. Learn them by pattern.`}
           stats={[
             { label: "Verbs", value: ALL_VERBS.length },
-            ...PATTERNS.slice(0, 3).map(p => ({ label: p.label, value: counts[p.id] })),
-          ]} />
+            ...PATTERNS.slice(0, 2).map(p => ({ label: p.label, value: counts[p.id] })),
+            { label: "Studied", value: learned },
+          ]}
+          progress={progress}
+          action={(() => { const up = nextToStudy(ALL_VERBS, v => v.infinitive, studied)!;
+            return <HubContinue art="BookOpen" kicker={up.allDone ? "Review" : learned ? "Next verb" : "Start here"} title={`${up.item.infinitive} – ${first(up.item.pastSimple)} – ${first(up.item.pastParticiple)}`} meta={up.item.meaning} onClick={() => open(up.item.infinitive)} />; })()} />
 
         <section className="camp-hub-toolbar" aria-label="Find a verb">
           <div className="camp-hub-toolbar-row">
@@ -95,7 +108,7 @@ export default function VerbTablesPage() {
               <tbody>
                 {filtered.map(v => (
                   <tr key={v.infinitive}>
-                    <td><button type="button" className="camp-verb-link" onClick={() => setSelected(v.infinitive)} aria-label={`${v.infinitive}: all forms`}>{v.infinitive}</button></td>
+                    <td><button type="button" className="camp-verb-link" onClick={() => open(v.infinitive)} aria-label={`${v.infinitive}: all forms`}>{v.infinitive}</button></td>
                     <td>{v.pastSimple}</td>
                     <td>{v.pastParticiple}</td>
                     <td>{v.meaning}</td>

@@ -6,14 +6,15 @@ import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { StudyTips } from "@/components/ui/StudyTips";
 import { LETTER_PROMPTS } from "@/data/letter-prompts";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useWritingDone } from "@/lib/writingProgress";
 import { motion, AnimatePresence } from "framer-motion";
 import { useProgress } from "@/store/useProgress";
 import { BRIEFE, ASTUCES_BRIEFE, BRIEF_PHRASES } from "@/data/briefe";
 import { FileText, RefreshCw, Sparkles, Eye, EyeOff, ChevronRight, CheckCircle2, Lightbulb, BookOpen, Languages } from "lucide-react";
 
-export function BriefeSchreiben() {
+/** `openRequest` lets the page hero open a letter ("Next letter"); `n` changes on every request. */
+export function BriefeSchreiben({ openRequest }: { openRequest?: { id: string; n: number } | null }) {
   const { completeExercise } = useProgress();
   const [drafts, setDrafts] = useState<Record<string,string>>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -22,6 +23,7 @@ export function BriefeSchreiben() {
   const completed = done.filter(id => id.startsWith("letter-")).map(id => id.slice(7));
   const [expandedAstuce, setExpandedAstuce] = useState<string | null>(null);
 
+  useEffect(() => { if (openRequest) { setSelected(openRequest.id); setShowAnswer(false); window.scrollTo({ top: 0, behavior: "smooth" }); } }, [openRequest]);
   const brief = selected ? BRIEFE.find((b) => b.id === selected) : null;
 
   function handleComplete() {
