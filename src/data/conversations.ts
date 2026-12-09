@@ -1,3 +1,4 @@
+import { ADVANCED_CONVERSATIONS } from "./conversations-advanced";
 export type ConversationLine = {
   speaker: "user" | "partner";
   text: string;
@@ -26,7 +27,7 @@ export type ConversationScenario = {
   }[];
 };
 
-export const CONVERSATIONS: ConversationScenario[] = [
+const BASE_CONVERSATIONS: ConversationScenario[] = [
   {
     id: "introducing-yourself",
     title: "Introducing Yourself",
@@ -647,3 +648,6 @@ export const CONVERSATIONS: ConversationScenario[] = [
     ],
   },
 ];
+
+/** A1–B2 scenarios, then the C1–C2 scenarios that wait for the owner's review. */
+export const CONVERSATIONS: ConversationScenario[] = [...BASE_CONVERSATIONS, ...ADVANCED_CONVERSATIONS];

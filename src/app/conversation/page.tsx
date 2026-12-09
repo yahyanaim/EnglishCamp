@@ -230,7 +230,7 @@ export default function ConversationPage() {
                     <p>{l.text}</p>
                   </div>
                   <div className="camp-conv-tools">
-                    <NaturalSpeechButton src={conversationRecording(scenario.id, i)} />
+                    <NaturalSpeechButton src={conversationRecording(scenario.id, i)} text={l.text} />
                     <button type="button" className="camp-conv-link" aria-expanded={showTranslation === i} onClick={() => setShowTranslation(showTranslation === i ? null : i)}>
                       {showTranslation === i ? "Hide" : "Show"} translation
                     </button>

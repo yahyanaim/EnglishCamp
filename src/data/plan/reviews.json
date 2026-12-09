@@ -1,1 +1,352 @@
-[]
+[
+ {
+  "id": "a1-write-about-me",
+  "kind": "writing",
+  "level": "A1",
+  "title": "About me",
+  "preview": "Task (25–40 words): Write about yourself for a new English class. Say your name, your age, where you live, what you do and one thing you like.\n\nHints: Start with: My name is … · Use I am … years old (not I have … years) · Use I live in … and I work / study … · Finish with: I like …\n\nModel answer: My name is Salma and I am twenty-two years old. I live in Rabat with my parents. I study nursing at university. I like football and I watch every match on Saturday."
+ },
+ {
+  "id": "a1-my-family",
+  "kind": "writing",
+  "level": "A1",
+  "title": "My family",
+  "preview": "Task (25–40 words): Write about your family. Say how many people there are, their names, and one thing about each person.\n\nHints: There are … people in my family. · Use he / she + is or has · Use possessives: my brother’s name is … · Use and and but to join ideas\n\nModel answer: There are five people in my family. My father, Ahmed, is a teacher. My mother, Fatima, is a cook. My brother Yassine is ten and he loves games. My sister Nora is a student."
+ },
+ {
+  "id": "a1-my-day",
+  "kind": "writing",
+  "level": "A1",
+  "title": "My day",
+  "preview": "Task (25–40 words): Write about a normal weekday. Say what you do in the morning, in the afternoon and in the evening, with times.\n\nHints: Use at + time: at seven o’clock · Use then and after that · He / she needs -s: she gets up · Use frequency words: usually, always\n\nModel answer: I get up at seven o’clock and I have tea and bread. Then I take the bus to work. I have lunch at one. In the evening I usually cook dinner and watch TV."
+ },
+ {
+  "id": "a1-postcard-holiday",
+  "kind": "writing",
+  "level": "A1",
+  "title": "A postcard from a holiday",
+  "preview": "Task (25–40 words): You are on holiday. Write a postcard to a friend. Say where you are, what the weather is like and what you do every day.\n\nHints: Start with Dear … or Hi … · I am in … It is sunny / cold. · Use every day + present simple · End with See you soon!\n\nModel answer: Hi Karim, I am in Essaouira with my cousins. It is sunny and windy. Every day we swim in the sea and eat fish near the port. The town is beautiful. See you soon! Omar"
+ },
+ {
+  "id": "a1-my-room",
+  "kind": "writing",
+  "level": "A1",
+  "title": "My room",
+  "preview": "Task (25–40 words): Describe your bedroom. Say what is in it, where things are and what you like about it.\n\nHints: Use there is / there are · Use prepositions: next to, under, on · Use colours and adjectives: a small blue chair · Finish with: I like my room because …\n\nModel answer: My room is small but bright. There is a bed next to the window and there is a desk under the shelf. There are many books on the shelf. I like my room because it is quiet."
+ },
+ {
+  "id": "a1-invite-friend",
+  "kind": "writing",
+  "level": "A1",
+  "title": "Invite a friend for coffee",
+  "preview": "Task (25–40 words): Write a short message to a friend. Invite them to a café. Say the day, the time and the place.\n\nHints: Ask: Are you free on …? · Use on + day and at + time · Say where: The café is near … · End with a question: Can you come?\n\nModel answer: Hi Hind, are you free on Saturday? Let’s have coffee at Café Atlas at four o’clock. The café is near the train station. They have very good juice too. Can you come? Write soon, Meryem"
+ },
+ {
+  "id": "a2-email-weekend",
+  "kind": "writing",
+  "level": "A2",
+  "title": "Email: my weekend",
+  "preview": "Task (40–70 words): Write an email to an English friend about last weekend. Say where you went, who you were with and what you enjoyed most.\n\nHints: Use the past simple: went, saw, ate · Use time words: on Saturday, then, in the evening · Say why: I enjoyed it because … · Ask your friend a question at the end\n\nModel answer: Hi Emma, how are you? Last weekend I went to Chefchaouen with my two best friends. On Saturday we walked around the old town and took lots of photos of the blue streets. In the evening we ate tagine on a roof terrace. I enjoyed the view most because the mountains were amazing. What did you do at the weekend? Love, Aya"
+ },
+ {
+  "id": "a2-thank-you-note",
+  "kind": "writing",
+  "level": "A2",
+  "title": "Thank you for the present",
+  "preview": "Task (40–70 words): Your friend sent you a birthday present. Write a note to thank them. Say what the present was, why you like it and how you are going to use it.\n\nHints: Thank you so much for … · Use adjectives: useful, beautiful, perfect · Use going to for plans · Finish warmly: See you soon / Take care\n\nModel answer: Dear Sami, thank you so much for the cookbook. It was a really kind present and it is perfect for me because I love cooking. The photos are beautiful and the recipes look easy. I am going to make the lemon chicken for my family this Friday. Maybe you can come and try it too! Take care, Nadia"
+ },
+ {
+  "id": "a2-story-lost-phone",
+  "kind": "writing",
+  "level": "A2",
+  "title": "Story: the lost phone",
+  "preview": "Task (40–70 words): Write a short story. Begin with: “Yesterday I lost my phone on the bus.” Say what you did and how the story ended.\n\nHints: Keep the story in the past simple · Use first, then, after that, finally · Add a feeling: I was worried / happy · Give the story a clear ending\n\nModel answer: Yesterday I lost my phone on the bus. I was very worried because all my photos were on it. First I called my number from my sister’s phone, but nobody answered. Then I went to the bus station and asked the staff. After an hour a driver arrived with my phone. Finally I thanked him and bought him a coffee."
+ },
+ {
+  "id": "a2-plans-summer",
+  "kind": "writing",
+  "level": "A2",
+  "title": "Email: my summer plans",
+  "preview": "Task (40–70 words): Write an email to a friend about your plans for the summer. Say where you are going, who with, and what you are going to do there.\n\nHints: Use going to and the present continuous for plans · Say when: in July, for two weeks · Give a reason with because · Invite your friend to join or reply\n\nModel answer: Hi Leo, I have great news! In July I am going to Agadir with my parents for two weeks. We are staying in a small flat near the beach. I am going to learn to surf because my cousin teaches it. We are also going to visit Paradise Valley. Are you going away this summer? Write back soon! Youssef"
+ },
+ {
+  "id": "a2-favourite-place",
+  "kind": "writing",
+  "level": "A2",
+  "title": "My favourite place in town",
+  "preview": "Task (40–70 words): Write about your favourite place in your town. Say where it is, what you can do there and why it is better than other places.\n\nHints: Say where: It is near / opposite … · Use can for things to do · Use a comparative: quieter than, more interesting than · Say when you go there\n\nModel answer: My favourite place is the old library opposite the main square. It is a big stone building with a garden. You can read, study or borrow books for free. It is quieter than the cafés and more comfortable than my room. I go there every Wednesday afternoon. I always feel calm when I sit in the garden with a book."
+ },
+ {
+  "id": "a2-reply-classmate",
+  "kind": "writing",
+  "level": "A2",
+  "title": "Reply to a classmate",
+  "preview": "Task (40–70 words): A new classmate wrote: “Hi! I’m joining the English course next week. When are the classes, where are they and what do I need to bring?” Write a reply and answer all three questions.\n\nHints: Answer every question: when, where, what · Use on + day and from … to … for times · Use need to / don’t need to · Add a friendly sentence at the end\n\nModel answer: Hi Tom, welcome to the course! The classes are on Monday and Thursday from six to eight in the evening. We meet in Room 12 on the first floor of the language centre, next to the library. You need to bring a notebook and a pen. You don’t need to buy the book because the teacher gives us copies. See you on Monday! Rania"
+ },
+ {
+  "id": "b1-email-visit-city",
+  "kind": "writing",
+  "level": "B1",
+  "title": "Email: visiting my city",
+  "preview": "Task (90–120 words): An English friend is visiting your city for a weekend and asks: “What should I see, where should I eat and how should I get around?” Write an email answering their questions.\n\nHints: Answer the three questions in order, one paragraph each · Use should, you could and I’d recommend · Give reasons: because, so, which means · Close with an offer: I can meet you …\n\nModel answer: Hi Sophie, I’m so glad you’re coming to Marrakech! You should start with Jemaa el-Fna square in the evening, when it’s full of music and food stalls. I’d also recommend the Majorelle Garden early in the morning, before it gets crowded. For food, you could try the small restaurants in the medina, which are cheaper and tastier than the hotels. Getting around is easy: walk in the old town and take a petit taxi for longer trips, but agree on the price first. I can meet you on Saturday afternoon and show you my favourite café. Can’t wait! Lina"
+ },
+ {
+  "id": "b1-article-hobby",
+  "kind": "writing",
+  "level": "B1",
+  "title": "Article: a hobby that changed my life",
+  "preview": "Task (90–120 words): Your school magazine wants articles called “A hobby that changed my life”. Write your article: say how you started, what you do and how it changed you.\n\nHints: Give the article an interesting first sentence · Use the past simple for how it started and the present perfect for changes · Use since and for · End by speaking to the reader: Why not try …?\n\nModel answer: Three years ago I could not run for more than five minutes. Then a friend invited me to a Sunday running club in the park, and I went just to be polite. It was hard, but everyone encouraged me, so I went back the next week. Since then I have run every Sunday and I have finished two ten-kilometre races. Running has changed more than my body. I have become more patient, because progress is slow, and I have made friends of all ages. Now I sleep better and worry less. If you are looking for a new hobby, why not try running with a group?"
+ },
+ {
+  "id": "b1-story-door",
+  "kind": "writing",
+  "level": "B1",
+  "title": "Story: I couldn’t believe my eyes",
+  "preview": "Task (90–120 words): Write a story that begins: “When I opened the door, I couldn’t believe my eyes.”\n\nHints: Mix the past simple and past continuous: I was cooking when … · Use the past perfect once: Someone had … · Describe feelings and sounds · Finish with a surprise or a lesson\n\nModel answer: When I opened the door, I couldn’t believe my eyes. My tiny flat was full of balloons, and twenty people were shouting “Happy birthday!” I had told everyone that I didn’t want a party, because I was tired after my exams. My sister was standing in the middle of the room, holding a huge chocolate cake. While I was trying to understand what was happening, my best friend started playing my favourite song. At first I felt embarrassed, but soon I was laughing and dancing with everyone. Later that night I realised something: sometimes the people who love you know what you need better than you do."
+ },
+ {
+  "id": "b1-email-wrong-order",
+  "kind": "writing",
+  "level": "B1",
+  "title": "Email: a problem with an order",
+  "preview": "Task (90–120 words): You ordered a pair of trainers online, but the shop sent the wrong size and colour. Write an email to the shop: explain the problem and say what you want them to do.\n\nHints: Use a polite, semi-formal tone: Dear Sir or Madam · Give the order number and the date · Say clearly what you want: an exchange or a refund · Close with I look forward to hearing from you\n\nModel answer: Dear Sir or Madam, I am writing about my order number 58214, which I placed on 3 March. I ordered a pair of white running trainers in size 39. However, the parcel that arrived yesterday contained black trainers in size 42. I have not worn them, and they are still in the original box. I would like to exchange them for the correct pair as soon as possible, because I need them for a race at the end of the month. Could you please tell me how to send the wrong pair back, and whether I need to pay for the delivery? I look forward to hearing from you. Yours faithfully, Imane Berrada"
+ },
+ {
+  "id": "b1-opinion-phones-class",
+  "kind": "writing",
+  "level": "B1",
+  "title": "Opinion: phones in the classroom",
+  "preview": "Task (90–120 words): Your teacher asks: “Should students be allowed to use their phones in class?” Write your opinion, giving reasons on both sides before your conclusion.\n\nHints: State the question in your own words first · Use on the one hand / on the other hand · Give an example for each side · Finish with In my opinion … because …\n\nModel answer: Many schools are now asking whether students should use their phones during lessons. On the one hand, phones can be useful learning tools. Students can check a word in a dictionary, watch a short video or answer a quick online quiz. On the other hand, phones are very distracting. It is easy to open a message or a game instead of listening, and some students may cheat in tests. In my opinion, phones should be allowed only when the teacher asks students to use them for a task. At other times they should stay in bags, because a lesson needs everyone’s full attention."
+ },
+ {
+  "id": "b1-review-film",
+  "kind": "writing",
+  "level": "B1",
+  "title": "Review: a film or series",
+  "preview": "Task (90–120 words): An English website asks readers for reviews. Write a review of a film or series you watched recently: what it is about, what you liked and disliked, and who should watch it.\n\nHints: Do not tell the ending · Use adjectives: gripping, predictable, moving · Use although and however for contrast · Finish with a recommendation and a score\n\nModel answer: I recently watched a series called The Bakery, which follows a young woman who returns to her small town to save her grandfather’s bakery. It is a gentle story about family, money problems and second chances. What I liked most was the acting: the grandfather is funny and moving at the same time. The town also looks beautiful, and the music fits every scene. However, the middle episodes are a little slow, and some problems are solved too easily. Although it is not very surprising, it is a warm and relaxing series. I would recommend it to anyone who wants something light to watch with family. I give it four stars out of five."
+ },
+ {
+  "id": "c1-essay-city-traffic",
+  "kind": "writing",
+  "level": "C1",
+  "title": "Essay: reducing traffic in cities",
+  "preview": "Task (220–260 words): Your class has discussed three ways cities could reduce traffic: better public transport, safe cycling lanes and charging drivers to enter the centre. Write an essay discussing two of these ways, explaining which would be more effective and giving reasons.\n\nHints: Choose two options and give each its own paragraph · Weigh advantages against limits: while …, … ; that said, … · Make a clear judgement in the conclusion · Vary your linking: consequently, by contrast, crucially\n\nModel answer: Traffic congestion costs cities time, money and clean air, and most urban governments now accept that simply building more roads only attracts more cars. Two of the most frequently proposed alternatives are improving public transport and charging drivers to enter the city centre. Investing in public transport tackles the root of the problem: people drive because they lack a convenient alternative. Frequent, reliable buses and trams give commuters a genuine choice, and they benefit those who cannot afford a car at all. However, such projects are expensive and slow to deliver, and a new tram line may take a decade to build. Until then, habits are unlikely to change. A congestion charge, by contrast, works almost immediately. When drivers pay to enter the centre, many reconsider unnecessary journeys, and cities such as London and Stockholm saw traffic fall noticeably within months. The revenue can also be ring-fenced for transport improvements. Critics argue, with some justification, that charges hit lower-income drivers hardest and may push traffic onto surrounding streets. On balance, I believe public transport is the more effective long-term solution, because a charge without decent alternatives simply punishes people for living far from work. That said, the two measures are strongest together: a modest charge can fund better services, and better services make the charge fair. Cities that combine them are likely to see lasting change rather than a temporary drop in traffic."
+ },
+ {
+  "id": "c1-report-language-course",
+  "kind": "writing",
+  "level": "C1",
+  "title": "Report: evaluating a language course",
+  "preview": "Task (220–260 words): You recently completed an evening English course. The course director has asked participants for a report: describe the strengths of the course, identify any weaknesses, and recommend improvements for next year.\n\nHints: Use a title and short headings · Write in a neutral, impersonal style: it was felt that … · Support points with specific details · End with clear, practical recommendations\n\nModel answer: Report on the Evening English Course (October–March) Introduction The aim of this report is to evaluate the evening English course and to suggest improvements, based on my own experience and conversations with other participants. Strengths The course was widely considered good value. The two teachers were well prepared and patient, and the small group size meant that everyone had a chance to speak in every lesson. Participants particularly appreciated the weekly speaking clubs, which built confidence in a relaxed setting. The online platform was also useful, since recorded lessons allowed those who missed a class to catch up. Weaknesses However, several aspects could be improved. Writing received far less attention than speaking, and a number of learners preparing for exams felt underprepared for formal tasks such as reports and essays. In addition, the classroom became uncomfortably cold in winter, which made the late sessions difficult to concentrate in. Finally, feedback on homework often arrived two or three weeks late, by which time it was less helpful. Recommendations In light of the above, I would recommend the following: • introducing a fortnightly writing workshop with model answers; • setting a one-week deadline for returning marked homework; • moving evening classes to a better-heated room. If these changes are made, I am confident that next year’s course will be even more successful."
+ },
+ {
+  "id": "c1-proposal-community-space",
+  "kind": "writing",
+  "level": "C1",
+  "title": "Proposal: a new use for an empty building",
+  "preview": "Task (220–260 words): Your town council has an empty building in the centre and invites proposals for using it. Write a proposal describing your idea, explaining who would benefit, and showing how it could be run.\n\nHints: Address the council and state the purpose in the first lines · Use headings for the idea, the benefits and the practical plan · Persuade with concrete numbers and examples · Anticipate one objection and answer it\n\nModel answer: Proposal: A Community Learning Hub for the Old Post Office Purpose This proposal suggests converting the empty post office on Main Street into a community learning hub: a free space where people of all ages can study, share skills and access the internet. What the hub would offer The ground floor would become a quiet study area with thirty desks, reliable Wi-Fi and printers, open until ten at night. Upstairs, three small rooms could be booked for language exchanges, homework clubs and short workshops run by local volunteers, from coding to cooking on a budget. Who would benefit Students who share crowded homes would finally have somewhere calm to revise, while older residents could receive help with online services that many find confusing. Job seekers would gain a place to write applications and attend video interviews. The hub would also bring daily visitors back to a street where several shops have recently closed. How it could be run Running costs could be kept low by relying on a small paid coordinator and a rota of volunteers, with funding from local businesses in exchange for sponsorship. A modest fee for private room bookings would cover the internet and cleaning. A possible objection Some may argue that the town library already provides this service. However, it closes at six and has no bookable rooms, so the hub would complement rather than compete with it. I strongly believe this project would turn an empty building into the heart of the town."
+ },
+ {
+  "id": "c1-review-learning-app",
+  "kind": "writing",
+  "level": "C1",
+  "title": "Review: a language-learning app",
+  "preview": "Task (220–260 words): A technology website is asking readers to review an app they use to learn a language. Write a review describing the app, assessing how well it helps users make real progress, and saying who it would suit.\n\nHints: Engage the reader from the first line · Balance description with evaluation · Use precise vocabulary: intuitive, repetitive, gamified · End with a clear verdict\n\nModel answer: Can ten minutes a day on your phone really make you fluent? After six months with WordWise, my honest answer is: not on its own, but it helps more than I expected. The app is built around short daily lessons that combine vocabulary, listening and quick grammar questions. Its design is clean and intuitive, and the streak counter is surprisingly motivating; I have rarely missed a day. The best feature is its spaced-repetition system, which brings back words just as you are about to forget them. As a result, my vocabulary has grown noticeably, and I can now follow simple podcasts that were impossible before. That said, WordWise has clear limitations. The exercises become repetitive after a few weeks, and the gamified rewards sometimes encourage speed rather than understanding. More importantly, there is almost no speaking practice beyond repeating single sentences, so users who want to hold a conversation will need to look elsewhere. The free version is also interrupted by advertisements, which quickly becomes irritating. Overall, WordWise is an excellent companion for beginners and lower-intermediate learners who want to build a daily habit and a solid vocabulary. However, more advanced users, or anyone preparing for an exam, will find it too narrow. My verdict: a useful tool, best used alongside a class or a conversation partner rather than instead of one. Three and a half stars out of five."
+ },
+ {
+  "id": "c1-letter-editor-tourism",
+  "kind": "writing",
+  "level": "C1",
+  "title": "Letter to the editor: tourism in my town",
+  "preview": "Task (220–260 words): A local newspaper published an article claiming that tourism has only benefited your town. Write a letter to the editor responding to the article, presenting a more balanced view and suggesting what the town should do.\n\nHints: Refer to the article in your first paragraph · Acknowledge the valid points before disagreeing · Use a formal register and avoid contractions · Finish with a concrete call to action\n\nModel answer: Dear Editor, I am writing in response to last Friday’s article, “Tourism: Our Town’s Success Story”, which argued that visitors have brought nothing but benefits to our community. While I agree with much of it, I believe the picture is considerably more complicated. There is no doubt that tourism has created jobs, particularly for young people, and that many restaurants and guesthouses would not exist without it. The restoration of the old harbour, funded largely by tourist taxes, is a genuine achievement of which we can all be proud. However, the article overlooked several costs that residents experience every day. Rents in the old quarter have risen so sharply that many families who have lived there for generations have been forced to move out, as flats are converted into holiday rentals. In summer, the streets and beaches are so crowded that local people avoid them altogether, and the water supply has come under serious pressure. Furthermore, most of the new jobs are seasonal and poorly paid, leaving workers with little security in winter. Rather than celebrating uncritically, the council should act to make tourism sustainable. Limiting the number of holiday rentals in residential areas, investing tourist taxes in affordable housing and promoting visits outside the peak season would allow the town to keep the benefits while reducing the harm. Tourism can remain a success story, but only if it works for the people who live here all year round. Yours faithfully, Karima Alaoui"
+ },
+ {
+  "id": "c1-essay-lifelong-learning",
+  "kind": "writing",
+  "level": "C1",
+  "title": "Essay: learning after school",
+  "preview": "Task (220–260 words): Your class has discussed ways adults can keep learning after formal education: online courses, training at work and evening classes. Write an essay discussing two of these, explaining which is more valuable for adults and giving reasons.\n\nHints: Introduce the topic without repeating the question word for word · Consider cost, flexibility and motivation · Use concessive structures: admittedly, even so · Conclude with a reasoned preference\n\nModel answer: In a world where technology changes entire professions within a few years, learning can no longer stop when we leave school or university. Adults today have more options than ever, but two stand out as particularly common: online courses and training provided by employers. Online courses offer remarkable flexibility. Learners can study almost any subject, at any time and often for free, fitting lessons around work and family. For people living far from universities, this access is transformative. Admittedly, however, completion rates are notoriously low. Without deadlines, classmates or a teacher to answer to, many learners lose motivation after the first few weeks. Training at work, by contrast, is directly connected to people’s daily tasks, so new skills are applied immediately and therefore remembered. It is usually paid for by the employer and takes place during working hours, which removes two major obstacles for busy adults. Even so, it tends to focus narrowly on the company’s needs rather than on the employee’s wider development, and it is not available to the self-employed or unemployed. Weighing these points, I would argue that workplace training is generally more valuable, simply because it is more likely to be completed and put into practice. Nevertheless, online courses remain essential for anyone wishing to change direction or explore interests their employer will never pay for. Ideally, adults should combine the structure of the first with the freedom of the second."
+ },
+ {
+  "id": "c2-article-silence",
+  "kind": "writing",
+  "level": "C2",
+  "title": "Article: the value of silence",
+  "preview": "Task (280–320 words): A cultural magazine has invited articles titled “The forgotten value of silence”. Write an article exploring why silence has become rare in modern life, what we lose without it, and how readers might bring more of it into their days.\n\nHints: Open with an image or anecdote rather than a definition · Develop an argument, not a list · Use a varied, precise style: rhetorical questions, inversion, imagery · Return to your opening idea in the conclusion\n\nModel answer: Last winter a power cut plunged my street into darkness for an entire evening. No television murmured through the walls, no phones buzzed, no fridge hummed in the kitchen. What struck me most was not the darkness but the silence, and how unfamiliar it felt. I realised I could not remember the last time I had heard nothing at all. Silence has not disappeared by accident. Our cities are louder than ever, but the more insidious noise is the kind we carry with us. We fill every gap in the day with podcasts, notifications and music, as if an unoccupied minute were a problem to be solved. Boredom, once an ordinary part of life, has come to feel almost intolerable. What we lose is more than peace and quiet. Silence is where thoughts are allowed to finish. Only when the constant input stops do we begin to notice what we actually feel, to connect ideas that seemed unrelated, to remember what matters. Writers and scientists have long described their best insights arriving on solitary walks, not in crowded offices. Little wonder, then, that a generation which is never silent often says it can no longer think clearly. Reclaiming silence does not require a retreat to a monastery. It can begin with small, deliberate choices: a morning coffee without a screen, a walk without headphones, a journey on which the radio stays off. At first such moments may feel awkward, even anxious. Yet persevere, and something shifts. The mind, given space, gradually settles, much as muddy water clears when it is no longer stirred. The power came back after three hours that night, and with it the familiar hum. I was almost disappointed. Since then, I have learned not to wait for a power cut to switch the world off for a while."
+ },
+ {
+  "id": "c2-report-volunteering",
+  "kind": "writing",
+  "level": "C2",
+  "title": "Report: a volunteering programme",
+  "preview": "Task (280–320 words): You have volunteered for a year with a charity that teaches reading to children. The charity’s board has asked volunteers for a report assessing how effective the programme has been, the main challenges it faces, and how it should develop.\n\nHints: Organise with headings and a clear introduction of purpose · Use evidence and cautious language: appears to, is likely to · Prioritise: identify the most serious challenge · Make recommendations that follow logically from your findings\n\nModel answer: Report on the Reading Partners Programme Purpose This report evaluates the programme’s first full year, drawing on my own experience as a volunteer, discussions with teachers and the reading assessments carried out in June. Effectiveness By most measures, the programme has been a notable success. Of the sixty children who attended weekly sessions, almost three quarters improved by at least one reading level, and teachers reported a marked increase in pupils’ willingness to read aloud in class. Perhaps more tellingly, attendance remained high throughout the year, which suggests that the children genuinely enjoyed the sessions. The one-to-one format appears to be the key factor, as it allows volunteers to adapt to each child’s pace in a way that crowded classrooms rarely can. Challenges The most serious difficulty is the retention of volunteers. Nearly half of those who joined in September had left by March, usually because of work commitments, and each change of partner set the child back several weeks. A secondary concern is the shortage of books suitable for older children who are still at an early reading stage; many found the available material too childish and consequently lost interest. Recommendations In light of these findings, the board should consider the following measures: • asking new volunteers to commit to a minimum of six months, with flexible session times to make this realistic; • pairing each child with two volunteers, so that one absence does not interrupt progress; • allocating part of next year’s budget to age-appropriate easy readers, possibly through a partnership with the municipal library. Conclusion The programme has clearly made a difference to many children’s confidence and ability. Addressing volunteer turnover, in particular, is likely to determine whether these gains can be sustained and extended to more schools."
+ },
+ {
+  "id": "c2-letter-planning-proposal",
+  "kind": "writing",
+  "level": "C2",
+  "title": "Letter: responding to a planning proposal",
+  "preview": "Task (280–320 words): The council plans to replace a public park near your home with a car park and a shopping centre. Write a letter to the planning committee setting out your objections, recognising any merits of the plan, and proposing an alternative.\n\nHints: Adopt a measured, authoritative tone · Structure: purpose, concessions, objections, alternative · Use sophisticated linking: notwithstanding, whereas, it follows that · Close by requesting a specific action\n\nModel answer: Dear Members of the Planning Committee, I am writing to object to the proposal, published on 12 May, to replace Riverside Park with a multi-storey car park and shopping centre. As a resident of the neighbourhood for over fifteen years, I believe the plan would cause lasting harm that its benefits cannot justify. I do not dispute that the town centre faces real difficulties. Parking is undeniably scarce, and the closure of several shops has left parts of the high street looking neglected. The committee is right to seek investment, and I understand the appeal of a development that promises jobs and business rates. Notwithstanding these points, the proposal rests on assumptions that deserve closer scrutiny. Firstly, Riverside Park is the only green space within walking distance for several thousand residents, many of whom live in flats without gardens. Its loss would fall hardest on children, older people and families who cannot easily travel elsewhere. Secondly, the park’s trees and lawns absorb rainwater from the river bank; replacing them with concrete would, according to the council’s own flood report, increase the risk of flooding in neighbouring streets. Finally, it is far from clear that another shopping centre would revive the high street rather than drawing customers away from it, as has happened in comparable towns. I would therefore urge the committee to consider an alternative. The disused bus depot on Station Road, which is already paved and served by public transport, could accommodate both parking and commercial units, whereas the park could be improved with lighting, a café and a weekly market that would bring visitors into the centre. I respectfully request that the decision be postponed until this option has been properly assessed and residents have been consulted at a public meeting. Yours faithfully, Hassan Bennani"
+ },
+ {
+  "id": "c2-essay-expertise",
+  "kind": "writing",
+  "level": "C2",
+  "title": "Essay: do we still trust experts?",
+  "preview": "Task (280–320 words): “The internet has made everyone an expert, and therefore no one.” Write an essay discussing whether expert knowledge is losing its authority in the age of the internet, and what the consequences might be.\n\nHints: Interpret the quotation before arguing · Distinguish between access to information and understanding · Use nuanced claims and hedging: to some extent, arguably · Reach a conclusion that goes beyond yes or no\n\nModel answer: The quotation captures a widespread anxiety: that the democratisation of information has flattened the distinction between those who know and those who merely have opinions. There is considerable truth in this, yet the situation is more paradoxical than it first appears. It is undeniable that the internet has eroded traditional gatekeepers. Anyone with a phone can publish a theory about vaccines, the economy or climate, and such claims often spread faster than careful research, precisely because they are simpler and more emotionally satisfying. When a confident video attracts more viewers than a scientific institution, it is tempting to conclude that expertise has lost its authority altogether. However, this conclusion confuses access to information with understanding. Reading a dozen articles about a disease does not equip someone to diagnose it, and most people implicitly recognise this: when their own health or savings are at stake, they still consult a doctor or an adviser. What has declined, arguably, is not reliance on experts in private life but deference to them in public debate, where expertise is increasingly treated as just another opinion, often viewed through a political lens. The consequences of this shift are mixed. On the positive side, experts are now more accountable; their mistakes are scrutinised, and they are pushed to explain their reasoning rather than simply asserting it. On the negative side, societies facing complex, long-term problems need some shared basis of trusted knowledge, and without it, collective decisions risk being driven by whoever shouts loudest. Ultimately, the internet has not made everyone an expert; it has made everyone a potential publisher. The challenge is therefore not to restore unquestioning faith in authority, which was never entirely healthy, but to teach people how to judge evidence and recognise genuine expertise when they see it."
+ },
+ {
+  "id": "c2-essay-machine-translation",
+  "kind": "writing",
+  "level": "C2",
+  "title": "Essay: will translation apps end language learning?",
+  "preview": "Task (280–320 words): Some people predict that instant translation technology will soon make learning foreign languages unnecessary. Write an essay evaluating this claim and explaining what, if anything, would be lost if people stopped learning languages.\n\nHints: Acknowledge how good translation technology has become · Separate practical communication from culture, thought and relationships · Use precise examples rather than general statements · Finish with a clear, original position\n\nModel answer: Only a decade ago, machine translation was a source of amusement, producing sentences that were grammatically garbled and often unintentionally comic. Today, an app can translate a conversation almost instantly and with impressive accuracy. It is hardly surprising, then, that some predict the end of language learning. Yet this prediction rests on a narrow view of what learning a language is for. For purely transactional purposes, the sceptics have a point. A tourist ordering a meal, a business reading a contract in draft or a traveller asking for directions can now manage perfectly well without studying a word of the local language. In such situations, technology has removed a genuine barrier, and it would be perverse to pretend otherwise. Communication, however, is rarely only a matter of exchanging information. Much of what people mean lies in tone, humour, allusion and what is left unsaid, all of which translation tends to flatten. A joke explained by an app is no longer funny; an expression of sympathy delivered through a screen feels distant. More importantly, holding a phone between two people subtly changes the relationship, turning a conversation into a procedure. There is also what happens inside the learner. Learning a language means struggling to see the world through unfamiliar categories, discovering, for instance, that one language distinguishes shades of meaning that another ignores. This effort trains the mind and cultivates a kind of humility about one’s own assumptions that no app can supply on our behalf. Translation technology will undoubtedly reduce the number of people who learn languages out of necessity, and that is not wholly a bad thing. But those who continue to learn will be doing so for richer reasons: to belong, to understand and to be understood without an intermediary. Far from becoming obsolete, language learning may become more meaningful precisely because it is a choice."
+ },
+ {
+  "id": "c2-review-exhibition",
+  "kind": "writing",
+  "level": "C2",
+  "title": "Review: an exhibition or event",
+  "preview": "Task (280–320 words): An arts website invites reviews of an exhibition, festival or performance that did not meet visitors’ expectations, either positively or negatively. Write a review explaining what you expected, what you experienced and whether you would recommend it.\n\nHints: Contrast expectation and reality throughout · Use evaluative language with precision: understated, overambitious, compelling · Give concrete details that justify your judgements · Close with a nuanced recommendation\n\nModel answer: I approached Threads: A Century of Moroccan Textiles with modest expectations. Exhibitions of traditional crafts too often consist of beautiful objects in glass cases, labelled with dates and regions and little else, and I anticipated a pleasant but forgettable hour. I could hardly have been more mistaken. From the first room, the curators make it clear that this is a story about people rather than objects. Each carpet and garment is displayed alongside recorded interviews with the women who wove it or their descendants, describing the circumstances of its making: a wedding, a harsh winter, a migration to the city. Hearing a grandmother explain why she chose a particular red transforms a pattern into a biography. The effect is understated but deeply compelling, and I noticed several visitors lingering in silence long after the recordings had ended. The exhibition is equally effective in tracing how techniques travelled and changed. A central gallery juxtaposes rural Amazigh rugs with contemporary fashion pieces they have inspired, inviting visitors to consider questions of ownership and influence without lecturing them. Only in the final room does the ambition outrun the execution: an interactive digital loom, intended to let visitors design their own patterns, was frustratingly slow and, on the day I visited, partly out of order. That minor disappointment aside, this is one of the most thoughtful exhibitions I have seen in years. It succeeds because it trusts its audience, offering voices and context rather than easy conclusions, and because it treats craft as a form of history written by those whom official histories have largely ignored. I would recommend it without hesitation to anyone interested in art, history or simply in human stories. Allow at least two hours, and leave time to sit with the recordings; they are the true heart of the exhibition."
+ },
+ {
+  "id": "c1-negotiating-job-offer",
+  "kind": "conversation",
+  "level": "C1",
+  "title": "Negotiating a job offer",
+  "preview": "A company has offered you a job. You are speaking to the HR manager and want to negotiate the salary and the number of remote-working days.\nPartner: So, we’re delighted to offer you the position. Do you have any questions about the offer?\nYou: Thank you, I’m genuinely excited about the role. I was wondering whether there’s any flexibility on the salary.\nPartner: It depends. What figure did you have in mind?\nYou: Based on my experience and what similar roles pay in the sector, I was hoping for something closer to ten percent higher.\nPartner: Ten percent is a stretch, I’m afraid. The budget for this position is fairly fixed.\nYou: I understand. Would there be room to meet halfway, perhaps with a review after six months?\nPartner: A review after six months is something we could consider. Anything else?\nYou: Just one thing: if I could work from home two days a week, I’d be happy to accept the lower starting figure.\nPartner: That seems reasonable. Let me confirm it with the team and send you a revised offer tomorrow."
+ },
+ {
+  "id": "c1-calming-unhappy-client",
+  "kind": "conversation",
+  "level": "C1",
+  "title": "Calming an unhappy client",
+  "preview": "You are an account manager. A client calls, angry that a delivery arrived late and incomplete for the second time.\nPartner: This is the second time this month the order has arrived late, and half of it is missing. Frankly, it’s unacceptable.\nYou: I completely understand why you’re frustrated, and I’m very sorry. You shouldn’t have to deal with this twice.\nPartner: Sorry doesn’t help me. My shop opens tomorrow and I’ve got nothing to put on the shelves.\nYou: You’re right, so let me focus on solving it. I can arrange for the missing items to be sent by express courier this afternoon.\nPartner: And how do I know it won’t happen again next month?\nYou: That’s a fair question. I’ll personally check your next three orders before they leave the warehouse.\nPartner: Well, that would help. What about the delivery charges?\nYou: We’ll waive the delivery charges on both orders, and I’ll send you written confirmation within the hour.\nPartner: All right. Thank you for actually listening this time."
+ },
+ {
+  "id": "c1-challenging-in-seminar",
+  "kind": "conversation",
+  "level": "C1",
+  "title": "Challenging a point in a seminar",
+  "preview": "In a university seminar on urban development, a classmate claims that building more housing always lowers rents. You want to challenge this politely.\nPartner: The solution is obvious. If we build enough new housing, rents will fall. It’s simply supply and demand.\nYou: That’s an interesting point, but I’m not sure it’s quite that simple.\nPartner: Why not? More supply means lower prices. That’s basic economics.\nYou: In general, yes. However, it could be argued that it depends on what kind of housing is built.\nPartner: What do you mean exactly?\nYou: Well, if most new flats are luxury apartments, they may not reduce rents for lower-income families at all.\nPartner: But surely some people would move into them and free up cheaper homes?\nYou: Possibly, although the evidence suggests that effect is slow. Would you agree that some affordable housing should be guaranteed?\nPartner: I suppose a mix would be more realistic. Fair enough."
+ },
+ {
+  "id": "c1-feedback-to-colleague",
+  "kind": "conversation",
+  "level": "C1",
+  "title": "Giving feedback to a colleague",
+  "preview": "A colleague asks for your honest opinion of a presentation they will give to clients next week. The content is strong, but the slides are crowded and the talk is too long.\nPartner: Thanks for watching my run-through. Be honest: what did you think?\nYou: Overall, the content is really strong. Your analysis of the market is the most convincing part.\nPartner: That’s good to hear. But I sense there’s a ‘but’ coming.\nYou: Just a couple of things. Some of the slides are quite crowded, so it’s hard to know where to look.\nPartner: Really? I wanted to include all the data so they can see I’ve done the work.\nYou: That makes sense. You might want to keep the key figures on screen and put the detail in a handout instead.\nPartner: Good idea. Anything else?\nYou: It ran for about forty minutes, and they’ve only given us half an hour, so it might be worth cutting the history section.\nPartner: You’re right. I’ll trim it tonight. Thanks for being straight with me."
+ },
+ {
+  "id": "c2-panel-ai-education",
+  "kind": "conversation",
+  "level": "C2",
+  "title": "A panel debate on AI in schools",
+  "preview": "You are a speaker on a public panel about artificial intelligence in schools. The moderator and another panellist push you on your view that AI tutors should be introduced carefully, not banned.\nPartner: Some argue AI tutors will make students intellectually lazy. Isn’t banning them the responsible choice?\nYou: Granted, the risk is real. Even so, a ban strikes me as both unenforceable and somewhat beside the point.\nPartner: Beside the point? Surely protecting children’s ability to think is the whole point.\nYou: It is, which is precisely why the question isn’t whether students use these tools, but how they are taught to use them.\nPartner: That sounds rather idealistic. Most teachers have had no training in this at all.\nYou: I’d concede that, to a degree. But the answer to untrained teachers is training, not pretending the technology doesn’t exist.\nPartner: And in the meantime, what would you actually recommend schools do?\nYou: Start small: allow AI for practice and feedback, but assess core skills in conditions where students must rely on their own reasoning.\nPartner: So, in a sentence, your position is …?\nYou: Treat AI like a calculator: invaluable once you understand the maths, harmful if it replaces understanding altogether."
+ },
+ {
+  "id": "c2-mediating-neighbours",
+  "kind": "conversation",
+  "level": "C2",
+  "title": "Mediating between neighbours",
+  "preview": "You chair your building’s residents’ committee. Two neighbours are in dispute: one plays music late at night, the other has complained to the landlord. You are meeting the musician first.\nPartner: I don’t see why I’m the one being dragged into a meeting. She went straight to the landlord without even speaking to me.\nYou: It sounds as though the way this was handled upset you as much as the complaint itself.\nPartner: Exactly. If she’d knocked on my door, I’d have turned it down. Now I feel like a criminal.\nYou: Nobody here is passing judgement. My role is simply to help you both reach something you can live with.\nPartner: Fine. But music is my job. I compose in the evenings because I work during the day.\nYou: That’s helpful to know. From what I understand, her concern is sleep, since she starts work at six. Neither of those needs is unreasonable.\nPartner: So what are you suggesting?\nYou: What if you used headphones after ten on weeknights, and she agreed to speak to you directly before involving the landlord again?\nPartner: I could live with that, as long as weekends are different.\nYou: That seems a fair point to raise. I’ll put it to her this afternoon and we can all sign a short agreement."
+ },
+ {
+  "id": "c2-pitching-to-investor",
+  "kind": "conversation",
+  "level": "C2",
+  "title": "Pitching to a sceptical investor",
+  "preview": "You founded a start-up that rents electric scooters to delivery workers. An investor has read your plan and is questioning its weaknesses.\nPartner: Your numbers look optimistic. What happens if the big delivery platforms simply buy their own scooters?\nYou: That’s the obvious threat, so we’ve tested it. Owning a fleet ties up capital and maintenance staff, which is exactly what those platforms are trying to avoid.\nPartner: Maybe. But your riders could just switch to a cheaper competitor tomorrow.\nYou: In principle, yes. In practice, our monthly retention is eighty-four percent, largely because we repair scooters within twenty-four hours.\nPartner: Impressive, if it holds as you grow. Repairs don’t scale easily.\nYou: Agreed, and that’s precisely where your investment would go: two more repair hubs, so no rider is ever more than fifteen minutes away.\nPartner: And if the city changes the rules on e-scooters?\nYou: Our vehicles are registered as mopeds, not scooters, so they fall under a different and far more stable set of regulations.\nPartner: You’ve clearly done your homework. What exactly are you asking for?\nYou: Three hundred thousand for fifteen percent, which funds eighteen months of growth and the two new hubs."
+ },
+ {
+  "id": "c2-difficult-news-team",
+  "kind": "conversation",
+  "level": "C2",
+  "title": "Breaking difficult news to a team",
+  "preview": "You manage a small team. The company has decided to close your office and move the work to the head office in another city. You are telling your most experienced team member first.\nPartner: You said it was urgent. Is something wrong?\nYou: I’m afraid I have difficult news, and I wanted you to hear it from me first. The company has decided to close this office in March.\nPartner: Close it? After eleven years? What happens to us?\nYou: Everyone will be offered a position at head office, and those who can’t relocate will receive a redundancy package.\nPartner: I can’t just move my family to another city. My children are settled here.\nYou: I know, and I won’t pretend this is anything other than a huge decision for you. There’s no pressure to answer today.\nPartner: Is there any chance of working remotely instead?\nYou: Honestly, I don’t know yet, but I’ve already raised it with management and I’ll push hard for it in your case.\nPartner: I appreciate you being straight with me. When will the others find out?\nYou: I’m meeting each of them individually this afternoon, and HR will hold a session on Friday to answer questions about the terms."
+ },
+ {
+  "id": "c1-inversion",
+  "kind": "grammar",
+  "level": "C1",
+  "title": "Inversion for emphasis",
+  "preview": "After certain negative or limiting words at the start of a sentence, English swaps the subject and the auxiliary, as in a question. The effect is formal and emphatic, typical of speeches, essays and storytelling.\nNegative adverbials: Never / Rarely / Seldom / At no time + auxiliary + subject + verb.\n  e.g. Never have I seen such a crowd at a local match. / Rarely does the committee agree on anything so quickly.\n  note: If there is no auxiliary, add do / does / did: Seldom did she complain.\nNot only … but also: Not only + auxiliary + subject …, but + subject + also …\n  e.g. Not only did the plan save money, but it also cut emissions. / Not only is the flat small, but it is also very noisy.\nTime sequences: Hardly / Scarcely … when; No sooner … than. Usually with the past perfect.\n  e.g. Hardly had we sat down when the fire alarm went off. / No sooner had the film started than the power failed.\n  note: Do not mix the pairs: no sooner … than, hardly … when.\nOnly and little: Only then / Only when … / Only after … / Little + auxiliary + subject.\n  e.g. Only when the results came out did we realise our mistake. / Little did they know that the meeting was being recorded.\n  note: With only when / only after, the inversion is in the main clause, not in the time clause."
+ },
+ {
+  "id": "c1-cleft-sentences",
+  "kind": "grammar",
+  "level": "C1",
+  "title": "Cleft sentences: it-clefts and what-clefts",
+  "preview": "A cleft sentence splits one idea into two clauses to put the focus on a particular part. It is very common in speech and in writing that needs to correct, contrast or highlight information.\nIt-clefts: It + be + focused part + that / who + rest of the sentence.\n  e.g. It was Samira who solved the problem, not her manager. / It’s the cost that worries me, not the timing.\n  note: Use who for people and that for everything else; that is also possible for people in speech.\nWhat-clefts: What + clause + be + focused part.\n  e.g. What we need is a clear deadline. / What surprised me was how calm everyone stayed.\nClefts focusing on actions: What + subject + do / did + be + (to) infinitive.\n  e.g. What she did was call every client personally. / What you should do is ask for the agreement in writing.\nOther focusing structures: All / The thing / The reason / The place + clause + be …\n  e.g. All I want is a quiet weekend. / The reason I left was the long commute.\n  note: All (= the only thing) is stronger than what: All I said was hello."
+ },
+ {
+  "id": "c1-mixed-conditionals",
+  "kind": "grammar",
+  "level": "C1",
+  "title": "Mixed conditionals and alternatives to if",
+  "preview": "Real situations do not always fit the four basic conditionals. Mixed conditionals connect a past condition to a present result (or the reverse), and several formal words can replace if.\nPast condition, present result: If + past perfect, would + infinitive.\n  e.g. If I had accepted that job, I would be living in Dubai now. / If she hadn’t missed the train, she would be here already.\nPresent condition, past result: If + past simple, would have + past participle.\n  e.g. If he were more organised, he wouldn’t have forgotten the meeting. / If I didn’t trust you, I wouldn’t have lent you the car.\nAlternatives to if: provided / providing (that), as long as, on condition that, unless, supposing, but for.\n  e.g. You can borrow the laptop provided that you return it by Friday. / But for your help, we would never have finished on time.\n  note: Unless = if … not: We’ll miss the bus unless we leave now.\nFormal conditionals with inversion: Should / Were / Had + subject instead of if.\n  e.g. Should you need any further information, please contact me. / Had we known about the strike, we would have driven.\n  note: Were + subject + to infinitive describes an unlikely future: Were the company to close, hundreds would lose their jobs."
+ },
+ {
+  "id": "c1-participle-clauses",
+  "kind": "grammar",
+  "level": "C1",
+  "title": "Participle clauses",
+  "preview": "Participle clauses pack information into fewer words. They are typical of written English and help you vary your sentences, but the subject of the participle must be the same as the subject of the main clause.\nPresent participle (-ing): Shows actions at the same time, or a reason.\n  e.g. Walking along the beach, we found an old bottle. / Feeling unwell, he went home early.\nPerfect participle: Having + past participle: one action finished before another.\n  e.g. Having finished the report, she sent it to her manager. / Having lived abroad for years, he speaks three languages.\nPast participle (passive meaning): Past participle at the start or after a noun.\n  e.g. Built in 1920, the theatre is now a protected monument. / The evidence presented in court was convincing.\nNegatives and the dangling participle: Put not before the participle. Check that both clauses share the subject.\n  e.g. Not knowing the area, we used a map. / Arriving late, I found the door locked. (not: Arriving late, the door was locked.)\n  note: A dangling participle sounds wrong or funny because the door cannot arrive."
+ },
+ {
+  "id": "c1-passive-reporting",
+  "kind": "grammar",
+  "level": "C1",
+  "title": "Reporting with the passive and causatives",
+  "preview": "Formal English often reports what people say or believe without naming them, and uses causative structures to show that someone else did a job for us.\nIt + passive + that clause: It is said / believed / reported / thought that …\n  e.g. It is believed that the fire started in the kitchen. / It was reported that the talks had collapsed.\nSubject + passive + to infinitive: Subject + is said / thought / expected + to infinitive (or to have + past participle for the past).\n  e.g. The minister is expected to resign this week. / The painting is thought to have been stolen in 1990.\n  note: Use to have + past participle when the belief is now but the event is past.\nHave / get something done: have / get + object + past participle: someone else does it for you.\n  e.g. We’re having the kitchen painted next month. / I need to get my passport renewed before the trip.\n  note: Get is more informal and can suggest effort.\nHave something happen (experience): have + object + past participle for unwanted events.\n  e.g. She had her bag stolen on the metro. / They had their flight cancelled twice."
+ },
+ {
+  "id": "c1-past-speculation",
+  "kind": "grammar",
+  "level": "C1",
+  "title": "Speculating about the past and hedging",
+  "preview": "Modal perfects let you draw conclusions about past events, and hedging language helps you sound careful and academic rather than over-confident.\nCertainty and impossibility: must have / can’t have / couldn’t have + past participle.\n  e.g. The road is wet: it must have rained in the night. / He can’t have seen us; he was looking the other way.\n  note: The opposite of must have is can’t have, not mustn’t have.\nPossibility: may / might / could have + past participle.\n  e.g. She might have taken the earlier train. / The email could have gone to your spam folder.\nCriticism and regret: should / ought to have, needn’t have + past participle.\n  e.g. You should have told me you were ill. / We needn’t have booked: the restaurant was empty.\n  note: Needn’t have done = you did it, but it was unnecessary. Didn’t need to = it was unnecessary (you may not have done it).\nHedging: appear / seem to, tend to, is likely to, it would seem that, arguably.\n  e.g. The policy appears to have reduced unemployment. / Younger users tend to prefer video content.\n  note: Hedging is expected in essays and reports, where absolute claims sound unreliable."
+ },
+ {
+  "id": "c2-subjunctive-formal",
+  "kind": "grammar",
+  "level": "C2",
+  "title": "The subjunctive and formal structures",
+  "preview": "The subjunctive uses the base form of the verb for every subject. It survives mainly in formal English after words of demand or importance, and in a number of fixed expressions.\nMandative subjunctive: insist / recommend / demand / propose + that + subject + base form.\n  e.g. The board insisted that the director resign immediately. / We recommend that every applicant be interviewed twice.\n  note: No -s for he / she / it and no tense change: that he resign, that it be reviewed.\nAfter adjectives of importance: It is essential / vital / crucial / imperative that + subject + base form.\n  e.g. It is essential that the patient not eat before surgery. / It is vital that every vote be counted.\n  note: The negative is not + base form: that he not be informed. British English often uses should instead: that he should not be informed.\nWere-subjunctive: were for all subjects in hypothetical clauses.\n  e.g. If I were in your position, I would decline the offer. / She acts as though she were the owner of the company.\nFixed expressions: Formulaic phrases with the subjunctive.\n  e.g. Be that as it may, we must meet the deadline. / We can work at the weekend, if need be.\n  note: Others: so be it, come what may, suffice it to say, God save the King."
+ },
+ {
+  "id": "c2-ellipsis-substitution",
+  "kind": "grammar",
+  "level": "C2",
+  "title": "Ellipsis and substitution",
+  "preview": "Fluent speakers avoid repeating words. They leave words out (ellipsis) or replace them with short forms (substitution), which makes speech and writing more natural and cohesive.\nSubstituting clauses: so and not: think / hope / expect / suppose / be afraid + so / not.\n  e.g. Will the shop be open? — I think so. / Is it going to rain? — I hope not.\n  note: With think and expect, I don’t think so is more common than I think not.\nDo so, do it, do that: Replace a verb phrase with do so (formal) or do it / that.\n  e.g. The council promised to repair the road, but it has yet to do so. / I asked him to call the bank, and he did that straight away.\nOne and ones: Replace a countable noun already mentioned.\n  e.g. This laptop is too slow; I need a faster one. / The red apples are sweeter than the green ones.\nEllipsis after auxiliaries and to: Keep the auxiliary or to and drop the rest.\n  e.g. She said she would help, and she has. / I didn’t want to go, but I had to.\n  note: After a modal or to, do not repeat the verb: Can you come? — I’d love to (not I’d love to come, which is correct but less natural)."
+ },
+ {
+  "id": "c2-nominalisation",
+  "kind": "grammar",
+  "level": "C2",
+  "title": "Nominalisation in academic and formal writing",
+  "preview": "Nominalisation turns verbs and adjectives into nouns. It makes writing denser, more objective and more formal, which is why it dominates academic articles, reports and official documents.\nFrom verb to noun: Change the verb into a noun phrase and build the sentence around it.\n  e.g. The government reduced taxes, which helped businesses. → The reduction in taxes helped businesses. / Prices rose quickly. → There was a rapid rise in prices.\nFrom adjective to noun: Turn a description into a concept.\n  e.g. The building was unsafe, so it was closed. → The building’s lack of safety led to its closure. / People are aware of the risk. → Awareness of the risk is high.\nLinking nominal phrases: Use verbs such as lead to, result in, cause, contribute to between noun phrases.\n  e.g. The introduction of the new law led to a sharp decline in accidents. / A lack of investment contributed to the failure of the project.\nUsing it with judgement: Balance noun phrases with clear verbs to stay readable.\n  e.g. Too dense: The implementation of the improvement of the evaluation of staff performance … / Clearer: Improving how we evaluate staff performance …\n  note: Too much nominalisation makes text heavy and vague. Ask who does what."
+ },
+ {
+  "id": "c2-fronting-emphasis",
+  "kind": "grammar",
+  "level": "C2",
+  "title": "Fronting and advanced emphasis",
+  "preview": "Moving an element to the front of a sentence, or using special structures, gives prominence to an idea and creates a strong, sophisticated style.\nSuch and so: Such + be + noun phrase + that …; So + adjective + be + subject + that …\n  e.g. Such was the demand that the tickets sold out in an hour. / So severe was the storm that the airport closed.\nConcessive fronting: Adjective / adverb / verb + as / though + subject + verb.\n  e.g. Tired as she was, she finished the race. / Try as I might, I couldn’t open the jar.\n  note: Much as I admire his work, I can’t agree with him. (= Although I admire his work very much)\nFronting objects and complements: Put the object or complement first for contrast.\n  e.g. That kind of behaviour I simply will not accept. / Gone are the days when a degree guaranteed a job.\n  note: With place and movement adverbials, the full verb can come before the subject: Into the room walked the director.\nEmphatic do and intensifiers: do / does / did + base form; the very, whatsoever, by no means.\n  e.g. I did warn you about the traffic. / There is no evidence whatsoever to support the claim."
+ },
+ {
+  "id": "c2-stance-markers",
+  "kind": "grammar",
+  "level": "C2",
+  "title": "Stance and attitude markers",
+  "preview": "Stance markers show the writer’s or speaker’s attitude: how certain they are, how they evaluate an idea and how they want it to be read. Using them precisely is a sign of a proficient user.\nDegree of certainty: undoubtedly, conceivably, presumably, in all likelihood.\n  e.g. Presumably the train was delayed by the snow. / In all likelihood, the merger will be approved.\nEvaluation: admittedly, arguably, regrettably, ironically, tellingly.\n  e.g. Admittedly, the plan is expensive, but the alternatives are worse. / Ironically, the anti-noise campaign was launched with a loud concert.\n  note: Admittedly concedes a point before you argue against it.\nFraming and limiting claims: broadly speaking, by and large, to some extent, strictly speaking.\n  e.g. By and large, the reforms have been welcomed. / Strictly speaking, a tomato is a fruit.\nSignalling the obvious or the unexpected: needless to say, it goes without saying, oddly enough, surprisingly.\n  e.g. Needless to say, the results must remain confidential. / Oddly enough, sales rose during the strike.\n  note: Do not overuse these markers: one or two per paragraph is usually enough."
+ },
+ {
+  "id": "c2-future-in-the-past",
+  "kind": "grammar",
+  "level": "C2",
+  "title": "The future seen from the past",
+  "preview": "Sometimes we describe events that were still in the future at a past moment: plans, predictions, and fates that we now know. English has several precise ways to express this.\nWas / were going to: Plans or predictions in the past, often unfulfilled.\n  e.g. We were going to fly, but the tickets were too expensive. / I knew it was going to rain.\nWould as future in the past: Reported predictions and narrative looking ahead.\n  e.g. She promised she would call as soon as she landed. / Little did he know that this meeting would change his life.\nWas / were to and was about to: Was / were to = what was destined or arranged; was about to = something very near.\n  e.g. He was to become the youngest mayor in the city’s history. / I was about to leave when the phone rang.\n  note: Was / were to have + past participle = an arrangement that did not happen: The concert was to have taken place in May.\nPast continuous for arrangements: Fixed arrangements seen from the past.\n  e.g. She was meeting the client the next morning, so she went to bed early. / They were getting married in June, but they postponed the wedding."
+ }
+]

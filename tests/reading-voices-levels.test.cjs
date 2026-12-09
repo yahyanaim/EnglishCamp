@@ -23,7 +23,9 @@ test('six new topics add 72 contextual entries and preserve all original topics'
  for(const topic of TOPICS.filter(t=>!preserved.topics[t.id])){assert.equal(topic.words.length,12);assert.equal(new Set(topic.words.map(w=>w.word.toLowerCase())).size,12);for(const w of topic.words){assert.ok(w.pos&&w.definition&&w.example);assert.match(w.arabic,/[\u0600-\u06ff]/);}}
 });
 test('natural recordings cover every Conversation line and Listening Lab item',()=>{
- let lines=0;for(const scenario of CONVERSATIONS){assert.equal(manifest.conversation[scenario.id].length,scenario.lines.length);for(const [i,line] of scenario.lines.entries()){assert.ok(manifest.conversation[scenario.id][i],line.text);lines++;}}
+ // New C1–C2 scenarios (review: true) have no studio recording yet; each of their lines is in the fixed speech catalogue, so the same Microsoft voice speaks it on demand.
+ const catalogue=new Set(require('../src/data/speech-catalogue.json'));for(const scenario of CONVERSATIONS.filter(s=>s.review))for(const line of scenario.lines)assert.ok(catalogue.has(key(line.text)),line.text);
+ let lines=0;for(const scenario of CONVERSATIONS.filter(s=>!s.review)){assert.equal(manifest.conversation[scenario.id].length,scenario.lines.length);for(const [i,line] of scenario.lines.entries()){assert.ok(manifest.conversation[scenario.id][i],line.text);lines++;}}
  assert.equal(lines,205);
  for(const text of [...FLASHCARDS.map(c=>c.de),...NOUN_VERB_COLLOCATIONS.map(c=>`${c.verb} ${c.noun}`),...ALL_ARTICLES.flatMap(a=>a.vocabulary.map(v=>v.word))])assert.ok(manifest.speech[key(text)],text);
  const assets=new Set([...Object.values(manifest.speech),...Object.values(manifest.conversation).flat(),...Object.values(manifest.articles).map(a=>a.src)]);assert.equal(assets.size,884);
@@ -47,7 +49,7 @@ test('encouragement follows the learning stage and excludes the previous message
 test('recording provenance matches every fixed script, speaker role and audio checksum',()=>{
  const index=require('../public/media/practice-audio/manifest.json');assert.equal(index.recordings.length,884);const bySrc=new Map(index.recordings.map(r=>[r.src,r]));assert.equal(bySrc.size,884);
  for(const recording of index.recordings){const bytes=fs.readFileSync(file(recording.src));assert.equal(bytes.length,recording.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),recording.sha256);}
- for(const scenario of CONVERSATIONS)for(const[i,line]of scenario.lines.entries()){const recording=bySrc.get(manifest.conversation[scenario.id][i]);assert.equal(recording.text,line.text);assert.equal(recording.voice,line.speaker==='user'?'en-GB-RyanNeural':'en-GB-SoniaNeural');}
+ for(const scenario of CONVERSATIONS.filter(s=>!s.review))for(const[i,line]of scenario.lines.entries()){const recording=bySrc.get(manifest.conversation[scenario.id][i]);assert.equal(recording.text,line.text);assert.equal(recording.voice,line.speaker==='user'?'en-GB-RyanNeural':'en-GB-SoniaNeural');}
  for(const article of ALL_ARTICLES){const recording=bySrc.get(manifest.articles[article.id].src);assert.equal(recording.text.replace(/\s+/g,' ').trim(),article.paragraphs.map(p=>p.en).join(' '));}
  for(const [text,src] of Object.entries(manifest.speech)){assert.equal(key(bySrc.get(src).text),text);assert.equal(bySrc.get(src).voice,'en-GB-SoniaNeural');}
 });
