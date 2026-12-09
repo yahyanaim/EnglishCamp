@@ -7,11 +7,11 @@ import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, type RouteComponent } from "@/
 import type { RouteCourseLesson } from "@/lib/routeCourses";
 import { localDateKey } from "@/lib/studyPlanner";
 import { learnerStorage } from "@/lib/learnerStorage";
-import { sectionOf, type PlanCheck } from "@/lib/planLinks";
-import { usePausedPlanLinks, usePlanBlockDone } from "@/lib/planLinkState";
+import { sectionOf, type PlanBlock } from "@/lib/planLinks";
+import { usePausedPlanLinks, usePlanBlockDone, useResolvedBlock } from "@/lib/planLinkState";
 
 /** One session as the calendar needs it. The 6-month route's sessions fit as they are; shorter plans are mapped to it. */
-export type CalendarSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: string; kind: "study" | "mock" | "retest" | "final"; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; check?: string; output?: string; parts?: { label: string; minutes: number; title?: string; href?: string; check?: PlanCheck }[] };
+export type CalendarSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: string; kind: "study" | "mock" | "retest" | "final"; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; check?: string; output?: string; parts?: (Pick<PlanBlock, "label" | "minutes"> & Partial<Omit<PlanBlock, "label" | "minutes">>)[] };
 /** What the calendar draws: sessions, the plan's blocks (months or 4-week cycles) and its checkpoints. */
 export type CalendarPlan = { sessions: CalendarSession[]; phases: { index: number; from: number; to: number; title: string; aim: string }[]; checkpoints: { date: Date; week: number; kind: string }[]; weeks: number; subtitle: string; phaseShort: string; phaseNoun: string };
 type RouteSession = CalendarSession;
@@ -291,6 +291,7 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessio
   const phaseWeeks = phase ? phase.to - phase.from + 1 : 0;
   const phaseAt = phase && session ? session.week - phase.from + 1 : 0;
   const origin = typeof window === "undefined" ? "https://englishcamp.invalid" : window.location.origin;
+  const resolve = useResolvedBlock(), mainPart = session?.parts?.[1], mainHref = (mainPart ? resolve(mainPart).href : undefined) ?? session?.href ?? "/";
   // Portal into the workspace so the drawer keeps the liquid-glass tokens and theme.
   const [host, setHost] = useState<HTMLElement | null>(null);
   useEffect(() => { setHost(document.querySelector<HTMLElement>(".camp-workspace")); }, []);
@@ -325,7 +326,7 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessio
                 <button type="button" className="camp-cal-primary" data-done={done} onClick={onToggle}>{done ? <>Done · undo</> : <><Check size={15} aria-hidden="true" />Mark session done</>}</button>
                 {session.external
                   ? <a className="camp-cal-chip" href={session.href} target="_blank" rel="noreferrer">Open <ExternalLink size={13} aria-hidden="true" /></a>
-                  : <Link className="camp-cal-chip" href={session.href} onClick={onClose}>{session.kind === "final" ? "Open the final exam" : session.lesson ? "Open lesson" : "Open practice"}</Link>}
+                  : <Link className="camp-cal-chip" href={mainHref} onClick={onClose}>{session.kind === "final" ? "Open the final exam" : session.lesson ? "Open lesson" : "Open practice"}</Link>}
                 <a className="camp-cal-chip" href={googleCalendarUrl(session, origin)} target="_blank" rel="noreferrer">Google Calendar <ExternalLink size={13} aria-hidden="true" /></a>
               </div>
               <div className="camp-cal-drawer-body">
@@ -362,9 +363,10 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessio
 
 /** M5: the four blocks of a session, each with the page it opens and a tick once that page is finished. */
 function SessionSteps({ parts, locked }: { parts: NonNullable<CalendarSession["parts"]>; locked?: boolean }) {
-  const paused = usePausedPlanLinks(), isDone = usePlanBlockDone();
-  return <section><h3>Session steps</h3><ol className="camp-cal-steps">{parts.filter(p => p.minutes > 0).map((p, i) => {
-    const done = isDone(p.check), held = !!p.href && paused.has(p.href), href = p.href && (held ? sectionOf(p.href) : p.href);
+  const paused = usePausedPlanLinks(), isDone = usePlanBlockDone(), resolve = useResolvedBlock();
+  return <section><h3>Session steps</h3><ol className="camp-cal-steps">{parts.filter(p => p.minutes > 0).map((part, i) => {
+    // A step whose lesson still waits for the owner's review shows its published stand-in.
+    const p = resolve(part), done = isDone(p.check), held = !!p.href && paused.has(p.href), href = p.href && (held ? sectionOf(p.href) : p.href);
     return <li key={i} data-done={done || undefined}>
       <span className="camp-cal-step-copy"><small>{p.label}</small>{p.title ? <span>{p.title}</span> : null}{held && <em>This link is being checked; it opens the section instead.</em>}</span>
       <b>{duration(p.minutes)}</b>

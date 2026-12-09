@@ -5,6 +5,8 @@ import { useState, useEffect, useMemo } from "react";
 import { GRAMMAR_EXTENSIONS } from "@/data/grammar-extensions";
 import { GRAMMAR_MORE } from "@/data/grammar-reference-more";
 import { GRAMMAR_LIBRARY } from "@/data/grammar-reference-library";
+import { GRAMMAR_ADVANCED } from "@/data/grammar-reference-advanced";
+import { useApproved } from "@/lib/reviewGate";
 import { GRAMMAR_FOUNDATIONS } from "@/data/grammar-foundations";
 import { GrammarFoundationLesson } from "./GrammarFoundationLesson";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Layers, Search, X } from "lucide-react";
@@ -16,7 +18,7 @@ function T({ de, en }: { de: string; en: string }) {
   return <span>{en}</span>;
 }
 
-type GrammarLevel = "A1" | "A2" | "B1" | "B2";
+type GrammarLevel = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 type Section = {
   id: string;
   title: string;
@@ -25,9 +27,10 @@ type Section = {
   art?: string;
   parts?: number;
   content: React.ReactNode;
+  review?: true;
 };
-const LEVELS: GrammarLevel[] = ["A1", "A2", "B1", "B2"];
-const LEVEL_NAMES: Record<GrammarLevel, string> = { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate" };
+const LEVELS: GrammarLevel[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const LEVEL_NAMES: Record<GrammarLevel, string> = { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced", C2: "Proficient" };
 /** CEFR level for the hand-written reference sections below. */
 const LEGACY_LEVELS: Record<string, GrammarLevel> = { articles: "A1", "present-tenses": "A1", prepositions: "A1", "past-tenses": "A2", "future-tenses": "A2", "modal-verbs": "A2", comparatives: "A2", conditionals: "B1", passive: "B1", "reported-speech": "B2" };
 /** One-line card summaries for the hand-written reference sections. */
@@ -404,11 +407,16 @@ export const SECTIONS: Section[] = [
 ].map(section=>({...section,level:GRAMMAR_LESSON_LEVELS[section.id] ?? section.level}))
  .sort((a,b)=>(TEACHING_ORDER[a.id] ?? 999)-(TEACHING_ORDER[b.id] ?? 999));
 
+/** C1–C2 lessons waiting for (or past) the owner's review; shown only once approved. Not part of SECTIONS, which other pages reuse. */
+const REVIEW_SECTIONS: Section[] = GRAMMAR_ADVANCED.map(lesson=>({id:lesson.id,title:lesson.title,level:asLevel(lesson.level),summary:lesson.intro,parts:lesson.content.length,review:lesson.review,content:<GrammarFoundationLesson lesson={lesson}/>}));
+
 type LevelFilter = "all" | GrammarLevel;
 const sectionLevel = (section: Section): GrammarLevel => section.level ?? "B1";
 const PREVIEW = 6;
 
 export function GrammarReference() {
+  const approved = useApproved();
+  const ALL = useMemo(()=>[...SECTIONS,...REVIEW_SECTIONS.filter(approved)],[approved]);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const [level, setLevel] = useState<LevelFilter>("all");
   const [query, setQuery] = useState("");
@@ -418,29 +426,29 @@ export function GrammarReference() {
   const [earned, setEarned] = useState<number | null>(null);
   const learned = (id: string) => !!done[grammarLessonKey(id)];
   const path = grammarLevelProgress(done);
-  useEffect(()=>{const reveal=()=>{const id=window.location.hash.slice(1);setOpenSection(SECTIONS.some(section=>section.id===id)?id:null);};reveal();window.addEventListener("hashchange",reveal);return()=>window.removeEventListener("hashchange",reveal);},[]);
-  const counts = useMemo(()=>Object.fromEntries(LEVELS.map(l=>[l,SECTIONS.filter(s=>sectionLevel(s)===l).length])) as Record<GrammarLevel,number>,[]);
+  useEffect(()=>{const reveal=()=>{const id=window.location.hash.slice(1);setOpenSection(ALL.some(section=>section.id===id)?id:null);};reveal();window.addEventListener("hashchange",reveal);return()=>window.removeEventListener("hashchange",reveal);},[ALL]);
+  const counts = useMemo(()=>Object.fromEntries(LEVELS.map(l=>[l,ALL.filter(s=>sectionLevel(s)===l).length])) as Record<GrammarLevel,number>,[ALL]);
   const needle = query.trim().toLowerCase();
   const filtering = needle !== "" || level !== "all";
-  const visible = SECTIONS.filter(s=>(level==="all"||sectionLevel(s)===level)&&(!needle||`${s.title} ${s.summary ?? ""}`.toLowerCase().includes(needle)));
+  const visible = ALL.filter(s=>(level==="all"||sectionLevel(s)===level)&&(!needle||`${s.title} ${s.summary ?? ""}`.toLowerCase().includes(needle)));
   const groups = LEVELS.map(l=>({level:l,sections:visible.filter(s=>sectionLevel(s)===l)})).filter(g=>g.sections.length>0);
   const clear = () => { setQuery(""); setLevel("all"); };
   const open = (id: string) => { setEarned(null); setOpenSection(id); if (window.location.hash !== `#${id}`) history.pushState(null, "", `#${id}`); window.scrollTo({ top: 0 }); };
   const close = () => { const id = openSection; setOpenSection(null); history.pushState(null, "", window.location.pathname + window.location.search); requestAnimationFrame(()=>document.getElementById(`grammar-card-${id}`)?.focus()); };
-  const lesson = SECTIONS.find(s => s.id === openSection);
+  const lesson = ALL.find(s => s.id === openSection);
 
-  const learnedCount = SECTIONS.filter(s=>learned(s.id)).length;
-  const upNext = SECTIONS.find(s=>!learned(s.id));
+  const learnedCount = ALL.filter(s=>learned(s.id)).length;
+  const upNext = ALL.find(s=>!learned(s.id));
 
   if (lesson) {
-    const index = SECTIONS.indexOf(lesson), next = SECTIONS[index + 1], previous = SECTIONS[index - 1];
+    const index = ALL.indexOf(lesson), next = ALL[index + 1], previous = ALL[index - 1];
     const levelStep = path.find(p=>p.level===sectionLevel(lesson));
     return (
       <article className="camp-grammar-lesson camp-reader-v2" id={lesson.id} aria-labelledby={`grammar-title-${lesson.id}`}>
         <header className="camp-lesson-head">
           <div className="camp-lesson-crumbs">
             <button type="button" className="camp-reader-back camp-grammar-back" onClick={close}><ArrowLeft size={15} aria-hidden="true" />All grammar lessons</button>
-            <span className="camp-reader-position">Lesson {index + 1} of {SECTIONS.length}</span>
+            <span className="camp-reader-position">Lesson {index + 1} of {ALL.length}</span>
           </div>
           <div className="camp-lesson-title-row">
             <div className="min-w-0">
@@ -476,8 +484,8 @@ export function GrammarReference() {
     <div className="camp-grammar-reference camp-grammar-hub camp-hub-v2 space-y-6">
       <HubHero eyebrow="Grammar reference" title="Grammar" art="BookOpen"
         description="Clear rules, examples and tables for every CEFR level, in the order you should learn them."
-        stats={[{ label: "Lessons", value: SECTIONS.length }, { label: "Learned", value: learnedCount }, { label: "Levels complete", value: `${path.filter(p=>p.complete).length}/${path.length}` }, { label: "XP per lesson", value: `+${GRAMMAR_XP}` }]}
-        progress={{ value: learnedCount, total: SECTIONS.length, label: "Grammar lessons learned" }}
+        stats={[{ label: "Lessons", value: ALL.length }, { label: "Learned", value: learnedCount }, { label: "Levels complete", value: `${path.filter(p=>p.complete).length}/${path.length}` }, { label: "XP per lesson", value: `+${GRAMMAR_XP}` }]}
+        progress={{ value: learnedCount, total: ALL.length, label: "Grammar lessons learned" }}
         action={upNext && <HubContinue art={upNext.art ?? "BookOpen"} kicker={learnedCount ? "Next lesson" : "Start with"} title={upNext.title} meta={`${sectionLevel(upNext)} · ${LEVEL_NAMES[sectionLevel(upNext)]}`} onClick={() => open(upNext.id)} />} />
       <LevelRail label="Your grammar path" value={level} onChange={value=>setLevel(value)}
         items={path.map(p=>({ value: p.level, name: p.name, total: p.total, done: p.learned }))} />
@@ -494,7 +502,7 @@ export function GrammarReference() {
       {groups.length===0&&<p className="camp-hub-empty">No grammar lesson matches these filters. <button type="button" onClick={clear}>Clear filters</button></p>}
       {groups.map(group=>{
         const headingId=`grammar-level-${group.level}`, showAll=filtering||expanded[group.level], list=showAll?group.sections:group.sections.slice(0,PREVIEW);
-        const all=SECTIONS.filter(s=>sectionLevel(s)===group.level), finished=all.filter(s=>learned(s.id)).length;
+        const all=ALL.filter(s=>sectionLevel(s)===group.level), finished=all.filter(s=>learned(s.id)).length;
         return <section key={group.level} className="camp-learning-library-group" aria-labelledby={headingId}>
           <div className="camp-hub-group-head">
             <h2 id={headingId}><span className="camp-hub-level">{group.level}</span>{LEVEL_NAMES[group.level]}</h2>

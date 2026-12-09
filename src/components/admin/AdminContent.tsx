@@ -7,6 +7,7 @@ import {PageLoading} from '@/components/ui/PageLoading';
 import {AdminHeading,MetricScope} from './AdminPresentation';
 import {AdminFeedback,AdminPagination,AdminRefresh,AdminStatus,adminRequest,useAdminResource,useClientPage} from './AdminControls';
 import {CEFR_LEVELS} from '@/data/placement/cefr';
+import {AdminReviewQueue,type ReviewRow} from './AdminReviewQueue';
 
 type Kind='reading'|'listening';
 type LibraryRow={id:string;kind:Kind;title:string;level:string;defaultLevel:string;status:'published'|'hidden';defaultStatus:string;questions:number;completions:number};
@@ -26,7 +27,7 @@ const templates:Record<Kind,object>={
 const date=(seconds:number)=>new Date(seconds*1000).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 
 export function AdminContent(){
- const{data,error,busy,reload}=useAdminResource<{library:LibraryRow[];items:ItemRow[]}>('content');
+ const{data,error,busy,reload}=useAdminResource<{library:LibraryRow[];items:ItemRow[];reviews?:ReviewRow[]}>('content');
  const[kind,setKind]=useState<'all'|Kind>('all'),[query,setQuery]=useState(''),[failure,setFailure]=useState(''),[working,setWorking]=useState('');
  const[url,setUrl]=useState(''),[importNote,setImportNote]=useState(''),[editing,setEditing]=useState<Editing|null>(null);
  const library=useMemo(()=>(data?.library||[]).filter(r=>(kind==='all'||r.kind===kind)&&(!query||r.title.toLowerCase().includes(query.toLowerCase()))),[data,kind,query]);
@@ -61,6 +62,7 @@ export function AdminContent(){
  }
  return <div className="admin-stack admin-insights"><AdminHeading section="content"><AdminRefresh busy={busy} onClick={reload}/></AdminHeading><AdminFeedback error={error||failure}/>
   {!data?<PageLoading admin label={error?'Content is unavailable. Use Refresh to retry.':'Loading learning content'}/>:<>
+   <AdminReviewQueue rows={data.reviews||[]} working={working} onDecide={(r,status)=>void run(r.id,'content-review',{id:r.id,status})}/>
    <div className="admin-filters"><Input aria-label="Search lessons" placeholder="Search lessons" value={query} onChange={e=>setQuery(e.target.value)}/>
     <SelectField aria-label="Lesson type" value={kind} onValueChange={v=>setKind(v as typeof kind)}><option value="all">Reading & listening</option><option value="reading">Reading</option><option value="listening">Listening</option></SelectField>
     <Button variant="outline" onClick={()=>setEditing({kind:'reading',text:JSON.stringify(templates.reading,null,2),errors:[],notice:''})}>New reading passage</Button>

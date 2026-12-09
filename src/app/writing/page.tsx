@@ -8,10 +8,11 @@ import { BackButton } from "@/components/ui/BackButton";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { Button } from "@/components/ui/shadcn/button";
 import { Textarea } from "@/components/ui/shadcn/textarea";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { WRITING_PROMPTS, type WritingPrompt } from "@/data/writing";
+import { useApproved } from "@/lib/reviewGate";
 import { useProgress } from "@/store/useProgress";
 import { playCorrect, playXP } from "@/lib/audio";
 import { RotateCcw, Send, ChevronDown, ChevronUp, CheckCircle2, ChevronRight, Search, X } from "lucide-react";
@@ -42,6 +43,9 @@ const itemAnim = {
 
 export default function WritingPage() {
   const { addXP } = useProgress();
+  // New tasks marked `review: true` appear once the owner approves them in Admin › Content.
+  const approved = useApproved();
+  const PROMPTS = useMemo(() => WRITING_PROMPTS.filter(approved), [approved]);
   const [text, setText] = useState("");
   const [selectedPrompt, setSelectedPrompt] = useState<WritingPrompt | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -51,17 +55,17 @@ export default function WritingPage() {
   const { done, mark } = useWritingDone();
   const [showHints, setShowHints] = useState(true);
 
-  const types = Array.from(new Set(WRITING_PROMPTS.map((p) => p.type)));
+  const types = Array.from(new Set(PROMPTS.map((p) => p.type)));
 
   const filtered = useMemo(() => {
-    return WRITING_PROMPTS.filter((p) => {
+    return PROMPTS.filter((p) => {
       if (typeFilter !== "all" && p.type !== typeFilter) return false;
       const q = query.trim().toLowerCase();
       return !q || [p.titleEn, p.instructions, ...p.tags].some(t => t.toLowerCase().includes(q));
     });
-  }, [query, typeFilter]);
+  }, [query, typeFilter, PROMPTS]);
   const groups = types.map(t => ({ type: t, prompts: filtered.filter(p => p.type === t) })).filter(g => g.prompts.length);
-  const next = WRITING_PROMPTS.find(p => !done.includes(p.id)) ?? WRITING_PROMPTS[0];
+  const next = PROMPTS.find(p => !done.includes(p.id)) ?? PROMPTS[0];
   const band = (id: string) => id.replace("band", "Band ").replace("-", "–");
 
   const wordCount = countWords(text);
@@ -75,7 +79,8 @@ export default function WritingPage() {
   const canSubmit = Boolean(selectedPrompt && wordCount >= selectedPrompt.wordCount.min && text.trim().length > 0);
 
   // Study-plan sessions open one task directly: /writing?task=<id>.
-  useEffect(() => { const id = new URLSearchParams(window.location.search).get("task"); const p = id ? WRITING_PROMPTS.find(w => w.id === id) : null; if (p) handleSelect(p); }, []);
+  const opened = useRef(false);
+  useEffect(() => { if (opened.current) return; const id = new URLSearchParams(window.location.search).get("task"); const p = id ? PROMPTS.find(w => w.id === id) : null; if (p) { opened.current = true; handleSelect(p); } }, [PROMPTS]);
 
   function handleSelect(prompt: WritingPrompt) {
     setSelectedPrompt(prompt);
@@ -108,14 +113,14 @@ export default function WritingPage() {
         {!selectedPrompt ? (
           <>
             <HubHero eyebrow="Writing" title="Writing Practice" art="FileText"
-              description={`${WRITING_PROMPTS.length} guided tasks — essays, reports, letters, emails and stories. Each has hints and a model answer to compare with.`}
+              description={`${PROMPTS.length} guided tasks — essays, reports, letters, emails and stories. Each has hints and a model answer to compare with.`}
               stats={[
-                { label: "Tasks", value: WRITING_PROMPTS.length },
-                { label: "Written", value: done.filter(id => WRITING_PROMPTS.some(p => p.id === id)).length },
+                { label: "Tasks", value: PROMPTS.length },
+                { label: "Written", value: done.filter(id => PROMPTS.some(p => p.id === id)).length },
                 { label: "Task types", value: types.length },
-                { label: "Length", value: `${Math.min(...WRITING_PROMPTS.map(p => p.wordCount.min))}+ words` },
+                { label: "Length", value: `${Math.min(...PROMPTS.map(p => p.wordCount.min))}+ words` },
               ]}
-              progress={{ value: done.filter(id => WRITING_PROMPTS.some(p => p.id === id)).length, total: WRITING_PROMPTS.length, label: "Tasks written" }}
+              progress={{ value: done.filter(id => PROMPTS.some(p => p.id === id)).length, total: PROMPTS.length, label: "Tasks written" }}
               action={<HubContinue art={TYPE_ICONS[next.type] || "document"} kicker={done.length ? "Next task" : "Start here"} title={next.titleEn} meta={`${TYPE_LABELS[next.type] || next.type} · ${next.wordCount.min}–${next.wordCount.max} words`} onClick={() => handleSelect(next)} />} />
 
             <section className="camp-hub-toolbar" aria-label="Find a writing task">
@@ -154,7 +159,7 @@ export default function WritingPage() {
                             <strong>{prompt.titleEn}</strong>
                             {prompt.titleAr && <span className="camp-writing-card-ar" lang="ar" dir="rtl">{prompt.titleAr}</span>}
                             <span className="camp-hub-meta">
-                              <span className="camp-hub-level">{band(prompt.levelId)}</span>
+                              <span className="camp-hub-level">{prompt.cefr ?? band(prompt.levelId)}</span>
                               <span>{prompt.wordCount.min}–{prompt.wordCount.max} words</span>
                               {prompt.tags.slice(0, 2).map(t => <span key={t}>{t}</span>)}
                               {isDone && <span className="camp-hub-done"><CheckCircle2 size={12} aria-hidden="true" />Written</span>}
@@ -176,7 +181,7 @@ export default function WritingPage() {
               <HubHero eyebrow={`Writing · ${TYPE_LABELS[selectedPrompt.type] || selectedPrompt.type}`} title={selectedPrompt.titleEn} art={TYPE_ICONS[selectedPrompt.type] || "document"}
                 description={selectedPrompt.titleAr ? <span lang="ar" dir="rtl">{selectedPrompt.titleAr}</span> : "Read the task, plan with the hints, then write."}
                 stats={[
-                  { label: "Level", value: band(selectedPrompt.levelId) },
+                  { label: "Level", value: selectedPrompt.cefr ?? band(selectedPrompt.levelId) },
                   { label: "Length", value: `${selectedPrompt.wordCount.min}–${selectedPrompt.wordCount.max} words` },
                   { label: "Hints", value: selectedPrompt.hints.length },
                   { label: "Status", value: done.includes(selectedPrompt.id) ? "Written" : "To write" },

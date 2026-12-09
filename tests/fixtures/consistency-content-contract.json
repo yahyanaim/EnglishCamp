@@ -39,7 +39,7 @@
     },
     "src/app/conversation/page.tsx": {
       "before": "b72ab5258bd307ef13e17976d3b42e8d1b3641c22fd124dbbdb7c5f04253cf9e",
-      "after": "b9d45b6a9a7cb6819686d36377a2c142814e32cf920c357e616d029f71bcdd0d"
+      "after": "0744f0f2974aff947b0007096a60f76ee60fff65311c1cc28bfd99ab4136a98c"
     },
     "src/app/custom-flashcards/page.tsx": {
       "before": "cdffb351277f08adc3b0bc36735074d832e873ca34f05f9cb205028268c26ce1",
@@ -407,7 +407,7 @@
     },
     "src/app/writing/page.tsx": {
       "before": "488f6b543d54dd171fcb0afae2573ad3b40c2dc64e7e2df49fdd50657e69f2c1",
-      "after": "a2fb93566283d8cb641d51e90d0e6e98be2d0c59883a1fb32d72a6d0f745fec2"
+      "after": "83428ad678a6ddb742ca54ac3f7d649fc796385a89d4cdc9feaa3581073a3357"
     },
     "src/app/zweiteilige-konnektoren/page.tsx": {
       "before": "447458b3a3acf980a372c56020f1b6eafa227cdba253cac283d725b826602f95",
@@ -1092,7 +1092,7 @@
     },
     "src/data/shadowing.ts": {
       "before": "f81c7c141f9070fea340ecf6f0668ece185e4ca06e7a38d70d6fa229a95c2a8a",
-      "after": "91fe3fac6bed31c5ee1295a99efa856dc8b1708062a12e4282ab78a74696377a"
+      "after": "edad03c6664e2a7133679abd0035590e7f1733927ad964b1296080cf1eafd54f"
     },
     "src/components/ui/LevelEncouragement.tsx": {
       "before": "d9af780c8288da757c24d167c19e66ea6b85e176e31e6f1c4706dcc0db49dc7a",
@@ -1495,7 +1495,7 @@
     "src/data/cases-guide.ts": "a8584bc16d88e8843045365d33b4073892faa2cf8c22084401910c82d9e85734",
     "src/data/conjugaise.ts": "92be117542c6a001601e19518ace12e9665ef37379720900b323f8a9bd37dea2",
     "src/data/content.ts": "812b65fe4f559006dca76f80291ede7f62817aa7cac4000f0560c149d6a2e3de",
-    "src/data/conversations.ts": "f1c68be7fb5e9ee384774e075420a5d7089c3396b42743579e29fac24ed29ae8",
+    "src/data/conversations.ts": "653bbb3ad9273e92a8f8e3c5a4b895f6a0bb0f64e29679c8e78c9209cba7e370",
     "src/data/course-activities.ts": "9840e027ac8ab788a1b2962b4512afa712f2c29a25255019f2d73e564487c518",
     "src/data/course-catalogue.ts": "c10c0532a6d05539351d531b9c2ef743f725179c96c08536346374e2c157fb39",
     "src/data/course-enrichment/academic.ts": "0a14981a46db61208a8082036415e1065e6fee8b4f609bffc0e5cfec0df54f26",
@@ -1607,7 +1607,7 @@
     "src/data/wortbildung.ts": "9350d2e54e0deea55b3a2e2c61a7f9d1c140259a77f5fa71db722425b1e03a0d",
     "src/data/wortfamilien.ts": "522aa7f601c7ab96c982655bfc7bdfb6eaa0e2bcdf8373777dede97eafc674cd",
     "src/data/wortpaare.ts": "019e499c0c2526f2438ae17af28dd996b461671d171b9928470e5804e5e7a2b4",
-    "src/data/writing.ts": "9a598f2620e83f7bdca608057aa154a397303a0fe8a9b5cbcca38092282637f5",
+    "src/data/writing.ts": "3d66755cafe5fa3a7a0ced717a2ecdf184264722242213db3d0d47d75b8b6ffe",
     "src/data/zweiteilige-konnektoren.ts": "a8e38eecb7bc30bfea09a1a0477024fb43d13bdcc03d870e987f7e17a7b27bf6",
     "src/hooks/useFlashcard.ts": "f0b484904b7d2e0c202f26ad81d81e54cdcc4119083b2b0df3a69e38ecdd01d7",
     "src/hooks/useLesson.ts": "ad6c3a9fc69d6aad7e5142328641dd33b0477b52ad36e77aeed9c7759c21aa60",

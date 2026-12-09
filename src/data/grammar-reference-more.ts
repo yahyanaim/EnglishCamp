@@ -2,7 +2,7 @@ import type { CheatItem } from './grammar-cheat-sheet';
 import type { PlacementLevel } from './placement/questions';
 
 /** Extra Grammar Reference lessons. Original EnglishCamp explanations and examples, grouped by CEFR level. */
-export type GrammarLesson = { id: string; title: string; level: PlacementLevel; intro: string; content: CheatItem[]; practice?: { label: string; href: string } };
+export type GrammarLesson = { id: string; title: string; level: PlacementLevel; intro: string; content: CheatItem[]; practice?: { label: string; href: string }; /** New lesson waiting for the owner's approval in Admin › Content. */ review?: true };
 const part = (title: string, formation: string, examples: string[], notes?: string[]): CheatItem => ({ title, formation, examples: examples.map(en => ({ en })), ...(notes ? { notes } : {}) });
 
 export const GRAMMAR_MORE: GrammarLesson[] = [

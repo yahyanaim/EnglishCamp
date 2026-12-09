@@ -11,7 +11,7 @@ const {POST}=require('../src/app/api/speech/route.ts');
 const {PRONUNCIATION_LINES}=require('../src/lib/pronunciationAssessment.ts');
 
 test('the original short-video bank remains verified and the visible selection contains real conversations',()=>{
- assert.deepEqual(SHADOW_LEVELS,['A1','A2','B1','B2']);assert.equal(ORIGINAL_SHADOW_LESSONS.length,12);assert.equal(new Set(SHADOW_LESSONS.map(l=>l.id)).size,SHADOW_LESSONS.length);
+ assert.deepEqual(SHADOW_LEVELS,['A1','A2','B1','B2','C1','C2']);assert.equal(ORIGINAL_SHADOW_LESSONS.length,12);assert.equal(new Set(SHADOW_LESSONS.map(l=>l.id)).size,SHADOW_LESSONS.length);
  const verified={'introduce-yourself':['65iWtWqWmgY',29],'connected-youre':['C_HDrYHJrzo',31],'break-the-ice':['Tn7a8Cv64B4',60],'give-and-take':['J8EWSLZ36s0',60],'wait-a-moment':['mqPgWweY1vA',60],'productive-day':['DLi2txV9IVc',59],'obvious-choice':['b_ka3-253h0',60],'plans-and-dreams':['gBYnewP1MmY',61],'say-thank-you':['VDDB2tWE0jU',20],'making-party-plans':['fNk6ZFK8NsI',60],'sharing-difficult-news':['BKNJxpdNAtY',61],'fresh-start':['iVk7Ft6gl5w',60]};
  for(const lesson of ORIGINAL_SHADOW_LESSONS){assert.deepEqual([lesson.videoId,lesson.duration],verified[lesson.id]);assert.ok(lesson.duration>0&&lesson.duration<120);assert.ok(lesson.focus&&lesson.task);assert.ok(lesson.lines.length>=2);for(const line of lesson.lines){assert.ok(line.text.trim());assert.match(line.ar,/[\u0600-\u06ff]/);assert.ok(isFixedSpeech(line.text),line.text);for(const word of line.text.match(/[a-z]+(?:['’][a-z]+)?/gi)||[])assert.ok(isFixedSpeech(word),word);}}
  assert.equal(normalizeDictation("You're here!"),normalizeDictation('you’re here.'));assert.notEqual(normalizeDictation('you are here'),normalizeDictation("you're here"));

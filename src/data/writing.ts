@@ -14,6 +14,10 @@ export type WritingPrompt = {
   wordCount: { min: number; max: number };
   tags: string[];
   correction: { de: string; en: string; ar?: string };
+  /** CEFR level for tasks written for one level (A1–C2); older tasks are graded by exam band only. */
+  cefr?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+  /** New task waiting for the owner's approval in Admin › Content. */
+  review?: true;
 };
 
 export const WRITING_PROMPTS: WritingPrompt[] = [

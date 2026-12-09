@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/shadcn/button";
 import { BackButton } from "@/components/ui/BackButton";
@@ -8,6 +8,7 @@ import { PageWrapper } from "@/components/layout/PageWrapper";
 import { HubContinue, HubHero, LevelRail } from "@/components/learn/HubHero";
 import { useProgress } from "@/store/useProgress";
 import { CONVERSATIONS, type ConversationScenario } from "@/data/conversations";
+import { useApproved } from "@/lib/reviewGate";
 import { conversationRecording, stopNaturalSpeech } from "@/lib/naturalSpeech";
 import { NaturalSpeechButton } from "@/components/ui/NaturalSpeechButton";
 import { learnerStorage } from "@/lib/learnerStorage";
@@ -15,8 +16,8 @@ import { Check, CheckCircle2, ChevronRight, MessageSquare, RotateCcw, X } from "
 import "./conversation.css";
 
 type Level = ConversationScenario["level"];
-const LEVELS: Level[] = ["A1", "A2", "B1", "B2"];
-const LEVEL_NAME: Record<Level, string> = { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate" };
+const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const LEVEL_NAME: Record<Level, string> = { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced", C2: "Proficient" };
 /** Best result per conversation, kept with the learner's other records on this profile. */
 type Results = Record<string, { best: number; total: number; at: string }>;
 const RESULTS_KEY = "englishcamp-conversations";
@@ -27,6 +28,9 @@ function readResults(): Results {
 
 export default function ConversationPage() {
   const { addXP } = useProgress();
+  // New scenarios marked `review: true` appear once the owner approves them in Admin › Content.
+  const approved = useApproved();
+  const SCENARIOS = useMemo(() => CONVERSATIONS.filter(approved), [approved]);
   const [selectedScenario, setSelectedScenario] = useState<ConversationScenario | null>(null);
   const [currentLine, setCurrentLine] = useState(0);
   const [showTranslation, setShowTranslation] = useState<number | null>(null);
@@ -41,10 +45,11 @@ export default function ConversationPage() {
   useEffect(() => () => stopNaturalSpeech(), []);
   useEffect(() => { setResults(readResults()); }, []);
   // Study-plan sessions open one scenario directly: /conversation?scenario=<id>.
-  useEffect(() => { const id = new URLSearchParams(window.location.search).get("scenario"); const s = id ? CONVERSATIONS.find(c => c.id === id) : null; if (s) startScenario(s); }, []);
+  const opened = useRef(false);
+  useEffect(() => { if (opened.current) return; const id = new URLSearchParams(window.location.search).get("scenario"); const s = id ? SCENARIOS.find(c => c.id === id) : null; if (s) { opened.current = true; startScenario(s); } }, [SCENARIOS]);
 
   const scenario = selectedScenario;
-  const nextAfter = scenario ? CONVERSATIONS.slice(CONVERSATIONS.indexOf(scenario) + 1).find(s => !results[s.id]) ?? null : null;
+  const nextAfter = scenario ? SCENARIOS.slice(SCENARIOS.indexOf(scenario) + 1).find(s => !results[s.id]) ?? null : null;
 
   useEffect(() => {
     if (currentLine > 0) chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -115,12 +120,12 @@ export default function ConversationPage() {
 
   if (!scenario) {
     const levelItems = LEVELS.map(level => {
-      const list = CONVERSATIONS.filter(s => s.level === level);
+      const list = SCENARIOS.filter(s => s.level === level);
       return { value: level, name: LEVEL_NAME[level], total: list.length, done: list.filter(s => results[s.id]).length };
-    });
-    const doneCount = CONVERSATIONS.filter(s => results[s.id]).length;
+    }).filter(item => item.total > 0);
+    const doneCount = SCENARIOS.filter(s => results[s.id]).length;
     // Easiest unfinished conversation first.
-    const byLevel = [...CONVERSATIONS].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+    const byLevel = [...SCENARIOS].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
     const next = byLevel.find(s => !results[s.id]) ?? byLevel[0];
     const correct = Object.values(results).reduce((n, r) => n + r.best, 0);
     return (
@@ -128,12 +133,12 @@ export default function ConversationPage() {
         <div className="camp-hub-v2 camp-conversation-hub space-y-6">
           <HubHero eyebrow="Vocab & Speaking" title="Conversation practice" art="chat"
             description="Listen to both speakers and respond in context."
-            stats={[{ label: "Conversations", value: CONVERSATIONS.length }, { label: "Completed", value: doneCount }, { label: "Right answers", value: correct }, { label: "Levels", value: "A1–B2" }]}
-            progress={{ value: doneCount, total: CONVERSATIONS.length, label: "Conversations completed" }}
+            stats={[{ label: "Conversations", value: SCENARIOS.length }, { label: "Completed", value: doneCount }, { label: "Right answers", value: correct }, { label: "Levels", value: `A1–${[...LEVELS].reverse().find(l => SCENARIOS.some(s => s.level === l)) ?? "B2"}` }]}
+            progress={{ value: doneCount, total: SCENARIOS.length, label: "Conversations completed" }}
             action={<HubContinue art="chat" kicker={doneCount ? "Next conversation" : "Start here"} title={next.title} meta={`${next.level} · ${next.subtitle}`} onClick={() => startScenario(next)} />} />
           <LevelRail label="Conversations by level" value={level} onChange={value => setLevel(value)} items={levelItems} />
           {LEVELS.filter(l => level === "all" || l === level).map(l => {
-            const list = CONVERSATIONS.filter(s => s.level === l);
+            const list = SCENARIOS.filter(s => s.level === l);
             if (!list.length) return null;
             const done = list.filter(s => results[s.id]).length;
             return (
