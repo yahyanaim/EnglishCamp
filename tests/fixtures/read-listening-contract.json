@@ -27,7 +27,7 @@
     },
     "src/app/stats/page.tsx": {
       "before": "8eef801b1a2797e8410fef22d6d6cf75492bb811e3e0f86dd6c6415f1a93b1fe",
-      "after": "09c006b23faf6eee36fc8fc7c06855fe87958cae6b31279dbd7d200e97d4e426"
+      "after": "88f652a6cf819ea6f9b429407fd147abccacebb9e2f7133fc28d3d523460ab40"
     },
     "src/data/shadowing-everyday.ts": {
       "before": "592e380ad971b8f6b48b8bad76cb2c11ef6258a8507666c3fb837424b1cdcbc5",
