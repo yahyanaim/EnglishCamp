@@ -1,4 +1,5 @@
 import {finalExamResponse} from './finalExam';
+import {publicPlanLinks} from './planLinks';
 import {billingResponse} from './billing';
 import englishRoutes from '../src/lib/english-routes.mjs';
 import { type SpeechEnv } from './speech';
@@ -33,6 +34,7 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
       if(certificate)return env.LEARNERS_DB?publicCertificateResponse(request,env.LEARNERS_DB,certificate[1]):json({error:'Certificates are unavailable.'},503);
       if(url.pathname.startsWith('/api/billing/'))return billingResponse(request,env);
       if(url.pathname.startsWith('/api/exam/'))return finalExamResponse(request,env);
+      if(url.pathname==='/api/plan-links')return publicPlanLinks(request,env);
       if(url.pathname==='/api/invitations/request')return requestInvitation(request,env);
       if(url.pathname==='/api/access/session')return accessStatus(request,env);
       if(url.pathname.startsWith('/api/invitations/admin/'))return invitationAdmin(request,env);

@@ -5,6 +5,7 @@ export const adminNavigation = [
   {id:'certificates',label:'Certificates',group:'Learners',icon:'review',description:'Certificates issued after the final test of the 6-month programme: search by ID or name, and revoke one if needed.'},
   {id:'final-exam',label:'Final exam',group:'Learners',icon:'trophy',description:'Approve the end-of-programme papers, set the price and pass rule, and confirm results before certificates are issued.'},
   {id:'content',label:'Content',group:'Learning',icon:'audio',description:'Review, publish and level reading passages and listening lessons, including VOA imports.'},
+  {id:'plan-links',label:'Plan links',group:'Learning',icon:'review',description:'Every step of the 6-month plans and the page it opens: missing pages, broken links, and a pause for any link that needs fixing.'},
   {id:'achievements',label:'Achievements',group:'Learning',icon:'trophy',description:'Understand earned badges and recorded awards across the platform.'},
   {id:'invitations',label:'Invitations',group:'Operations',icon:'ticket',description:'Welcome learners at a pace your platform can support.'},
   {id:'membership',label:'Membership',group:'Operations',icon:'card',description:'Track paid members, free trials and PayPal renewals, and extend free access when needed.'},

@@ -39,7 +39,7 @@
     },
     "src/app/conversation/page.tsx": {
       "before": "b72ab5258bd307ef13e17976d3b42e8d1b3641c22fd124dbbdb7c5f04253cf9e",
-      "after": "765f2def11dbb141bed08fb1cc4e58c272cd6cb7ec03f77addb8429931847510"
+      "after": "b9d45b6a9a7cb6819686d36377a2c142814e32cf920c357e616d029f71bcdd0d"
     },
     "src/app/custom-flashcards/page.tsx": {
       "before": "cdffb351277f08adc3b0bc36735074d832e873ca34f05f9cb205028268c26ce1",
@@ -407,7 +407,7 @@
     },
     "src/app/writing/page.tsx": {
       "before": "488f6b543d54dd171fcb0afae2573ad3b40c2dc64e7e2df49fdd50657e69f2c1",
-      "after": "c74d5e6e74042e5345a151a4335cca1677762e059b420b8d44167fd45d4376d2"
+      "after": "a2fb93566283d8cb641d51e90d0e6e98be2d0c59883a1fb32d72a6d0f745fec2"
     },
     "src/app/zweiteilige-konnektoren/page.tsx": {
       "before": "447458b3a3acf980a372c56020f1b6eafa227cdba253cac283d725b826602f95",
@@ -1116,7 +1116,7 @@
     },
     "cloudflare/worker.ts": {
       "before": "7d6da51677884a4087d9b9726461de5814651ff930922efea40a586f49f89b28",
-      "after": "cd37d7bbadddaf2e0ce08f238f60a77b63edb070f9beca65801328f0f0ad1fda"
+      "after": "6f4c626fce284b9ff1fc6228db0604ce712de91d353340061c2e8ec682174c90"
     },
     "src/app/practice-polish.css": {
       "before": "5faf385352e78ded7cb8f4949608bd4fbd9438044f3556e47104e54a344d1047",

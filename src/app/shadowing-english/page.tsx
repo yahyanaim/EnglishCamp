@@ -28,6 +28,8 @@ export default function ShadowingPage() {
   const doneMap = useProgress(s => s.exercisesDone);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  // Study-plan sessions open one lesson directly: /shadowing-english?lesson=<id>.
+  useEffect(() => { const id = new URLSearchParams(window.location.search).get("lesson"); if (id && SHADOW_LESSONS.some(l => l.id === id)) setLessonId(id); }, []);
   const libraryLessons = SHADOW_LESSONS.filter(item => levelFilter === "all" || item.level === levelFilter);
   const [spelling, setSpelling] = useState(false);
   const videoRef=useRef<ShadowVideoHandle>(null);

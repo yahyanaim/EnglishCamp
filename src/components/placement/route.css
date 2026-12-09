@@ -478,3 +478,18 @@
 .camp-workspace .camp-cal-steps li { counter-increment: step; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 13.5px; line-height: 1.5; }
 .camp-workspace .camp-cal-steps li::before { content: counter(step); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--ink); font-size: 11.5px; font-weight: 800; }
 .camp-workspace .camp-cal-steps b { font-size: 12.5px; color: var(--color-text-secondary); white-space: nowrap; }
+
+/* M5: each session step opens its page; finished steps show a tick. */
+.camp-workspace .camp-cal-steps li { grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "n copy time" "n open open"; row-gap: 6px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-border-default) 60%, transparent); }
+.camp-workspace .camp-cal-steps li:last-child { border-bottom: 0; }
+.camp-workspace .camp-cal-steps li::before { grid-area: n; }
+.camp-workspace .camp-cal-steps li[data-done]::before { content: "✓"; background: var(--color-success-dark, #15803d); color: #fff; }
+.camp-workspace .camp-cal-step-copy { grid-area: copy; display: grid; gap: 2px; min-width: 0; }
+.camp-workspace .camp-cal-step-copy small { font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--color-text-secondary); }
+.camp-workspace .camp-cal-step-copy > span { font-weight: 650; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.camp-workspace .camp-cal-step-copy em { font-size: 12px; font-style: normal; color: #b45309; }
+.camp-workspace .camp-cal-steps li > b { grid-area: time; }
+.camp-workspace .camp-cal-step-open { grid-area: open; justify-self: start; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--camp-purple) 10%, transparent); color: var(--camp-control-ink); font-size: 13px; font-weight: 750; text-decoration: none; }
+.camp-workspace .camp-cal-step-open:hover { background: color-mix(in srgb, var(--camp-purple) 18%, transparent); }
+.camp-workspace .camp-cal-step-open:focus-visible { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; }
+.camp-workspace .camp-cal-steps li[data-done] .camp-cal-step-open { background: none; padding-left: 0; color: var(--color-text-secondary); }

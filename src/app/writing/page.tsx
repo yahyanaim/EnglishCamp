@@ -8,7 +8,7 @@ import { BackButton } from "@/components/ui/BackButton";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { Button } from "@/components/ui/shadcn/button";
 import { Textarea } from "@/components/ui/shadcn/textarea";
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { WRITING_PROMPTS, type WritingPrompt } from "@/data/writing";
@@ -73,6 +73,9 @@ export default function WritingPage() {
       : "good"
     : "none";
   const canSubmit = Boolean(selectedPrompt && wordCount >= selectedPrompt.wordCount.min && text.trim().length > 0);
+
+  // Study-plan sessions open one task directly: /writing?task=<id>.
+  useEffect(() => { const id = new URLSearchParams(window.location.search).get("task"); const p = id ? WRITING_PROMPTS.find(w => w.id === id) : null; if (p) handleSelect(p); }, []);
 
   function handleSelect(prompt: WritingPrompt) {
     setSelectedPrompt(prompt);
