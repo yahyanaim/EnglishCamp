@@ -107,7 +107,8 @@ test('the server caps Read and Listening rewards whatever a client claims',()=>{
 });
 
 test('every Listening lesson offers varied, grounded questions and reuses the verified VOA catalogue',()=>{
- assert.equal(BUNDLED_LISTENING.length,VOA_LISTENING.length);
+ // C1–C2 lessons from LibriVox and the JFK Library carry a sourceName; every other bundled lesson is a verified VOA clip.
+ assert.equal(BUNDLED_LISTENING.filter(l=>!l.sourceName).length,VOA_LISTENING.length);
  for(const clip of VOA_LISTENING){
   const questions=clipQuestions(clip),types=new Set(questions.map(q=>q.type));
   assert.ok(questions.length>=3&&types.has('multiple-choice')&&types.has('true-false'),clip.id);
@@ -118,7 +119,7 @@ test('every Listening lesson offers varied, grounded questions and reuses the ve
  }
  assert.ok(BUNDLED_LISTENING.some(l=>l.questions.some(q=>q.type==='gap-fill')));
  assert.equal(new Set(VOA_LISTENING.map(c=>c.articleId)).size,VOA_LISTENING.length,'no VOA lesson is listed twice');assert.equal(new Set(VOA_LISTENING.map(c=>c.audioUrl)).size,VOA_LISTENING.length);
- for(const lesson of BUNDLED_LISTENING){assert.ok(safeVoaAudio(lesson.audioUrl),lesson.id);assert.equal(voaArticleId(lesson.sourceUrl)!==null,true);assert.match(lesson.attribution,/VOA Learning English/);}
+ for(const lesson of BUNDLED_LISTENING.filter(l=>!l.sourceName)){assert.ok(safeVoaAudio(lesson.audioUrl),lesson.id);assert.equal(voaArticleId(lesson.sourceUrl)!==null,true);assert.match(lesson.attribution,/VOA Learning English/);}
  const done=new Set(['meet-your-neighbor']);const next=recommendLessons(BUNDLED_LISTENING,id=>done.has(id),'B1',3);assert.ok(next.every(l=>l.level==='B1'));
  assert.ok(recommendLessons(BUNDLED_LISTENING,id=>done.has(id)).every(l=>l.level==='A1'&&l.id!=='meet-your-neighbor'));
  const page=src('src/components/learn/ListeningSection.tsx');
@@ -175,7 +176,7 @@ test('content management is admin-only, reviewed before publication and duplicat
   const auth=await f.admin();
   assert.equal((await f.call('/api/invitations/admin/content-state','POST',{id:'community-garden',kind:'reading',status:'hidden'},{...auth,Origin:'https://other.test'})).status,403);
   const library=await (await f.call('/api/invitations/admin/content','GET',undefined,auth)).json();
-  assert.equal(library.library.filter(r=>r.kind==='reading').length,READING_LESSONS.length);assert.equal(library.library.filter(r=>r.kind==='listening').length,VOA_LISTENING.length);
+  assert.equal(library.library.filter(r=>r.kind==='reading').length,READING_LESSONS.length);assert.equal(library.library.filter(r=>r.kind==='listening').length,BUNDLED_LISTENING.length);
   assert.equal(library.library.find(r=>r.id==='a1-omar-morning').status,'hidden');
   assert.equal((await f.call('/api/invitations/admin/content-state','POST',{id:'a1-omar-morning',kind:'reading',status:'published'},auth)).status,200);
   assert.equal((await f.call('/api/invitations/admin/content-state','POST',{id:'tech-computers',kind:'reading',status:'published',level:'A1'},auth)).status,200);

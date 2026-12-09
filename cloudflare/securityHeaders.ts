@@ -10,7 +10,7 @@ export const CONTENT_SECURITY_POLICY = [
   "script-src 'self' 'unsafe-inline' https://www.youtube.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://i.ytimg.com",
-  "media-src 'self' blob: data: https://voa-audio.voanews.eu",
+  "media-src 'self' blob: data: https://voa-audio.voanews.eu https://archive.org https://*.archive.org https://upload.wikimedia.org",
   "font-src 'self' data:",
   "connect-src 'self'",
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com",

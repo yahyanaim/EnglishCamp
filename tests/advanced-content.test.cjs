@@ -30,3 +30,22 @@ test('C1–C2 grammar: six lessons per level, each with four parts, examples and
  for(const l of ['C1','C2'])assert.equal(GRAMMAR_ADVANCED.filter(g=>g.level===l).length,6);
  for(const g of GRAMMAR_ADVANCED){assert.equal(g.review,true);assert.ok(g.intro.length>80);assert.equal(g.content.length,4);for(const c of g.content){assert.ok(c.formation&&c.examples.length>=1);}}
 });
+
+test('C1–C2 listening: public-domain recordings on allowed hosts, waiting for review, with valid questions',()=>{
+ const {BUNDLED_LISTENING}=require('../src/lib/listeningLessons.ts');const fs=require('node:fs');
+ const csp=fs.readFileSync('cloudflare/securityHeaders.ts','utf8');
+ const adv=BUNDLED_LISTENING.filter(l=>l.level==='C1'||l.level==='C2');
+ assert.ok(adv.filter(l=>l.level==='C1').length>=4);assert.ok(adv.filter(l=>l.level==='C2').length>=3);
+ for(const l of adv){
+  assert.equal(l.status,'review',l.id);assert.ok(l.sourceName&&/public domain/.test(l.attribution),l.id);
+  const host=new URL(l.audioUrl).host;assert.ok(['archive.org','upload.wikimedia.org'].includes(host),host);assert.ok(csp.includes('https://'+host),'media-src allows '+host);
+  assert.ok(l.seconds>60);assert.ok(l.words.length>=4&&l.words.every(w=>ar.test(w.arabic)&&w.example));
+  assert.ok(l.questions.length>=4);
+  for(const q of l.questions){assert.ok(q.evidence&&q.feedback,q.id);if(q.type==='multiple-choice')assert.ok(q.correct>=0&&q.correct<q.choices.length&&new Set(q.choices).size===q.choices.length,q.id);}
+ }
+ assert.match(csp,/https:\/\/\*\.archive\.org/,'archive.org downloads redirect to its data hosts');
+ const player=fs.readFileSync('src/components/learn/ListeningSection.tsx','utf8');
+ assert.match(player,/lesson\.origin === "imported" \|\| lesson\.sourceName \? lesson\.audioUrl/,'non-VOA lessons play their own address');
+ assert.match(player,/lesson\.origin === "bundled" && !lesson\.sourceName/,'only VOA clips ask the Worker for a fresh MP3');
+});
+
