@@ -1,4 +1,5 @@
 import type { BandId } from "./types";
+import { WRITING_LEVEL_PROMPTS } from "./writing-levels";
 
 export type WritingPrompt = {
   id: string;
@@ -20,7 +21,7 @@ export type WritingPrompt = {
   review?: true;
 };
 
-export const WRITING_PROMPTS: WritingPrompt[] = [
+const BAND_PROMPTS: WritingPrompt[] = [
   // ── ESSAYS ──
   {
     id: "b2-essay-1", levelId: "band7-8", type: "essay",
@@ -390,3 +391,6 @@ export const WRITING_PROMPTS: WritingPrompt[] = [
     }
   },
 ];
+
+/** Exam-band tasks first, then the tasks written for one CEFR level (A1–C2), which wait for the owner's review. */
+export const WRITING_PROMPTS: WritingPrompt[] = [...BAND_PROMPTS, ...WRITING_LEVEL_PROMPTS];

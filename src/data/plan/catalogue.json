@@ -1228,6 +1228,78 @@
    "id": "discourse-markers-guide",
    "level": "B2",
    "title": "Discourse markers"
+  },
+  {
+   "id": "c1-inversion",
+   "level": "C1",
+   "title": "Inversion for emphasis",
+   "review": true
+  },
+  {
+   "id": "c1-cleft-sentences",
+   "level": "C1",
+   "title": "Cleft sentences: it-clefts and what-clefts",
+   "review": true
+  },
+  {
+   "id": "c1-mixed-conditionals",
+   "level": "C1",
+   "title": "Mixed conditionals and alternatives to if",
+   "review": true
+  },
+  {
+   "id": "c1-participle-clauses",
+   "level": "C1",
+   "title": "Participle clauses",
+   "review": true
+  },
+  {
+   "id": "c1-passive-reporting",
+   "level": "C1",
+   "title": "Reporting with the passive and causatives",
+   "review": true
+  },
+  {
+   "id": "c1-past-speculation",
+   "level": "C1",
+   "title": "Speculating about the past and hedging",
+   "review": true
+  },
+  {
+   "id": "c2-subjunctive-formal",
+   "level": "C2",
+   "title": "The subjunctive and formal structures",
+   "review": true
+  },
+  {
+   "id": "c2-ellipsis-substitution",
+   "level": "C2",
+   "title": "Ellipsis and substitution",
+   "review": true
+  },
+  {
+   "id": "c2-nominalisation",
+   "level": "C2",
+   "title": "Nominalisation in academic and formal writing",
+   "review": true
+  },
+  {
+   "id": "c2-fronting-emphasis",
+   "level": "C2",
+   "title": "Fronting and advanced emphasis",
+   "review": true
+  },
+  {
+   "id": "c2-stance-markers",
+   "level": "C2",
+   "title": "Stance and attitude markers",
+   "review": true
+  },
+  {
+   "id": "c2-future-in-the-past",
+   "level": "C2",
+   "title": "The future seen from the past",
+   "review": true
   }
  ],
  "conversation": [
@@ -1345,6 +1417,54 @@
    "id": "news-discussion",
    "level": "B2",
    "title": "Discussing the News"
+  },
+  {
+   "id": "c1-negotiating-job-offer",
+   "level": "C1",
+   "title": "Negotiating a job offer",
+   "review": true
+  },
+  {
+   "id": "c1-calming-unhappy-client",
+   "level": "C1",
+   "title": "Calming an unhappy client",
+   "review": true
+  },
+  {
+   "id": "c1-challenging-in-seminar",
+   "level": "C1",
+   "title": "Challenging a point in a seminar",
+   "review": true
+  },
+  {
+   "id": "c1-feedback-to-colleague",
+   "level": "C1",
+   "title": "Giving feedback to a colleague",
+   "review": true
+  },
+  {
+   "id": "c2-panel-ai-education",
+   "level": "C2",
+   "title": "A panel debate on AI in schools",
+   "review": true
+  },
+  {
+   "id": "c2-mediating-neighbours",
+   "level": "C2",
+   "title": "Mediating between neighbours",
+   "review": true
+  },
+  {
+   "id": "c2-pitching-to-investor",
+   "level": "C2",
+   "title": "Pitching to a sceptical investor",
+   "review": true
+  },
+  {
+   "id": "c2-difficult-news-team",
+   "level": "C2",
+   "title": "Breaking difficult news to a team",
+   "review": true
   }
  ],
  "shadowing": [
@@ -1774,6 +1894,186 @@
    "id": "b2-review-2",
    "level": "B2",
    "title": "Review of a Book or TV Series"
+  },
+  {
+   "id": "a1-write-about-me",
+   "level": "A1",
+   "title": "About me",
+   "review": true
+  },
+  {
+   "id": "a1-my-family",
+   "level": "A1",
+   "title": "My family",
+   "review": true
+  },
+  {
+   "id": "a1-my-day",
+   "level": "A1",
+   "title": "My day",
+   "review": true
+  },
+  {
+   "id": "a1-postcard-holiday",
+   "level": "A1",
+   "title": "A postcard from a holiday",
+   "review": true
+  },
+  {
+   "id": "a1-my-room",
+   "level": "A1",
+   "title": "My room",
+   "review": true
+  },
+  {
+   "id": "a1-invite-friend",
+   "level": "A1",
+   "title": "Invite a friend for coffee",
+   "review": true
+  },
+  {
+   "id": "a2-email-weekend",
+   "level": "A2",
+   "title": "Email: my weekend",
+   "review": true
+  },
+  {
+   "id": "a2-thank-you-note",
+   "level": "A2",
+   "title": "Thank you for the present",
+   "review": true
+  },
+  {
+   "id": "a2-story-lost-phone",
+   "level": "A2",
+   "title": "Story: the lost phone",
+   "review": true
+  },
+  {
+   "id": "a2-plans-summer",
+   "level": "A2",
+   "title": "Email: my summer plans",
+   "review": true
+  },
+  {
+   "id": "a2-favourite-place",
+   "level": "A2",
+   "title": "My favourite place in town",
+   "review": true
+  },
+  {
+   "id": "a2-reply-classmate",
+   "level": "A2",
+   "title": "Reply to a classmate",
+   "review": true
+  },
+  {
+   "id": "b1-email-visit-city",
+   "level": "B1",
+   "title": "Email: visiting my city",
+   "review": true
+  },
+  {
+   "id": "b1-article-hobby",
+   "level": "B1",
+   "title": "Article: a hobby that changed my life",
+   "review": true
+  },
+  {
+   "id": "b1-story-door",
+   "level": "B1",
+   "title": "Story: I couldn’t believe my eyes",
+   "review": true
+  },
+  {
+   "id": "b1-email-wrong-order",
+   "level": "B1",
+   "title": "Email: a problem with an order",
+   "review": true
+  },
+  {
+   "id": "b1-opinion-phones-class",
+   "level": "B1",
+   "title": "Opinion: phones in the classroom",
+   "review": true
+  },
+  {
+   "id": "b1-review-film",
+   "level": "B1",
+   "title": "Review: a film or series",
+   "review": true
+  },
+  {
+   "id": "c1-essay-city-traffic",
+   "level": "C1",
+   "title": "Essay: reducing traffic in cities",
+   "review": true
+  },
+  {
+   "id": "c1-report-language-course",
+   "level": "C1",
+   "title": "Report: evaluating a language course",
+   "review": true
+  },
+  {
+   "id": "c1-proposal-community-space",
+   "level": "C1",
+   "title": "Proposal: a new use for an empty building",
+   "review": true
+  },
+  {
+   "id": "c1-review-learning-app",
+   "level": "C1",
+   "title": "Review: a language-learning app",
+   "review": true
+  },
+  {
+   "id": "c1-letter-editor-tourism",
+   "level": "C1",
+   "title": "Letter to the editor: tourism in my town",
+   "review": true
+  },
+  {
+   "id": "c1-essay-lifelong-learning",
+   "level": "C1",
+   "title": "Essay: learning after school",
+   "review": true
+  },
+  {
+   "id": "c2-article-silence",
+   "level": "C2",
+   "title": "Article: the value of silence",
+   "review": true
+  },
+  {
+   "id": "c2-report-volunteering",
+   "level": "C2",
+   "title": "Report: a volunteering programme",
+   "review": true
+  },
+  {
+   "id": "c2-letter-planning-proposal",
+   "level": "C2",
+   "title": "Letter: responding to a planning proposal",
+   "review": true
+  },
+  {
+   "id": "c2-essay-expertise",
+   "level": "C2",
+   "title": "Essay: do we still trust experts?",
+   "review": true
+  },
+  {
+   "id": "c2-essay-machine-translation",
+   "level": "C2",
+   "title": "Essay: will translation apps end language learning?",
+   "review": true
+  },
+  {
+   "id": "c2-review-exhibition",
+   "level": "C2",
+   "title": "Review: an exhibition or event",
+   "review": true
   }
  ]
 }
