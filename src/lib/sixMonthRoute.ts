@@ -4,10 +4,11 @@ import { LEVEL_STUDY_PLANS } from '@/data/level-study-plans';
 import { HOURS_PER_LEVEL, ROUTE_CHECKPOINT_WEEKS, ROUTE_COMPONENTS, ROUTE_EXAMS, ROUTE_LANGUAGE, ROUTE_PHASES, ROUTE_WEEKS, type RouteCheckpointKind, type RouteComponent, type RouteExam, type RoutePhase } from '@/lib/sixMonthRouteData';
 import { localDateKey, parseStudyDate } from './studyPlanner';
 import { routeCourseLessons, type RouteCourseLesson } from './routeCourses';
-import { SESSION_BLOCKS, isFixedPlan, type StudyAdaptation, type StudyPriority, type StudySchedule } from './placement';
+import { isFixedPlan, type StudyAdaptation, type StudyPriority, type StudySchedule } from './placement';
+import { createPlanLinker, type PlanBlock } from './planLinks';
 
 export type RouteLink = { label: string; href: string; external?: boolean };
-export type RouteSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: PlacementLevel; kind: 'study' | 'mock' | 'retest' | 'final'; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; /** M4: the four timed blocks of a 90-minute session (fixed-format plans) */ parts?: { label: string; minutes: number }[]; /** the skill the weighted mix gave this slot, before a course lesson was placed */ allocated: RouteComponent };
+export type RouteSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: PlacementLevel; kind: 'study' | 'mock' | 'retest' | 'final'; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; /** M4/M5: the four timed blocks of a 90-minute session (fixed-format plans), each with the page it opens */ parts?: PlanBlock[]; /** the skill the weighted mix gave this slot, before a course lesson was placed */ allocated: RouteComponent };
 export type RouteCheckpoint = { week: number; kind: RouteCheckpointKind; title: string; date: Date; tasks: RouteLink[]; canDo: string[] };
 export type RouteReview = { week: number; weakSkills: RouteComponent[] };
 export type SixMonthRoute = {
@@ -89,7 +90,6 @@ export function buildSixMonthRoute(schedule: StudySchedule, adaptation?: StudyAd
     return { ...phase, weights: routeWeights(phase, target, boosted), boosted, sessions: 0, lessons: routeCourseLessons(target, phase.index), scheduled: 0 };
   });
   const sessions: RouteSession[] = [], counters: Record<string, number> = {};
-  const blocks = isFixedPlan(schedule) ? SESSION_BLOCKS.map(b => ({ label: b.name, minutes: b.minutes })) : null;
   const phaseSlots = new Map<number, RouteComponent[]>(), used = new Map<number, number>();
   // Count the study days in each phase first, then allocate across the whole phase for a smooth mix.
   const days: { day: number; week: number; phase: number }[] = [];
@@ -116,7 +116,7 @@ export function buildSixMonthRoute(schedule: StudySchedule, adaptation?: StudyAd
       return;
     }
     const material = phase === 1 ? skillLevel(component) : CEFR_LEVELS[Math.max(levelIndex(skillLevel(component)), levelIndex(target))];
-    sessions.push({ ...base, component, allocated: component, level: material, kind: 'study', ...studySession(component, phase, material, target, n), ...(blocks ? { parts: blocks } : {}) });
+    sessions.push({ ...base, component, allocated: component, level: material, kind: 'study', ...studySession(component, phase, material, target, n) });
   });
   // Course lessons: each month's lessons take study sessions of their own skill first, then any free study session,
   // so every lesson gets a date when the month has enough sessions. Lesson order within the month is kept.
@@ -130,6 +130,16 @@ export function buildSixMonthRoute(schedule: StudySchedule, adaptation?: StudyAd
     for (const x of own) { const next = queue.find(l => l.component === x.component); if (next) place(x, next); }
     for (const x of own) { if (!x.lesson && queue.length) place(x, queue[0]); }
     phase.scheduled = phase.lessons.length - queue.length;
+  }
+  // M5: in fixed-format plans each study session gets four blocks, each opening an exact page.
+  if (isFixedPlan(schedule)) {
+    const link = createPlanLinker(), weekSlot = new Map<number, number>();
+    for (const x of sessions) {
+      const slot = weekSlot.get(x.week) ?? 0; weekSlot.set(x.week, slot + 1);
+      if (x.kind !== 'study') continue;
+      x.parts = link({ week: x.week, component: x.component, level: x.level, slot, main: { title: x.title, href: x.href ?? '/practice' }, lesson: !!x.lesson });
+      x.href = x.parts[1].href;
+    }
   }
   const planned = round1((sessions.length * schedule.minutes) / 60), perWeek = round1((schedule.days.length * schedule.minutes) / 60);
   const coverage = Math.round((planned / HOURS_PER_LEVEL) * 100) / 100;
@@ -165,7 +175,7 @@ export function routeCalendar(route: SixMonthRoute, name: string, origin = "http
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EnglishCamp//Six-month route//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:EnglishCamp 6-month route"];
   for (const s of route.sessions) {
     const url = s.external ? s.href : new URL(s.href, base).href;
-    const steps = s.parts?.length ? `\n${s.parts.map(p => `${p.minutes} min · ${p.label}`).join('\n')}` : '';
+    const steps = s.parts?.length ? `\n${s.parts.map(p => `${p.minutes} min · ${p.label}: ${p.title}`).join('\n')}` : '';
     const description = `${name}: ${route.start} to ${route.target} · week ${s.week} of 26\n${s.task}${steps}`;
     lines.push("BEGIN:VEVENT", `UID:${s.id}@englishcamp.local`, `DTSTAMP:${utc(now)}`, `DTSTART:${utc(s.start)}`, `DTEND:${utc(s.end)}`, `SUMMARY:${escapeICS(`EnglishCamp: ${s.title}`)}`, `DESCRIPTION:${escapeICS(description)}`, `URL:${url}`, "STATUS:CONFIRMED", "TRANSP:TRANSPARENT", "END:VEVENT");
   }

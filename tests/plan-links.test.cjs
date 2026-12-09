@@ -1,0 +1,64 @@
+require('./register.cjs');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),{execFileSync}=require('node:child_process');
+const {buildSixMonthRoute}=require('../src/lib/sixMonthRoute.ts');
+const {FIXED_PLAN_FORMAT,studyDaysWithout}=require('../src/lib/placement.ts');
+const {PLAN_CATALOGUE,TRAINER_POOLS}=require('../src/lib/planLinks.ts');
+const {validPlanHref}=require('../cloudflare/planLinks.ts');
+const routes=fs.readFileSync('src/lib/english-routes.mjs','utf8');
+const aliases=new Set([...routes.matchAll(/:\s*"([a-z0-9-]+)"/g)].map(m=>m[1]));
+const plan=l=>buildSixMonthRoute({id:'test-plan-0001',updatedAt:'2026-12-08T10:00:00Z',startDate:'2027-01-04',time:'18:00',goal:'everyday',startingLevel:l,weeks:26,minutes:90,format:FIXED_PLAN_FORMAT,restDay:0,days:studyDaysWithout(0)});
+const LEVELS=['A1','A2','B1','B2','C1'];
+const KIND={reading:'reading',listening:'listening',grammar:'grammar',conversation:'conversation','shadowing-english':'shadowing',writing:'writing'};
+const trainers=new Set(Object.values(TRAINER_POOLS).flat().map(t=>t.id));
+
+test('M5: the plan catalogue is up to date with the lesson data',()=>{
+ execFileSync(process.execPath,['scripts/build-plan-catalogue.cjs','--check'],{stdio:'pipe'});
+ for(const k of Object.keys(PLAN_CATALOGUE))assert.ok(PLAN_CATALOGUE[k].length>0,k+' has items');
+});
+
+test('M5: every block of every plan opens a real page or a real item',()=>{
+ for(const l of LEVELS)for(const s of plan(l).sessions){
+  if(s.kind!=='study')continue;
+  assert.equal(s.parts.length,4,'four blocks');assert.equal(s.href,s.parts[1].href,'the session opens its main lesson');
+  for(const p of s.parts){
+   assert.ok(p.title&&p.href.startsWith('/'),'block has a title and an internal address');
+   if(/^\/(study-plan\/lesson|levels)\//.test(p.href))continue;
+   const m=p.href.match(/^\/([a-z0-9-]+)(?:\?(lesson|scenario|task|trainer)=([a-z0-9-]+)|#([a-z0-9-]+))?$/);
+   assert.ok(m,'valid address '+p.href);
+   const[,page,,id,anchor]=m;
+   assert.ok(fs.existsSync('src/app/'+page)||aliases.has(page),'page exists: '+page);
+   const key=id||anchor;if(!key)continue;
+   if(page==='practice')assert.ok(trainers.has(key),'trainer exists: '+key);
+   else assert.ok(PLAN_CATALOGUE[KIND[page]].some(i=>i.id===key),'item exists: '+p.href);
+  }
+ }
+});
+
+test('M5: no page repeats inside a week; a gap note marks every fallback',()=>{
+ for(const l of LEVELS){
+  const weeks=new Map();
+  for(const s of plan(l).sessions)for(const p of s.parts||[]){
+   if(/^\/(review|flashcards|daily-challenge|weak-areas|vocabulary|my-notes)$/.test(p.href))continue;
+   const w=weeks.get(s.week)||new Set();assert.ok(!w.has(p.href),`${l} week ${s.week} repeats ${p.href}`);w.add(p.href);weeks.set(s.week,w);
+   if(!/[?#]/.test(p.href)&&p.key==='main')assert.ok(p.gap||/^\/(study-plan|levels)\//.test(p.href),'a section page as main lesson carries a gap note');
+  }
+ }
+});
+
+test('M5: the linked pages open the exact item from the address',()=>{
+ assert.match(fs.readFileSync('src/app/conversation/page.tsx','utf8'),/get\(["']scenario["']\)/);
+ assert.match(fs.readFileSync('src/app/shadowing-english/page.tsx','utf8'),/get\(["']lesson["']\)/);
+ assert.match(fs.readFileSync('src/app/writing/page.tsx','utf8'),/get\(["']task["']\)/);
+ const cal=fs.readFileSync('src/components/placement/RouteCalendar.tsx','utf8');
+ assert.match(cal,/function SessionSteps/);assert.match(cal,/<SessionSteps parts=\{session\.parts\}/);
+});
+
+test('M5: an admin can pause a link; the API only accepts internal addresses',()=>{
+ const sql=fs.readFileSync('migrations/0021_plan_link_pauses.sql','utf8');assert.match(sql,/CREATE TABLE IF NOT EXISTS cloud_plan_link_pauses/);
+ for(const ok of ['/reading?lesson=a1-cafe','/practice?trainer=tenses','/grammar#present-simple','/review'])assert.equal(validPlanHref(ok),true,ok);
+ for(const bad of ['https://evil.example/','//evil.example','/x?y=1&z=2','javascript:alert(1)','',null,'/'+'a'.repeat(300)])assert.equal(validPlanHref(bad),false,String(bad));
+ assert.match(fs.readFileSync('cloudflare/worker.ts','utf8'),/\/api\/plan-links/);
+ assert.match(fs.readFileSync('cloudflare/invitationAdmin.ts','utf8'),/plan-links/);
+ assert.match(fs.readFileSync('src/components/admin/adminNavigation.ts','utf8'),/id:'plan-links'/);
+ assert.match(fs.readFileSync('src/components/admin/AdminPlanLinks.tsx','utf8'),/adminRequest\('plan-links-pause'/);
+});

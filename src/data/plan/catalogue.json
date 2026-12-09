@@ -1,0 +1,1299 @@
+{
+ "reading": [
+  {
+   "id": "tech-computers",
+   "level": "A2",
+   "title": "How Do Computers Help Us?"
+  },
+  {
+   "id": "env-recycle",
+   "level": "A2",
+   "title": "Why Should We Recycle?"
+  },
+  {
+   "id": "health-stay-healthy",
+   "level": "A2",
+   "title": "Simple Ways to Stay Healthy"
+  },
+  {
+   "id": "edu-learning-english",
+   "level": "A2",
+   "title": "My Experience Learning English"
+  },
+  {
+   "id": "community-garden",
+   "level": "B1",
+   "title": "A Garden Between the Buildings"
+  },
+  {
+   "id": "library-of-things",
+   "level": "B1",
+   "title": "A Library with More Than Books"
+  },
+  {
+   "id": "repair-cafe",
+   "level": "B1",
+   "title": "Why People Meet at a Repair Café"
+  },
+  {
+   "id": "science-climate",
+   "level": "B1",
+   "title": "Understanding Climate Change"
+  },
+  {
+   "id": "society-big-cities",
+   "level": "B1",
+   "title": "Life in Big Cities"
+  },
+  {
+   "id": "work-job-interview",
+   "level": "B1",
+   "title": "How to Prepare for a Job Interview"
+  },
+  {
+   "id": "quieter-commute",
+   "level": "B2",
+   "title": "A Quieter Journey to Work"
+  },
+  {
+   "id": "team-changes-plan",
+   "level": "B2",
+   "title": "When a Team Changes Its Plan"
+  },
+  {
+   "id": "tech-artificial-intelligence",
+   "level": "B2",
+   "title": "What is Artificial Intelligence?"
+  },
+  {
+   "id": "renewable-energy",
+   "level": "B2",
+   "title": "The Future of Renewable Energy"
+  },
+  {
+   "id": "mental-health",
+   "level": "B2",
+   "title": "Understanding Mental Health"
+  },
+  {
+   "id": "online-learning-pros-cons",
+   "level": "B2",
+   "title": "Online Learning: Pros and Cons"
+  },
+  {
+   "id": "what-maps-leave-out",
+   "level": "C1",
+   "title": "What a Map Leaves Out"
+  },
+  {
+   "id": "impact-of-globalization",
+   "level": "C1",
+   "title": "The Impact of Globalization"
+  },
+  {
+   "id": "genetic-engineering",
+   "level": "C1",
+   "title": "The Promise and Perils of Genetic Engineering"
+  },
+  {
+   "id": "cybersecurity-digital-age",
+   "level": "C1",
+   "title": "Cybersecurity in the Digital Age"
+  },
+  {
+   "id": "cultural-diversity",
+   "level": "C2",
+   "title": "Cultural Diversity in a Globalized World"
+  },
+  {
+   "id": "evolution-human-rights",
+   "level": "C2",
+   "title": "The Evolution of Human Rights"
+  }
+ ],
+ "listening": [
+  {
+   "id": "meet-your-neighbor",
+   "level": "A1",
+   "title": "Meeting a new neighbor"
+  },
+  {
+   "id": "where-are-you-from",
+   "level": "A1",
+   "title": "Asking where someone is from"
+  },
+  {
+   "id": "find-a-pen",
+   "level": "A1",
+   "title": "Finding a pen in your bag"
+  },
+  {
+   "id": "check-the-weather",
+   "level": "A1",
+   "title": "Checking the weather before going out"
+  },
+  {
+   "id": "wrong-number",
+   "level": "A1",
+   "title": "Calling the wrong number"
+  },
+  {
+   "id": "rooms-in-a-house",
+   "level": "A1",
+   "title": "Rooms in a house"
+  },
+  {
+   "id": "first-day-at-work",
+   "level": "A1",
+   "title": "First day at work"
+  },
+  {
+   "id": "errands-in-the-neighborhood",
+   "level": "A1",
+   "title": "Errands in the neighborhood"
+  },
+  {
+   "id": "saying-sorry-at-work",
+   "level": "A1",
+   "title": "Saying sorry at work"
+  },
+  {
+   "id": "family-photos",
+   "level": "A1",
+   "title": "Family photos"
+  },
+  {
+   "id": "shakespeare-birthday",
+   "level": "A1",
+   "title": "A birthday party for Shakespeare"
+  },
+  {
+   "id": "people-watching",
+   "level": "A1",
+   "title": "People-watching at lunch"
+  },
+  {
+   "id": "interviewing-tourists",
+   "level": "A1",
+   "title": "Interviewing tourists"
+  },
+  {
+   "id": "just-the-facts",
+   "level": "A1",
+   "title": "Just the facts"
+  },
+  {
+   "id": "a-new-assignment",
+   "level": "A1",
+   "title": "A new assignment"
+  },
+  {
+   "id": "helping-pete-find-a-job",
+   "level": "A1",
+   "title": "Helping Pete find a job"
+  },
+  {
+   "id": "find-the-gym",
+   "level": "A2",
+   "title": "Finding the gym"
+  },
+  {
+   "id": "directions-to-my-place",
+   "level": "A2",
+   "title": "Giving directions to your home"
+  },
+  {
+   "id": "choose-an-outfit",
+   "level": "A2",
+   "title": "Choosing an outfit for an evening out"
+  },
+  {
+   "id": "accept-a-party-invitation",
+   "level": "A2",
+   "title": "Responding to a party invitation"
+  },
+  {
+   "id": "planning-a-summer-show",
+   "level": "A2",
+   "title": "Planning a summer show"
+  },
+  {
+   "id": "a-letter-about-a-festival",
+   "level": "A2",
+   "title": "A letter about a festival"
+  },
+  {
+   "id": "watch-out",
+   "level": "A2",
+   "title": "Watch out!"
+  },
+  {
+   "id": "catch-americana",
+   "level": "A2",
+   "title": "Catch Americana"
+  },
+  {
+   "id": "calling-in-sick",
+   "level": "A2",
+   "title": "Calling in sick"
+  },
+  {
+   "id": "the-driving-test",
+   "level": "A2",
+   "title": "The driving test"
+  },
+  {
+   "id": "childhood-dreams",
+   "level": "A2",
+   "title": "Childhood dreams"
+  },
+  {
+   "id": "at-the-seafood-market",
+   "level": "A2",
+   "title": "At the seafood market"
+  },
+  {
+   "id": "going-to-a-baseball-game",
+   "level": "A2",
+   "title": "Going to a baseball game"
+  },
+  {
+   "id": "the-time-traveling-treehouse",
+   "level": "A2",
+   "title": "The Time Traveling Treehouse"
+  },
+  {
+   "id": "learning-americas-sport",
+   "level": "A2",
+   "title": "Learning America’s sport"
+  },
+  {
+   "id": "a-halloween-costume",
+   "level": "A2",
+   "title": "A Halloween costume"
+  },
+  {
+   "id": "the-wrong-shopping-list",
+   "level": "A2",
+   "title": "The wrong shopping list"
+  },
+  {
+   "id": "make-plans-with-a-friend",
+   "level": "B1",
+   "title": "Making plans with a friend"
+  },
+  {
+   "id": "choose-lunch",
+   "level": "B1",
+   "title": "Choosing what to order for lunch"
+  },
+  {
+   "id": "save-a-dinner-party",
+   "level": "B1",
+   "title": "Making dinner when plans change"
+  },
+  {
+   "id": "borrow-office-supplies",
+   "level": "B1",
+   "title": "Borrowing something at work"
+  },
+  {
+   "id": "agree-to-disagree",
+   "level": "B1",
+   "title": "City or country?"
+  },
+  {
+   "id": "best-friend-visit",
+   "level": "B1",
+   "title": "A best friend visits"
+  },
+  {
+   "id": "the-audition",
+   "level": "B1",
+   "title": "An audition"
+  },
+  {
+   "id": "time-for-plan-b",
+   "level": "B1",
+   "title": "Time for Plan B"
+  },
+  {
+   "id": "dont-believe-every-ad",
+   "level": "B1",
+   "title": "Don’t believe every ad"
+  },
+  {
+   "id": "a-work-review",
+   "level": "B1",
+   "title": "A work review"
+  },
+  {
+   "id": "minding-my-own-business",
+   "level": "B1",
+   "title": "Minding my own business"
+  },
+  {
+   "id": "healthy-or-junk-food",
+   "level": "B1",
+   "title": "Healthy food or junk food?"
+  },
+  {
+   "id": "a-road-trip",
+   "level": "B1",
+   "title": "A road trip"
+  },
+  {
+   "id": "fixing-petes-car",
+   "level": "B1",
+   "title": "Fixing Pete’s car"
+  },
+  {
+   "id": "have-you-ever",
+   "level": "B1",
+   "title": "Have you ever...?"
+  },
+  {
+   "id": "operation-spy",
+   "level": "B1",
+   "title": "Operation Spy"
+  },
+  {
+   "id": "back-to-school",
+   "level": "B1",
+   "title": "Back to school"
+  },
+  {
+   "id": "a-good-habit",
+   "level": "B1",
+   "title": "A good habit"
+  },
+  {
+   "id": "taking-chances",
+   "level": "B1",
+   "title": "Taking chances"
+  },
+  {
+   "id": "budget-cuts",
+   "level": "B1",
+   "title": "Budget cuts"
+  },
+  {
+   "id": "he-said-she-said",
+   "level": "B1",
+   "title": "He said, she said"
+  },
+  {
+   "id": "the-best-vacation-ever",
+   "level": "B1",
+   "title": "The best vacation ever"
+  },
+  {
+   "id": "will-it-float",
+   "level": "B1",
+   "title": "Will it float?"
+  },
+  {
+   "id": "the-big-snow",
+   "level": "B1",
+   "title": "The big snow"
+  },
+  {
+   "id": "run-bees",
+   "level": "B1",
+   "title": "Run! Bees!"
+  },
+  {
+   "id": "save-the-bees",
+   "level": "B1",
+   "title": "Save the bees"
+  },
+  {
+   "id": "made-for-each-other",
+   "level": "B1",
+   "title": "Made for each other"
+  },
+  {
+   "id": "before-and-after",
+   "level": "B1",
+   "title": "Before and after"
+  },
+  {
+   "id": "a-job-offer",
+   "level": "B2",
+   "title": "Talking about a new job offer"
+  },
+  {
+   "id": "too-many-commitments",
+   "level": "B2",
+   "title": "Taking on too much"
+  },
+  {
+   "id": "taking-a-city-tour",
+   "level": "B2",
+   "title": "Taking a guided city tour"
+  },
+  {
+   "id": "covering-a-car-show",
+   "level": "B2",
+   "title": "Reporting from a car show"
+  },
+  {
+   "id": "find-your-joy",
+   "level": "B2",
+   "title": "Find your joy"
+  },
+  {
+   "id": "flour-baby-part-1",
+   "level": "B2",
+   "title": "Flour baby, part 1"
+  },
+  {
+   "id": "flour-baby-part-2",
+   "level": "B2",
+   "title": "Flour baby, part 2"
+  },
+  {
+   "id": "movie-night",
+   "level": "B2",
+   "title": "Movie night"
+  },
+  {
+   "id": "trash-to-treasure-part-1",
+   "level": "B2",
+   "title": "Trash to treasure, part 1"
+  },
+  {
+   "id": "trash-to-treasure-part-2",
+   "level": "B2",
+   "title": "Trash to treasure, part 2"
+  },
+  {
+   "id": "i-feel-super",
+   "level": "B2",
+   "title": "I feel super"
+  },
+  {
+   "id": "fish-out-of-water",
+   "level": "B2",
+   "title": "Fish out of water"
+  },
+  {
+   "id": "for-the-birds",
+   "level": "B2",
+   "title": "For the birds"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "verb-be",
+   "level": "A1",
+   "title": "The verb be"
+  },
+  {
+   "id": "word-order",
+   "level": "A1",
+   "title": "Simple sentence word order"
+  },
+  {
+   "id": "singular-and-plural",
+   "level": "A1",
+   "title": "Singular and plural nouns"
+  },
+  {
+   "id": "articles",
+   "level": "A1",
+   "title": "Articles: a, an, the"
+  },
+  {
+   "id": "this-that-these-those",
+   "level": "A1",
+   "title": "This, that, these, those"
+  },
+  {
+   "id": "possessives",
+   "level": "A1",
+   "title": "Possessives: my, your, ’s"
+  },
+  {
+   "id": "there-is-are",
+   "level": "A1",
+   "title": "There is / there are"
+  },
+  {
+   "id": "countable-and-uncountable",
+   "level": "A1",
+   "title": "Countable and uncountable nouns"
+  },
+  {
+   "id": "present-tenses",
+   "level": "A1",
+   "title": "Present simple and present continuous"
+  },
+  {
+   "id": "subject-verb-agreement",
+   "level": "A1",
+   "title": "Subject–verb agreement"
+  },
+  {
+   "id": "frequency-adverbs",
+   "level": "A1",
+   "title": "Adverbs of frequency"
+  },
+  {
+   "id": "can-ability",
+   "level": "A1",
+   "title": "Can and can’t"
+  },
+  {
+   "id": "time-prepositions",
+   "level": "A1",
+   "title": "Prepositions of time and place"
+  },
+  {
+   "id": "prepositions",
+   "level": "A1",
+   "title": "Prepositions of time and place"
+  },
+  {
+   "id": "asking-questions",
+   "level": "A1",
+   "title": "Questions and short answers"
+  },
+  {
+   "id": "simple-past-guide",
+   "level": "A2",
+   "title": "Past simple: regular and irregular"
+  },
+  {
+   "id": "past-tenses",
+   "level": "A2",
+   "title": "Past simple: regular and irregular"
+  },
+  {
+   "id": "past-continuous",
+   "level": "A2",
+   "title": "Past continuous"
+  },
+  {
+   "id": "past-tenses",
+   "level": "A2",
+   "title": "Past continuous"
+  },
+  {
+   "id": "future-tenses",
+   "level": "A2",
+   "title": "Future: will, going to, present continuous"
+  },
+  {
+   "id": "comparatives",
+   "level": "A2",
+   "title": "Comparatives and superlatives"
+  },
+  {
+   "id": "quantities-and-determiners",
+   "level": "A2",
+   "title": "Quantities: some, any, much, many"
+  },
+  {
+   "id": "object-pronouns",
+   "level": "A2",
+   "title": "Subject and object pronouns"
+  },
+  {
+   "id": "should-must",
+   "level": "A2",
+   "title": "Advice and obligation: should, must, have to"
+  },
+  {
+   "id": "modal-verbs",
+   "level": "A2",
+   "title": "Advice and obligation: should, must, have to"
+  },
+  {
+   "id": "verb-patterns",
+   "level": "A2",
+   "title": "Verb + -ing or to + verb"
+  },
+  {
+   "id": "adverbs-of-manner",
+   "level": "A2",
+   "title": "Adverbs of manner"
+  },
+  {
+   "id": "irregular-plurals-guide",
+   "level": "A2",
+   "title": "Irregular plurals"
+  },
+  {
+   "id": "tense-overview",
+   "level": "A2",
+   "title": "Tense review"
+  },
+  {
+   "id": "perfect-simple-continuous",
+   "level": "B1",
+   "title": "Present perfect simple and continuous"
+  },
+  {
+   "id": "for-since",
+   "level": "B1",
+   "title": "Present perfect with for and since"
+  },
+  {
+   "id": "past-perfect-guide",
+   "level": "B1",
+   "title": "Past perfect"
+  },
+  {
+   "id": "past-habits",
+   "level": "B1",
+   "title": "Past habits: used to and would"
+  },
+  {
+   "id": "conditionals",
+   "level": "B1",
+   "title": "Zero, first and second conditionals"
+  },
+  {
+   "id": "passive",
+   "level": "B1",
+   "title": "Passive voice"
+  },
+  {
+   "id": "relative-clauses-guide",
+   "level": "B1",
+   "title": "Relative clauses"
+  },
+  {
+   "id": "clauses-guide",
+   "level": "B1",
+   "title": "Main and subordinate clauses"
+  },
+  {
+   "id": "linking-words-guide",
+   "level": "B1",
+   "title": "Linking words and contrast"
+  },
+  {
+   "id": "contrast-linkers",
+   "level": "B1",
+   "title": "Linking words and contrast"
+  },
+  {
+   "id": "participle-adjectives-guide",
+   "level": "B1",
+   "title": "-ing and -ed adjectives"
+  },
+  {
+   "id": "prepositions-gerunds",
+   "level": "B1",
+   "title": "Verb -ing after prepositions"
+  },
+  {
+   "id": "enough-and-too",
+   "level": "B1",
+   "title": "Enough and too"
+  },
+  {
+   "id": "third-mixed-conditionals",
+   "level": "B2",
+   "title": "Third and mixed conditionals"
+  },
+  {
+   "id": "wish-if-only",
+   "level": "B2",
+   "title": "Wish and if only"
+  },
+  {
+   "id": "reported-speech",
+   "level": "B2",
+   "title": "Reported speech"
+  },
+  {
+   "id": "passive-reporting",
+   "level": "B2",
+   "title": "Passive reporting verbs"
+  },
+  {
+   "id": "past-deduction",
+   "level": "B2",
+   "title": "Modals of deduction in the past"
+  },
+  {
+   "id": "future-continuous-perfect",
+   "level": "B2",
+   "title": "Future continuous and future perfect"
+  },
+  {
+   "id": "causative-have",
+   "level": "B2",
+   "title": "Causative: have something done"
+  },
+  {
+   "id": "participle-clauses",
+   "level": "B2",
+   "title": "Participle clauses"
+  },
+  {
+   "id": "negative-inversion",
+   "level": "B2",
+   "title": "Inversion for emphasis"
+  },
+  {
+   "id": "paired-conjunctions-guide",
+   "level": "B2",
+   "title": "Paired conjunctions"
+  },
+  {
+   "id": "discourse-markers-guide",
+   "level": "B2",
+   "title": "Discourse markers"
+  }
+ ],
+ "conversation": [
+  {
+   "id": "introducing-yourself",
+   "level": "A2",
+   "title": "Introducing Yourself"
+  },
+  {
+   "id": "ordering-food",
+   "level": "A2",
+   "title": "Ordering Food at a Restaurant"
+  },
+  {
+   "id": "shopping-clothes",
+   "level": "A2",
+   "title": "Shopping for Clothes"
+  },
+  {
+   "id": "asking-directions",
+   "level": "A2",
+   "title": "Asking for Directions"
+  },
+  {
+   "id": "making-plans",
+   "level": "B1",
+   "title": "Making Weekend Plans"
+  },
+  {
+   "id": "job-interview",
+   "level": "B1",
+   "title": "Job Interview"
+  },
+  {
+   "id": "doctor-visit",
+   "level": "B1",
+   "title": "Visiting the Doctor"
+  },
+  {
+   "id": "hotel-checkin",
+   "level": "A2",
+   "title": "Hotel Check-in"
+  },
+  {
+   "id": "phone-call",
+   "level": "B1",
+   "title": "Making a Phone Call"
+  },
+  {
+   "id": "meeting-new-people",
+   "level": "B1",
+   "title": "Meeting New People at a Party"
+  },
+  {
+   "id": "discussing-movies",
+   "level": "B1",
+   "title": "Discussing Movies and Books"
+  },
+  {
+   "id": "talking-hobbies",
+   "level": "A2",
+   "title": "Talking About Hobbies"
+  },
+  {
+   "id": "small-talk-weather",
+   "level": "A2",
+   "title": "Making Small Talk About the Weather"
+  },
+  {
+   "id": "travel-booking",
+   "level": "B1",
+   "title": "Booking a Trip"
+  },
+  {
+   "id": "coffee-shop",
+   "level": "A1",
+   "title": "Ordering at a Coffee Shop"
+  },
+  {
+   "id": "complaining-service",
+   "level": "B1",
+   "title": "Making a Complaint"
+  },
+  {
+   "id": "renting-apartment",
+   "level": "B1",
+   "title": "Renting an Apartment"
+  },
+  {
+   "id": "gym-membership",
+   "level": "A2",
+   "title": "Joining a Gym"
+  },
+  {
+   "id": "airport-travel",
+   "level": "A2",
+   "title": "At the Airport"
+  },
+  {
+   "id": "giving-opinion",
+   "level": "B2",
+   "title": "Giving Your Opinion in a Meeting"
+  },
+  {
+   "id": "pharmacy-visit",
+   "level": "B1",
+   "title": "At the Pharmacy"
+  },
+  {
+   "id": "volunteering",
+   "level": "B1",
+   "title": "Volunteering at a Charity"
+  },
+  {
+   "id": "news-discussion",
+   "level": "B2",
+   "title": "Discussing the News"
+  }
+ ],
+ "shadowing": [
+  {
+   "id": "making-party-plans",
+   "level": "A2",
+   "title": "Making plans together"
+  },
+  {
+   "id": "wait-a-moment",
+   "level": "A2",
+   "title": "Asking someone for help"
+  },
+  {
+   "id": "productive-day",
+   "level": "B1",
+   "title": "How was your day?"
+  },
+  {
+   "id": "sharing-difficult-news",
+   "level": "B1",
+   "title": "Giving difficult news politely"
+  },
+  {
+   "id": "fresh-start",
+   "level": "B2",
+   "title": "Talking about habits"
+  },
+  {
+   "id": "break-the-ice",
+   "level": "B1",
+   "title": "Meeting new people"
+  },
+  {
+   "id": "obvious-choice",
+   "level": "B1",
+   "title": "Sharing an opinion about a TV show"
+  },
+  {
+   "id": "plans-and-dreams",
+   "level": "B2",
+   "title": "Discussing plans and ambitions"
+  },
+  {
+   "id": "give-and-take",
+   "level": "B2",
+   "title": "Responding to criticism"
+  },
+  {
+   "id": "lunch-invitation",
+   "level": "A2",
+   "title": "Inviting someone to get lunch"
+  },
+  {
+   "id": "change-your-routine",
+   "level": "B1",
+   "title": "Trying something different in daily life"
+  },
+  {
+   "id": "talk-about-a-book",
+   "level": "B1",
+   "title": "Sharing an interest in a person’s life"
+  },
+  {
+   "id": "a-day-at-the-fair",
+   "level": "B1",
+   "title": "Catching up after games at a fair"
+  },
+  {
+   "id": "talk-about-snacks",
+   "level": "A2",
+   "title": "Talking about snacks with a friend"
+  },
+  {
+   "id": "couch-potato",
+   "level": "A2",
+   "title": "Talking about a roommate’s habits"
+  },
+  {
+   "id": "up-for-grabs",
+   "level": "A2",
+   "title": "Inviting a friend to game night"
+  },
+  {
+   "id": "the-bottom-line",
+   "level": "B1",
+   "title": "Discussing last night’s game"
+  },
+  {
+   "id": "split-the-difference",
+   "level": "B2",
+   "title": "Sharing the cost of an accident"
+  },
+  {
+   "id": "in-full-swing",
+   "level": "A2",
+   "title": "Feeling holiday stress"
+  },
+  {
+   "id": "jump-ship",
+   "level": "B1",
+   "title": "Talking about falling stock prices"
+  },
+  {
+   "id": "dead-giveaway",
+   "level": "A2",
+   "title": "Noticing a coworker’s new suit"
+  },
+  {
+   "id": "stick-out-like-a-sore-thumb",
+   "level": "A2",
+   "title": "Dressing wrong for an event"
+  },
+  {
+   "id": "read-into-something",
+   "level": "B1",
+   "title": "Overthinking a short text message"
+  },
+  {
+   "id": "up-to-snuff",
+   "level": "B1",
+   "title": "Packing for a camping trip"
+  },
+  {
+   "id": "stand-the-test-of-time",
+   "level": "B1",
+   "title": "Recommending a new action film"
+  },
+  {
+   "id": "i-can-feel-it-in-my-bones",
+   "level": "B1",
+   "title": "Suspecting a neighbor"
+  },
+  {
+   "id": "point-fingers",
+   "level": "A2",
+   "title": "A complaint at the office coffee club"
+  },
+  {
+   "id": "drinking-from-a-fire-hose",
+   "level": "B1",
+   "title": "Talking about intense job training"
+  },
+  {
+   "id": "double-down",
+   "level": "B1",
+   "title": "Asking a coach for less practice"
+  },
+  {
+   "id": "bells-and-whistles",
+   "level": "A2",
+   "title": "Describing a friend’s new car"
+  },
+  {
+   "id": "let-off-steam",
+   "level": "A2",
+   "title": "A coworker letting off steam"
+  },
+  {
+   "id": "swan-song",
+   "level": "B1",
+   "title": "Inviting a friend to a concert"
+  },
+  {
+   "id": "sink-or-swim",
+   "level": "B1",
+   "title": "Starting a new job with no training"
+  },
+  {
+   "id": "staycation",
+   "level": "A2",
+   "title": "Plans for a long weekend"
+  },
+  {
+   "id": "proud-as-a-peacock",
+   "level": "B1",
+   "title": "Talking about a proud winner"
+  },
+  {
+   "id": "bury-your-head-in-the-sand",
+   "level": "B1",
+   "title": "Ignoring an environmental problem"
+  },
+  {
+   "id": "a-mixed-bag",
+   "level": "A2",
+   "title": "Describing a party"
+  },
+  {
+   "id": "ahead-of-the-curve",
+   "level": "B1",
+   "title": "An idea that became a trend"
+  },
+  {
+   "id": "big-fish-in-a-small-pond",
+   "level": "B1",
+   "title": "Talking about a friend’s promotion"
+  },
+  {
+   "id": "dollars-to-donuts",
+   "level": "B1",
+   "title": "Predicting how a party will go"
+  },
+  {
+   "id": "cant-see-the-forest-for-the-trees",
+   "level": "B1",
+   "title": "Stuck on a long project"
+  },
+  {
+   "id": "icing-on-the-cake",
+   "level": "A2",
+   "title": "Telling a friend about a concert"
+  },
+  {
+   "id": "backhanded-compliment",
+   "level": "B1",
+   "title": "Receiving a strange compliment"
+  },
+  {
+   "id": "swamped",
+   "level": "A2",
+   "title": "Too much work, too little sleep"
+  },
+  {
+   "id": "kill-two-birds-with-one-stone",
+   "level": "A2",
+   "title": "Doing two things at once"
+  },
+  {
+   "id": "loose-cannon",
+   "level": "B1",
+   "title": "A difficult family reunion"
+  },
+  {
+   "id": "take-a-stab-at-something",
+   "level": "A2",
+   "title": "Guessing the answer to a riddle"
+  },
+  {
+   "id": "right-on-cue",
+   "level": "B1",
+   "title": "A noisy neighbor at night"
+  },
+  {
+   "id": "head-and-shoulders-above",
+   "level": "A2",
+   "title": "Finding the best pizza place"
+  },
+  {
+   "id": "tickled-pink",
+   "level": "A2",
+   "title": "A surprise party that went wrong"
+  },
+  {
+   "id": "in-the-long-run",
+   "level": "B1",
+   "title": "Learning new editing software"
+  },
+  {
+   "id": "chalk-it-up-to-something",
+   "level": "B1",
+   "title": "Complaining about a wedding planner"
+  },
+  {
+   "id": "make-waves",
+   "level": "B1",
+   "title": "Joining a new music group"
+  },
+  {
+   "id": "divide-and-conquer",
+   "level": "B1",
+   "title": "Preparing a presentation in a hurry"
+  },
+  {
+   "id": "five-oclock-shadow",
+   "level": "A2",
+   "title": "A beard that grows too fast"
+  },
+  {
+   "id": "get-your-act-together",
+   "level": "B1",
+   "title": "Checking numbers before a meeting"
+  },
+  {
+   "id": "lip-service",
+   "level": "B1",
+   "title": "A friend who never helps"
+  },
+  {
+   "id": "par-for-the-course",
+   "level": "A2",
+   "title": "Waiting for party guests"
+  },
+  {
+   "id": "the-third-degree",
+   "level": "A2",
+   "title": "Too many questions from a coworker"
+  },
+  {
+   "id": "sketchy",
+   "level": "B1",
+   "title": "Weekend plans in a strange park"
+  },
+  {
+   "id": "to-be-all-thumbs",
+   "level": "A2",
+   "title": "Helping out at a work party"
+  },
+  {
+   "id": "see-the-light",
+   "level": "A2",
+   "title": "Trying a new sport"
+  },
+  {
+   "id": "make-ones-head-swim",
+   "level": "B1",
+   "title": "A printer problem before a meeting"
+  },
+  {
+   "id": "shiner",
+   "level": "A2",
+   "title": "Explaining a black eye"
+  }
+ ],
+ "writing": [
+  {
+   "id": "b2-essay-1",
+   "level": "B2",
+   "title": "Environmental Responsibility: Government or Individuals?"
+  },
+  {
+   "id": "b2-essay-2",
+   "level": "B2",
+   "title": "The Impact of Social Media on Young People"
+  },
+  {
+   "id": "b2-essay-3",
+   "level": "B2",
+   "title": "Online Learning vs Traditional Classroom Education"
+  },
+  {
+   "id": "b2-essay-4",
+   "level": "B2",
+   "title": "The Importance of Learning Foreign Languages"
+  },
+  {
+   "id": "b2-essay-5",
+   "level": "B2",
+   "title": "Should Students Have Part-Time Jobs?"
+  },
+  {
+   "id": "b2-article-1",
+   "level": "B2",
+   "title": "A Place You Must Visit"
+  },
+  {
+   "id": "b2-article-2",
+   "level": "B2",
+   "title": "How to Stay Healthy: Tips That Actually Work"
+  },
+  {
+   "id": "b2-article-3",
+   "level": "B2",
+   "title": "The Best Film I Have Seen Recently"
+  },
+  {
+   "id": "b2-report-1",
+   "level": "B2",
+   "title": "Report on School Facilities"
+  },
+  {
+   "id": "b2-report-2",
+   "level": "B2",
+   "title": "Report on a Language Course"
+  },
+  {
+   "id": "b2-report-3",
+   "level": "B2",
+   "title": "Report on Student Satisfaction Survey"
+  },
+  {
+   "id": "b2-story-1",
+   "level": "B2",
+   "title": "The Darkest Night"
+  },
+  {
+   "id": "b2-story-2",
+   "level": "B2",
+   "title": "An Unexpected Journey"
+  },
+  {
+   "id": "b2-email-1",
+   "level": "B2",
+   "title": "Email to a Friend About Weekend Plans"
+  },
+  {
+   "id": "b2-email-2",
+   "level": "B2",
+   "title": "Email to a Colleague About a Project"
+  },
+  {
+   "id": "b2-letter-1",
+   "level": "B2",
+   "title": "Letter of Application for a Summer Job"
+  },
+  {
+   "id": "b2-letter-2",
+   "level": "B2",
+   "title": "Letter to a Newspaper About a Local Issue"
+  },
+  {
+   "id": "b2-proposal-1",
+   "level": "B2",
+   "title": "Proposal to Improve the School Library"
+  },
+  {
+   "id": "b2-proposal-2",
+   "level": "B2",
+   "title": "Proposal for a New Student Club"
+  },
+  {
+   "id": "b2-review-1",
+   "level": "B2",
+   "title": "Review of a Restaurant"
+  },
+  {
+   "id": "b2-review-2",
+   "level": "B2",
+   "title": "Review of a Book or TV Series"
+  }
+ ]
+}

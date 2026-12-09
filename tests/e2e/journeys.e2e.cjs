@@ -171,6 +171,11 @@ test('J6: after the CEFR check, the study plan builds a 26-week route to the nex
 
  await cal.locator('.camp-cal-event:visible').first().click();
  const drawer=p.getByRole('dialog');
+ // M5: each session lists its four steps, each opening an exact page.
+ assert.equal(await drawer.locator('.camp-cal-steps li').count(),4,'four session steps');
+ const opens=await drawer.locator('.camp-cal-step-open').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+ assert.equal(opens.length,4,'every step has an Open link');assert.ok(opens.every(h=>/^\/[a-z]/.test(h)),'internal links: '+opens.join(' '));
+ if(process.env.E2E_SHOTS)await drawer.screenshot({path:process.env.E2E_SHOTS+'/drawer.png'});
  await drawer.getByRole('button',{name:'Mark session done'}).click();
  assert.equal(await drawer.locator('.camp-cal-chip-state').innerText(),'Done');
  await drawer.getByRole('button',{name:'Close'}).click();

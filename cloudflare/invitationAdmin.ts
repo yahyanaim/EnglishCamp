@@ -1,5 +1,6 @@
 import {membershipAdmin} from './adminMembership';
 import {usageAdmin} from './adminUsage';
+import {planLinksAdmin} from './planLinks';
 import {certificateAdmin} from './certificates';
 import {examAdmin} from './finalExam';
 import {learningAdmin} from './adminLearning';
@@ -77,6 +78,7 @@ export async function invitationAdmin(request: Request, env: LearnerEnv): Promis
     if(action==='learner-records')return learningAdmin(action,request,env);
     if(action==='exams'||action.startsWith('exam-'))return examAdmin(action,request,env.LEARNERS_DB!,request.method==='POST'?await input(request):undefined);
     if(['certificates','certificate-revoke'].includes(action))return certificateAdmin(action,request,env.LEARNERS_DB!,request.method==='POST'?await input(request):undefined);
+    if(action==='plan-links'||action.startsWith('plan-links-'))return planLinksAdmin(action,request,env,request.method==='POST'?await input(request):undefined);
     if(action==='usage'||action.startsWith('usage-'))return usageAdmin(action,request,env,request.method==='POST'?await input(request):undefined);
     if(action==='membership'||action.startsWith('membership-'))return membershipAdmin(action,request,env,request.method==='POST'?await input(request):undefined);
     if(action==='email-learner'&&request.method==='POST')return accessJson(await emailLearner(request,env,await input(request,20000)));

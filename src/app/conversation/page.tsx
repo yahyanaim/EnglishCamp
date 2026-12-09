@@ -40,6 +40,8 @@ export default function ConversationPage() {
   const [level, setLevel] = useState<Level | "all">("all");
   useEffect(() => () => stopNaturalSpeech(), []);
   useEffect(() => { setResults(readResults()); }, []);
+  // Study-plan sessions open one scenario directly: /conversation?scenario=<id>.
+  useEffect(() => { const id = new URLSearchParams(window.location.search).get("scenario"); const s = id ? CONVERSATIONS.find(c => c.id === id) : null; if (s) startScenario(s); }, []);
 
   const scenario = selectedScenario;
   const nextAfter = scenario ? CONVERSATIONS.slice(CONVERSATIONS.indexOf(scenario) + 1).find(s => !results[s.id]) ?? null : null;
