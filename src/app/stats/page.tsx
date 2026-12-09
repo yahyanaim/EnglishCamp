@@ -15,29 +15,33 @@ import { Download, Flame, NotebookPen, Sparkles, BookOpenCheck, Dumbbell, Headph
 import "./stats.css";
 
 export default function StatsPage() {
-  const { xp, streak, lessons, modules, quizResults, exercisesDone } = useProgress();
-  const words = useVocabulary(state => state.words);
-  const { errors } = useErrors();
+  const progress = useProgress();
+  // Synced or older saved data can hold missing or null entries: read every store defensively so one bad record never blanks the page.
+  const xp = Number(progress.xp) || 0, streak = Number(progress.streak) || 0;
+  const lessons = progress.lessons ?? {}, modules = progress.modules ?? {}, quizResults = progress.quizResults ?? {}, exercisesDone = progress.exercisesDone ?? {};
+  const words = useVocabulary(state => state.words) ?? {};
+  const errors = useErrors(state => Array.isArray(state.errors) ? state.errors : []);
   const { level, title, nextXP } = getLevelInfo(xp);
   const levelStart = XP_LEVELS.filter(item => item.level < level).reduce((sum, item) => sum + item.nextXP, 0);
   const levelPct = Number.isFinite(nextXP) ? Math.min(100, Math.round((xp - levelStart) / Math.max(1, nextXP - levelStart) * 100)) : 100;
   const done = (prefix: string) => Object.keys(exercisesDone).filter(id => exercisesDone[id] && id.startsWith(prefix)).length;
   const openMistakes = errors.filter(error => !error.reviewed).length;
 
-  const doneLessons = Object.values(lessons).filter((l) => l.completed).length;
-  const vocab = Object.entries(words);
+  const doneLessons = Object.values(lessons).filter((l) => l?.completed).length;
+  const vocab = Object.entries(words).filter(([, v]) => v && typeof v === "object");
   const masteredWords = vocab.filter(([, v]) => v.mastery === 3).length;
-  const totalQuizzes = Object.values(quizResults).flat().length;
-  const bestQuiz = Math.max(0, ...Object.values(quizResults).flat().map((r) => r.score));
+  const quizList = Object.values(quizResults).flatMap(r => Array.isArray(r) ? r.filter(Boolean) : []);
+  const totalQuizzes = quizList.length;
+  const bestQuiz = quizList.reduce((best, r) => Math.max(best, Number(r.score) || 0), 0);
 
   const levelBreakdown = useMemo(() => {
     return levels.map((lv) => {
       const ids = new Set(lv.lessons.map(lesson=>lesson.id));
-      const lvlLessons = Object.entries(lessons).filter(([id]) => ids.has(id));
+      const lvlLessons = Object.entries(lessons).filter(([id, p]) => p && ids.has(id));
       const snapshot = courseSnapshot(Array.from(ids),modules,lessons);
       const done = snapshot.completed;
       const total = lv.lessons.length;
-      const xpEarned = lvlLessons.reduce((s, [, p]) => s + p.xpEarned, 0);
+      const xpEarned = lvlLessons.reduce((s, [, p]) => s + (Number(p.xpEarned) || 0), 0);
       return { id: lv.id, title: lv.title, done, total, xpEarned, pct: snapshot.percent, stages: snapshot.stages };
     });
   }, [lessons,modules]);
@@ -64,7 +68,7 @@ export default function StatsPage() {
     URL.revokeObjectURL(url);
   }
 
-  const badgesEarned = useAchievements(s => Object.keys(s.unlocked).length);
+  const badgesEarned = useAchievements(s => Object.keys(s.unlocked ?? {}).length);
   const totals = [
     { label: "Lessons done", value: doneLessons, icon: BookOpenCheck },
     { label: "Exercises done", value: Object.values(exercisesDone).filter(Boolean).length, icon: Dumbbell },
