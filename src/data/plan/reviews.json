@@ -266,6 +266,54 @@
   "preview": "You manage a small team. The company has decided to close your office and move the work to the head office in another city. You are telling your most experienced team member first.\nPartner: You said it was urgent. Is something wrong?\nYou: I’m afraid I have difficult news, and I wanted you to hear it from me first. The company has decided to close this office in March.\nPartner: Close it? After eleven years? What happens to us?\nYou: Everyone will be offered a position at head office, and those who can’t relocate will receive a redundancy package.\nPartner: I can’t just move my family to another city. My children are settled here.\nYou: I know, and I won’t pretend this is anything other than a huge decision for you. There’s no pressure to answer today.\nPartner: Is there any chance of working remotely instead?\nYou: Honestly, I don’t know yet, but I’ve already raised it with management and I’ll push hard for it in your case.\nPartner: I appreciate you being straight with me. When will the others find out?\nYou: I’m meeting each of them individually this afternoon, and HR will hold a session on Friday to answer questions about the terms."
  },
  {
+  "id": "c1-ask-not",
+  "kind": "shadowing",
+  "level": "C1",
+  "title": "JFK: “Ask not what your country can do for you”",
+  "source": "https://www.jfklibrary.org/asset-viewer/archives/jfkwha-001",
+  "preview": "Hear a famous contrast built on reversed word order: ask not what …, ask what ….\n817s The energy, the faith, the devotion which we bring to this endeavor will light our country and all who serve it.\n828s And the glow from that fire can truly light the world.\n834s And so, my fellow Americans, ask not what your country can do for you.\n842s Ask what you can do for your country.\n848s My fellow citizens of the world, ask not what America will do for you, but what together we can do for the freedom of man."
+ },
+ {
+  "id": "c1-pay-any-price",
+  "kind": "shadowing",
+  "level": "C1",
+  "title": "JFK: “Pay any price, bear any burden”",
+  "source": "https://www.jfklibrary.org/asset-viewer/archives/jfkwha-001",
+  "preview": "Hear a list of five short verb phrases with the same pattern and a steady, rising rhythm.\n216s Let every nation know, whether it wishes us well or ill,\n226s that we shall pay any price, bear any burden,\n232s meet any hardship, support any friend, oppose any foe, to assure the survival and the success of liberty.\n247s This much we pledge, and more."
+ },
+ {
+  "id": "c1-let-us-begin",
+  "kind": "shadowing",
+  "level": "C1",
+  "title": "JFK: “But let us begin”",
+  "source": "https://www.jfklibrary.org/asset-viewer/archives/jfkwha-001",
+  "preview": "Hear how a long build-up with nor … nor … ends in a very short sentence for effect.\n660s All this will not be finished in the first one hundred days, nor will it be finished in the first one thousand days,\n670s nor in the life of this administration, nor even perhaps in our lifetime on this planet.\n678s But let us begin.\n685s In your hands, my fellow citizens, more than mine,\n693s will rest the final success or failure of our course."
+ },
+ {
+  "id": "c2-never-fear-to-negotiate",
+  "kind": "shadowing",
+  "level": "C2",
+  "title": "JFK: “Let us never fear to negotiate”",
+  "source": "https://www.jfklibrary.org/asset-viewer/archives/jfkwha-001",
+  "preview": "Hear chiasmus, the same words reversed for effect, and the stress on contrasting words such as unite and divide.\n539s So let us begin anew, remembering on both sides that civility is not a sign of weakness, and sincerity is always subject to proof.\n552s Let us never negotiate out of fear, but let us never fear to negotiate.\n563s Let both sides explore what problems unite us instead of belaboring those problems which divide us."
+ },
+ {
+  "id": "c2-torch-passed",
+  "kind": "shadowing",
+  "level": "C2",
+  "title": "JFK: “The torch has been passed”",
+  "source": "https://www.jfklibrary.org/asset-viewer/archives/jfkwha-001",
+  "preview": "Follow a long sentence built from stacked phrases: born in …, tempered by …, disciplined by …, proud of ….\n165s Let the word go forth from this time and place, to friend and foe alike,\n173s that the torch has been passed to a new generation of Americans, born in this century, tempered by war,\n185s disciplined by a hard and bitter peace, proud of our ancient heritage, and unwilling to witness\n194s or permit the slow undoing of those human rights\n202s to which this nation has always been committed, and to which we are committed today at home and around the world."
+ },
+ {
+  "id": "c2-world-very-different",
+  "kind": "shadowing",
+  "level": "C2",
+  "title": "JFK: “The world is very different now”",
+  "source": "https://www.jfklibrary.org/asset-viewer/archives/jfkwha-001",
+  "preview": "Hear balanced contrasts (all forms of human poverty / all forms of human life; not from … but from …) and a long sentence held together by a dash.\n122s The world is very different now.\n125s For man holds in his mortal hands the power to abolish all forms of human poverty and all forms of human life.\n138s And yet the same revolutionary beliefs for which our forebears fought are still at issue around the globe, the belief that the rights of man come not from the generosity of the state, but from the hand of God.\n158s We dare not forget today that we are the heirs of that first revolution."
+ },
+ {
   "id": "c1-inversion",
   "kind": "grammar",
   "level": "C1",

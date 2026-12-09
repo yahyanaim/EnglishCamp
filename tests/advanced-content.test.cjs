@@ -49,3 +49,17 @@ test('C1–C2 listening: public-domain recordings on allowed hosts, waiting for 
  assert.match(player,/lesson\.origin === "bundled" && !lesson\.sourceName/,'only VOA clips ask the Worker for a fresh MP3');
 });
 
+
+test('C1–C2 speech shadowing: the owner-approved exception stays narrow (one speaker, C1–C2, under a minute, every line timed)',()=>{
+ const {SHADOW_LESSONS,shadowTimedCues}=require('../src/data/shadowing.ts'),{shadowCueAt}=require('../src/lib/shadowTimeline.ts');
+ const speech=SHADOW_LESSONS.filter(l=>l.kind==='speech');
+ for(const lv of ['C1','C2'])assert.ok(speech.filter(l=>l.level===lv).length>=3,lv);
+ for(const l of SHADOW_LESSONS)if(l.level==='C1'||l.level==='C2')assert.equal(l.kind,'speech','only speeches at C1–C2');
+ for(const l of speech){
+  assert.ok(l.level==='C1'||l.level==='C2',l.id);assert.equal(l.review,true);assert.match(l.videoId,/^[\w-]{11}$/);
+  assert.equal(l.channel,'John F. Kennedy Library Foundation');assert.ok(l.sourceUrl.startsWith('https://www.jfklibrary.org/'));
+  assert.ok(l.duration<=60&&l.duration===l.clipEnd-l.clipStart&&l.clipEnd<=l.sourceDuration,l.id);
+  const cues=shadowTimedCues(l);assert.equal(cues.length,l.lines.length,'every line timed');
+  for(let i=0;i<cues.length;i++){const c=cues[i];assert.ok(c.start>=l.clipStart&&c.end<=l.clipEnd&&c.end>c.start,l.id);if(i)assert.ok(cues[i-1].end<=c.start);assert.equal(shadowCueAt(cues,(c.start+c.end)/2),i);assert.match(l.lines[i].ar,ar);}
+ }
+});
