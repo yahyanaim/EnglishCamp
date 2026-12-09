@@ -5,6 +5,7 @@ import { READING_LESSONS, type ReadingLesson } from '../src/data/reading-lessons
 import { VOA_LISTENING, VOA_ORIGIN, VOA_PODCAST_URL } from '../src/data/voa-listening';
 import { BUNDLED_LISTENING, safeVoaAudio, voaArticleId, type ListeningLesson } from '../src/lib/listeningLessons';
 import { CEFR_LEVELS } from '../src/data/placement/cefr';
+import REVIEW_INDEX from '../src/data/plan/reviews.json';
 import { contentId, validateListeningPayload, validateReadingPayload, type ContentKind, type ContentState } from '../src/lib/learningContent';
 
 type Row = { id: string; kind: ContentKind; status: 'draft' | 'published'; source_key: string | null; payload_json: string; updated_at: number };
@@ -18,6 +19,13 @@ async function all<T>(db: LearnerDatabase, sql: string, ...values: unknown[]): P
   const row = await db.prepare(`SELECT json_group_array(json(r)) payload FROM (${sql})`).bind(...values).first<{ payload: string }>();
   return JSON.parse(row?.payload || '[]');
 }
+type ReviewKind = 'writing' | 'conversation' | 'shadowing' | 'grammar';
+type ReviewEntry = { id: string; kind: ReviewKind; level: string; title: string; source?: string; preview: string };
+const REVIEWS = REVIEW_INDEX as ReviewEntry[];
+/** Owner decisions on bundled lessons marked `review: true`. Missing table (before the migration) reads as no decisions. */
+async function reviewStates(db: LearnerDatabase) {
+  return all<{ content_id: string; status: 'published' | 'hidden' }>(db, `SELECT json_object('content_id',content_id,'status',status) r FROM learning_content_reviews`).catch(() => []);
+}
 async function states(db: LearnerDatabase) {
   return all<StateRow>(db, `SELECT json_object('content_id',content_id,'kind',kind,'status',status,'level',level) r FROM learning_content_state`);
 }
@@ -30,6 +38,7 @@ export async function contentCatalogueResponse(request: Request, env: LearnerEnv
   try {
     const stateMap: Record<string, ContentState> = {};
     for (const s of await states(db)) stateMap[s.content_id] = { status: s.status, ...(CEFR_LEVELS.includes(s.level as never) ? { level: s.level as ContentState['level'] } : {}) };
+    for (const r of await reviewStates(db)) stateMap[r.content_id] = { status: r.status };
     const rows = await all<Row>(db, `SELECT json_object('id',id,'kind',kind,'status',status,'payload_json',payload_json) r FROM learning_content_items WHERE status='published' ORDER BY created_at LIMIT 200`);
     const reading: ReadingLesson[] = [], listening: ListeningLesson[] = [];
     for (const row of rows) {
@@ -110,11 +119,14 @@ export async function contentAdmin(action: string, request: Request, env: Learne
   const db = env.LEARNERS_DB!;
   try {
     if (action === 'content' && request.method === 'GET') {
-      const [stateRows, rows, engagement] = await Promise.all([
+      const [stateRows, rows, engagement, reviewRows] = await Promise.all([
         states(db),
         all<Row>(db, `SELECT json_object('id',id,'kind',kind,'status',status,'source_key',source_key,'payload_json',payload_json,'updated_at',updated_at) r FROM learning_content_items ORDER BY updated_at DESC LIMIT 200`),
         all<{ source: string; learners: number }>(db, `SELECT json_object('source',source,'learners',COUNT(DISTINCT learner_id)) r FROM cloud_events WHERE kind='exercise' AND (source LIKE 'reading:%' OR source LIKE 'listening:%') GROUP BY source`),
+        reviewStates(db),
       ]);
+      const reviewMap = new Map(reviewRows.map(r => [r.content_id, r.status]));
+      const reviews = REVIEWS.map(r => ({ ...r, status: reviewMap.get(r.id) ?? 'waiting' }));
       const stateMap = new Map(stateRows.map(s => [s.content_id, s]));
       const completions = Object.fromEntries(engagement.map(e => [e.source, e.learners]));
       const library = (['reading', 'listening'] as const).flatMap(kind => bundled[kind].map(item => {
@@ -125,13 +137,23 @@ export async function contentAdmin(action: string, request: Request, env: Learne
         const payload = JSON.parse(row.payload_json), checked = validate(row.kind, payload, row.id, true);
         return { id: row.id, kind: row.kind, origin: 'admin', status: row.status, payload, errors: checked.errors, sourceKey: row.source_key, updatedAt: row.updated_at, completions: completions[`${row.kind}:${row.id}`] ?? 0 };
       });
-      return accessJson({ library, items, voaArticles: VOA_LISTENING.map(c => c.articleId) });
+      return accessJson({ library, items, reviews, voaArticles: VOA_LISTENING.map(c => c.articleId) });
     }
     if (request.method !== 'POST') throw new ContentError('Not found.', 404);
     await limited(db, action === 'content-import' ? 'import' : 'write', action === 'content-import' ? 20 : 120);
     const input = await body(request);
     const kind = input.kind === 'reading' || input.kind === 'listening' ? input.kind : null;
 
+    if (action === 'content-review') {
+      const entry = REVIEWS.find(r => r.id === input.id), status = input.status === 'published' || input.status === 'hidden' ? input.status : null;
+      if (!entry || !status) throw new ContentError('Choose a lesson waiting for review and a decision.');
+      const at = now();
+      await db.batch([
+        db.prepare('INSERT INTO learning_content_reviews(content_id,kind,status,updated_at) VALUES(?,?,?,?) ON CONFLICT(content_id) DO UPDATE SET status=excluded.status,updated_at=excluded.updated_at').bind(entry.id, entry.kind, status, at),
+        db.prepare("INSERT INTO cloud_admin_audit(at,action,detail) VALUES(?,'content-review',?)").bind(at, `${status === 'published' ? 'Approved' : 'Kept hidden'} ${entry.kind} ${entry.id}`),
+      ]);
+      return accessJson({ ok: true, id: entry.id, status });
+    }
     if (action === 'content-state') {
       const id = contentId(input.id), status = input.status === 'published' || input.status === 'hidden' ? input.status : null;
       const level = input.level === null || input.level === undefined ? null : CEFR_LEVELS.find(l => l === input.level) ?? 'invalid';

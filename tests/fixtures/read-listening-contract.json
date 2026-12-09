@@ -15,7 +15,7 @@
     },
     "src/app/shadowing-english/page.tsx": {
       "before": "17d9582102a274a8e5968a085a709e435cbaf580e548980f6c575b78939743ed",
-      "after": "d538f4e7f880baed1337c38c962eec89147706c9cf7075ccba912ff40d935057"
+      "after": "724f903c70b774fb9e83462a103a545f21a3fd88a08c29123585f8068206db16"
     },
     "src/components/shadowing/ShadowLessonCard.tsx": {
       "before": "1b4ebcf55f274de3677d39f95cf471e4e1a34d38f2c6f02141fa4b6ef39193f3",
@@ -247,7 +247,7 @@
     },
     "src/components/learn/GrammarReference.tsx": {
       "before": "f388680878861c07b535f8c3e5aff76aa9ce175c13aa051d68b288bdb9d5b661",
-      "after": "fae30af40d87348c4f01aa36cbfe18c9a4b86956b6da506c86cb6cb50734f102"
+      "after": "f9066a19050536166a5a0d121c23d41fdb093c604d67650bfb5e7db495a65291"
     },
     "src/components/learn/GrammarFoundationLesson.tsx": {
       "before": "50e2b4b9804ecd31573162f611db549c1d4804729c9a5c248f9bb3b3d65b7316",
@@ -508,7 +508,7 @@
     },
     "src/components/learn/GrammarReference.tsx": {
       "reason": "Grammar Reference: CEFR level per section, 19 new original lessons, search and A1-B2 level filter grouped like the Practice Hub; legacy teaching text unchanged.",
-      "after": "609f569ba6f148259c5ff9a00181dbc6d84a7b366869106973979aae50ebeb3c"
+      "after": "8708a435222d77c239da8b0f7c02f903becb657a286aeef76ae1cdae96d669e9"
     },
     "src/components/learn/SpeedMatch.tsx": {
       "reason": "Speed Match: pair-count row exposes aria-pressed and uses the shared segmented control.",

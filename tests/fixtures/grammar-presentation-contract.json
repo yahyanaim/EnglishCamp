@@ -223,6 +223,6 @@
     "src/data/declensions.ts": "cd044c2d6a8b4f42dff8a12fc60146885601a25e9533c428b0efe008a2dad014"
   },
   "inlineTeachingText": {
-    "src/components/learn/GrammarReference.tsx": "58261937e97ddb34bb10026ba16a47f5ea1fe8995025ff735d14805877a6c7d7"
+    "src/components/learn/GrammarReference.tsx": "3d2f59efc6cbd0c2e73e0890a89f36dd1ba443577050e16a152c22dcd6b1faab"
   }
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { Button } from "@/components/ui/shadcn/button";
 import { SelectField } from "@/components/ui/shadcn/select-field";
@@ -14,6 +14,7 @@ import { ShadowPracticeProgress } from '@/components/shadowing/ShadowPracticePro
 import { SessionEntry } from "@/components/session/SessionEntry";
 import { useSessionProfile } from "@/components/session/SessionProvider";
 import { playNaturalText, stopNaturalSpeech, type SpeechState } from "@/lib/naturalSpeech";
+import { useApproved } from "@/lib/reviewGate";
 import { SHADOW_LESSONS, SHADOW_LEVELS, normalizeDictation, shadowTimedCues, shadowChannel, type ShadowLevel } from "@/data/shadowing";
 import { useProgress } from "@/store/useProgress";
 import { NumberSeal } from "@/components/ui/NumberSeal";
@@ -22,6 +23,9 @@ import { logMistake } from "@/lib/mistakes";
 import { SkipBack, SkipForward, RotateCcw, Play, Square, Loader2, Eye, Languages, Pencil, Video, ShieldCheck } from "lucide-react";
 
 export default function ShadowingPage() {
+  // New lessons marked `review: true` appear once the owner approves them in Admin › Content.
+  const approved = useApproved();
+  const LESSONS = useMemo(() => SHADOW_LESSONS.filter(approved), [approved]);
   const [lessonId,setLessonId] = useState(SHADOW_LESSONS[0].id);
   const [mode, setMode] = useState<"read" | "spell">("read");
   const [levelFilter, setLevelFilter] = useState<ShadowLevel | "all">("all");
@@ -29,8 +33,8 @@ export default function ShadowingPage() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   // Study-plan sessions open one lesson directly: /shadowing-english?lesson=<id>.
-  useEffect(() => { const id = new URLSearchParams(window.location.search).get("lesson"); if (id && SHADOW_LESSONS.some(l => l.id === id)) setLessonId(id); }, []);
-  const libraryLessons = SHADOW_LESSONS.filter(item => levelFilter === "all" || item.level === levelFilter);
+  useEffect(() => { const id = new URLSearchParams(window.location.search).get("lesson"); if (id && LESSONS.some(l => l.id === id)) setLessonId(id); }, [LESSONS]);
+  const libraryLessons = LESSONS.filter(item => levelFilter === "all" || item.level === levelFilter);
   const [spelling, setSpelling] = useState(false);
   const videoRef=useRef<ShadowVideoHandle>(null);
   const [videoGap,setVideoGap]=useState(false);
@@ -38,7 +42,7 @@ export default function ShadowingPage() {
   const [active, setActive] = useState(0), [arabic, setArabic] = useState(false);
   const [answer, setAnswer] = useState(""), [checked, setChecked] = useState(false), [word, setWord] = useState("");
   const [speech, setSpeech] = useState<SpeechState>("stopped"), [rate, setRate] = useState(1);
-  const lesson = SHADOW_LESSONS.find(item => item.id === lessonId)!;
+  const lesson = LESSONS.find(item => item.id === lessonId) ?? LESSONS[0];
   const lessonProgress = shadowPracticeProgress(lesson, mounted ? doneMap : {});
   const line = lesson.lines[active] || lesson.lines[0];
   const cues=shadowTimedCues(lesson),bounds={start:lesson.clipStart??shadowClipBounds(cues,lesson.duration).start,end:lesson.clipEnd??shadowClipBounds(cues,lesson.duration).end};
@@ -105,7 +109,7 @@ export default function ShadowingPage() {
       <aside className="camp-shadow-side" aria-labelledby="shadow-videos-heading">
         <div className="camp-shadow-side-head"><h2 id="shadow-videos-heading">More videos to practice</h2><p className="camp-shadow-library-heading">{libraryLessons.length} short conversations</p></div>
         <div id="shadow-resource-panel" className="camp-shadow-resource-content">
-          <div className="camp-shadow-level-filter" role="group" aria-label="Filter conversations by level">{(["all", ...SHADOW_LEVELS] as const).map(level => { const count = level === "all" ? SHADOW_LESSONS.length : SHADOW_LESSONS.filter(item => item.level === level).length; return count ? <button key={level} type="button" aria-pressed={levelFilter === level} data-level={level} onClick={() => setLevelFilter(level)}>{level === "all" ? "All" : level}<span>{count}</span></button> : null; })}</div><div className="camp-shadow-video-list">{libraryLessons.map(item => <ShadowLessonCard key={item.id} lesson={item} selected={item.id === lesson.id} onSelect={chooseLesson}/>)}</div>
+          <div className="camp-shadow-level-filter" role="group" aria-label="Filter conversations by level">{(["all", ...SHADOW_LEVELS] as const).map(level => { const count = level === "all" ? LESSONS.length : LESSONS.filter(item => item.level === level).length; return count ? <button key={level} type="button" aria-pressed={levelFilter === level} data-level={level} onClick={() => setLevelFilter(level)}>{level === "all" ? "All" : level}<span>{count}</span></button> : null; })}</div><div className="camp-shadow-video-list">{libraryLessons.map(item => <ShadowLessonCard key={item.id} lesson={item} selected={item.id === lesson.id} onSelect={chooseLesson}/>)}</div>
         </div>
         <p className="camp-shadow-focus"><LearningArt name="idea" size={20}/>{lesson.focus}</p>
       </aside>

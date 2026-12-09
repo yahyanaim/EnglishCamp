@@ -4,7 +4,8 @@ import { useProgress } from "@/store/useProgress";
 import { usePracticeHistory } from "@/store/usePracticeHistory";
 import { useWritingDone } from "./writingProgress";
 import { learnerStorage } from "./learnerStorage";
-import type { PlanCheck } from "./planLinks";
+import type { PlanAlt, PlanCheck } from "./planLinks";
+import { useApproved } from "./reviewGate";
 
 /** Links the owner paused in Admin › Plan links. Fetched once per page load; empty if the request fails. */
 let pausedCache: Promise<Set<string>> | null = null;
@@ -30,4 +31,11 @@ export function usePlanBlockDone() {
     if (check.kind === "writing") return written.includes(check.id);
     return !!conversations[check.id];
   };
+}
+
+/** Swaps a step whose lesson waits for the owner's review for its published stand-in (`alt`) until it is approved. */
+export function useResolvedBlock() {
+  const approved = useApproved();
+  return <T extends { title?: string; href?: string; check?: PlanCheck; gap?: string; reviewId?: string; alt?: PlanAlt }>(part: T): T =>
+    part.reviewId && part.alt && !approved({ id: part.reviewId, review: true }) ? { ...part, ...part.alt } : part;
 }
