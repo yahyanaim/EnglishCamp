@@ -34,7 +34,8 @@ function ListeningPlayer({ lesson, onHeard }: { lesson: ListeningLesson; onHeard
   const key = keyOf(lesson);
   const saved = useSkillPractice(state => state.lessons[key]?.position ?? 0);
   const savePosition = useSkillPractice(state => state.savePosition);
-  const [source, setSource] = useState(lesson.origin === "imported" ? lesson.audioUrl : "");
+  // VOA clips ask the Worker for the current MP3 below; imported lessons and other public-domain sources (LibriVox, JFK Library) play their reviewed address directly.
+  const [source, setSource] = useState(lesson.origin === "imported" || lesson.sourceName ? lesson.audioUrl : "");
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [speed, setSpeed] = useState<number>(1);
@@ -44,7 +45,7 @@ function ListeningPlayer({ lesson, onHeard }: { lesson: ListeningLesson; onHeard
 
   useEffect(() => {
     const controller = new AbortController();
-    if (lesson.origin === "bundled") {
+    if (lesson.origin === "bundled" && !lesson.sourceName) {
       // The Worker re-reads VOA's own player page or podcast feed; the reviewed MP3 is the fallback.
       void fetch(`/api/listening/audio?id=${encodeURIComponent(lesson.id)}`, { signal: controller.signal })
         .then(async response => { if (!response.ok) throw new Error(); return (await response.json() as { audioUrl: string }).audioUrl; })
@@ -119,9 +120,9 @@ function ListeningPlayer({ lesson, onHeard }: { lesson: ListeningLesson; onHeard
       <p>
         {resumeFrom > 0 && position === resumeFrom && !playing && `Resuming at ${clock(resumeFrom)} · `}
         {lesson.excerpt && "Selected excerpt · "}
-        Source: <a className="underline" href={lesson.sourceUrl} target="_blank" rel="noreferrer">VOA Learning English</a>
+        Source: <a className="underline" href={lesson.sourceUrl} target="_blank" rel="noreferrer">{lesson.sourceName ?? "VOA Learning English"}</a>
       </p>
-      {error && <p role="alert">The audio could not play. Check your connection and press Play again, or open the recording on VOA.</p>}
+      {error && <p role="alert">The audio could not play. Check your connection and press Play again, or open the recording on {lesson.sourceName ?? "VOA"}.</p>}
     </section>
   );
 }
@@ -163,11 +164,11 @@ function ListeningLessonView({ lesson, onBack, onOpenBank }: { lesson: Listening
       <section className="camp-reader-text" aria-labelledby="listening-transcript">
         <h3 id="listening-transcript" className="font-display text-lg font-bold">Transcript</h3>
         {!lesson.transcript ? (
-          <p className="mt-2 text-sm text-[var(--color-text-secondary)]">Read the full transcript on <a className="underline" href={lesson.sourceUrl} target="_blank" rel="noreferrer">VOA Learning English <ExternalLink className="inline w-3 h-3" aria-hidden="true" /></a>.</p>
+          <p className="mt-2 text-sm text-[var(--color-text-secondary)]">Read the full transcript on <a className="underline" href={lesson.sourceUrl} target="_blank" rel="noreferrer">{lesson.sourceName ?? "VOA Learning English"} <ExternalLink className="inline w-3 h-3" aria-hidden="true" /></a>.</p>
         ) : showTranscript ? (
           <>
             <p className="mt-3 whitespace-pre-line" lang="en">{lesson.transcript}</p>
-            <p className="mt-3 text-sm text-[var(--color-text-secondary)]">Excerpt only. <a className="underline" href={lesson.sourceUrl} target="_blank" rel="noreferrer">Read the full lesson on VOA</a>.</p>
+            <p className="mt-3 text-sm text-[var(--color-text-secondary)]">Excerpt only. <a className="underline" href={lesson.sourceUrl} target="_blank" rel="noreferrer">{lesson.sourceName ? `Open the full recording on ${lesson.sourceName}` : "Read the full lesson on VOA"}</a>.</p>
           </>
         ) : (
           <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -307,7 +308,7 @@ export function ListeningSection() {
         <LibraryPagination page={page} total={filtered.length} size={PAGE_SIZE} label="Listening lessons pages" onChange={turn} />
         {filtered.length === 0 && <p className="camp-hub-empty">No listening lesson matches these filters. <button type="button" onClick={clear}>Clear filters</button></p>}
       </section>
-      <p className="camp-source-note">Recordings from VOA Learning English, a public-domain service of Voice of America. Levels are EnglishCamp teaching estimates.</p>
+      <p className="camp-source-note">Recordings from VOA Learning English, a public-domain service of Voice of America; C1–C2 recordings come from LibriVox and the John F. Kennedy Presidential Library, also in the public domain. Levels are EnglishCamp teaching estimates.</p>
     </div>
   );
 }

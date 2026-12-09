@@ -961,6 +961,48 @@
    "id": "for-the-birds",
    "level": "B2",
    "title": "For the birds"
+  },
+  {
+   "id": "c1-open-window",
+   "level": "C1",
+   "title": "The Open Window (Saki, 1914)",
+   "review": true
+  },
+  {
+   "id": "c1-gift-of-the-magi",
+   "level": "C1",
+   "title": "The Gift of the Magi (O. Henry, 1905)",
+   "review": true
+  },
+  {
+   "id": "c1-lady-or-the-tiger",
+   "level": "C1",
+   "title": "The Lady, or the Tiger? (Frank Stockton, 1882)",
+   "review": true
+  },
+  {
+   "id": "c1-danger-of-lying-in-bed",
+   "level": "C1",
+   "title": "The Danger of Lying in Bed (Mark Twain)",
+   "review": true
+  },
+  {
+   "id": "c2-gettysburg-address",
+   "level": "C2",
+   "title": "The Gettysburg Address (Abraham Lincoln, 1863)",
+   "review": true
+  },
+  {
+   "id": "c2-jfk-inaugural",
+   "level": "C2",
+   "title": "Kennedy’s Inaugural Address (1961, his own voice)",
+   "review": true
+  },
+  {
+   "id": "c2-tobermory",
+   "level": "C2",
+   "title": "Tobermory (Saki, 1911)",
+   "review": true
   }
  ],
  "grammar": [

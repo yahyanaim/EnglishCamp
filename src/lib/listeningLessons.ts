@@ -1,6 +1,7 @@
 import { VOA_LISTENING, VOA_ORIGIN, voaArticleUrl, type VoaListeningClip } from "@/data/voa-listening";
 import { CEFR_LEVELS, type CefrLevel } from "@/data/placement/cefr";
 import { placeCorrect, type ComprehensionQuestion } from "./comprehension";
+import { ADVANCED_LISTENING } from "@/data/listening-advanced";
 
 export type ListeningWord = { word: string; arabic: string; example: string };
 export type ListeningLesson = {
@@ -15,6 +16,8 @@ export type ListeningLesson = {
   excerpt?: boolean;
   audioUrl: string;
   sourceUrl: string;
+  /** Who published the recording, shown next to the player. Absent means VOA Learning English. */
+  sourceName?: string;
   attribution: string;
   transcript?: string;
   words: ListeningWord[];
@@ -71,7 +74,7 @@ export const BUNDLED_LISTENING: readonly ListeningLesson[] = VOA_LISTENING.map(c
   ...(clip.excerpt ? { excerpt: true } : {}), audioUrl: clip.audioUrl, sourceUrl: voaArticleUrl(clip.articleId), attribution: VOA_ATTRIBUTION,
   ...(clip.transcriptExcerpt ? { transcript: clip.transcriptExcerpt } : {}),
   words: clip.words.map(word => ({ ...word })), questions: clipQuestions(clip), status: "published", origin: "bundled",
-}));
+} as ListeningLesson)).concat(ADVANCED_LISTENING);
 
 export const levelOrder = (level: CefrLevel) => CEFR_LEVELS.indexOf(level);
 
