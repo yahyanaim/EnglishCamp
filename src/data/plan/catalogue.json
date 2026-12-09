@@ -1829,6 +1829,42 @@
    "id": "shiner",
    "level": "A2",
    "title": "Explaining a black eye"
+  },
+  {
+   "id": "c1-ask-not",
+   "level": "C1",
+   "title": "JFK: “Ask not what your country can do for you”",
+   "review": true
+  },
+  {
+   "id": "c1-pay-any-price",
+   "level": "C1",
+   "title": "JFK: “Pay any price, bear any burden”",
+   "review": true
+  },
+  {
+   "id": "c1-let-us-begin",
+   "level": "C1",
+   "title": "JFK: “But let us begin”",
+   "review": true
+  },
+  {
+   "id": "c2-never-fear-to-negotiate",
+   "level": "C2",
+   "title": "JFK: “Let us never fear to negotiate”",
+   "review": true
+  },
+  {
+   "id": "c2-torch-passed",
+   "level": "C2",
+   "title": "JFK: “The torch has been passed”",
+   "review": true
+  },
+  {
+   "id": "c2-world-very-different",
+   "level": "C2",
+   "title": "JFK: “The world is very different now”",
+   "review": true
   }
  ],
  "writing": [

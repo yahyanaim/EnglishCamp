@@ -1092,7 +1092,7 @@
     },
     "src/data/shadowing.ts": {
       "before": "f81c7c141f9070fea340ecf6f0668ece185e4ca06e7a38d70d6fa229a95c2a8a",
-      "after": "edad03c6664e2a7133679abd0035590e7f1733927ad964b1296080cf1eafd54f"
+      "after": "b886a26ed9ae9f711add6bb61bf72893d7239a33ebc6c1baf5050a9220a805dd"
     },
     "src/components/ui/LevelEncouragement.tsx": {
       "before": "d9af780c8288da757c24d167c19e66ea6b85e176e31e6f1c4706dcc0db49dc7a",

@@ -480,6 +480,8 @@
 .camp-frame main.camp-content :is(.camp-shadow-level, .camp-shadow-level-filter button)[data-level="A2"] { --lv: #0891b2; }
 .camp-frame main.camp-content :is(.camp-shadow-level, .camp-shadow-level-filter button)[data-level="B1"] { --lv: #7c3aed; }
 .camp-frame main.camp-content :is(.camp-shadow-level, .camp-shadow-level-filter button)[data-level="B2"] { --lv: #db2777; }
+.camp-frame main.camp-content :is(.camp-shadow-level, .camp-shadow-level-filter button)[data-level="C1"] { --lv: #c2410c; }
+.camp-frame main.camp-content :is(.camp-shadow-level, .camp-shadow-level-filter button)[data-level="C2"] { --lv: #1d4ed8; }
 .camp-frame main.camp-content .camp-shadow-thumb { position: relative; }
 .camp-frame main.camp-content .camp-shadow-thumb-level { position: absolute; top: 6px; left: 6px; z-index: 1; height: 22px; min-width: 32px; font-size: 11px; background: color-mix(in srgb, var(--lv) 88%, #000) !important; color: #fff !important; box-shadow: 0 4px 10px -4px rgba(0,0,0,.4); }
 .camp-frame main.camp-content .camp-shadow-level-filter { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
@@ -512,6 +514,8 @@ html.dark .camp-frame main.camp-content .camp-ai-allowance[data-empty="true"] { 
 .camp-frame main.camp-content .camp-shadow-seal[data-level="A2"] { --lv: #0891b2; }
 .camp-frame main.camp-content .camp-shadow-seal[data-level="B1"] { --lv: #7c3aed; }
 .camp-frame main.camp-content .camp-shadow-seal[data-level="B2"] { --lv: #db2777; }
+.camp-frame main.camp-content .camp-shadow-seal[data-level="C1"] { --lv: #c2410c; }
+.camp-frame main.camp-content .camp-shadow-seal[data-level="C2"] { --lv: #1d4ed8; }
 .camp-frame main.camp-content .camp-shadow-seal .camp-number-seal { color: var(--lv); filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--lv) 35%, transparent)); }
 .camp-frame main.camp-content .camp-shadow-seal .camp-number-seal > strong { font-size: .78rem; letter-spacing: .01em; }
 .camp-frame main.camp-content .camp-shadow-now-seal .camp-number-seal { width: 44px; height: 44px; flex-basis: 44px; }
