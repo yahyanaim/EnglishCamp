@@ -40,7 +40,7 @@ test('free deployment leaves paid assessment disabled and preserves the assessme
 
 test('cloud speech rejects unapproved personal text, malformed data, cross-origin requests and oversized bodies before contacting Microsoft',async()=>{
  let calls=0;const provider=async()=>{calls++;throw Error('must not call');};
- assert.ok(isFixedSpeech(fixed));assert.equal(neuralVoice('Hello'),'en-GB-SoniaNeural');assert.equal(neuralVoice('مرحبا'),'ar-SA-ZariyahNeural');
+ assert.ok(isFixedSpeech(fixed));assert.equal(neuralVoice('Hello'),'en-GB-SoniaNeural');assert.equal(neuralVoice('Hello','us'),'en-US-JennyNeural');assert.equal(neuralVoice('مرحبا','us'),'ar-SA-ZariyahNeural');assert.equal(neuralVoice('مرحبا'),'ar-SA-ZariyahNeural');
  for(const [request,status] of [
   [speech({text:'a private text never listed in any lesson 987654321'}),403],
   [speech('{bad'),400],[speech({text:12}),400],[speech({text:''}),400],

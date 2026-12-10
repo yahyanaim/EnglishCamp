@@ -880,6 +880,9 @@ html ::selection, html::selection { background:#7E22CE; color:white; }
 .camp-palette-options button { display:grid; justify-items:center; gap:7px; padding:12px 4px; border:1px solid var(--color-border-default); border-radius:10px; color:var(--color-text-primary); font-size:12px; background:var(--color-surface); }
 .camp-palette-options button[aria-pressed="true"] { border-color:var(--camp-purple); background:var(--camp-purple-soft); color:var(--camp-control-ink); }
 .camp-palette-options button > span { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; }
+.camp-palette-heading { margin:4px 0 6px; font-size:15px; font-weight:600; color:var(--color-text-primary); }
+.camp-voice-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.camp-palette-options .camp-voice-tag { border:1px solid var(--color-border-default); background:var(--color-surface); color:var(--camp-control-ink); font-size:11px; font-weight:700; }
 .camp-custom-accent { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-block:12px 18px; font-size:14px; }
 .camp-custom-accent input { width:64px; height:44px; padding:3px; border:1px solid var(--color-border-default); border-radius:8px; background:var(--color-surface); cursor:pointer; }
 .camp-accent-toggle { flex-shrink:0; color:var(--camp-control-ink); }

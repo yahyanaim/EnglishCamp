@@ -868,7 +868,7 @@
     },
     "src/components/ui/SpeakerButton.tsx": {
       "before": "96c9f4ef2078079ca46cbc350ab26cc56944e6da20f001525c5af2e7e78473f1",
-      "after": "31ff7b49783eb2cc422afb49e4b3601578fec39dc47f6ca5c125851211671bdf"
+      "after": "a77632bdd2f86bf9dd9610099a983c3da63a968b7af6c23eabc18ba355c525cf"
     },
     "src/components/ui/StudyTimer.tsx": {
       "before": "c33cc6586e4bd50469d020759c72ce7cda65cf25135bbb486dd39742d3d8265f",
@@ -976,7 +976,7 @@
     },
     "src/store/useSettings.ts": {
       "before": "4496e30c8374208df26749d3b36321f5eae99b5dbc5e70adadb5e9e9f8b03152",
-      "after": "4add725c26c33d60b5756f1bdc0006f5ca0dcbc7e8cc055969c77a53ca7ad5ff"
+      "after": "c02895d8f00489918358eb62f700ecd0886aee6890785d06614ada0ab4f96e55"
     },
     "src/store/useVocabulary.ts": {
       "before": "a6829a200eb7b7b727179e753ea065861434de4bc56e6ddbcec91bf4c961d0a4",
