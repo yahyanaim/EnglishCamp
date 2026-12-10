@@ -12,7 +12,7 @@ import type {ExamReview} from '@/components/final-exam/types';
 import '@/app/final-exam/final-exam.css';
 import './membership.css';
 
-type Paper={form?:string;id:string;version:number;level:string;title:string;modelledOn:{exam:string;formatSource:string};questions:number};
+type Paper={form?:string;id:string;version:number;level:string;title:string;modelledOn:{exam:string;formatSource:string};questions:number;inUse?:number|null};
 type Decision={paperId:string;version:number;status:'approved'|'withdrawn';decidedAt:number;note:string|null};
 type Attempt={id:string;level:string;status:'in_progress'|'submitted'|'confirmed';startedAt:number;submittedAt:number|null;passed:number|null;overall:number|null;certificateId:string|null;sessionsDone:number|null;name:string|null;number:number|null};
 type FullItem={id:string;kind:string;prompt:string;choices?:{id:string;text:string}[];answer?:string;answers?:string[];explanation?:string;points?:string[];questions?:string[]};
@@ -44,7 +44,7 @@ export function AdminFinalExams(){
 
    <section className="admin-data-card" aria-label="Papers"><header className="admin-data-header"><div><h2>Papers</h2><p>Learners see a paper only after you approve it. Read it first: questions, answers, explanations and recording scripts.</p></div></header>
     <ul className="admin-fx-papers">{(data.papers as Paper[]).map(p=>{const st=status(p);return <li key={p.id}>
-     <div><b>{p.level}</b> · {p.title} · {p.form} <span className="admin-fx-sub">v{p.version} · {p.questions} items · format of {p.modelledOn.exam}</span></div>
+     <div><b>{p.level}</b> · {p.title} · {p.form} <span className="admin-fx-sub">v{p.version} · {p.questions} items · format of {p.modelledOn.exam}</span>{st!=='approved'&&p.inUse?<span className="admin-fx-sub"> · Learners still get v{p.inUse} until you approve v{p.version}</span>:null}</div>
      <AdminStatus tone={st==='approved'?'good':'warning'}>{st==='approved'?'Approved':st==='withdrawn'?'Withdrawn':'Draft'}</AdminStatus>
      <Button type="button" variant="outline" size="sm" onClick={async()=>{try{setPreview((await adminRequest<{paper:FullPaper}>('exam-paper?id='+p.id)).paper);}catch(e){setProblem(e instanceof Error?e.message:'Paper unavailable.');}}}>Read the paper</Button>
      {st==='approved'?<Button type="button" variant="outline" size="sm" disabled={!!saving} onClick={()=>act('paper','exam-paper-decide',{paperId:p.id,version:p.version,action:'withdraw'},`${p.level} paper withdrawn. Learners can no longer start it.`)}>Withdraw</Button>

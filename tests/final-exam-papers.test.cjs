@@ -122,3 +122,18 @@ test('Form B has the same format and timing as Form A, with different content',(
  assert.deepEqual(Object.entries(EXAM_FORMS).filter(([,f])=>f.length>1).map(([l])=>l),['A1','A2','B1','B2','C1','C2']);
 });
 
+
+test('no part gives the same letter for every answer; C1 and C2 v2 only reorder v1 choices',()=>{
+ const {RETIRED_PAPERS}=require('../cloudflare/exams/index.ts');
+ for(const paper of ALL_PAPERS)for(const s of paper.sections)for(const p of s.parts){
+  const letters=p.items.filter(i=>i.kind==='choice'&&i.choices).map(i=>i.answer);
+  if(letters.length>=4)assert.ok(new Set(letters).size>1,paper.id+' '+p.id+' answers are all '+letters[0]);
+ }
+ for(const old of RETIRED_PAPERS){
+  const cur=ALL_PAPERS.find(p=>p.id===old.id);assert.ok(cur.version>old.version,old.id);
+  const strip=p=>JSON.parse(JSON.stringify(p,(k,v)=>k==='version'?undefined:k==='choices'?v.map(c=>c.text).sort():k==='answer'?undefined:v));
+  assert.deepEqual(strip(cur),strip(old),old.id+' changes only the order of choices');
+  const key=p=>Object.fromEntries(paperItems(p).filter(x=>x.item.choices).map(x=>[x.item.id,x.item.choices.find(c=>c.id===x.item.answer).text]));
+  assert.deepEqual(key(cur),key(old),old.id+' keeps the same correct answers');
+ }
+});
