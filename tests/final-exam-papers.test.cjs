@@ -119,6 +119,6 @@ test('Form B has the same format and timing as Form A, with different content',(
    const shared=[...texts(form)].filter(t=>texts(a).has(t));assert.deepEqual(shared,[],form.id+' repeats Form A');
   }
  }
- assert.deepEqual(Object.entries(EXAM_FORMS).filter(([,f])=>f.length>1).map(([l])=>l),['A1','A2','B1']);
+ assert.deepEqual(Object.entries(EXAM_FORMS).filter(([,f])=>f.length>1).map(([l])=>l),['A1','A2','B1','B2','C1','C2']);
 });
 
