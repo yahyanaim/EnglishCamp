@@ -51,7 +51,8 @@ export function ExamCalendarPlanner({ exam }: { exam: ExamId }) {
     else { setStart(tomorrow); setExamDate(defaultExamDate(tomorrow)); setTouched(false); }
     setOpen(true);
   };
-  useEffect(() => { if (asked && ready && profile) startOpen(); }, [asked, ready, !!profile]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The section renders after the record loads, so the browser cannot scroll to the hash by itself.
+  useEffect(() => { if (!asked || !ready) return; if (profile) startOpen(); requestAnimationFrame(() => document.getElementById("plan-calendar")?.scrollIntoView({ block: "start" })); }, [asked, ready, !!profile]); // eslint-disable-line react-hooks/exhaustive-deps
   const problem = examWindowProblem(start, examDate) || (moving && examDate <= localDateKey(new Date()) ? "Choose an exam date after today." : "");
   const draft: ExamSchedule | null = useMemo(() => {
     if (problem) return null;

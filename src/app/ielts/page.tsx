@@ -150,12 +150,12 @@ export default function IELTSPage() {
         </Card>
 
         <div className="flex flex-wrap gap-4">
-          <Link href="/levels/band4-5">
+          <Link href="/levels/band5-6">
             <span className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-primary)] text-[var(--color-on-brand)] rounded-[var(--radius-lg)] font-display font-extrabold hover:bg-[var(--color-primary-dark)] transition-all">
               Start IELTS Preparation <ChevronRight className="w-4 h-4" />
             </span>
           </Link>
-          <Link href="/mock-exam">
+          <Link href="/mock-exam?exam=ielts-academic">
             <span className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-surface)] text-[var(--color-text-primary)] rounded-[var(--radius-lg)] font-display font-extrabold border border-[var(--color-border-default)] hover:border-[var(--color-primary)] transition-all">
               Take IELTS Mock Test <ExternalLink className="w-4 h-4" />
             </span>

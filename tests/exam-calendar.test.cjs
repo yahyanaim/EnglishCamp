@@ -129,3 +129,12 @@ test('M6: Plan my calendar on each exam course page; modules come from that cour
  for(const [page,c] of [['src/app/ielts/page.tsx','band5-6'],['src/app/toefl/page.tsx','band6-7']])assert.ok(fs.readFileSync(page,'utf8').includes(`/levels/${c}#plan-calendar`));
  const hub=fs.readFileSync('src/app/study-plan/page.tsx','utf8');assert.match(hub,/<ExamCalendar record=/);assert.match(hub,/camp-plan-both/);
 });
+
+test('M6 follow-up: guide buttons open their own course and mock; anchored sections scroll into view after loading',()=>{
+ for(const [page,c,exam] of [['src/app/ielts/page.tsx','band5-6','ielts-academic'],['src/app/toefl/page.tsx','band6-7','toefl-ibt']]){
+  const src=fs.readFileSync(page,'utf8');assert.ok(!src.includes('href="/levels/band4-5"'),page+' no longer sends learners to the B2 First course');
+  assert.ok(src.includes(`<Link href="/levels/${c}">`));assert.ok(src.includes(`/mock-exam?exam=${exam}`));
+ }
+ assert.match(fs.readFileSync('src/components/placement/ExamCalendarPlanner.tsx','utf8'),/getElementById\("plan-calendar"\)\?\.scrollIntoView/);
+ assert.match(fs.readFileSync('src/components/placement/ExamCalendar.tsx','utf8'),/getElementById\("exam-calendar"\)\?\.scrollIntoView/);
+});
