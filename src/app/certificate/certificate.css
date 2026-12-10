@@ -84,3 +84,16 @@
 /* A sample sheet (shown on the final exam page before the learner has a certificate). */
 .camp-cert-sheet[data-sample] { overflow: hidden; }
 .camp-cert-sheet[data-sample]::after { content: "Sample"; position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 900 11cqw/1 var(--font-display), Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(126, 34, 206, .09); transform: rotate(-18deg); }
+/* M10: share panel. */
+.camp-cert-share { display: grid; gap: 12px; padding: 18px 20px; border-radius: 18px; background: var(--color-surface); border: 1px solid var(--color-border-default); text-align: left; }
+.camp-cert-share h2 { margin: 0; font: 800 18px/1.3 var(--font-display), Nunito, sans-serif; color: var(--color-text-primary); }
+.camp-cert-share > p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+.camp-cert-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.camp-cert-share-row button { min-height: 44px; gap: 8px; }
+.camp-cert-share-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: var(--radius-md, 12px); border: 1px solid var(--color-border-default); background: var(--color-surface); color: var(--camp-control-ink, var(--camp-purple)); font-size: 14px; font-weight: 700; text-decoration: none; transition: border-color .15s ease, background-color .15s ease; }
+.camp-cert-share-link:hover { border-color: var(--camp-purple); background: var(--camp-purple-soft, transparent); }
+.camp-cert-share-link:focus-visible { outline: 2px solid var(--camp-purple); outline-offset: 2px; }
+.camp-cert-share-link[data-primary] { background: var(--camp-purple); border-color: var(--camp-purple); color: #fff; }
+.camp-cert-share-note { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+.camp-cert-share-error { margin: 0; font-size: 14px; color: var(--color-text-danger, #b91c1c); }
+@media print { .camp-cert-share { display: none !important; } }

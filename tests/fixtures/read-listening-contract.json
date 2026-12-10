@@ -7,7 +7,7 @@
     },
     "cloudflare/worker.ts": {
       "before": "004c1022a1b6679c39615ae3dfe6e66d62b56e88fcbb771c4d69a65723e160c7",
-      "after": "6f4c626fce284b9ff1fc6228db0604ce712de91d353340061c2e8ec682174c90"
+      "after": "2ecb1a2fa6b2c865f05d9d46c5850615a98465aa749424076e18a11a9d46dfc0"
     },
     "src/app/membership/page.tsx": {
       "before": "793f15e348cc49cdc6704fe46da3168c1d500f25e2e873dc06c432dde6b9b056",
@@ -147,7 +147,7 @@
     },
     "cloudflare/learners.ts": {
       "before": "7b8daf41e94884732af0f33e9c47040cfe70a0a107c751b20f34878adec1461b",
-      "after": "125d9f55239aa7e1f85b92f9f4d87156505fe3682a26bcc4260552676a65b241"
+      "after": "3785f469da031e8c1e24646a2fd3e6bb325fb98e78bbf0bb4538b8485d710eca"
     },
     "src/app/mobile.css": {
       "before": "6051a0a6d017eb3d3fdae26cb5abebd36d875243c1f62f50f1b509cd358c3034",
@@ -311,7 +311,7 @@
     },
     "cloudflare/access.ts": {
       "before": "d8f9db5c0ecd7c89c59d0d2b67653fb1e3a25fd60d355ed0523760e1f5308f73",
-      "after": "37a1e6bdc315b80f9690c00087e0b4f3c1b24b25bd49397735ffeca36fdfac1c"
+      "after": "a4961d0e85ec84e5849327d64081071ed250b2ab58576d0e2fce8d844615776c"
     },
     "cloudflare/assetCoverage.json": {
       "before": "f94c7b2769ae7a9f0309a201a2f8a3662c754f1bd8fa0e992084d012addf7d42",

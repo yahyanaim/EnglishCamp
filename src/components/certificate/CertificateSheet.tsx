@@ -5,7 +5,7 @@ import { BrandMark } from "@/components/brand/BrandMark";
 import "@/app/certificate/certificate.css";
 
 export type CertificateSkill = "reading" | "listening" | "writing" | "speaking";
-export type CertificateData = { id: string; kind: string; name: string; level: string; levelName: string; skills: Record<CertificateSkill, { level: string | null }>; testVersion?: string; issuedAt: number; revokedAt: number | null };
+export type CertificateData = { id: string; kind: string; name: string; level: string; levelName: string; skills: Record<CertificateSkill, { level: string | null }>; testVersion?: string; issuedAt: number; revokedAt: number | null; public?: boolean; startLevel?: string | null; sessionsDone?: number | null; hours?: number | null };
 
 const SKILLS: [CertificateSkill, string][] = [["reading", "Reading"], ["listening", "Listening"], ["writing", "Writing"], ["speaking", "Speaking"]];
 const day = (s: number) => new Date(s * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });

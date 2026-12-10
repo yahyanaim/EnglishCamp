@@ -49,3 +49,7 @@
 .admin-learner-paths dd + small { display: block; margin-top: 4px; font-size: 11px; color: var(--color-text-secondary); }
 .admin-exam-plans { display: grid; gap: 8px; }
 .admin-exam-plans h3 { margin: 0; font-size: 13px; font-weight: 700; color: var(--color-text-secondary); }
+.admin-cert-shares dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0; padding: 0 16px 16px; }
+.admin-cert-shares dl > div { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--camp-purple, #7c3aed) 6%, transparent); }
+.admin-cert-shares dt { font-size: 12px; color: var(--color-text-secondary); }
+.admin-cert-shares dd { margin: 4px 0 0; font: 800 22px/1.1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-text-primary); }

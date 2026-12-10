@@ -18,7 +18,7 @@ import {contentCatalogueResponse} from './learningContent';
 import {withSecurityHeaders} from './securityHeaders';
 import { gatedCacheControl } from './cachePolicy';
 import { placementWithLimits, type PlacementLimitEnv } from './placementLimits';
-import { publicCertificateResponse } from './certificates';
+import { certificatePreview, certificateShareResponse, publicCertificateResponse } from './certificates';
 
 type Env = SpeechEnv & LearnerEnv & CoachEnv & PronunciationEnv & PlacementLimitEnv & { ASSETS: { fetch(request: Request): Promise<Response> } };
 const json = (body: object, status: number) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -30,6 +30,8 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
     if (legacy || locale) { if (legacy) parts[0] = englishRoutes[legacy]; url.pathname = '/' + parts.join('/'); return Response.redirect(url.toString(), 308); }
     const denied=await accessGuard(request,env);if(denied)return denied;
     if (url.pathname.startsWith('/api/')) {
+      const share=url.pathname.match(/^\/api\/certificates\/([A-Za-z0-9]{1,40})\/share$/);
+      if(share)return env.LEARNERS_DB?certificateShareResponse(request,env.LEARNERS_DB,share[1]):json({error:'Certificates are unavailable.'},503);
       const certificate=url.pathname.match(/^\/api\/certificates\/([A-Za-z0-9]{1,40})$/);
       if(certificate)return env.LEARNERS_DB?publicCertificateResponse(request,env.LEARNERS_DB,certificate[1]):json({error:'Certificates are unavailable.'},503);
       if(url.pathname.startsWith('/api/billing/'))return billingResponse(request,env);
@@ -55,6 +57,7 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
     // /certificate/<id> is one exported page that reads the ID from the address.
     const certificatePage = /^\/certificate\/[A-Za-z0-9]{1,40}\/?$/.test(url.pathname);
     const asset = await env.ASSETS.fetch(certificatePage ? new Request(new URL('/certificate', url), request) : request);
+    if (certificatePage && asset.ok && (asset.headers.get('content-type') || '').includes('text/html')) return certificateWithPreview(asset, url, env);
     if (asset.status !== 404) {
       if(decodeURIComponent(url.pathname).startsWith('/admin/')||(invitationRequired(env)&&!publicAccessPath(url.pathname))){
         const response=new Response(asset.body,asset);response.headers.set('Cache-Control',gatedCacheControl(url.pathname));response.headers.set('Vary','Cookie');return response;
@@ -75,3 +78,26 @@ export default {
     return response;
   }
 };
+
+const escapeAttr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/**
+ * M10: link previews for /certificate/<id>. Social sites read these tags without running the page:
+ * a level image (one per level, built once) and "<name> reached B1 English" for a public certificate.
+ */
+async function certificateWithPreview(asset: Response, url: URL, env: Env) {
+  const id = url.pathname.split('/')[2] || '', found = env.LEARNERS_DB ? await certificatePreview(env.LEARNERS_DB, id.toUpperCase()) : null;
+  const title = found ? `${found.name} reached ${found.level} English` : 'EnglishCamp certificate';
+  const description = found ? `Level ${found.level} certificate from EnglishCamp. Check it with its ID.` : 'Check an EnglishCamp certificate with its ID.';
+  const image = found ? `${url.origin}/media/certificates/level-${found.level}.png` : `${url.origin}/media/brand/englishcamp-mascot-256.png`;
+  const tags = [
+    `<meta property="og:type" content="website">`, `<meta property="og:site_name" content="EnglishCamp">`,
+    `<meta property="og:title" content="${escapeAttr(title)}">`, `<meta property="og:description" content="${escapeAttr(description)}">`,
+    `<meta property="og:url" content="${escapeAttr(url.origin + url.pathname.replace(/\/$/, ''))}">`, `<meta property="og:image" content="${escapeAttr(image)}">`,
+    ...(found ? [`<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`] : []),
+    `<meta name="twitter:card" content="${found ? 'summary_large_image' : 'summary'}">`, `<meta name="twitter:title" content="${escapeAttr(title)}">`, `<meta name="twitter:image" content="${escapeAttr(image)}">`,
+  ].join('');
+  const html = (await asset.text()).replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(title)} | EnglishCamp</title>`).replace('</head>', tags + '</head>');
+  const headers = new Headers(asset.headers); headers.delete('content-length'); headers.delete('etag');
+  headers.set('Cache-Control', 'public, max-age=60'); headers.set('X-Robots-Tag', 'noindex');
+  return new Response(html, { status: 200, headers });
+}

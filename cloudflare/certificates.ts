@@ -69,6 +69,14 @@ export async function learnerCertificates(db:LearnerDatabase,learnerId:string){
 export async function learnerCertificateResponse(request:Request,db:LearnerDatabase,learnerId:string,body?:unknown){
  try{
   if(request.method==='GET')return accessJson({certificates:await learnerCertificates(db,learnerId)});
+  // M10: the learner can make a certificate's verify page private (no name shown) and public again at any time.
+  if(request.method==='PUT'){
+   const b=(body||{}) as Record<string,unknown>,id=typeof b.id==='string'?b.id:'';
+   if(!validCertificateId(id)||typeof b.public!=='boolean')throw new CertificateError('Choose a certificate and whether its page is public.');
+   const r=await db.prepare('UPDATE cloud_certificates SET public=? WHERE id=? AND learner_id=?').bind(b.public?1:0,id,learnerId).run();
+   if(!r.meta.changes)throw new CertificateError('Certificate not found.',404);
+   return accessJson({ok:true,id,public:b.public});
+  }
   // Issuing opens with the end-of-programme test (step 8). The first CEFR test keeps its downloadable certificate.
   if(request.method==='POST'&&!ISSUING_OPEN)return accessJson({error:'Certificates are issued after the final test of your programme.'},404);
   if(request.method!=='POST')return accessJson({error:'Method not allowed.'},405);
@@ -99,6 +107,31 @@ export async function publicCertificateResponse(request:Request,db:LearnerDataba
   ...(r.kind==='achievement'?{startLevel:r.start_level,sessionsDone:r.sessions_done,hours:r.hours}:{})},{headers:{'Cache-Control':'public, max-age=60','X-Robots-Tag':'noindex'}});
 }
 
+// ---- M10: share counts ----
+
+export const SHARE_PLATFORMS=['linkedin-profile','linkedin','x','facebook','whatsapp','copy','image','native'] as const;
+/** Counts one share of a public certificate on one platform. Numbers only; a short per-address limit stops inflation. */
+export async function certificateShareResponse(request:Request,db:LearnerDatabase,id:string){
+ if(request.method!=='POST')return accessJson({error:'Method not allowed.'},405);
+ if(request.headers.get('origin')!==new URL(request.url).origin)return accessJson({error:'Share from the certificate page.'},403);
+ let platform='';try{const b=await request.json() as {platform?:unknown};platform=typeof b?.platform==='string'?b.platform:'';}catch{/* checked below */}
+ if(!validCertificateId(id)||!(SHARE_PLATFORMS as readonly string[]).includes(platform))return accessJson({error:'Unknown platform.'},400);
+ const c=await db.prepare('SELECT public,revoked_at FROM cloud_certificates WHERE id=?').bind(id).first<{public:number;revoked_at:number|null}>();
+ if(!c||c.public!==1||c.revoked_at)return accessJson({error:'This certificate is not public.'},404);
+ const end=(Math.floor(now()/3600)+1)*3600;
+ const ok=await db.prepare('INSERT INTO cloud_auth_limits(bucket,attempts,expires_at) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1 WHERE attempts<20 RETURNING attempts').bind(await accessHash(`share:${id}:${request.headers.get('CF-Connecting-IP')||'local'}:${end}`),end).first();
+ if(!ok)return accessJson({ok:true,counted:false});
+ await db.prepare('INSERT INTO cloud_certificate_shares(certificate_id,platform,count) VALUES(?,?,1) ON CONFLICT(certificate_id,platform) DO UPDATE SET count=count+1').bind(id,platform).run();
+ return accessJson({ok:true,counted:true});
+}
+
+/** Link preview text for /certificate/<id>: the name and level of a public, valid certificate. */
+export async function certificatePreview(db:LearnerDatabase,id:string){
+ if(!validCertificateId(id))return null;
+ const r=await db.prepare('SELECT name_on_certificate,level,public,revoked_at FROM cloud_certificates WHERE id=?').bind(id).first<{name_on_certificate:string;level:string;public:number;revoked_at:number|null}>().catch(()=>null);
+ return r&&r.public===1&&!r.revoked_at?{name:r.name_on_certificate,level:r.level}:null;
+}
+
 // ---- Owner ----
 
 const PAGE=20;
@@ -114,8 +147,10 @@ export async function certificateReport(url:URL,db:LearnerDatabase){
  const total=(await db.prepare(`SELECT COUNT(*) total FROM cloud_certificates c WHERE ${filter}`).bind(...args).first<{total:number}>())?.total||0;
  const current=Math.min(page,Math.max(1,Math.ceil(total/PAGE)));
  const rows=await list(db,`SELECT ${asJson('c.')} payload FROM (SELECT c.*,l.number FROM cloud_certificates c LEFT JOIN cloud_learners l ON l.id=c.learner_id WHERE ${filter} ORDER BY c.issued_at DESC,c.id LIMIT ${PAGE} OFFSET ?) c`,[...args,(current-1)*PAGE]);
+ const shares=await list(db,"SELECT json_group_array(json_object('platform',platform,'count',n)) payload FROM (SELECT platform,SUM(count) n FROM cloud_certificate_shares GROUP BY platform ORDER BY platform)",[]).catch(()=>[]);
  const counts=await db.prepare("SELECT COUNT(*) total,COALESCE(SUM(kind='placement'),0) placement,COALESCE(SUM(kind='achievement'),0) achievement,COALESCE(SUM(revoked_at IS NOT NULL),0) revoked,COALESCE(SUM(issued_at>?),0) month FROM cloud_certificates").bind(now()-30*86400).first<Record<string,number>>();
- return{page:current,pageSize:PAGE,total,counts:counts||{},items:rows.map(r=>({...row(r),learnerId:r.learner_id,number:r.number,revokedReason:r.revoked_reason||null}))};
+ const ids=rows.map(r=>String(r.id)),perItem=ids.length?Object.fromEntries((await list(db,`SELECT json_group_array(json_array(certificate_id,n)) payload FROM (SELECT certificate_id,SUM(count) n FROM cloud_certificate_shares WHERE certificate_id IN (${ids.map(()=>'?').join(',')}) GROUP BY certificate_id)`,ids).catch(()=>[])) as unknown as [string,number][]):{};
+ return{page:current,pageSize:PAGE,total,counts:counts||{},shares,items:rows.map(r=>({...row(r),shares:(perItem as Record<string,number>)[String(r.id)]||0,learnerId:r.learner_id,number:r.number,revokedReason:r.revoked_reason||null}))};
 }
 
 export async function revokeCertificate(db:LearnerDatabase,body:Record<string,unknown>){
