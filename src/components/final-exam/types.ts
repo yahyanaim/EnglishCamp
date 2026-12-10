@@ -17,13 +17,15 @@ export type PublicPaper = { id: string; level: string; version: number; title: s
 export type ExamLevelStatus =
   | { level: string; upcoming: true }
   | { level: string; upcoming?: false; title: string; modelledOn: string; minutes: number; sections: { id: SectionId; title: string; minutes: number }[]; available: boolean; paid: boolean; adminGranted: boolean; transferPending: boolean };
-export type ExamAttemptSummary = { id: string; level: string; status: 'in_progress' | 'submitted' | 'confirmed'; startedAt: number; deadline: number; submittedAt: number | null; passed: number | null; certificateId: string | null; overall: number | null };
+export type ExamAttemptSummary = { id: string; level: string; status: 'in_progress' | 'submitted' | 'confirmed'; startedAt: number; deadline: number; submittedAt: number | null; passed: number | null; certificateId: string | null; sessionsDone?: number | null; overall: number | null };
 export type ExamStatus = {
   plan: { kind: string; startingLevel: string; target: string; startDate: string; examOpensAt: number | null } | null;
   levels: ExamLevelStatus[]; attempts: ExamAttemptSummary[];
   price: { usd: string; mad: number }; paypal: boolean;
   transfer: { priceMad: number; holder: string; bank: string; rib: string; instructions: string } | null;
   pass: { overall: number; section: number }; writingAvailable: boolean;
+  /** M10: sessions needed for the certificate, from the learner's CEFR plan; null without a plan. */
+  certificate?: { share: number; total: number; required: number } | null;
 };
 export type PaperView = {
   attemptId: string; status: string; startedAt: number; deadline: number; now: number; paper: PublicPaper;

@@ -107,7 +107,7 @@ test('M6: the server keeps exam plans as their own kind, with the exam and its d
  assert.match(sql,/ADD COLUMN exam TEXT/);assert.match(sql,/ADD COLUMN exam_date TEXT/);assert.match(sql,/DROP INDEX IF EXISTS cloud_study_plans_active;/);
  assert.match(sql,/UNIQUE INDEX IF NOT EXISTS cloud_study_plans_active_kind ON cloud_study_plans\(learner_id, kind = 'exam'\) WHERE archived_at IS NULL/);
  // Everything that means "the CEFR plan" ignores exam rows.
- const finalExam=fs.readFileSync('cloudflare/finalExam.ts','utf8');assert.equal((finalExam.match(/cloud_study_plans[^;]*archived_at IS NULL(?! AND (p\.)?kind<>\\'exam\\')/g)||[]).length,0);
+ const finalExam=fs.readFileSync('cloudflare/finalExam.ts','utf8');assert.equal((finalExam.match(/cloud_study_plans[^;]*archived_at IS NULL(?! AND (p\.)?kind<>(\\'|')exam(\\'|'))/g)||[]).length,0);
  const reports=fs.readFileSync('cloudflare/adminReports.ts','utf8');assert.match(reports,/examPlan:await db\.prepare/);assert.match(reports,/GROUP BY exam/);
 });
 

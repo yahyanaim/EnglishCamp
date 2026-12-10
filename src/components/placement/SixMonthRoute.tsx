@@ -5,6 +5,8 @@ import { BookOpen, CalendarDays, CheckCircle2, Circle, ExternalLink, Flag, Gradu
 import { RouteCalendar } from "@/components/placement/RouteCalendar";
 import { PlanPaymentCard } from "@/components/placement/PlanPaymentCard";
 import { usePlanAccess } from "@/components/placement/usePlanAccess";
+import { useCertificateRule } from "@/components/placement/useCertificateRule";
+import { certificateProgress } from "@/lib/certificateRule";
 import { useSessionProfile } from "@/components/session/SessionProvider";
 import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, ROUTE_LANGUAGE, ROUTE_SOURCES, ROUTE_WEEKS, type RouteComponent } from "@/lib/sixMonthRouteData";
 import { buildSixMonthRoute, routeCalendar, routeReviewKey, type RouteReview } from "@/lib/sixMonthRoute";
@@ -42,6 +44,7 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
   const [notice, setNotice] = useState("");
   const { profile } = useSessionProfile();
   const { membership, locked } = usePlanAccess(record, !!profile?.cloudId);
+  const rule = useCertificateRule(!!profile?.cloudId && isFixedPlan(schedule)), certificate = rule ? certificateProgress(rule, completed) : null;
   // Preview: week 1 is fully usable; later weeks show titles until the learner subscribes.
   const lockedWeek = (week: number) => locked && week > 1;
   const lessonWeek = useMemo(() => new Map(route.sessions.filter(x => x.lesson).map(x => [x.lesson!.key, x.week])), [route.sessions]);
@@ -62,6 +65,7 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
           <p>{ROUTE_WEEKS} weeks · {schedule.days.length} {schedule.days.length === 1 ? "session" : "sessions"} a week · {schedule.minutes} minutes{fixed ? ` · rest day ${new Date(2026, 10, 1 + (schedule.restDay ?? 0)).toLocaleDateString(undefined, { weekday: "long" })}` : ""} · starts {new Date(schedule.startDate + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</p>
           <div className="camp-route-progress" role="progressbar" aria-label="Route sessions completed" aria-valuemin={0} aria-valuemax={route.sessions.length} aria-valuenow={completed}><span style={{ width: `${(completed / Math.max(1, route.sessions.length)) * 100}%` }} /></div>
           <p className="camp-route-progress-label">{completed} of {route.sessions.length} sessions done · week {currentWeek} of {ROUTE_WEEKS}</p>
+          {certificate && <p className="camp-route-certificate" data-met={!certificate.left}><strong>{certificate.line}</strong> · {certificate.detail}</p>}
         </div>
         <aside className="camp-route-exam">
           <GraduationCap size={22} aria-hidden="true" />

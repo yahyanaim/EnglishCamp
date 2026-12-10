@@ -67,7 +67,7 @@ test('PayPal checkout, server-side capture, week-26 lock, server scoring and own
   assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,409,'no six-month plan: not open');
   setPlan(f,id,isoDaysAgo(100));assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,409,'before week 26');
   f.sql.prepare('UPDATE cloud_study_plans SET start_date=? WHERE learner_id=?').run(isoDaysAgo(180),id);
-  const started=await exam(f,'start',{level:'B1'},cookie);assert.equal(started.status,201);const {attemptId}=await started.json();
+  const started=await exam(f,'start',{level:'B1',sessionsDone:150},cookie);assert.equal(started.status,201);const {attemptId}=await started.json();
   assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,409,'one attempt in progress');
   const view=await(await f.call('/api/exam/paper?attempt='+attemptId,undefined,cookie)).json();
   assert.ok(!/"answer"|"explanation"|"turns"/.test(JSON.stringify(view.paper)),'no keys before submission');
@@ -85,8 +85,8 @@ test('PayPal checkout, server-side capture, week-26 lock, server scoring and own
   // The owner reviews the productive work and confirms; a pass issues the end-of-programme certificate.
   const confirmed=await(await admin(f,'exam-confirm',{attemptId,writing:70,speaking:65,note:'Checked'},c)).json();
   assert.equal(confirmed.score.passed,true);assert.match(confirmed.certificateId,/^[A-HJ-NP-Z2-9]{16}$/);
-  const cert=f.sql.prepare('SELECT kind,level,start_level,result_id FROM cloud_certificates WHERE id=?').get(confirmed.certificateId);
-  assert.deepEqual({...cert},{kind:'achievement',level:'B1',start_level:'A2',result_id:attemptId});
+  const cert=f.sql.prepare('SELECT kind,level,start_level,result_id,sessions_done,hours FROM cloud_certificates WHERE id=?').get(confirmed.certificateId);
+  assert.deepEqual({...cert},{kind:'achievement',level:'B1',start_level:'A2',result_id:attemptId,sessions_done:150,hours:225});
   const again=await(await admin(f,'exam-confirm',{attemptId,writing:70,speaking:65},c)).json();assert.equal(again.certificateId,confirmed.certificateId,'no second certificate');
   assert.equal((await exam(f,'start',{level:'B1'},cookie)).status,402,'one payment, one attempt');
  }finally{global.fetch=original;}
@@ -149,4 +149,40 @@ test('the final exam costs US$3 and shows the certificate the learner can earn',
  const sheet=fs.readFileSync('src/components/certificate/CertificateSheet.tsx','utf8');
  assert.match(sheet,/sample \? "XXXX XXXX XXXX"/,'a sample never shows a real-looking ID');
  assert.match(fs.readFileSync('src/app/certificate/page.tsx','utf8'),/CertificateSheet as Sheet/,'the real certificate uses the same sheet');
+});
+
+test('M10: the certificate needs the admin share of plan sessions (75% of 156 = 117 by default)',async()=>{
+ const f=fixture();
+ const{id,cookie}=await f.learner();const c=await owner(f);await approve(f,c);
+ setPlan(f,id,isoDaysAgo(180));
+ f.sql.prepare("INSERT INTO cloud_exam_unlocks(id,learner_id,level,method,status,created_at,paid_at) VALUES('u-1',?,'B1','admin','paid',unixepoch(),unixepoch())").run(id);
+ const st=await(await exam(f,'status',undefined,cookie)).json();assert.deepEqual(st.certificate,{share:75,total:156,required:117});
+ assert.deepEqual((await(await exam(f,'rule',undefined,cookie)).json()).certificate,{share:75,total:156,required:117});
+ const {attemptId}=await(await exam(f,'start',{level:'B1',sessionsDone:116},cookie)).json();
+ await exam(f,'save',{attemptId,answers:keys('B1')},cookie);await exam(f,'submit',{attemptId},cookie);
+ const confirmed=await(await admin(f,'exam-confirm',{attemptId,writing:80,speaking:80},c)).json();
+ assert.equal(confirmed.score.passed,true);assert.equal(confirmed.certificateId,null,'116 sessions: no certificate yet');assert.equal(confirmed.sessionsLeft,1,'1 session left');
+ assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM cloud_certificates WHERE kind='achievement'").get().n,0);
+ const still=await(await exam(f,'progress',{sessionsDone:116},cookie)).json();assert.deepEqual(still.issued,[]);assert.equal(still.sessionsLeft,1);
+ assert.equal((await exam(f,'progress',{sessionsDone:-3},cookie)).status,400);
+ const done=await(await exam(f,'progress',{sessionsDone:117},cookie)).json();assert.equal(done.issued.length,1,'117 sessions: the certificate is issued');
+ const cert=f.sql.prepare('SELECT kind,level,sessions_done,hours,result_id FROM cloud_certificates WHERE id=?').get(done.issued[0]);
+ assert.deepEqual({...cert},{kind:'achievement',level:'B1',sessions_done:117,hours:176,result_id:attemptId});
+ assert.deepEqual((await(await exam(f,'progress',{sessionsDone:140},cookie)).json()).issued,[],'only one certificate');
+ assert.equal(f.sql.prepare('SELECT sessions_done FROM cloud_certificates WHERE id=?').get(done.issued[0]).sessions_done,117,'the issued certificate keeps its count');
+ // The admin share changes the number learners see on their next visit.
+ assert.equal((await admin(f,'exam-settings',{priceMad:0,passOverall:60,passSection:40,certificateShare:49},c)).status,400);
+ assert.equal((await admin(f,'exam-settings',{priceMad:0,passOverall:60,passSection:40,certificateShare:90},c)).status,200);
+ assert.deepEqual((await(await exam(f,'rule',undefined,cookie)).json()).certificate,{share:90,total:156,required:141});
+ const a=(await(await admin(f,'exams',undefined,c)).json());assert.equal(a.settings.certificateShare,90);assert.equal(a.attempts[0].sessionsDone,117);
+});
+
+test('M10: learners see the rule in the plan and on the final-exam card',()=>{
+ const {certificateProgress}=require('../src/lib/certificateRule.ts');
+ assert.deepEqual(certificateProgress({share:75,total:156,required:117},98),{left:19,line:'Certificate: 117 of 156 sessions needed · you have 98',detail:'19 sessions left before the certificate can be issued.'});
+ assert.equal(certificateProgress({share:75,total:156,required:117},116).detail,'1 session left before the certificate can be issued.');
+ assert.equal(certificateProgress({share:75,total:156,required:117},117).left,0);
+ assert.match(fs.readFileSync('src/components/placement/SixMonthRoute.tsx','utf8'),/certificate\.line/);
+ const page=fs.readFileSync('src/app/final-exam/page.tsx','utf8');assert.match(page,/certificateProgress\(status\.certificate, sessionsDone\)/);assert.match(page,/examApi<\{ issued: string\[\] \}>\("progress", \{ sessionsDone \}\)/);
+ assert.match(fs.readFileSync('migrations/0024_certificate_rule.sql','utf8'),/certificate_share INTEGER NOT NULL DEFAULT 75/);
 });
