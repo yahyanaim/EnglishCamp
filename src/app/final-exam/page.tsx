@@ -43,8 +43,8 @@ function TransferForm({ level, status, onSent }: { level: string; status: ExamSt
 export default function FinalExamPage() {
   const { profile } = useSessionProfile();
   const { record, ready: recordReady } = usePlacementRecord();
-  // Plan sessions are counted on this device; the count goes with the exam so the certificate rule can be checked.
-  const sessionsDone = record.schedule ? planDoneCount(record) : 0;
+  // Done sessions are counted on the server (sessions of weeks that have started); until it answers, show this device's count.
+  const localDone = record.schedule ? planDoneCount(record) : 0;
   const [status, setStatus] = useState<ExamStatus | null>(null), [screen, setScreen] = useState<Screen>({ kind: "home" });
   const [error, setError] = useState(""), [notice, setNotice] = useState(""), [busy, setBusy] = useState(""), [consent, setConsent] = useState(false), [transferFor, setTransferFor] = useState("");
 
@@ -71,15 +71,15 @@ export default function FinalExamPage() {
     })();
   }, [load, openAttempt]);
 
-  // Report the session count once the status is known; a pass waiting for sessions gets its certificate here.
+  // Once the status is known, ask the server to check the rule: a pass waiting for sessions gets its certificate here.
   useEffect(() => {
     if (!status?.certificate || !recordReady || !record.schedule) return;
     let alive = true;
-    examApi<{ issued: string[] }>("progress", { sessionsDone })
+    examApi<{ issued: string[] }>("progress", {})
       .then(r => { if (alive && r.issued?.length) { setNotice("You have done enough sessions: your certificate is issued."); void load(); } })
       .catch(() => { /* the count is sent again on the next visit */ });
     return () => { alive = false; };
-  }, [!!status?.certificate, recordReady, sessionsDone]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [!!status?.certificate, recordReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function pay(level: string) {
     setBusy("pay-" + level); setError("");
@@ -88,7 +88,7 @@ export default function FinalExamPage() {
   }
   async function start(level: string) {
     setBusy("start"); setError("");
-    try { const { attemptId } = await examApi<{ attemptId: string }>("start", { level, sessionsDone }); if (consent) { try { localStorage.setItem("final-" + attemptId + "-consent", "1"); } catch { /* private mode */ } } await openAttempt(attemptId, false); }
+    try { const { attemptId } = await examApi<{ attemptId: string }>("start", { level }); if (consent) { try { localStorage.setItem("final-" + attemptId + "-consent", "1"); } catch { /* private mode */ } } await openAttempt(attemptId, false); }
     catch (e) { setError(e instanceof Error ? e.message : "The exam could not be started."); setBusy(""); }
   }
 
@@ -105,6 +105,7 @@ export default function FinalExamPage() {
 
   if (!status) return <PageWrapper><div className="camp-hub-v2 camp-fx-page space-y-6">{error ? <p className="camp-fx-error" role="alert">{error}</p> : <PageLoading label={busy === "capture" ? "Confirming your payment" : "Loading the final exam"} />}</div></PageWrapper>;
 
+  const sessionsDone = status.sessionsDone ?? localDone;
   const target = status.plan?.target, opens = status.plan?.examOpensAt || null, now = Date.now() / 1000;
   const inProgress = status.attempts.find(a => a.status === "in_progress" && a.deadline > now);
 

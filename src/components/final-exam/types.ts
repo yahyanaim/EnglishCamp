@@ -26,6 +26,8 @@ export type ExamStatus = {
   pass: { overall: number; section: number }; writingAvailable: boolean;
   /** M10: sessions needed for the certificate, from the learner's CEFR plan; null without a plan. */
   certificate?: { share: number; total: number; required: number } | null;
+  /** Done plan sessions counted on the server. */
+  sessionsDone?: number;
 };
 export type PaperView = {
   attemptId: string; status: string; startedAt: number; deadline: number; now: number; paper: PublicPaper;
