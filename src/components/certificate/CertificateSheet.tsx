@@ -1,4 +1,5 @@
 "use client";
+import { LEVEL_TITLE } from "@/data/levelTitles";
 import { useMemo } from "react";
 import QRCode from "qrcode";
 import { BrandMark } from "@/components/brand/BrandMark";
@@ -10,7 +11,7 @@ export type CertificateData = { id: string; kind: string; name: string; level: s
 const SKILLS: [CertificateSkill, string][] = [["reading", "Reading"], ["listening", "Listening"], ["writing", "Writing"], ["speaking", "Speaking"]];
 const day = (s: number) => new Date(s * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const spaced = (id: string) => id.replace(/(.{4})(?=.)/g, "$1 ");
-export const CERTIFICATE_LEVEL_NAME: Record<string, string> = { "Pre-A1": "Foundations", A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced", C2: "Proficient" };
+export const CERTIFICATE_LEVEL_NAME: Record<string, string> = LEVEL_TITLE;
 
 function Qr({ value }: { value: string }) {
   const path = useMemo(() => { const q = QRCode.create(value, { errorCorrectionLevel: "M" }), n = q.modules.size; let d = ""; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.modules.data[y * n + x]) d += `M${x + 2} ${y + 2}h1v1h-1z`; return { d, size: n + 4 }; }, [value]);

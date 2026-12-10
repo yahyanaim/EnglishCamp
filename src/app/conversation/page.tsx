@@ -1,4 +1,5 @@
 "use client";
+import { LEVEL_TITLE } from "@/data/levelTitles";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/shadcn/button";
@@ -17,7 +18,7 @@ import "./conversation.css";
 
 type Level = ConversationScenario["level"];
 const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
-const LEVEL_NAME: Record<Level, string> = { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced", C2: "Proficient" };
+const LEVEL_NAME: Record<Level, string> = LEVEL_TITLE;
 /** Best result per conversation, kept with the learner's other records on this profile. */
 type Results = Record<string, { best: number; total: number; at: string }>;
 const RESULTS_KEY = "englishcamp-conversations";

@@ -39,7 +39,7 @@
     },
     "src/app/conversation/page.tsx": {
       "before": "4c843b59222c407d50aa53d86bf732488a4aa6acde57f70d86326dbe98fdc973",
-      "after": "f7be12bd6a14b41fd0bab38f2c22cf9eec669ace01a5dd0d3f87942abd390a1c"
+      "after": "c93db61d13ad3a200ae185855f157b3baadfd5f3c269276f1c62c727ebc71716"
     },
     "src/app/custom-flashcards/page.tsx": {
       "before": "ba137692ade4b8d930b779430a5e69e5dc22c7d3d641062e3c032d856cd27a5f",
@@ -307,7 +307,7 @@
     },
     "src/app/study-plan/page.tsx": {
       "before": "e631197f45a58bf31dac9f84361bba5d3750b514f7c19008c2cd04ee86745f78",
-      "after": "6c67a5de8d1e96e0f224d3439931cc09b22d14fe144f0d96af3822ca0380ac4e"
+      "after": "fb353ebe32d281aaa319f59742c17d2d67f0bf163a9f72e73ec37077c7f3ea59"
     },
     "src/app/study-strategies/page.tsx": {
       "before": "9e8a2693d5ea73ddb1e17fedd36a49cf2daed53952219d8df9530dfda85c9361",

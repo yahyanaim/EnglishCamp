@@ -7,6 +7,7 @@ import { PlanPaymentCard } from "@/components/placement/PlanPaymentCard";
 import { usePlanAccess } from "@/components/placement/usePlanAccess";
 import { useCertificateRule } from "@/components/placement/useCertificateRule";
 import { certificateProgress } from "@/lib/certificateRule";
+import { levelLabel, levelTitle } from "@/data/levelTitles";
 import { openSessions, routeSessionIndexes } from "@/lib/planSessionRule";
 import { useSessionProfile } from "@/components/session/SessionProvider";
 import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, ROUTE_LANGUAGE, ROUTE_SOURCES, ROUTE_WEEKS, type RouteComponent } from "@/lib/sixMonthRouteData";
@@ -65,6 +66,7 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
         <div className="camp-route-hero-main">
           <p className="camp-route-eyebrow">Your 6-month CEFR route{fixed ? "" : " · Custom plan"}</p>
           <h2 id="route-heading">{route.start === route.target ? `${route.start} · keep and refine` : <>{route.start} <span aria-hidden="true">→</span><span className="sr-only">to</span> {route.target}</>}</h2>
+          <p className="camp-route-level-names">{route.start === route.target ? levelTitle(route.start) : `${levelTitle(route.start)} → ${levelTitle(route.target)}`}</p>
           <p>{ROUTE_WEEKS} weeks · {schedule.days.length} {schedule.days.length === 1 ? "session" : "sessions"} a week · {schedule.minutes} minutes{fixed ? ` · rest day ${new Date(2026, 10, 1 + (schedule.restDay ?? 0)).toLocaleDateString(undefined, { weekday: "long" })}` : ""} · starts {new Date(schedule.startDate + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</p>
           <div className="camp-route-progress" role="progressbar" aria-label="Route sessions completed" aria-valuemin={0} aria-valuemax={route.sessions.length} aria-valuenow={completed}><span style={{ width: `${(completed / Math.max(1, route.sessions.length)) * 100}%` }} /></div>
           <p className="camp-route-progress-label">{completed} of {route.sessions.length} sessions done · week {currentWeek} of {ROUTE_WEEKS}</p>
@@ -168,7 +170,7 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
       </section>
 
       <section className="camp-route-language" aria-labelledby="route-language">
-        <h3 id="route-language">What you will learn for {route.target}</h3>
+        <h3 id="route-language">What you will learn for {levelLabel(route.target)}</h3>
         <dl>
           <div><dt>Communicate</dt><dd>{language.functions}</dd></div>
           <div><dt>Grammar</dt><dd>{language.grammar}</dd></div>

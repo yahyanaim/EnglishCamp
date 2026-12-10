@@ -1,4 +1,5 @@
 "use client";
+import { levelLabel } from "@/data/levelTitles";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, GraduationCap } from "lucide-react";
@@ -45,7 +46,7 @@ export function ExamCalendar({ record, update }: { record: PlacementRecord; upda
           <GraduationCap size={22} aria-hidden="true" />
           <p className="camp-route-eyebrow">Usual target</p>
           <strong>{info.targetLabel}</strong>
-          <span>Your level: {schedule.startingLevel}{schedule.levelSource === "cefr" ? " (CEFR check)" : " (your choice)"}</span>
+          <span>Your level: {levelLabel(schedule.startingLevel)}{schedule.levelSource === "cefr" ? " (CEFR check)" : " (your choice)"}</span>
           <small>{route.modules.scheduled} of {route.modules.total} course modules{route.reviewWeeks.length ? ` · ${route.reviewWeeks.length} review weeks` : ""} · timed mocks from week {route.mockFrom}</small>
           <Link href={`/levels/${info.course}`}>Open the course</Link>
         </aside>

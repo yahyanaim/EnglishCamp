@@ -1,4 +1,5 @@
 "use client";
+import { LEVEL_TITLE } from "@/data/levelTitles";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { translatedGrammarParagraphs } from "./GrammarTranslation";
 import { useState, useEffect, useMemo } from "react";
@@ -30,7 +31,7 @@ type Section = {
   review?: true;
 };
 const LEVELS: GrammarLevel[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
-const LEVEL_NAMES: Record<GrammarLevel, string> = { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced", C2: "Proficient" };
+const LEVEL_NAMES: Record<GrammarLevel, string> = LEVEL_TITLE;
 /** CEFR level for the hand-written reference sections below. */
 const LEGACY_LEVELS: Record<string, GrammarLevel> = { articles: "A1", "present-tenses": "A1", prepositions: "A1", "past-tenses": "A2", "future-tenses": "A2", "modal-verbs": "A2", comparatives: "A2", conditionals: "B1", passive: "B1", "reported-speech": "B2" };
 /** One-line card summaries for the hand-written reference sections. */

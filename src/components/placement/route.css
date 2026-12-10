@@ -496,3 +496,5 @@
 /* M10: sessions needed for the achievement certificate. */
 .camp-frame main.camp-content .camp-route-certificate { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--color-text-secondary); }
 .camp-frame main.camp-content .camp-route-certificate strong { color: var(--color-text-primary); }
+/* One level name per level (A2 → Elementary). */
+.camp-frame main.camp-content .camp-route-level-names { margin: -4px 0 0; font-size: 14px; font-weight: 700; letter-spacing: .01em; color: var(--camp-control-ink, var(--camp-purple)); }
