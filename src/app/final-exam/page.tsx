@@ -1,4 +1,5 @@
 "use client";
+import { levelLabel } from "@/data/levelTitles";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { BadgeCheck, CalendarClock, Clock, CreditCard, Landmark, Lock, PlayCircle } from "lucide-react";
@@ -98,7 +99,7 @@ export default function FinalExamPage() {
   </div></PageWrapper>;
 
   if (screen.kind === "result") return <PageWrapper><div className="camp-hub-v2 camp-fx-page space-y-6">
-    <header className="camp-fx-examhead"><span className="camp-lesson-eyebrow">Final exam · {screen.review.level}</span><h1>Your result</h1>
+    <header className="camp-fx-examhead"><span className="camp-lesson-eyebrow">Final exam · {levelLabel(screen.review.level)}</span><h1>Your result</h1>
       <button type="button" className="camp-fx-link" onClick={() => { setScreen({ kind: "home" }); setQuery(null); }}>Back to the final exam</button></header>
     <ExamResult review={screen.review} pass={status?.pass} />
   </div></PageWrapper>;
@@ -113,7 +114,7 @@ export default function FinalExamPage() {
     const level = status.levels.find(l => l.level === screen.level);
     if (!level || level.upcoming) return null;
     return <PageWrapper><div className="camp-hub-v2 camp-fx-page space-y-6">
-      <header className="camp-fx-examhead"><span className="camp-lesson-eyebrow">Final exam · {level.level}</span><h1>Before you start</h1></header>
+      <header className="camp-fx-examhead"><span className="camp-lesson-eyebrow">Final exam · {levelLabel(level.level)}</span><h1>Before you start</h1></header>
       <section className="camp-fx-card camp-fx-intro">
         <ol className="camp-fx-sections">{level.sections.map(s => <li key={s.id}><b>{s.title}</b><span>{s.minutes} min</span></li>)}</ol>
         <ul className="camp-fx-points">
@@ -162,7 +163,7 @@ export default function FinalExamPage() {
     <section id="fx-certificate" className="camp-fx-card camp-fx-cert" aria-labelledby="fx-cert-title">
       <div className="camp-fx-cert-copy">
         <span className="camp-lesson-eyebrow">What you get</span>
-        <h2 id="fx-cert-title">Your Level {certLevel} certificate</h2>
+        <h2 id="fx-cert-title">Your Level {levelLabel(certLevel)} certificate</h2>
         <p>Pass the {certLevel} exam and this certificate is issued in your name, with the level you reached.</p>
         {status.certificate && (() => { const p = certificateProgress(status.certificate, sessionsDone); return <p className="camp-fx-cert-rule" data-met={!p.left}><b>{p.line}</b><span>{p.detail}</span></p>; })()}
         <ul className="camp-fx-cert-points">

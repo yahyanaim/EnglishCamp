@@ -1,4 +1,5 @@
 "use client";
+import { levelLabel } from '@/data/levelTitles';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
@@ -37,7 +38,7 @@ export default function StudyPlanPage(){
  return <PageWrapper>
   <div className="camp-hub-v2 camp-study-plan-hub space-y-6">
    <HubHero eyebrow="Progress" title="My Study Plan" art="calendar" description="A starting point, a timetable and your next lessons."
-    stats={[{label:'Starting level',value:schedule?.startingLevel||'—'},{label:'Sessions done',value:schedule?`${done}/${sessions}`:'—'},{label:'Week',value:schedule?`${week}/${weeks}`:'—'},{label:'XP level',value:level}]}
+    stats={[{label:'Starting level',value:schedule?levelLabel(schedule.startingLevel):'—'},{label:'Sessions done',value:schedule?`${done}/${sessions}`:'—'},{label:'Week',value:schedule?`${week}/${weeks}`:'—'},{label:'XP level',value:level}]}
     progress={schedule&&sessions?{value:done,total:sessions,label:'Plan sessions done'}:undefined}
     action={action}/>
    {examSchedule&&examRoute&&<section className="camp-plan-goals-v2 camp-plan-both" aria-label="Your plans">

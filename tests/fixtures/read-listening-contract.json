@@ -247,7 +247,7 @@
     },
     "src/components/learn/GrammarReference.tsx": {
       "before": "f388680878861c07b535f8c3e5aff76aa9ce175c13aa051d68b288bdb9d5b661",
-      "after": "f9066a19050536166a5a0d121c23d41fdb093c604d67650bfb5e7db495a65291"
+      "after": "c828b026239a9b6aa5d30668bdf1ce9682066c10761157bdccb3a8fc1865d79e"
     },
     "src/components/learn/GrammarFoundationLesson.tsx": {
       "before": "50e2b4b9804ecd31573162f611db549c1d4804729c9a5c248f9bb3b3d65b7316",
@@ -508,7 +508,7 @@
     },
     "src/components/learn/GrammarReference.tsx": {
       "reason": "Grammar Reference: CEFR level per section, 19 new original lessons, search and A1-B2 level filter grouped like the Practice Hub; legacy teaching text unchanged.",
-      "after": "8708a435222d77c239da8b0f7c02f903becb657a286aeef76ae1cdae96d669e9"
+      "after": "90f534b886c4031a53b3e4eca8e455e7db7f3108e4fec51e94ff5861a9905f6d"
     },
     "src/components/learn/SpeedMatch.tsx": {
       "reason": "Speed Match: pair-count row exposes aria-pressed and uses the shared segmented control.",

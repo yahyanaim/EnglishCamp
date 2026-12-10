@@ -1,4 +1,5 @@
 "use client";
+import { levelLabel } from '@/data/levelTitles';
 import { useEffect,useRef,useState } from 'react';
 import Link from 'next/link';
 import { PageWrapper } from '@/components/layout/PageWrapper';
@@ -54,7 +55,7 @@ export default function PlacementPage(){
     progress={{value:completed,total:TOTAL,label:'Test steps completed'}}/>
   :latest&&report&&profile
   ?<HubHero eyebrow="CEFR English test" title={`Your result, ${profile.name}`} art="Trophy" description={report.complete?'Your CEFR study estimate from all four skills.':'A partial skill profile: some parts were left unassessed.'}
-    stats={[{label:'Level',value:report.level},{label:'Skills assessed',value:`${assessed}/4`},{label:'Taken',value:new Date(latest.completedAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})},{label:'Study level',value:report.studyLevel}]}
+    stats={[{label:'Level',value:levelLabel(report.level)},{label:'Skills assessed',value:`${assessed}/4`},{label:'Taken',value:new Date(latest.completedAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})},{label:'Study level',value:report.studyLevel}]}
     action={<HubContinue art="Trophy" kicker="Your certificate" title="Download my CEFR certificate" meta="Named PDF with your four skill results" onClick={toCertificate}/>}/>
   :<HubHero eyebrow="CEFR English test" title="Your CEFR English test" art="Target" description="Reading, listening, writing and speaking · A1–C2 study targets. Allow 60–90 minutes; you can save and return any time."
     stats={[{label:'Parts',value:4},{label:'Questions',value:CORE+AUDIO},{label:'Tasks',value:4},{label:'Time',value:'60–90 min'}]}

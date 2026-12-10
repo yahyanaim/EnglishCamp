@@ -1,4 +1,5 @@
 "use client";
+import { levelLabel } from "@/data/levelTitles";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, CalendarDays } from "lucide-react";
@@ -98,8 +99,8 @@ export function ExamCalendarPlanner({ exam }: { exam: ExamId }) {
           <label>Study time<input type="time" name="studyTime" value={time} onChange={e => setTime(e.target.value)} required /><small>{Intl.DateTimeFormat().resolvedOptions().timeZone} · Device local time</small></label>
           <label>Rest and catch-up day<SelectField value={String(rest)} onValueChange={v => setRest(Number(v))} aria-label="Rest and catch-up day">{WEEKDAYS.map((name, i) => <option key={name} value={i}>{name}</option>)}</SelectField><small>No new session that day.</small></label>
           {measured
-            ? <p className="camp-exam-level" role="note"><strong>Your level: {measured}</strong> · from your latest CEFR check.</p>
-            : <label>Your current level<SelectField value={level} onValueChange={v => setLevel(v as PlacementLevel)} aria-label="Your current level">{CEFR_LEVELS.map(v => <option key={v} value={v}>{v}</option>)}</SelectField><small>No CEFR result yet. <Link href="/placement-test">Take the level test</Link> for a measured level.</small></label>}
+            ? <p className="camp-exam-level" role="note"><strong>Your level: {levelLabel(measured)}</strong> · from your latest CEFR check.</p>
+            : <label>Your current level<SelectField value={level} onValueChange={v => setLevel(v as PlacementLevel)} aria-label="Your current level">{CEFR_LEVELS.map(v => <option key={v} value={v}>{levelLabel(v)}</option>)}</SelectField><small>No CEFR result yet. <Link href="/placement-test">Take the level test</Link> for a measured level.</small></label>}
           <div className="camp-plan-format" role="status" aria-live="polite">
             {preview
               ? <p><strong>{preview.weeks} weeks · {preview.sessions.length} sessions</strong> · ends on the exam day, {longDate(examDate)}. {preview.modules.scheduled} of {preview.modules.total} course modules{preview.reviewWeeks.length ? ` · ${preview.reviewWeeks.length} review weeks` : ""} · last two weeks: timed {info.name} mocks and review.</p>

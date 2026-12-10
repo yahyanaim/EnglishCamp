@@ -1,4 +1,5 @@
 "use client";
+import { LEVEL_TITLE } from "@/data/levelTitles";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CheckCircle2, ChevronRight, Clock, Search, Sparkles, Trophy, X } from "lucide-react";
@@ -13,7 +14,7 @@ import { localDay } from "@/lib/learningActivity";
 export type HubTrainer = { id: string; label: string; desc: string; icon: string };
 export type HubCategory = { id: string; label: string; trainers: HubTrainer[] };
 const PREVIEW = 6;
-const LEVEL_NAMES: Record<string, string> = { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced" };
+const LEVEL_NAMES: Record<string, string> = LEVEL_TITLE;
 
 export function PracticeHubHome({ categories, labelOf, onOpen }: { categories: HubCategory[]; labelOf: (t: HubTrainer) => string; onOpen: (id: string) => void }) {
   const visits = usePracticeHistory(s => s.visits);

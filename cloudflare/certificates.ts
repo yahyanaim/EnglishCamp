@@ -1,3 +1,4 @@
+import {LEVEL_TITLE} from '../src/data/levelTitles';
 import {accessHash,accessJson} from './access';
 import type {LearnerDatabase} from './learners';
 import {CEFR_TEST_VERSION,type CefrEstimate} from '../src/data/placement/cefr';
@@ -10,7 +11,7 @@ import {assessmentFingerprint} from '../src/lib/assessmentReceipt';
  * The issuing core re-grades a finished test here from the answers with the same grading code the browser uses,
  * and writing or speaking counts only when the assessment endpoint recorded that exact result for this learner.
  */
-export const LEVEL_NAME:Record<CefrEstimate,string>={'Pre-A1':'Foundations',A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper intermediate',C1:'Advanced',C2:'Proficient'};
+export const LEVEL_NAME:Record<CefrEstimate,string>=LEVEL_TITLE;
 const ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',ID=/^[A-HJ-NP-Z2-9]{16}$/;
 const now=()=>Math.floor(Date.now()/1000),ISSUING_OPEN=false;
 // The database wrapper returns single rows, so lists come back as one JSON array.
