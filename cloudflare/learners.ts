@@ -120,7 +120,7 @@ export async function learnerResponse(request:Request,env:LearnerEnv):Promise<Re
    return reply({state:link?.used_at!=null?'connected':!link||link.expires_at<=Math.floor(Date.now()/1000)?'expired':'pending'});
   }
   if(action==='notes')return await notesResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
-  if(action==='certificate')return await learnerCertificateResponse(request,db,current.account.id,request.method==='POST'?await body(request):undefined);
+  if(action==='certificate')return await learnerCertificateResponse(request,db,current.account.id,request.method==='POST'||request.method==='PUT'?await body(request):undefined);
   if(action==='plan')return await studyPlanResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='records')return await learningRecordsResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='vocabulary')return await vocabularyResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);

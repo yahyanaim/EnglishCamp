@@ -108,3 +108,48 @@ test('a successful assessment records a fingerprint only: no text, audio or feed
   assert.equal(rows.length,1);assert.equal(rows[0].fingerprint,await assessmentFingerprint(assessment));assert.equal(Object.keys(rows[0]).length,3);
  }finally{f.sql.close();}
 });
+
+test('M10: share panel links, share counts per platform, privacy switch and link previews',async()=>{
+ const f=fixture();try{
+  const who=await f.learner(),r=result(3);await receipts(f,who,r);
+  const {id}=await(await issue(f,who,{result:r})).json();
+  const share=(platform,origin='https://camp.test')=>worker.fetch(new Request(`https://camp.test/api/certificates/${id}/share`,{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({platform})}),f.env);
+  assert.ok(publicAccessPath(`/api/certificates/${id}/share`));assert.ok(publicAccessPath('/media/certificates/level-B1.png'));assert.ok(!publicAccessPath('/media/certificates/level-Z9.png'));
+  for(const p of ['linkedin-profile','linkedin','x','whatsapp','whatsapp'])assert.equal((await share(p)).status,200);
+  assert.equal((await share('myspace')).status,400,'unknown platform');assert.equal((await share('x','https://evil.test')).status,403,'from the page only');
+  const rows=f.sql.prepare('SELECT platform,count FROM cloud_certificate_shares WHERE certificate_id=? ORDER BY platform').all(id).map(x=>({...x}));
+  assert.deepEqual(rows,[{platform:'linkedin',count:1},{platform:'linkedin-profile',count:1},{platform:'whatsapp',count:2},{platform:'x',count:1}]);
+  assert.deepEqual(Object.keys(f.sql.prepare('SELECT * FROM cloud_certificate_shares LIMIT 1').get()).sort(),['certificate_id','count','platform'],'numbers only');
+  // The owner reads share counts by platform and per certificate.
+  const c=await owner(f),rep=await(await admin(f,'certificates',undefined,c)).json();
+  assert.deepEqual(rep.shares,[{platform:'linkedin',count:1},{platform:'linkedin-profile',count:1},{platform:'whatsapp',count:2},{platform:'x',count:1}]);assert.equal(rep.items[0].shares,5);
+  // Link preview: the Worker adds the level image and "<name> reached B1 English" to the verify page.
+  const env={...f.env,ASSETS:{fetch:async()=>new Response('<html><head><title>Certificate | EnglishCamp</title></head><body></body></html>',{headers:{'content-type':'text/html; charset=utf-8'}})}};
+  const page=await(await worker.fetch(new Request('https://camp.test/certificate/'+id),env)).text();
+  const name=f.sql.prepare('SELECT name_on_certificate n FROM cloud_certificates WHERE id=?').get(id).n;
+  assert.ok(page.includes(`<meta property="og:title" content="${name} reached B1 English">`),page);
+  assert.ok(page.includes('<meta property="og:image" content="https://camp.test/media/certificates/level-B1.png">'));assert.ok(page.includes('summary_large_image'));
+  // Private: the API and the preview show no name, and nothing can be shared.
+  const put=await worker.fetch(new Request('https://camp.test/api/learners/certificate',{method:'PUT',headers:{origin:'https://camp.test',cookie:who.cookie,'X-EnglishCamp-Learner':who.id,'Content-Type':'application/json'},body:JSON.stringify({id,public:false})}),f.env);
+  assert.equal(put.status,200,await put.clone().text());
+  const hidden=await(await worker.fetch(new Request('https://camp.test/api/certificates/'+id),f.env)).json();assert.deepEqual(Object.keys(hidden).sort(),['id','private','status']);
+  const privatePage=await(await worker.fetch(new Request('https://camp.test/certificate/'+id),env)).text();assert.ok(!privatePage.includes(name));assert.ok(privatePage.includes('content="EnglishCamp certificate"'));
+  assert.equal((await share('x')).status,404,'a private certificate is not shared');
+  const other=await f.learner('d');
+  assert.equal((await worker.fetch(new Request('https://camp.test/api/learners/certificate',{method:'PUT',headers:{origin:'https://camp.test',cookie:other.cookie,'X-EnglishCamp-Learner':other.id,'Content-Type':'application/json'},body:JSON.stringify({id,public:true})}),f.env)).status,404,'only the owner');
+ }finally{f.sql.close();}
+});
+
+test('M10: LinkedIn Add to Profile and post links carry the name, issuer, date, URL, ID and the ready line',()=>{
+ const {linkedInProfileUrl,shareLinks,shareLine}=require('../src/components/certificate/CertificateShare.tsx');
+ const u=new URL(linkedInProfileUrl({id:'ABCD2345EFGH6789',level:'B1',issuedAt:Date.UTC(2027,5,12)/1000},'https://camp.test/certificate/ABCD2345EFGH6789'));
+ assert.equal(u.origin+u.pathname,'https://www.linkedin.com/profile/add');
+ assert.deepEqual(Object.fromEntries(u.searchParams),{startTask:'CERTIFICATION_NAME',name:'English — Level B1',organizationName:'EnglishCamp',issueYear:'2027',issueMonth:'6',certUrl:'https://camp.test/certificate/ABCD2345EFGH6789',certId:'ABCD2345EFGH6789'});
+ assert.equal(shareLine('B1'),'I reached B1 in English with EnglishCamp');
+ const l=shareLinks('B1','https://camp.test/certificate/X');
+ assert.ok(l.x.includes(encodeURIComponent('I reached B1 in English with EnglishCamp')));assert.ok(l.whatsapp.startsWith('https://wa.me/?text='));
+ assert.equal(new URL(l.linkedin).searchParams.get('url'),'https://camp.test/certificate/X');assert.equal(new URL(l.facebook).searchParams.get('u'),'https://camp.test/certificate/X');
+ for(const lv of ['A1','A2','B1','B2','C1','C2']){const png=fs.readFileSync(`public/media/certificates/level-${lv}.png`);assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);}
+ const img=fs.readFileSync('src/lib/certificateImage.ts','utf8');assert.ok(!/CEFR/.test(img),'no framework wording on the images');assert.match(img,/W = kind === 'full' \? 2000 : 1200, H = kind === 'full' \? 1414 : 630/);
+});
+

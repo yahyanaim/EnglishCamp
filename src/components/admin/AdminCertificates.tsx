@@ -11,7 +11,8 @@ import {Dialog,DialogContent,DialogDescription,DialogTitle} from '@/components/u
 import {PageLoading} from '@/components/ui/PageLoading';
 import './membership.css';
 
-type Item={id:string;kind:'placement'|'achievement';name:string;level:string;levelName:string;issuedAt:number;revokedAt:number|null;revokedReason:string|null;learnerId:string;number:number|null;public:boolean};
+type Item={id:string;kind:'placement'|'achievement';name:string;level:string;levelName:string;issuedAt:number;revokedAt:number|null;revokedReason:string|null;learnerId:string;number:number|null;public:boolean;shares?:number};
+const PLATFORM:Record<string,string>={'linkedin-profile':'LinkedIn profile',linkedin:'LinkedIn post',x:'X',facebook:'Facebook',whatsapp:'WhatsApp',copy:'Copied link',image:'Image download',native:'Phone share'};
 const KINDS=[{key:'all',label:'All'},{key:'placement',label:'Level test'},{key:'achievement',label:'6-month programme'}] as const;
 const STATUSES=[{key:'all',label:'Any status'},{key:'valid',label:'Valid'},{key:'revoked',label:'Revoked'}] as const;
 const day=(s:number)=>new Date(s*1000).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
@@ -35,19 +36,22 @@ export function AdminCertificates(){
     {label:'Valid',value:adminNumber((counts.total||0)-(counts.revoked||0)),detail:'Confirmed to anyone who checks',icon:'book'},
     {label:'Revoked',value:adminNumber(counts.revoked||0),detail:'Shown as revoked to anyone who checks',icon:'shield'},
    ]}/>
+   {!!data.shares?.length&&<section className="admin-data-card admin-cert-shares" aria-label="Shares by platform"><header className="admin-data-header"><div><h2>Shares by platform</h2><p>How often learners and visitors shared a certificate. Numbers only: no one is identified.</p></div></header>
+    <dl>{(data.shares as {platform:string;count:number}[]).map(s=><div key={s.platform}><dt>{PLATFORM[s.platform]||s.platform}</dt><dd>{adminNumber(s.count)}</dd></div>)}</dl></section>}
    <section className="admin-data-card" aria-label="Certificates" aria-busy={busy}>
     <header className="admin-data-header"><div><h2>All certificates</h2><p>Search by certificate ID or by the name printed on it.</p></div>
      <div className="admin-filters admin-cert-filters"><Input aria-label="Search by certificate ID or name" placeholder="ID or name" value={query} onChange={e=>setQuery(e.target.value)}/>
       <div className="admin-filter-pills" aria-label="Certificate kind">{KINDS.map(k=><button key={k.key} type="button" aria-pressed={kind===k.key} onClick={()=>{setPage(1);setKind(k.key);}}>{k.label}</button>)}</div>
       <div className="admin-filter-pills" aria-label="Certificate status">{STATUSES.map(k=><button key={k.key} type="button" aria-pressed={status===k.key} onClick={()=>{setPage(1);setStatus(k.key);}}>{k.label}</button>)}</div>
      </div></header>
-    <div className="admin-data-scroll"><table className="admin-data-table admin-membership-table"><thead><tr><th>Certificate</th><th>Name on certificate</th><th>Kind</th><th>Level</th><th>Issued</th><th>Status</th><th className="align-right">Actions</th></tr></thead><tbody>
+    <div className="admin-data-scroll"><table className="admin-data-table admin-membership-table"><thead><tr><th>Certificate</th><th>Name on certificate</th><th>Kind</th><th>Level</th><th>Issued</th><th>Shares</th><th>Status</th><th className="align-right">Actions</th></tr></thead><tbody>
      {data.items.length?data.items.map((c:Item)=><tr key={c.id}>
       <td><div className="admin-payment-cell"><code>{spaced(c.id)}</code><AdminCopy value={c.id} label="Copy certificate ID"/></div></td>
       <td><Link className="admin-membership-name" href={'/admin/learners?profile='+encodeURIComponent(c.learnerId)}>{c.name}</Link><small className="admin-cert-number">{idLabel(c.number)}</small></td>
       <td>{c.kind==='achievement'?'6-month programme':'Level test'}</td>
       <td><strong>{c.level}</strong> <small>{c.levelName}</small></td>
       <td>{day(c.issuedAt)}</td>
+      <td>{adminNumber(c.shares||0)}</td>
       <td><div className="admin-payment-cell"><AdminStatus tone={c.revokedAt?'warning':'good'}>{c.revokedAt?'Revoked':'Valid'}</AdminStatus>{c.revokedAt&&<small title={c.revokedReason||''}>{day(c.revokedAt)}</small>}{!c.public&&<small>Private</small>}</div></td>
       <td><div className="admin-row-actions admin-membership-actions"><a className="admin-membership-link" href={'/certificate/'+c.id} target="_blank" rel="noopener noreferrer">Check page<AdminIcon name="arrow" size={12}/></a>{!c.revokedAt&&<Button size="sm" variant="outline" aria-label={`Revoke certificate ${c.id} for ${c.name}`} onClick={()=>{setSaveError('');setReason('');setRevoke(c);}}>Revoke</Button>}</div></td>
      </tr>):<tr><td colSpan={7} className="admin-data-empty">{q?'No certificate matches this ID or name.':'No certificates yet. Learners get one when they finish the final test of their 6-month programme.'}</td></tr>}

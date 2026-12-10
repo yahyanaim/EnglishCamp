@@ -41,7 +41,8 @@ export function publicAccessPath(path: string) {
     || ['/api/access/session', '/api/invitations/request', '/api/learners/create', '/api/learners/restore', '/api/learners/session',
       '/api/learners/device-link/preview', '/api/learners/device-link/claim'].includes(path)
     || ['/api/learners/logout', '/api/learners/profile'].includes(path)
-    || path.startsWith('/api/invitations/admin/')||path.startsWith('/api/billing/')||/^\/api\/certificates\/[A-Za-z0-9]{1,40}$/.test(path);
+    || path.startsWith('/api/invitations/admin/')||path.startsWith('/api/billing/')||/^\/api\/certificates\/[A-Za-z0-9]{1,40}(?:\/share)?$/.test(path)
+    || /^\/media\/certificates\/level-(?:A1|A2|B1|B2|C1|C2)\.png$/.test(path);
 }
 /** Authorize HTML, exported RSC payloads, media and APIs before asset serving or provider calls. */
 export async function accessGuard(request: Request, env: LearnerEnv): Promise<Response | null> {
