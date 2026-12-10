@@ -12,7 +12,7 @@ import type {ExamReview} from '@/components/final-exam/types';
 import '@/app/final-exam/final-exam.css';
 import './membership.css';
 
-type Paper={id:string;version:number;level:string;title:string;modelledOn:{exam:string;formatSource:string};questions:number};
+type Paper={form?:string;id:string;version:number;level:string;title:string;modelledOn:{exam:string;formatSource:string};questions:number};
 type Decision={paperId:string;version:number;status:'approved'|'withdrawn';decidedAt:number;note:string|null};
 type Attempt={id:string;level:string;status:'in_progress'|'submitted'|'confirmed';startedAt:number;submittedAt:number|null;passed:number|null;overall:number|null;certificateId:string|null;sessionsDone:number|null;name:string|null;number:number|null};
 type FullItem={id:string;kind:string;prompt:string;choices?:{id:string;text:string}[];answer?:string;answers?:string[];explanation?:string;points?:string[];questions?:string[]};
@@ -44,7 +44,7 @@ export function AdminFinalExams(){
 
    <section className="admin-data-card" aria-label="Papers"><header className="admin-data-header"><div><h2>Papers</h2><p>Learners see a paper only after you approve it. Read it first: questions, answers, explanations and recording scripts.</p></div></header>
     <ul className="admin-fx-papers">{(data.papers as Paper[]).map(p=>{const st=status(p);return <li key={p.id}>
-     <div><b>{p.level}</b> · {p.title} <span className="admin-fx-sub">v{p.version} · {p.questions} items · format of {p.modelledOn.exam}</span></div>
+     <div><b>{p.level}</b> · {p.title} · {p.form} <span className="admin-fx-sub">v{p.version} · {p.questions} items · format of {p.modelledOn.exam}</span></div>
      <AdminStatus tone={st==='approved'?'good':'warning'}>{st==='approved'?'Approved':st==='withdrawn'?'Withdrawn':'Draft'}</AdminStatus>
      <Button type="button" variant="outline" size="sm" onClick={async()=>{try{setPreview((await adminRequest<{paper:FullPaper}>('exam-paper?id='+p.id)).paper);}catch(e){setProblem(e instanceof Error?e.message:'Paper unavailable.');}}}>Read the paper</Button>
      {st==='approved'?<Button type="button" variant="outline" size="sm" disabled={!!saving} onClick={()=>act('paper','exam-paper-decide',{paperId:p.id,version:p.version,action:'withdraw'},`${p.level} paper withdrawn. Learners can no longer start it.`)}>Withdraw</Button>
@@ -64,12 +64,12 @@ export function AdminFinalExams(){
    <section className="admin-data-card" aria-label="Grant an exam"><header className="admin-data-header"><div><h2>Give an exam</h2><p>Opens one exam for a learner at once, without payment and before week 26 (for example to test it yourself).</p></div></header>
     <div className="admin-fx-form">
      <label>Learner number<Input inputMode="numeric" placeholder="e.g. 12" value={grant.number} onChange={e=>setGrant({...grant,number:e.target.value.replace(/\D/g,'')})}/></label>
-     <label>Level<select className="admin-fx-select" value={grant.level} onChange={e=>setGrant({...grant,level:e.target.value})}>{(data.papers as Paper[]).map(p=><option key={p.level}>{p.level}</option>)}</select></label>
+     <label>Level<select className="admin-fx-select" value={grant.level} onChange={e=>setGrant({...grant,level:e.target.value})}>{Array.from(new Set((data.papers as Paper[]).map(p=>p.level))).map(l=><option key={l}>{l}</option>)}</select></label>
      <Button type="button" disabled={!grant.number||!!saving} onClick={()=>act('grant','exam-grant',grant,`${grant.level} exam opened for learner ${grant.number}.`)}>Give the exam</Button>
     </div></section>
 
    <section className="admin-data-card" aria-label="Attempts"><header className="admin-data-header"><div><h2>Attempts</h2><p>Check writing and speaking, adjust the automatic score if needed, then confirm. A confirmed pass issues the certificate once the learner has done enough plan sessions.</p></div></header>
-    {(data.attempts as Attempt[]).length?<div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Learner</th><th>Level</th><th>Status</th><th>Score</th><th>Sessions</th><th>Date</th><th/></tr></thead><tbody>
+    {(data.attempts as Attempt[]).length?<div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Learner</th><th>Level</th><th>Status</th><th>Score</th><th>Sessions</th><th>Date</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>
      {(data.attempts as Attempt[]).map(a=><tr key={a.id}><td>{a.name||'Deleted profile'} <span className="admin-fx-sub">{idLabel(a.number)}</span></td><td>{a.level}</td>
       <td><AdminStatus tone={a.status==='confirmed'?(a.passed?'good':'quiet'):a.status==='submitted'?'warning':'quiet'}>{a.status==='in_progress'?'In progress':a.status==='submitted'?'To confirm':a.passed?'Passed':'Not passed'}</AdminStatus></td>
       <td>{a.overall??'—'}{a.overall!==null?'%':''}</td><td>{a.sessionsDone??'—'}{a.status==='confirmed'&&a.passed&&!a.certificateId?<span className="admin-fx-sub"> · certificate waiting</span>:null}</td><td>{day(a.submittedAt||a.startedAt)}</td><td>{a.status!=='in_progress'&&<Button type="button" variant="outline" size="sm" onClick={()=>openReview(a.id)}>Review</Button>}</td></tr>)}
