@@ -11,7 +11,7 @@ import { sectionOf, type PlanBlock } from "@/lib/planLinks";
 import { usePausedPlanLinks, usePlanBlockDone, useResolvedBlock } from "@/lib/planLinkState";
 
 /** One session as the calendar needs it. The 6-month route's sessions fit as they are; shorter plans are mapped to it. */
-export type CalendarSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: string; kind: "study" | "mock" | "retest" | "final"; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; check?: string; output?: string; parts?: (Pick<PlanBlock, "label" | "minutes"> & Partial<Omit<PlanBlock, "label" | "minutes">>)[] };
+export type CalendarSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: string; kind: "study" | "mock" | "retest" | "final" | "exam"; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; check?: string; output?: string; parts?: (Pick<PlanBlock, "label" | "minutes"> & Partial<Omit<PlanBlock, "label" | "minutes">>)[] };
 /** What the calendar draws: sessions, the plan's blocks (months or 4-week cycles) and its checkpoints. */
 export type CalendarPlan = { sessions: CalendarSession[]; phases: { index: number; from: number; to: number; title: string; aim: string }[]; checkpoints: { date: Date; week: number; kind: string }[]; weeks: number; subtitle: string; phaseShort: string; phaseNoun: string };
 type RouteSession = CalendarSession;
@@ -35,8 +35,9 @@ const minutesOf = (d: Date) => d.getHours() * 60 + d.getMinutes();
 const clock = (d: Date) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 const hourLabel = (h: number) => new Date(2000, 0, 1, h).toLocaleTimeString(undefined, { hour: "numeric" });
 const duration = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ""}` : `${m}m`);
-const sessionCode = (s: RouteSession) => (s.kind === "final" ? "EXAM" : s.kind === "mock" ? "EXM" : s.kind === "retest" ? "CEFR" : ROUTE_COMPONENT_CODE[s.component]);
-const sessionSkill = (s: RouteSession) => (s.kind === "final" ? "Final exam" : s.kind === "mock" ? "Practice exam" : s.kind === "retest" ? "CEFR re-assessment" : ROUTE_COMPONENT_LABEL[s.component]);
+const sessionCode = (s: RouteSession) => (s.kind === "final" || s.kind === "exam" ? "EXAM" : s.kind === "mock" ? "EXM" : s.kind === "retest" ? "CEFR" : ROUTE_COMPONENT_CODE[s.component]);
+const sessionSkill = (s: RouteSession) => (s.kind === "exam" ? "Exam day" : s.kind === "final" ? "Final exam" : s.kind === "mock" ? "Practice exam" : s.kind === "retest" ? "CEFR re-assessment" : ROUTE_COMPONENT_LABEL[s.component]);
+const CHECKPOINT_LABEL: Record<string, string> = { final: "Final check", midpoint: "Mid-point test", review: "Review week", mocks: "Timed mocks", exam: "Exam day" };
 const gcalStamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
 export function googleCalendarUrl(s: RouteSession, origin: string) {
@@ -98,9 +99,10 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
   const block = (s: RouteSession) => {
     const top = ((minutesOf(s.start) - from * 60) / 60) * HOUR_PX + 2, height = Math.max(60, (s.minutes / 60) * HOUR_PX - 4), isDone = done.has(s.id);
     return (
-      <button key={s.id} type="button" className="camp-cal-event" data-component={s.component} data-kind={s.kind} data-done={isDone} data-locked={isLocked(s) || undefined} style={{ top, height }} onClick={() => setOpenId(s.id)} aria-label={`${s.title}, ${sessionSkill(s)}, ${clock(s.start)}, ${duration(s.minutes)}${isDone ? ", done" : ""}${isLocked(s) ? ", locked" : ""}`}>
+      <button key={s.id} type="button" className="camp-cal-event" data-component={s.component} data-kind={s.kind} data-done={isDone} data-locked={isLocked(s) || undefined} style={{ top, height }} onClick={() => setOpenId(s.id)}>
         <span className="camp-cal-event-top"><b>{s.title}</b>{isDone ? <span className="camp-cal-event-check"><Check size={10} strokeWidth={3} aria-hidden="true" /></span> : isLocked(s) ? <Lock size={11} aria-hidden="true" className="camp-cal-lock" /> : <i>{sessionCode(s)}</i>}</span>
         <small>{clock(s.start)} · {s.minutes}m</small>
+        <span className="sr-only">, {sessionSkill(s)}{isDone ? ", done" : ""}{isLocked(s) ? ", locked" : ""}</span>
         {height >= 76 && <small className="camp-cal-event-sub">{s.lesson ? s.lesson.course.title : s.kind === "study" ? `${ROUTE_COMPONENT_LABEL[s.component]} · ${s.level}` : sessionSkill(s)}</small>}
       </button>
     );
@@ -180,7 +182,7 @@ export function RouteCalendar({ route, startDate, currentWeek, done, onToggle, o
                     <div key={iso} className="camp-cal-head" data-today={iso === today}>
                       <b>{asDate(iso).toLocaleDateString(undefined, { weekday: "short" })}</b>
                       <span>{asDate(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>
-                      {cp && <small data-kind={cp.kind}><Flag size={11} aria-hidden="true" />{cp.kind === "final" ? "Final check" : cp.kind === "midpoint" ? "Mid-point test" : "Checkpoint"}</small>}
+                      {cp && <small data-kind={cp.kind}><Flag size={11} aria-hidden="true" />{CHECKPOINT_LABEL[cp.kind] ?? "Checkpoint"}</small>}
                     </div>
                   );
                 })}
@@ -326,7 +328,7 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessio
                 <button type="button" className="camp-cal-primary" data-done={done} onClick={onToggle}>{done ? <>Done · undo</> : <><Check size={15} aria-hidden="true" />Mark session done</>}</button>
                 {session.external
                   ? <a className="camp-cal-chip" href={session.href} target="_blank" rel="noreferrer">Open <ExternalLink size={13} aria-hidden="true" /></a>
-                  : <Link className="camp-cal-chip" href={mainHref} onClick={onClose}>{session.kind === "final" ? "Open the final exam" : session.lesson ? "Open lesson" : "Open practice"}</Link>}
+                  : <Link className="camp-cal-chip" href={mainHref} onClick={onClose}>{session.kind === "final" ? "Open the final exam" : session.kind === "exam" ? "Exam guide" : session.kind === "mock" ? "Open the practice paper" : session.lesson ? "Open lesson" : "Open practice"}</Link>}
                 <a className="camp-cal-chip" href={googleCalendarUrl(session, origin)} target="_blank" rel="noreferrer">Google Calendar <ExternalLink size={13} aria-hidden="true" /></a>
               </div>
               <div className="camp-cal-drawer-body">

@@ -88,7 +88,7 @@ const targetOf=(start:string)=>LEVELS[Math.min(LEVELS.indexOf(start as typeof LE
 
 export async function examStatus(db:LearnerDatabase,learnerId:string,env:LearnerEnv){
  const[settings,approved,plan,transfer]=await Promise.all([examSettings(db),approvedPapers(db),
-  db.prepare('SELECT kind,starting_level,start_date FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL').bind(learnerId).first<Plan>(),transferSettings(db)]);
+  db.prepare('SELECT kind,starting_level,start_date FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL AND kind<>\'exam\'').bind(learnerId).first<Plan>(),transferSettings(db)]);
  const unlocks=JSON.parse((await db.prepare("SELECT json_group_array(json_object('id',id,'level',level,'method',method,'status',status,'createdAt',created_at,'paidAt',paid_at)) payload FROM (SELECT * FROM cloud_exam_unlocks WHERE learner_id=? AND status IN ('pending','paid') ORDER BY created_at DESC LIMIT 20)").bind(learnerId).first<{payload:string}>())?.payload||'[]') as {id:string;level:string;method:string;status:string}[];
  const attempts=JSON.parse((await db.prepare("SELECT json_group_array(json_object('id',id,'level',level,'status',status,'startedAt',started_at,'deadline',deadline,'submittedAt',submitted_at,'passed',passed,'certificateId',certificate_id,'overall',json_extract(score_json,'$.overall'))) payload FROM (SELECT * FROM cloud_exam_attempts WHERE learner_id=? ORDER BY started_at DESC LIMIT 20)").bind(learnerId).first<{payload:string}>())?.payload||'[]');
  const pendingTransfers=JSON.parse((await db.prepare("SELECT json_group_array(purpose) payload FROM cloud_transfer_requests WHERE learner_id=? AND status='pending' AND purpose LIKE 'exam-%'").bind(learnerId).first<{payload:string}>())?.payload||'[]') as string[];
@@ -157,7 +157,7 @@ async function start(db:LearnerDatabase,learnerId:string,input:Record<string,unk
  if(open)throw new ExamError('You already have an exam in progress.',409);
  const unlock=await paidUnlock(db,learnerId,input.level);if(!unlock)throw new ExamError('Pay for this exam to unlock it.',402);
  if(unlock.method!=='admin'){
-  const plan=await db.prepare('SELECT kind,starting_level,start_date FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL').bind(learnerId).first<Plan>();
+  const plan=await db.prepare('SELECT kind,starting_level,start_date FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL AND kind<>\'exam\'').bind(learnerId).first<Plan>();
   const opens=examOpensAt(plan);if(!opens||opens>now())throw new ExamError('The exam opens in week 26 of your six-month plan.',409);
  }
  const id=crypto.randomUUID(),at=now(),deadline=at+(paper.sections.reduce((n,s)=>n+s.minutes,0)+20)*60;
@@ -351,7 +351,7 @@ async function confirm(db:LearnerDatabase,input:Record<string,unknown>){
  let certificate=row.certificate_id;
  const at=now(),writes=[db.prepare("UPDATE cloud_exam_attempts SET status='confirmed',confirmed_at=?,score_json=?,passed=?,review_note=? WHERE id=?").bind(at,JSON.stringify(score),score.passed?1:0,note||null,row.id)];
  if(score.passed&&!certificate){
-  const learner=await db.prepare('SELECT l.name,p.starting_level FROM cloud_learners l LEFT JOIN cloud_study_plans p ON p.learner_id=l.id AND p.archived_at IS NULL WHERE l.id=(SELECT learner_id FROM cloud_exam_attempts WHERE id=?)').bind(row.id).first<{name:string;starting_level:string|null}>();
+  const learner=await db.prepare('SELECT l.name,p.starting_level FROM cloud_learners l LEFT JOIN cloud_study_plans p ON p.learner_id=l.id AND p.archived_at IS NULL AND p.kind<>\'exam\' WHERE l.id=(SELECT learner_id FROM cloud_exam_attempts WHERE id=?)').bind(row.id).first<{name:string;starting_level:string|null}>();
   if(!learner)throw new ExamError('This profile no longer exists.',409);
   certificate=certificateId();
   const skills=Object.fromEntries((['reading','listening','writing','speaking'] as const).map(k=>[k,{level:score.sections[k]>=settings.passSection?paper.level:null}]));

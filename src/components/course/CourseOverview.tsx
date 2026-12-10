@@ -7,7 +7,9 @@ import { resumeModule, cycleComplete, courseSnapshot } from "@/lib/courseProgres
 import { useProgress } from "@/store/useProgress";
 import { lessonReadKey } from "./LessonDoneButton";
 import { NumberSeal } from '@/components/ui/NumberSeal';
-import { CheckCircle, Play, BookOpen, Zap, Dumbbell, Sparkles } from "lucide-react";
+import { CheckCircle, Play, BookOpen, Zap, Dumbbell, Sparkles, CalendarDays } from "lucide-react";
+import { ExamCalendarPlanner } from "@/components/placement/ExamCalendarPlanner";
+import { EXAM_OF_COURSE } from "@/lib/examRoute";
 
 const COURSE_SHORT: Record<string, string> = { "band4-5": "B2 First", "band5-6": "IELTS Academic", "band6-7": "TOEFL iBT", "band7-8": "IELTS General" };
 
@@ -83,9 +85,12 @@ export function CourseOverview({ level }: { level: CourseSummary }) {
         <div className="camp-course-v2-next-actions">
           <Link prefetch={false} href={`/levels/${level.id}/lessons/${resume}`} className="camp-course-v2-primary"><Play size={16} aria-hidden="true" />{hasHistory ? "Resume" : "Start course"}</Link>
           <Link prefetch={false} href={level.examHref || "/mock-exam"} className="camp-course-v2-ghost"><Zap size={15} aria-hidden="true" />Mock exam</Link>
+          {EXAM_OF_COURSE[level.id] && <a href="#plan-calendar" className="camp-course-v2-ghost"><CalendarDays size={15} aria-hidden="true" />Plan my calendar</a>}
           <Link prefetch={false} href="/flashcards" className="camp-course-v2-ghost"><BookOpen size={15} aria-hidden="true" />Flashcards</Link>
         </div>
       </section>
+
+      {EXAM_OF_COURSE[level.id] && <ExamCalendarPlanner exam={EXAM_OF_COURSE[level.id]} />}
 
       {level.id === "band4-5" && <details className="camp-course-v2-tip"><summary><Sparkles size={16} aria-hidden="true" />Need grammar support first? Start with these modules</summary>
         <p>If you are comfortable with everyday connected English but need grammar support, use these existing modules before returning to Module 1. This course does not provide beginner placement.</p>

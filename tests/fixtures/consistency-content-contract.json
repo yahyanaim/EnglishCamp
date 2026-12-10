@@ -315,7 +315,7 @@
     },
     "src/app/study-plan/page.tsx": {
       "before": "36a380b549d7265e7d838ac7d011cacb3bd38a9583b9ac51228ddad1d141ddeb",
-      "after": "95e65c1c699aa6613ee7a391cf78f9a4fe30a3f71223b64ffc4e9dbb735a63ca"
+      "after": "6c67a5de8d1e96e0f224d3439931cc09b22d14fe144f0d96af3822ca0380ac4e"
     },
     "src/app/study-strategies/page.tsx": {
       "before": "ad33fcc458977d7482cc78fdba7b7bc43763048dbad6230f7c25c68db4069433",
@@ -996,7 +996,7 @@
     },
     "src/app/placement.css": {
       "before": "5afdc905aef2594805870384cc05019ea6f76e6a4be9af0ea0c688c21790be61",
-      "after": "a40f16ac15e9a71fc0f200703133a36572251acffdd34d71ac0ad2ced3b5f081"
+      "after": "a0a4468d7eecbb942cdf374b574c8764301bbbe9cfb61aa0714ad87a141024f6"
     },
     "src/components/mock-exam/ExamRecorder.tsx": {
       "before": "41e2ace821f938ce98e4e786dfd61d4f4f1ddc20b5bba15867662269790e681e",
@@ -1020,7 +1020,7 @@
     },
     "src/lib/placement.ts": {
       "before": "cb1d2f8b768e0ebda0192ee346a4696e85aea04833dd40295a48ed9516a77906",
-      "after": "b9de7847e62d458a5b5f6f2eb9fb470f9b99937002063c30f19f387ec6315ab1"
+      "after": "fe03c0d9376edc089f905087ed8e6b2f33405d89d9e4602e5a7c58ccb45d8a24"
     },
     "src/lib/placementCertificate.ts": {
       "before": "4c06ed84282a8fc61ed7bc0d84cf0092f17cb8579839a671f80f92938725c901",

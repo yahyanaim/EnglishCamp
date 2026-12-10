@@ -147,7 +147,7 @@ export default function TOEFLPage() {
           </div>
         </Card>
 
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           <Link href="/levels/band4-5">
             <span className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-primary)] text-[var(--color-on-brand)] rounded-[var(--radius-lg)] font-display font-extrabold hover:bg-[var(--color-primary-dark)] transition-all">
               Start TOEFL Preparation <ChevronRight className="w-4 h-4" />
@@ -156,6 +156,11 @@ export default function TOEFLPage() {
           <Link href="/mock-exam">
             <span className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-surface)] text-[var(--color-text-primary)] rounded-[var(--radius-lg)] font-display font-extrabold border border-[var(--color-border-default)] hover:border-[var(--color-primary)] transition-all">
               Take TOEFL Mock Test <ExternalLink className="w-4 h-4" />
+            </span>
+          </Link>
+          <Link href="/levels/band6-7#plan-calendar">
+            <span className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-surface)] text-[var(--color-text-primary)] rounded-[var(--radius-lg)] font-display font-extrabold border border-[var(--color-border-default)] hover:border-[var(--color-primary)] transition-all">
+              Plan my calendar <Calendar className="w-4 h-4" />
             </span>
           </Link>
         </div>

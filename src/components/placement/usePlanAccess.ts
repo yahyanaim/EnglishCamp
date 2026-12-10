@@ -10,10 +10,11 @@ export type PlanMembership = { mode: "legacy" | "trial"; trialUntil: number; pai
  * sees week 1 in full and weeks 2–26 as titles, until they subscribe. Everyone else sees the whole plan.
  * The server decides `planLock` (owner setting, billing open, not grandfathered); this only adds the learner's state.
  */
-export function planLocked(m: PlanMembership | null, record: PlacementRecord, now = Date.now() / 1000) {
+export function planLocked(m: PlanMembership | null, record: PlacementRecord, now = Date.now() / 1000, kind: "cefr" | "exam" = "cefr") {
   if (!m || !m.planLock || m.mode === "legacy" || !m.enabled) return false;
   if (m.subscribed || m.paidUntil > now) return false;
-  return !!record.schedule && !!record.cefr?.results.length;
+  // M6: the exam calendar follows the same rule as the CEFR plan.
+  return !!(kind === "exam" ? record.examSchedule : record.schedule) && !!record.cefr?.results.length;
 }
 
 export function usePlanAccess(record: PlacementRecord, enabled: boolean) {
@@ -27,5 +28,5 @@ export function usePlanAccess(record: PlacementRecord, enabled: boolean) {
       .catch(() => {});
     return () => { alive = false; };
   }, [enabled]);
-  return { membership, locked: planLocked(membership, record) };
+  return { membership, locked: planLocked(membership, record), examLocked: planLocked(membership, record, Date.now() / 1000, "exam") };
 }

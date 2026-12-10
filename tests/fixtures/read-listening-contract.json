@@ -59,7 +59,7 @@
     },
     "src/components/course/CourseOverview.tsx": {
       "before": "e446bfcbc4e79ddcb7751480feafe29474ce84762036ad28ebbb0d6a7178db62",
-      "after": "211c1621e5404aa93ad008b06b0b909f76eb4aee463340a0a57cce2b3953d99b"
+      "after": "7da951114b032017d36f0803df3512214f60e7897eacd535a53fc9b7e5ba1552"
     },
     "src/components/course/ModuleExperience.tsx": {
       "before": "62dbbe68945792b4deede96c803081d490281fe6f7489c3fc47b13e650b28c51",
@@ -171,7 +171,7 @@
     },
     "src/app/ielts/page.tsx": {
       "before": "e1439f2673d2cef72cbe83cfd20f6ab5faf0fb24fc34462fb5bf3ecb1c550773",
-      "after": "b92457d65d188ba1eab6a51e5e6c829627686104f7ec3cc21f1f65bfdb766caa"
+      "after": "c801ad3dc702c234b184ec1478f4be845db4b053e66812f2dbba102016ceb351"
     },
     "src/app/modalpartikel/page.tsx": {
       "before": "45f67160d0246407c4aacd714247c349023be107783a7a82aff6dd49df3fcc69",
@@ -179,7 +179,7 @@
     },
     "src/app/toefl/page.tsx": {
       "before": "e99ccab7e54908161b6edeb1fc7cc2b1a5fde4ddc6b72fb2d2aa7d9d20044b8c",
-      "after": "451461ced9cb6bd66c8d9dd6b8e79774016a9de0b0ec807a0c59fc143188e9c0"
+      "after": "c7c5ff2a36b0861827f6c63a2bc370d0c2927c51e8a9a216ae20f6de5370b683"
     },
     "src/app/weak-areas/page.tsx": {
       "before": "5bce48f2577fa4c4c408ae6132cbbb91c6097af59e0cd5dd8fc6c374b10b1734",
@@ -443,7 +443,7 @@
     },
     "src/lib/placement.ts": {
       "before": "eb46b65618d7b470f6a7765649cb73b6f13fa3e7afabeca5ab986d406bde3aa5",
-      "after": "b9de7847e62d458a5b5f6f2eb9fb470f9b99937002063c30f19f387ec6315ab1"
+      "after": "fe03c0d9376edc089f905087ed8e6b2f33405d89d9e4602e5a7c58ccb45d8a24"
     },
     "src/lib/studyReadiness.ts": {
       "before": "b94dc2b49e693d290e5131d928857b4cdd1a770a67e87faf215bb769e8524bac",
