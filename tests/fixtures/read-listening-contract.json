@@ -171,7 +171,7 @@
     },
     "src/app/ielts/page.tsx": {
       "before": "e1439f2673d2cef72cbe83cfd20f6ab5faf0fb24fc34462fb5bf3ecb1c550773",
-      "after": "c801ad3dc702c234b184ec1478f4be845db4b053e66812f2dbba102016ceb351"
+      "after": "f6499a0bc82870bd534af39a75f12a33f8047821634e5faa7959c7f1948b8c94"
     },
     "src/app/modalpartikel/page.tsx": {
       "before": "45f67160d0246407c4aacd714247c349023be107783a7a82aff6dd49df3fcc69",
@@ -179,7 +179,7 @@
     },
     "src/app/toefl/page.tsx": {
       "before": "e99ccab7e54908161b6edeb1fc7cc2b1a5fde4ddc6b72fb2d2aa7d9d20044b8c",
-      "after": "c7c5ff2a36b0861827f6c63a2bc370d0c2927c51e8a9a216ae20f6de5370b683"
+      "after": "22c9139339316e7cbf745959b5f01c8a68a713d78fe57961c7495f40d736850b"
     },
     "src/app/weak-areas/page.tsx": {
       "before": "5bce48f2577fa4c4c408ae6132cbbb91c6097af59e0cd5dd8fc6c374b10b1734",

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { RouteCalendar } from "@/components/placement/RouteCalendar";
@@ -23,6 +23,8 @@ export function ExamCalendar({ record, update }: { record: PlacementRecord; upda
   const { profile } = useSessionProfile();
   const { examLocked } = usePlanAccess(record, !!profile?.cloudId);
   const [confirm, setConfirm] = useState(false);
+  // Links to #exam-calendar arrive before the calendar renders; scroll once it is on the page.
+  useEffect(() => { if (window.location.hash === "#exam-calendar") requestAnimationFrame(() => document.getElementById("exam-calendar")?.scrollIntoView({ block: "start" })); }, []);
   const daysLeft = Math.round((Date.parse(schedule.examDate + "T12:00:00") - Date.now()) / 86400000);
   const lock = examLocked ? { afterWeek: 1, href: "/membership?from=plan", title: "Part of the full plan", detail: "Week 1 is open. Subscribe to open this session and every week after it.", action: "Unlock the full plan" } : null;
   const calendarPlan = useMemo(() => ({ ...route, subtitle: `${info.name} · exam ${longDate(schedule.examDate)}`, phaseShort: "S", phaseNoun: "Stage" }), [route, info.name, schedule.examDate]);
