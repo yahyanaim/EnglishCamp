@@ -331,7 +331,7 @@
     },
     "src/lib/naturalSpeech.ts": {
       "before": "8abf12caebea150c43f04a720d077465b7e2d1a0e00adce045ebdce57e8784dd",
-      "after": "3259732bb2b39a36570a2ef7d5a67728307f4dbe08b08551a10e8ef55d950527"
+      "after": "5c4546885db3668fbf56cd45c81ca31a8b6e17a2e7787150bfaf12f00901a946"
     },
     "src/lib/vocabularyLookup.ts": {
       "before": "f390000f4a5c5d135370a08c35e29b6f23bcf3614851332f64e2870c40c3e095",
@@ -343,7 +343,7 @@
     },
     "src/app/reference.css": {
       "before": "dff037b9fb1dcae23f8aaa3bfbc8ec4a09e6bef6eed4f94344daac9b9d8b8bec",
-      "after": "c342b0d7ffaf1283cfe6452c5d521b5a513343f6d5dbb3cadfa744bb9500750e"
+      "after": "07439332565232d81d8e26dc721a62fcf7262d172b891cc5e342c176b4524a4e"
     },
     "src/components/admin/admin.css": {
       "before": "b081768e0378b8a6eb2f504d2010580938d709701a69394881e64f7c54f797a3",

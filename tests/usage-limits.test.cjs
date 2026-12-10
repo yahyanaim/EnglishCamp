@@ -74,3 +74,20 @@ test('natural audio writes two counters per request and expired counters are pru
  await pruneExpiredLimits(db,100,0.5);assert.equal(sql.prepare("SELECT COUNT(*) n FROM cloud_ai_limits WHERE bucket='old'").get().n,1,'most calls skip the cleanup');
  await pruneExpiredLimits(db,100,0.01);assert.equal(sql.prepare("SELECT COUNT(*) n FROM cloud_ai_limits WHERE bucket='old'").get().n,0,'an occasional call removes expired rows');
 });
+
+test('lesson audio is cached per voice: a cached clip makes no provider call; personal text is never cached',async()=>{
+ const catalogue=require('../src/data/speech-catalogue.json'),fixed=catalogue.find(t=>/^[a-z ]{4,40}$/.test(t));
+ const store=new Map(),previous=globalThis.caches;
+ globalThis.caches={default:{match:async k=>store.get(k.url)?.clone(),put:async(k,r)=>{store.set(k.url,r);}}};
+ try{
+  const {db}=database();const bodies=[];const fetcher=async(url,o)=>{bodies.push(o.body);return new Response(new Uint8Array(1300));};
+  const env={LEARNERS_DB:db,INVITATION_REQUIRED:'false',AZURE_SPEECH_KEY:'mock-key-only',AZURE_SPEECH_REGION:'westeurope'};
+  const play=async body=>{const r=await speechWithQuota(req('/api/speech','203.0.113.9',body),env,fetcher);assert.equal(r.status,200);assert.equal((await r.arrayBuffer()).byteLength,1300);};
+  await play({text:fixed});await play({text:fixed});
+  assert.equal(bodies.length,1,'the second British request is served from the cache');assert.match(bodies[0],/en-GB-SoniaNeural/);
+  await play({text:fixed,accent:'us'});await play({text:fixed,accent:'us'});
+  assert.equal(bodies.length,2,'American is made once too');assert.match(bodies[1],/xml:lang="en-US"><voice name="en-US-JennyNeural"/);
+  await play({text:'my own sentence 4815162342',approvedPersonal:true,accent:'us'});await play({text:'my own sentence 4815162342',approvedPersonal:true,accent:'us'});
+  assert.equal(bodies.length,4,'personal text is not cached');assert.equal(store.size,2);
+ }finally{globalThis.caches=previous;}
+});

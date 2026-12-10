@@ -583,7 +583,7 @@
     },
     "src/store/useSettings.ts": {
       "before": "4496e30c8374208df26749d3b36321f5eae99b5dbc5e70adadb5e9e9f8b03152",
-      "after": "4add725c26c33d60b5756f1bdc0006f5ca0dcbc7e8cc055969c77a53ca7ad5ff"
+      "after": "c02895d8f00489918358eb62f700ecd0886aee6890785d06614ada0ab4f96e55"
     },
     "src/store/useVocabulary.ts": {
       "before": "a6b35db1947d2dbf4c4b9869dec05e8b5118334df89e3b5d41a794f82e0c21f3",
@@ -605,7 +605,7 @@
     },
     "src/store/useSettings.ts": {
       "before": "4496e30c8374208df26749d3b36321f5eae99b5dbc5e70adadb5e9e9f8b03152",
-      "after": "4add725c26c33d60b5756f1bdc0006f5ca0dcbc7e8cc055969c77a53ca7ad5ff"
+      "after": "c02895d8f00489918358eb62f700ecd0886aee6890785d06614ada0ab4f96e55"
     },
     "src/store/useVocabulary.ts": {
       "before": "a6829a200eb7b7b727179e753ea065861434de4bc56e6ddbcec91bf4c961d0a4",

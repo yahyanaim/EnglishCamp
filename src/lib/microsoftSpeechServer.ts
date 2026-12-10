@@ -3,7 +3,11 @@ import catalogue from '../data/speech-catalogue.json';
 const fixed = new Set(catalogue);
 export const normalizeSpeech = (text: string) => text.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
 export const isFixedSpeech = (text: string) => fixed.has(normalizeSpeech(text));
-export const neuralVoice = (text: string) => /[\u0600-\u06ff]/.test(text) ? 'ar-SA-ZariyahNeural' : 'en-GB-SoniaNeural';
+/** The learner's chosen accent for English audio: British (default) or American. */
+export type SpeechAccent = 'uk' | 'us';
+export const speechAccent = (value: unknown): SpeechAccent => (value === 'us' ? 'us' : 'uk');
+export const neuralVoice = (text: string, accent: SpeechAccent = 'uk') => /[\u0600-\u06ff]/.test(text) ? 'ar-SA-ZariyahNeural' : accent === 'us' ? 'en-US-JennyNeural' : 'en-GB-SoniaNeural';
+const voiceLanguage = (voice: string) => voice.slice(0, 5);
 export type SpeechEnv = { AZURE_SPEECH_KEY?: string; AZURE_SPEECH_REGION?: string };
 const xml = (text: string) => text.replace(/[&<>"']/g, value => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[value]!));
 const json = (body: object, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
@@ -28,7 +32,7 @@ export async function speechResponse(request: Request, env: SpeechEnv, fetcher: 
     if (active >= 2 || used >= 18) return json({ error: 'Natural audio is busy. Please try again shortly.' }, 429);
     active++; used++;
     try {
-      const voice = neuralVoice(input.text), language = voice === 'ar-SA-ZariyahNeural' ? 'ar-SA' : 'en-GB';
+      const voice = neuralVoice(input.text, speechAccent(input.accent)), language = voiceLanguage(voice);
       const response = await fetcher(`https://${env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
         method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': env.AZURE_SPEECH_KEY, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3', 'User-Agent': 'EnglishCamp' },
         body: `<speak version="1.0" xml:lang="${language}"><voice name="${voice}"><prosody rate="-2%">${xml(input.text)}</prosody></voice></speak>`,
