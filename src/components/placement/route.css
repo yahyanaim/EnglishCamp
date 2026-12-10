@@ -117,14 +117,14 @@
 .camp-frame main.camp-content .camp-route-gantt-bar { grid-row: auto; height: 12px; margin: 0 1px; border-radius: 6px; background: linear-gradient(180deg, color-mix(in srgb, #f59e0b 88%, #fff), #f59e0b); box-shadow: 0 4px 10px -6px rgba(245, 158, 11, .8), inset 0 1px 0 rgba(255, 255, 255, .45); }
 .camp-frame main.camp-content .camp-route-gantt-row[data-current="true"] .camp-route-gantt-bar { background: var(--g-primary, var(--camp-purple)); box-shadow: var(--g-primary-shadow, none); }
 .camp-frame main.camp-content .camp-route-gantt-diamond { justify-self: center; width: 11px; height: 11px; transform: rotate(45deg); border-radius: 2px; background: var(--camp-purple); box-shadow: 0 0 0 2px var(--g-rim); }
-.camp-frame main.camp-content .camp-route-gantt-diamond:is([data-kind="midpoint"], [data-kind="final"]) { background: #dc2626; }
+.camp-frame main.camp-content .camp-route-gantt-diamond:is([data-kind="midpoint"], [data-kind="final"], [data-kind="exam"]) { background: #dc2626; }
 .camp-frame main.camp-content .camp-route-rules { display: grid; gap: 8px; margin: 16px 0 0; padding-inline-start: 22px; font-size: 13.5px; line-height: 1.55; color: var(--color-text-secondary); }
 .camp-frame main.camp-content .camp-route-rules b { color: var(--color-text-primary); }
 
 /* This week + all weeks */
 .camp-frame main.camp-content .camp-route-sessions { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .camp-frame main.camp-content .camp-route-session { --g-tint-c: var(--c, var(--camp-purple)); display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border-radius: 16px; border-left: 4px solid var(--c, var(--camp-purple)) !important; }
-.camp-frame main.camp-content .camp-route-session:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"]) { --c: #dc2626; --ink: #991b1b; }
+.camp-frame main.camp-content .camp-route-session:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"], [data-kind="exam"]) { --c: #dc2626; --ink: #991b1b; }
 .camp-frame main.camp-content .camp-route-session[data-done="true"] { opacity: .65; }
 .camp-frame main.camp-content .camp-route-session time { display: grid; gap: 2px; font-size: 13.5px; }
 .camp-frame main.camp-content .camp-route-session time small { color: var(--color-text-secondary); }
@@ -152,7 +152,7 @@
 .camp-frame main.camp-content .camp-route-checks h3 { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; }
 .camp-frame main.camp-content .camp-route-checks > ol { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
 .camp-frame main.camp-content .camp-route-checks > ol > li { border-radius: 18px; }
-.camp-frame main.camp-content .camp-route-checks > ol > li:is([data-kind="midpoint"], [data-kind="final"]) { box-shadow: 0 0 0 1px color-mix(in srgb, #dc2626 30%, transparent), inset 0 1px 0 var(--g-shine); }
+.camp-frame main.camp-content .camp-route-checks > ol > li:is([data-kind="midpoint"], [data-kind="final"], [data-kind="exam"]) { box-shadow: 0 0 0 1px color-mix(in srgb, #dc2626 30%, transparent), inset 0 1px 0 var(--g-shine); }
 .camp-frame main.camp-content .camp-route-checks summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 44px; padding: 12px 16px; cursor: pointer; font-size: 14.5px; }
 .camp-frame main.camp-content .camp-route-checks summary span { font-size: 13px; color: var(--color-text-secondary); }
 .camp-frame main.camp-content .camp-route-checks summary svg { color: #10b981; }
@@ -224,7 +224,7 @@
 
 /* Dark mode inks: keep chips, skill labels and links readable on dark glass */
 .dark .camp-frame main.camp-content :is(.camp-route, .camp-route-lesson) { --ink-language: #d8b4fe; --ink-reading: #7dd3fc; --ink-listening: #6ee7b7; --ink-speaking: #fcd34d; --ink-writing: #f9a8d4; }
-.dark .camp-frame main.camp-content .camp-route-session:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"]) { --ink: #fca5a5; }
+.dark .camp-frame main.camp-content .camp-route-session:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"], [data-kind="exam"]) { --ink: #fca5a5; }
 .dark .camp-frame main.camp-content .camp-route-courses a { color: #d8b4fe; }
 
 /* ---------- Study calendar (AIHubTools career-chat calendar workspace) ----------
@@ -287,8 +287,8 @@
 .dark .camp-frame main.camp-content .camp-cal-col[data-today="true"] .camp-cal-cell { background: color-mix(in srgb, var(--camp-purple) 10%, rgba(255, 255, 255, .03)); }
 
 /* Session blocks: tinted glass, colour strip on the left, code tag top-right. */
-.camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item, .camp-cal-mini, .camp-cal-foot li)[data-kind="mock"], .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item, .camp-cal-mini)[data-kind="retest"] { --c: #dc2626; --ink: #991b1b; }
-.dark .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item, .camp-cal-mini, .camp-cal-foot li):is([data-kind="mock"], [data-kind="retest"], [data-kind="final"]) { --ink: #fca5a5; }
+.camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item, .camp-cal-mini, .camp-cal-foot li)[data-kind="mock"], .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item, .camp-cal-mini):is([data-kind="retest"], [data-kind="exam"]) { --c: #dc2626; --ink: #991b1b; }
+.dark .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item, .camp-cal-mini, .camp-cal-foot li):is([data-kind="mock"], [data-kind="retest"], [data-kind="final"], [data-kind="exam"]) { --ink: #fca5a5; }
 .camp-frame main.camp-content :is(.camp-cal-event, .camp-cal-item) {
   position: relative; display: flex; flex-direction: column; gap: 2px; overflow: hidden; text-align: left; font-family: inherit; color: var(--color-text-primary); cursor: pointer;
   border: 1px solid color-mix(in srgb, var(--c) 34%, rgba(255, 255, 255, .7)); border-radius: 12px;
@@ -381,13 +381,13 @@
 .camp-workspace .camp-cal-drawer[data-component="listening"] { --c: var(--c-listening); --ink: #065f46; }
 .camp-workspace .camp-cal-drawer[data-component="speaking"] { --c: var(--c-speaking); --ink: #92400e; }
 .camp-workspace .camp-cal-drawer[data-component="writing"] { --c: var(--c-writing); --ink: #9d174d; }
-.camp-workspace .camp-cal-drawer:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"]) { --c: #dc2626; --ink: #991b1b; }
+.camp-workspace .camp-cal-drawer:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"], [data-kind="exam"]) { --c: #dc2626; --ink: #991b1b; }
 .dark .camp-workspace .camp-cal-drawer[data-component="language"] { --ink: #d8b4fe; }
 .dark .camp-workspace .camp-cal-drawer[data-component="reading"] { --ink: #7dd3fc; }
 .dark .camp-workspace .camp-cal-drawer[data-component="listening"] { --ink: #6ee7b7; }
 .dark .camp-workspace .camp-cal-drawer[data-component="speaking"] { --ink: #fcd34d; }
 .dark .camp-workspace .camp-cal-drawer[data-component="writing"] { --ink: #f9a8d4; }
-.dark .camp-workspace .camp-cal-drawer:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"]) { --ink: #fca5a5; }
+.dark .camp-workspace .camp-cal-drawer:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"], [data-kind="exam"]) { --ink: #fca5a5; }
 .camp-workspace .camp-cal-drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 20px 14px; border-bottom: 1px solid var(--g-hair); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, transparent), transparent); }
 .camp-workspace .camp-cal-drawer-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .camp-workspace .camp-cal-drawer-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 750; }
@@ -467,7 +467,7 @@
 .camp-workspace .camp-cal-week-dots button[data-component="listening"] { --c: var(--c-listening); }
 .camp-workspace .camp-cal-week-dots button[data-component="speaking"] { --c: var(--c-speaking); }
 .camp-workspace .camp-cal-week-dots button[data-component="writing"] { --c: var(--c-writing); }
-.camp-workspace .camp-cal-week-dots button:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"]) { --c: #dc2626; }
+.camp-workspace .camp-cal-week-dots button:is([data-kind="mock"], [data-kind="retest"], [data-kind="final"], [data-kind="exam"]) { --c: #dc2626; }
 .camp-workspace .camp-cal-week-dots button[data-done="true"] { background: var(--c); color: #fff; }
 .camp-workspace .camp-cal-week-dots button[aria-current="true"] { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--c); }
 .camp-workspace .camp-cal-week-dots button:focus-visible, .camp-workspace .camp-cal-linkish:focus-visible { outline: 2px solid var(--camp-focus); outline-offset: 2px; }

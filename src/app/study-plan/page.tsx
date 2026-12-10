@@ -5,6 +5,8 @@ import { ChevronRight } from 'lucide-react';
 import { PageWrapper } from '@/components/layout/PageWrapper';
 import { HubContinue, HubHero } from '@/components/learn/HubHero';
 import { StudyTimetable } from '@/components/placement/StudyTimetable';
+import { ExamCalendar } from '@/components/placement/ExamCalendar';
+import { buildExamRoute, EXAM_INFO } from '@/lib/examRoute';
 import { usePlacementRecord } from '@/components/placement/usePlacementRecord';
 import { LearningArt } from '@/components/brand/LearningArt';
 import { useProgress } from '@/store/useProgress';
@@ -16,13 +18,15 @@ import { localDateKey } from '@/lib/studyPlanner';
 import './study-plan.css';
 
 export default function StudyPlanPage(){
- const router=useRouter(),{record}=usePlacementRecord(),schedule=record.schedule;
+ const router=useRouter(),{record,update}=usePlacementRecord(),schedule=record.schedule,examSchedule=record.examSchedule;
  const {lessons,getLevel}=useProgress(),{weeklyXpGoal,xpThisWeek,weeklyLessonGoal,lessonsThisWeek,getProgress}=useGoals(),{getAll}=useVocabulary();
  const {level}=getLevel(),{xpPct,lessonPct}=getProgress(),words=getAll();
  const completed=Object.values(lessons).filter(l=>l.completed).length,total=levels.reduce((sum,l)=>sum+l.lessons.length,0);
  const tested=!!record.cefr?.results.length,weeks=schedule?.weeks||4;
  const sessions=schedule?planSessionCount(schedule):0,done=schedule?planDoneCount(record,schedule):0;
  const week=schedule?Math.min(weeks,Math.max(1,Math.floor((Date.parse(localDateKey(new Date()))-Date.parse(schedule.startDate))/(7*86400000))+1)):0;
+ const examRoute=(()=>{try{return examSchedule?buildExamRoute(examSchedule):null;}catch{return null;}})(),examDoneIds=new Set(record.studyDone??[]);
+ const examDone=examRoute?examRoute.sessions.filter(x=>examDoneIds.has(x.id)).length:0;
  const toCalendar=()=>document.querySelector('.camp-cal')?.scrollIntoView({behavior:'smooth',block:'start'});
  const toForm=()=>document.querySelector('.camp-timetable')?.scrollIntoView({behavior:'smooth',block:'start'});
  const action=schedule
@@ -36,7 +40,21 @@ export default function StudyPlanPage(){
     stats={[{label:'Starting level',value:schedule?.startingLevel||'—'},{label:'Sessions done',value:schedule?`${done}/${sessions}`:'—'},{label:'Week',value:schedule?`${week}/${weeks}`:'—'},{label:'XP level',value:level}]}
     progress={schedule&&sessions?{value:done,total:sessions,label:'Plan sessions done'}:undefined}
     action={action}/>
+   {examSchedule&&examRoute&&<section className="camp-plan-goals-v2 camp-plan-both" aria-label="Your plans">
+    {[...(schedule&&sessions?[{key:'cefr',title:'CEFR plan',value:done,total:sessions,text:`${done} of ${sessions} sessions · week ${week} of ${weeks}`,href:''}]:[]),
+      {key:'exam',title:`${EXAM_INFO[examSchedule.exam].name} calendar`,value:examDone,total:examRoute.sessions.length,text:`${examDone} of ${examRoute.sessions.length} sessions · exam ${new Date(examSchedule.examDate+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}`,href:''}].map(p=>{const pct=Math.round(p.value/Math.max(1,p.total)*100);return(
+     p.key==='exam'?<a className="camp-plan-goal" key={p.key} href="#exam-calendar">
+      <span className="camp-plan-goal-head"><strong>{p.title}</strong><span>{pct}%</span></span>
+      <span className="camp-level-rail-bar" role="progressbar" aria-label={`${p.title} sessions done`} aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.value}><span style={{width:`${pct}%`}}/></span>
+      <small>{p.text}</small>
+     </a>:<button type="button" className="camp-plan-goal" key={p.key} onClick={toCalendar}>
+      <span className="camp-plan-goal-head"><strong>{p.title}</strong><span>{pct}%</span></span>
+      <span className="camp-level-rail-bar" role="progressbar" aria-label={`${p.title} sessions done`} aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.value}><span style={{width:`${pct}%`}}/></span>
+      <small>{p.text}</small>
+     </button>);})}
+   </section>}
    <StudyTimetable/>
+   {examSchedule&&examRoute&&<ExamCalendar record={record} update={update}/>}
    <section className="camp-plan-activity-v2" aria-labelledby="plan-activity">
     <div className="camp-hub-group-head"><h2 id="plan-activity">Your learning activity</h2></div>
     <p className="camp-plan-activity-note">XP tracks practice activity. Your English starting level comes from the level test.</p>

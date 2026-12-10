@@ -99,7 +99,8 @@ export async function adminReport(action:string,url:URL,env:LearnerEnv){
   const {progress_json,badges_json,...account}=record,progress=cleanProgress(safe(progress_json)),summary=summarize(progress_json,badges_json,record.xp),level=getLevelInfo(record.xp);
   return{emailConfigured:emailConfigured(env),learner:{...account,summary,learningLevel:{level:level.level,title:level.title,nextXP:Number.isFinite(level.nextXP)?level.nextXP:null},
    membership:await membership(db,id,env),
-   studyPlan:await db.prepare("SELECT id,kind,starting_level startingLevel,weeks,start_date startDate,days_per_week daysPerWeek,minutes,tested,created_at createdAt FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL").bind(id).first(),
+   studyPlan:await db.prepare("SELECT id,kind,starting_level startingLevel,weeks,start_date startDate,days_per_week daysPerWeek,minutes,tested,created_at createdAt FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL AND kind<>'exam'").bind(id).first(),
+   examPlan:await db.prepare("SELECT id,exam,exam_date examDate,starting_level startingLevel,weeks,start_date startDate,created_at createdAt FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL AND kind='exam'").bind(id).first().catch(()=>null),
    certificates:JSON.parse((await db.prepare("SELECT json_group_array(json_object('id',id,'kind',kind,'level',level,'issuedAt',issued_at,'revokedAt',revoked_at)) payload FROM (SELECT * FROM cloud_certificates WHERE learner_id=? ORDER BY issued_at DESC LIMIT 20)").bind(id).first<{payload:string}>().catch(()=>null))?.payload||'[]'),
    archivedPlans:(await db.prepare('SELECT COUNT(*) total FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NOT NULL').bind(id).first<{total:number}>())?.total||0,
    notesCount:(await db.prepare("SELECT COUNT(*) total FROM cloud_notes WHERE learner_id=? AND body<>''").bind(id).first<{total:number}>())?.total||0,
@@ -120,6 +121,9 @@ export async function adminReport(action:string,url:URL,env:LearnerEnv){
  const pace=await db.prepare(`SELECT COUNT(*) plans,AVG(done/MAX(1.0,MIN(26.0,(julianday(date('now'))-julianday(start))/7.0))) perWeek FROM (
    SELECT CAST(json_extract(records_json,'$.studyPlan.lessonsDone') AS REAL) done,json_extract(records_json,'$.studyPlan.startDate') start
    FROM cloud_learning_records WHERE json_extract(records_json,'$.studyPlan.weeks')=26) WHERE julianday(start)<=julianday('now')`).first<{plans:number;perWeek:number|null}>().catch(()=>null);
+ // M6: active exam calendars by exam.
+ const byExam=await rows(db,"SELECT json_object('exam',exam,'count',COUNT(*)) row FROM cloud_study_plans WHERE archived_at IS NULL AND kind='exam' GROUP BY exam ORDER BY exam").catch(()=>[]);
+ if(paths)(paths as Record<string,unknown>).examPlans=byExam;
  if(paths)(paths as Record<string,unknown>).pace={plans:pace?.plans||0,perWeek:pace?.perWeek==null?null:Math.round(pace.perWeek*10)/10};
  const invitations=await db.prepare(`SELECT COUNT(*) total,COALESCE(SUM(redeemed_at IS NOT NULL),0) used,COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NULL AND expires_at>unixepoch()),0) pending,COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NOT NULL),0) revoked,COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NULL AND expires_at<=unixepoch()),0) expired FROM cloud_invitations`).first();
  const cached=await rows(db,`SELECT summary_json row FROM cloud_admin_summaries ORDER BY learner_id LIMIT 201`),quizzes=cached.flatMap((s:any)=>s.quizzes).filter((q:any)=>Date.parse(q.takenAt)>=Date.parse(since)&&Date.parse(q.takenAt)<Date.parse(until)),allBadges=cached.flatMap((s:any)=>s.badges);

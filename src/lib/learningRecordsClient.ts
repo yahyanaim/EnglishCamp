@@ -6,6 +6,7 @@ import { historyStorageKey, resultFor, type ExamAttempt } from './mockExam';
 import { MOCK_PAPERS } from '@/data/mock-exams';
 import type { Certification } from '@/data/mock-exams/types';
 import { summariseLearningRecords, type LearningRecords } from './learningRecords';
+import { buildExamRoute } from './examRoute';
 
 const consentKey = (id: string) => cloudLearnerPrefix(id) + 'records-share-v1';
 export const currentCloudId = () => { try { return readSessionProfile(sessionStorage)?.cloudId || null; } catch { return null; } };
@@ -27,7 +28,12 @@ export function localLearningRecords(): LearningRecords {
       try { return [{ certification: attempt.certification, form: attempt.form, finishedAt: attempt.finishedAt, result: resultFor(paper, attempt) }]; } catch { return []; }
     });
   } catch { exams = []; }
-  return summariseLearningRecords({ placement, schedule: record.schedule, lessonsDone: record.studyDone?.length ?? 0, exams });
+  // Exam-calendar sessions are counted with the exam plan, not with the CEFR plan.
+  const examIds = new Set<string>(), es = record.examSchedule;
+  let examPlan = null;
+  try { if (es) { const route = buildExamRoute(es); route.sessions.forEach(x => examIds.add(x.id)); examPlan = { exam: es.exam, examDate: es.examDate, startDate: es.startDate, weeks: route.weeks, done: (record.studyDone ?? []).filter(id => examIds.has(id)).length, total: route.sessions.length, updatedAt: es.updatedAt }; } } catch { examPlan = null; }
+  const cefrDone = (record.studyDone ?? []).filter(id => !id.includes('-exam-')).length;
+  return summariseLearningRecords({ placement, schedule: record.schedule, lessonsDone: cefrDone, examPlan, exams });
 }
 
 async function send(id: string, body: object) {
