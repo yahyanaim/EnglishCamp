@@ -11,9 +11,13 @@ import { PageWrapper } from "@/components/layout/PageWrapper";
 import { ExamRunner } from "@/components/final-exam/ExamRunner";
 import { ExamResult } from "@/components/final-exam/ExamResult";
 import { examApi, type ExamReview, type ExamStatus, type PaperView } from "@/components/final-exam/types";
+import { usePlacementRecord } from "@/components/placement/usePlacementRecord";
+import { planDoneCount } from "@/lib/studyProgress";
+import { certificateProgress } from "@/lib/certificateRule";
 import "./final-exam.css";
 
 type Screen = { kind: "home" } | { kind: "intro"; level: string } | { kind: "exam"; view: PaperView } | { kind: "result"; review: ExamReview };
+const waitingLabel = (left: number) => left ? `Passed · certificate after ${left} more ${left === 1 ? "session" : "sessions"}` : "Passed · certificate being issued";
 const day = (s: number) => new Date(s * 1000).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const setQuery = (q: Record<string, string> | null) => { const url = new URL(window.location.href); url.search = q ? new URLSearchParams(q).toString() : ""; window.history.replaceState(null, "", url); };
 
@@ -38,6 +42,9 @@ function TransferForm({ level, status, onSent }: { level: string; status: ExamSt
 
 export default function FinalExamPage() {
   const { profile } = useSessionProfile();
+  const { record, ready: recordReady } = usePlacementRecord();
+  // Plan sessions are counted on this device; the count goes with the exam so the certificate rule can be checked.
+  const sessionsDone = record.schedule ? planDoneCount(record) : 0;
   const [status, setStatus] = useState<ExamStatus | null>(null), [screen, setScreen] = useState<Screen>({ kind: "home" });
   const [error, setError] = useState(""), [notice, setNotice] = useState(""), [busy, setBusy] = useState(""), [consent, setConsent] = useState(false), [transferFor, setTransferFor] = useState("");
 
@@ -64,6 +71,16 @@ export default function FinalExamPage() {
     })();
   }, [load, openAttempt]);
 
+  // Report the session count once the status is known; a pass waiting for sessions gets its certificate here.
+  useEffect(() => {
+    if (!status?.certificate || !recordReady || !record.schedule) return;
+    let alive = true;
+    examApi<{ issued: string[] }>("progress", { sessionsDone })
+      .then(r => { if (alive && r.issued?.length) { setNotice("You have done enough sessions: your certificate is issued."); void load(); } })
+      .catch(() => { /* the count is sent again on the next visit */ });
+    return () => { alive = false; };
+  }, [!!status?.certificate, recordReady, sessionsDone]); // eslint-disable-line react-hooks/exhaustive-deps
+
   async function pay(level: string) {
     setBusy("pay-" + level); setError("");
     try { const { approvalUrl } = await examApi<{ approvalUrl: string }>("checkout", { level }); window.location.assign(approvalUrl); }
@@ -71,7 +88,7 @@ export default function FinalExamPage() {
   }
   async function start(level: string) {
     setBusy("start"); setError("");
-    try { const { attemptId } = await examApi<{ attemptId: string }>("start", { level }); if (consent) { try { localStorage.setItem("final-" + attemptId + "-consent", "1"); } catch { /* private mode */ } } await openAttempt(attemptId, false); }
+    try { const { attemptId } = await examApi<{ attemptId: string }>("start", { level, sessionsDone }); if (consent) { try { localStorage.setItem("final-" + attemptId + "-consent", "1"); } catch { /* private mode */ } } await openAttempt(attemptId, false); }
     catch (e) { setError(e instanceof Error ? e.message : "The exam could not be started."); setBusy(""); }
   }
 
@@ -146,6 +163,7 @@ export default function FinalExamPage() {
         <span className="camp-lesson-eyebrow">What you get</span>
         <h2 id="fx-cert-title">Your Level {certLevel} certificate</h2>
         <p>Pass the {certLevel} exam and this certificate is issued in your name, with the level you reached.</p>
+        {status.certificate && (() => { const p = certificateProgress(status.certificate, sessionsDone); return <p className="camp-fx-cert-rule" data-met={!p.left}><b>{p.line}</b><span>{p.detail}</span></p>; })()}
         <ul className="camp-fx-cert-points">
           <li><BadgeCheck size={16} aria-hidden="true" />Your name, your level and the four skills you were tested on</li>
           <li><BadgeCheck size={16} aria-hidden="true" />A certificate ID and a QR code anyone can check online</li>
@@ -186,7 +204,7 @@ export default function FinalExamPage() {
     </section>
 
     {status.attempts.some(a => a.status !== "in_progress") && <section className="camp-fx-card"><h2>Your results</h2><ul className="camp-fx-history">
-      {status.attempts.filter(a => a.status !== "in_progress").map(a => <li key={a.id}><span><b>{a.level}</b> · {a.submittedAt ? day(a.submittedAt) : ""}</span><span>{a.overall ?? 0}% · {a.status === "confirmed" ? (a.passed ? "Passed" : "Not passed") : "Provisional"}</span>
+      {status.attempts.filter(a => a.status !== "in_progress").map(a => <li key={a.id}><span><b>{a.level}</b> · {a.submittedAt ? day(a.submittedAt) : ""}</span><span>{a.overall ?? 0}% · {a.status === "confirmed" ? (a.passed ? (a.certificateId || !status.certificate ? "Passed" : waitingLabel(certificateProgress(status.certificate, sessionsDone).left)) : "Not passed") : "Provisional"}</span>
         <button type="button" className="camp-fx-link" onClick={() => openAttempt(a.id, true)}>See result</button>{a.certificateId && <Link className={buttonVariants({ variant: "outline", size: "sm" })} href={"/certificate/" + a.certificateId}>Certificate</Link>}</li>)}
     </ul></section>}
   </div></PageWrapper>;

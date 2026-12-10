@@ -493,3 +493,6 @@
 .camp-workspace .camp-cal-step-open:hover { background: color-mix(in srgb, var(--camp-purple) 18%, transparent); }
 .camp-workspace .camp-cal-step-open:focus-visible { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; }
 .camp-workspace .camp-cal-steps li[data-done] .camp-cal-step-open { background: none; padding-left: 0; color: var(--color-text-secondary); }
+/* M10: sessions needed for the achievement certificate. */
+.camp-frame main.camp-content .camp-route-certificate { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-route-certificate strong { color: var(--color-text-primary); }
