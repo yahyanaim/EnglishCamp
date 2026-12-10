@@ -138,3 +138,11 @@ test('M6 follow-up: guide buttons open their own course and mock; anchored secti
  assert.match(fs.readFileSync('src/components/placement/ExamCalendarPlanner.tsx','utf8'),/getElementById\("plan-calendar"\)\?\.scrollIntoView/);
  assert.match(fs.readFileSync('src/components/placement/ExamCalendar.tsx','utf8'),/getElementById\("exam-calendar"\)\?\.scrollIntoView/);
 });
+
+test('the plan progress bars are not styled as the page-loading bar at the top of the window',()=>{
+ const loading=fs.readFileSync('src/components/ui/page-loading.css','utf8');
+ assert.ok(!/\.camp-route-progress/.test(loading),'the loading bar has its own class');assert.match(loading,/\.camp-nav-progress\{[^}]*position:fixed/);
+ assert.match(fs.readFileSync('src/components/ui/PageLoading.tsx','utf8'),/className="camp-nav-progress"/);
+ for(const f of ['src/components/placement/SixMonthRoute.tsx','src/components/placement/ExamCalendar.tsx'])assert.match(fs.readFileSync(f,'utf8'),/className="camp-route-progress" role="progressbar"/);
+});
+
