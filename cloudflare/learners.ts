@@ -5,6 +5,7 @@ import {notesResponse} from './notes';
 import {vocabularyResponse} from './vocabulary';
 import {learningRecordsResponse} from './learningRecords';
 import {studyPlanResponse} from './studyPlans';
+import {planSessionsResponse} from './planSessions';
 import {learnerCertificateResponse} from './certificates';
 import {billingEnabled,hasRenewal,trialDays,type BillingEnv} from './membership';
 import { DEVICE_LINK_TTL, validDeviceToken } from '../src/lib/deviceLink';
@@ -121,6 +122,7 @@ export async function learnerResponse(request:Request,env:LearnerEnv):Promise<Re
   }
   if(action==='notes')return await notesResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='certificate')return await learnerCertificateResponse(request,db,current.account.id,request.method==='POST'||request.method==='PUT'?await body(request):undefined);
+  if(action==='plan-sessions')return await planSessionsResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='plan')return await studyPlanResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='records')return await learningRecordsResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);
   if(action==='vocabulary')return await vocabularyResponse(request,db,current.account.id,request.method==='PUT'?await body(request):undefined);

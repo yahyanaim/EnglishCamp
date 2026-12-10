@@ -5,6 +5,7 @@ import {billingConfigured} from './membership';
 import {BillingError,paypal} from './paypal';
 import {submitTransfer,transferSettings,TransferError} from './transfers';
 import {certificateId} from './certificates';
+import {serverSessionsDone} from './planSessions';
 import type {LearnerDatabase,LearnerEnv} from './learners';
 import {assessPlacementWriting} from '../src/lib/writingAssessmentServer';
 import {assessSpeakingAudio,AssessmentError,MAX_ASSESSMENT_BYTES,speakingServiceReady} from '../src/lib/speakingAssessmentServer';
@@ -60,8 +61,6 @@ async function learnerRule(db:LearnerDatabase,learnerId:string,settings:ExamSett
  const plan=await db.prepare("SELECT weeks,days_per_week FROM cloud_study_plans WHERE learner_id=? AND archived_at IS NULL AND kind<>'exam'").bind(learnerId).first<{weeks:number;days_per_week:number}>();
  return certificateRule(plan,settings.certificateShare);
 }
-/** A session count reported by the learner's device: a whole number, or null. */
-export const reportedSessions=(v:unknown)=>Number.isInteger(v)&&(v as number)>=0&&(v as number)<=400?v as number:null;
 /** Hours studied: each plan session is 90 minutes. */
 export const sessionHours=(sessions:number)=>Math.round(sessions*1.5);
 async function approvedPapers(db:LearnerDatabase){
@@ -123,6 +122,7 @@ export async function examStatus(db:LearnerDatabase,learnerId:string,env:Learner
   transfer:settings.priceMad>0&&!!transfer.holder&&!!transfer.rib?{priceMad:settings.priceMad,holder:transfer.holder,bank:transfer.bank,rib:transfer.rib,instructions:transfer.instructions}:null,
   pass:{overall:settings.passOverall,section:settings.passSection},
   certificate:await learnerRule(db,learnerId,settings),
+  sessionsDone:await serverSessionsDone(db,learnerId),
   writingAvailable:speakingServiceReady(),
  };
 }
@@ -182,7 +182,7 @@ async function start(db:LearnerDatabase,learnerId:string,input:Record<string,unk
  const id=crypto.randomUUID(),at=now(),deadline=at+(paper.sections.reduce((n,s)=>n+s.minutes,0)+20)*60;
  const[r]=await db.batch([
   db.prepare("UPDATE cloud_exam_unlocks SET status='used',used_at=? WHERE id=? AND status='paid'").bind(at,unlock.id),
-  db.prepare("INSERT INTO cloud_exam_attempts(id,learner_id,unlock_id,level,paper_id,paper_version,status,started_at,deadline,sessions_done) SELECT ?,?,?,?,?,?,'in_progress',?,?,? WHERE changes()>0").bind(id,learnerId,unlock.id,paper.level,paper.id,paper.version,at,deadline,reportedSessions(input.sessionsDone)),
+  db.prepare("INSERT INTO cloud_exam_attempts(id,learner_id,unlock_id,level,paper_id,paper_version,status,started_at,deadline,sessions_done) SELECT ?,?,?,?,?,?,'in_progress',?,?,? WHERE changes()>0").bind(id,learnerId,unlock.id,paper.level,paper.id,paper.version,at,deadline,await serverSessionsDone(db,learnerId)),
  ]);
  if(!r?.meta?.changes)throw new ExamError('This exam was just started on another device.',409);
  return{attemptId:id};
@@ -335,7 +335,7 @@ export async function finalExamResponse(request:Request,env:LearnerEnv){
   const learnerId=await approvedLearner(request,db);if(!learnerId)return accessJson({error:'Restore your profile to take the exam.',code:'invitation_required'},401);
   if(request.method==='GET'){
    if(action==='status')return accessJson(await examStatus(db,learnerId,env));
-   if(action==='rule')return accessJson({certificate:await learnerRule(db,learnerId,await examSettings(db))});
+   if(action==='rule')return accessJson({certificate:await learnerRule(db,learnerId,await examSettings(db)),sessionsDone:await serverSessionsDone(db,learnerId)});
    if(action==='paper')return accessJson(await paperView(db,learnerId,url.searchParams.get('attempt')||''));
    if(action==='result')return accessJson(await attemptReview(db,learnerId,url.searchParams.get('attempt')||''));
    if(action==='audio')return await audio(request,db,learnerId,env);
@@ -352,7 +352,7 @@ export async function finalExamResponse(request:Request,env:LearnerEnv){
   if(action==='save')return accessJson(await save(db,learnerId,input));
   if(action==='assess-writing')return accessJson(await assessWriting(db,learnerId,input));
   if(action==='submit')return accessJson(await submit(db,learnerId,input));
-  if(action==='progress')return accessJson(await progress(db,learnerId,input));
+  if(action==='progress')return accessJson(await progress(db,learnerId));
   return accessJson({error:'Not found.'},404);
  }catch(e){
   if(e instanceof ExamError||e instanceof TransferError||e instanceof AssessmentError)return accessJson({error:e.message},e.status);
@@ -363,36 +363,36 @@ export async function finalExamResponse(request:Request,env:LearnerEnv){
 
 // ---- Owner ----
 
-async function issueCertificate(db:LearnerDatabase,row:AttemptRow,paper:ExamPaper,score:{sections:Record<string,number>},settings:ExamSettings,at:number){
+async function issueCertificate(db:LearnerDatabase,row:AttemptRow,paper:ExamPaper,score:{sections:Record<string,number>},settings:ExamSettings,at:number,sessions:number){
  const learner=await db.prepare('SELECT l.name,p.starting_level FROM cloud_learners l LEFT JOIN cloud_study_plans p ON p.learner_id=l.id AND p.archived_at IS NULL AND p.kind<>\'exam\' WHERE l.id=?').bind(row.learner_id).first<{name:string;starting_level:string|null}>();
  if(!learner)throw new ExamError('This profile no longer exists.',409);
- const id=certificateId(),sessions=row.sessions_done??0;
+ const id=certificateId();
  const skills=Object.fromEntries((['reading','listening','writing','speaking'] as const).map(k=>[k,{level:score.sections[k]>=settings.passSection?paper.level:null}]));
  return{id,writes:[
   db.prepare("INSERT INTO cloud_certificates(id,learner_id,kind,result_id,name_on_certificate,level,skills_json,test_version,start_level,sessions_done,hours,issued_at) VALUES(?,?,'achievement',?,?,?,?,?,?,?,?,?)")
    .bind(id,row.learner_id,row.id,learner.name,paper.level,JSON.stringify(skills),paperKey(paper),learner.starting_level,sessions,sessionHours(sessions),at),
-  db.prepare('UPDATE cloud_exam_attempts SET certificate_id=? WHERE id=? AND certificate_id IS NULL').bind(id,row.id),
+  db.prepare('UPDATE cloud_exam_attempts SET certificate_id=?,sessions_done=? WHERE id=? AND certificate_id IS NULL').bind(id,sessions,row.id),
  ]};
 }
 
 /**
- * The learner's device reports how many plan sessions are done. Attempts without a certificate keep the latest count;
- * a confirmed pass that now meets the rule gets its certificate.
+ * Checks the certificate rule with the sessions counted on the server (see planSessions.ts). Attempts without a
+ * certificate keep the latest count; a confirmed pass that now meets the rule gets its certificate.
  */
-async function progress(db:LearnerDatabase,learnerId:string,input:Record<string,unknown>){
- const sessions=reportedSessions(input.sessionsDone);if(sessions===null)throw new ExamError('Send the number of sessions done.');
+async function progress(db:LearnerDatabase,learnerId:string){
  await rate(db,'exam-progress:'+learnerId,600,30);
+ const sessions=await serverSessionsDone(db,learnerId);
  await db.prepare('UPDATE cloud_exam_attempts SET sessions_done=? WHERE learner_id=? AND certificate_id IS NULL').bind(sessions,learnerId).run();
  const settings=await examSettings(db),rule=await learnerRule(db,learnerId,settings),issued:string[]=[];
- if(rule&&sessions<rule.required)return{issued,rule,sessionsLeft:rule.required-sessions};
+ if(rule&&sessions<rule.required)return{issued,rule,sessionsDone:sessions,sessionsLeft:rule.required-sessions};
  const waiting=JSON.parse((await db.prepare("SELECT json_group_array(id) payload FROM cloud_exam_attempts WHERE learner_id=? AND status='confirmed' AND passed=1 AND certificate_id IS NULL").bind(learnerId).first<{payload:string}>())?.payload||'[]') as string[];
  for(const id of waiting){
   const{row,paper}=await attempt(db,learnerId,id),score=parse<{sections:Record<string,number>}|null>(row.score_json,null);if(!score)continue;
-  const at=now(),cert=await issueCertificate(db,row,paper,score,settings,at);
+  const at=now(),cert=await issueCertificate(db,row,paper,score,settings,at,sessions);
   await db.batch([...cert.writes,db.prepare("INSERT INTO cloud_admin_audit(at,action,learner_id,detail) VALUES(?,'final-exam',?,?)").bind(at,learnerId,`${paper.level} certificate issued after ${sessions} sessions`)]);
   issued.push(cert.id);
  }
- return{issued,rule,sessionsLeft:0};
+ return{issued,rule,sessionsDone:sessions,sessionsLeft:0};
 }
 
 async function confirm(db:LearnerDatabase,input:Record<string,unknown>){
@@ -404,9 +404,9 @@ async function confirm(db:LearnerDatabase,input:Record<string,unknown>){
  let certificate=row.certificate_id;
  const at=now(),writes=[db.prepare("UPDATE cloud_exam_attempts SET status='confirmed',confirmed_at=?,score_json=?,passed=?,review_note=? WHERE id=?").bind(at,JSON.stringify(score),score.passed?1:0,note||null,row.id)];
  // A pass issues the certificate once the learner has done the required share of the plan's sessions.
- const rule=await learnerRule(db,row.learner_id,settings),done=row.sessions_done??0,sessionsLeft=rule?Math.max(0,rule.required-done):0;
+ const rule=await learnerRule(db,row.learner_id,settings),done=await serverSessionsDone(db,row.learner_id),sessionsLeft=rule?Math.max(0,rule.required-done):0;
  if(score.passed&&!certificate&&!sessionsLeft){
-  const issued=await issueCertificate(db,row,paper,score,settings,at);
+  const issued=await issueCertificate(db,row,paper,score,settings,at,done);
   certificate=issued.id;writes.push(...issued.writes);
  }
  writes.push(db.prepare("INSERT INTO cloud_admin_audit(at,action,learner_id,detail) SELECT ?,'final-exam',learner_id,? FROM cloud_exam_attempts WHERE id=?").bind(at,`${paper.level} exam confirmed: ${score.overall}% ${score.passed?'pass':'not passed'}`,row.id));

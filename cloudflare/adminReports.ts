@@ -1,3 +1,4 @@
+import {examSettings} from './finalExam';
 import {BURST_LIMITS} from './usageLimits';
 import {MEMBERSHIP_OFFER} from './paypal';
 import {emailConfigured,invitationProvider} from './invitationDelivery';
@@ -71,6 +72,8 @@ export async function adminReport(action:string,url:URL,env:LearnerEnv){
   SELECT json_object('id',v.id,'name',v.name,'number',v.number,'fruit',v.fruit,
    'email',(SELECT recipient_email FROM cloud_invitations WHERE redeemed_by=v.id AND recipient_email IS NOT NULL LIMIT 1),
    'created',v.created_at,'status',v.status,'source',v.source,'summary',json(v.summary_json),
+   'plan',json((SELECT json_object('total',p.weeks*p.days_per_week,'done',(SELECT COUNT(*) FROM cloud_plan_sessions ps WHERE ps.learner_id=v.id AND ps.plan_id=p.id)) FROM cloud_study_plans p WHERE p.learner_id=v.id AND p.archived_at IS NULL AND p.kind<>'exam')),
+   'certificate',(SELECT id FROM cloud_certificates c WHERE c.learner_id=v.id AND c.kind='achievement' AND c.revoked_at IS NULL ORDER BY c.issued_at DESC LIMIT 1),
    'payment',json_object(
     'mode',COALESCE(m.mode,'legacy'),
     'trialUntil',COALESCE(m.trial_until,0),
@@ -86,7 +89,7 @@ export async function adminReport(action:string,url:URL,env:LearnerEnv){
    FROM visible v LEFT JOIN cloud_memberships m ON m.learner_id=v.id
    ORDER BY ${visibleOrder} ${direction.toUpperCase()},v.number DESC`,
    [...filterArgs,(currentPage-1)*25]);
-  return{total,page:currentPage,counts,overview,pending:pending?.pending,items,
+  return{total,page:currentPage,counts,overview,pending:pending?.pending,items,certificateShare:(await examSettings(db)).certificateShare,
    billing:{enabled:billingEnabled(env),sandbox:env.PAYPAL_ENV==='sandbox',asOf:Math.floor(Date.now()/1000)}};
  }
  const pending=await refreshSummaries(db);

@@ -7,6 +7,7 @@ import { PlanPaymentCard } from "@/components/placement/PlanPaymentCard";
 import { usePlanAccess } from "@/components/placement/usePlanAccess";
 import { useCertificateRule } from "@/components/placement/useCertificateRule";
 import { certificateProgress } from "@/lib/certificateRule";
+import { openSessions, routeSessionIndexes } from "@/lib/planSessionRule";
 import { useSessionProfile } from "@/components/session/SessionProvider";
 import { ROUTE_COMPONENTS, ROUTE_COMPONENT_LABEL, ROUTE_LANGUAGE, ROUTE_SOURCES, ROUTE_WEEKS, type RouteComponent } from "@/lib/sixMonthRouteData";
 import { buildSixMonthRoute, routeCalendar, routeReviewKey, type RouteReview } from "@/lib/sixMonthRoute";
@@ -44,7 +45,9 @@ export function SixMonthRoute({ schedule, adaptation, record, update, learnerNam
   const [notice, setNotice] = useState("");
   const { profile } = useSessionProfile();
   const { membership, locked } = usePlanAccess(record, !!profile?.cloudId);
-  const rule = useCertificateRule(!!profile?.cloudId && isFixedPlan(schedule)), certificate = rule ? certificateProgress(rule, completed) : null;
+  // The certificate counts done sessions whose week has started, as the server does.
+  const counted = routeSessionIndexes(schedule.id, record.studyDone ?? []).filter(n => n < openSessions({ weeks: ROUTE_WEEKS, days_per_week: schedule.days.length, start_date: schedule.startDate })).length;
+  const rule = useCertificateRule(!!profile?.cloudId && isFixedPlan(schedule)), certificate = rule ? certificateProgress(rule, counted) : null;
   // Preview: week 1 is fully usable; later weeks show titles until the learner subscribes.
   const lockedWeek = (week: number) => locked && week > 1;
   const lessonWeek = useMemo(() => new Map(route.sessions.filter(x => x.lesson).map(x => [x.lesson!.key, x.week])), [route.sessions]);
