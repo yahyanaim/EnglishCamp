@@ -123,7 +123,7 @@
     },
     "src/data/speech-catalogue.json": {
       "before": "3597f0ff04aaa2abc53cbf4f94728147685e1ed45b55f33d156f3057b4ab5578",
-      "after": "5961746a72de53134b6f57be399cfc66c69f65e9b902386c41a5312ad0cce1e2"
+      "after": "7afc075605719f7a0c094181ac3cff7b2b1467b63081f033b1e69b49cf549447"
     },
     "src/components/layout/LayoutShell.tsx": {
       "before": "1a03fb08cd1508dbc056b67ddf7dcf6cbff0e9bedb34e4ef2ed68e11ed8c18bd",
