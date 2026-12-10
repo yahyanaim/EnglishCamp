@@ -1,5 +1,5 @@
 import {accessHash,accessJson,approvedLearner} from './access';
-import {ALL_PAPERS,EXAM_FORMS,EXAM_PAPERS,UPCOMING_LEVELS,findPaper,formLabel,paperItems,publicPaper,scoreObjective} from './exams';
+import {ALL_PAPERS,EXAM_PAPERS,UPCOMING_LEVELS,approvedEarlier,findPaper,formLabel,paperItems,publicPaper,scoreObjective,servableForms} from './exams';
 import type {ExamPaper,SpeakingTask,WritingTask} from './exams/types';
 import {billingConfigured} from './membership';
 import {BillingError,paypal} from './paypal';
@@ -113,7 +113,7 @@ export async function examStatus(db:LearnerDatabase,learnerId:string,env:Learner
  return{
   plan:plan?{kind:plan.kind,startingLevel:plan.starting_level,target:targetOf(plan.starting_level),startDate:plan.start_date,examOpensAt:opensAt}:null,
   levels:[...Object.values(EXAM_PAPERS).map(p=>({level:p.level,title:p.title,modelledOn:p.modelledOn.exam,minutes:p.sections.reduce((n,s)=>n+s.minutes,0),
-   sections:p.sections.map(s=>({id:s.id,title:s.title,minutes:s.minutes})),available:EXAM_FORMS[p.level].some(f=>approved.has(paperKey(f))),
+   sections:p.sections.map(s=>({id:s.id,title:s.title,minutes:s.minutes})),available:servableForms(p.level,approved).length>0,
    paid:unlocks.some(u=>u.level===p.level&&u.status==='paid'),adminGranted:unlocks.some(u=>u.level===p.level&&u.status==='paid'&&u.method==='admin'),
    transferPending:pendingTransfers.includes('exam-'+p.level)})),...UPCOMING_LEVELS.map(level=>({level,upcoming:true}))],
   attempts,
@@ -135,7 +135,7 @@ async function paidUnlock(db:LearnerDatabase,learnerId:string,level:Level){
  * Without a learner it only checks that the level has an approved form.
  */
 async function requireApproved(db:LearnerDatabase,level:Level,learnerId?:string){
- const approved=await approvedPapers(db),forms=EXAM_FORMS[level].filter(p=>approved.has(paperKey(p)));
+ const approved=await approvedPapers(db),forms=servableForms(level,approved);
  if(!forms.length)throw new ExamError('This exam is not open yet.',409);
  if(!learnerId||forms.length===1)return forms[0];
  const taken=JSON.parse((await db.prepare('SELECT json_group_object(paper_id,n) payload FROM (SELECT paper_id,COUNT(*) n FROM cloud_exam_attempts WHERE learner_id=? AND level=? GROUP BY paper_id)').bind(learnerId,level).first<{payload:string}>())?.payload||'{}') as Record<string,number>;
@@ -429,7 +429,8 @@ export async function examAdmin(action:string,request:Request,db:LearnerDatabase
    const approved=await db.prepare("SELECT json_group_array(json_object('paperId',paper_id,'version',version,'status',status,'decidedAt',decided_at,'note',note)) payload FROM cloud_exam_papers").first<{payload:string}>();
    const attempts=await db.prepare("SELECT json_group_array(json_object('id',a.id,'level',a.level,'status',a.status,'startedAt',a.started_at,'submittedAt',a.submitted_at,'passed',a.passed,'overall',json_extract(a.score_json,'$.overall'),'certificateId',a.certificate_id,'sessionsDone',a.sessions_done,'name',l.name,'number',l.number)) payload FROM (SELECT * FROM cloud_exam_attempts ORDER BY CASE status WHEN 'submitted' THEN 0 ELSE 1 END,started_at DESC LIMIT 50) a LEFT JOIN cloud_learners l ON l.id=a.learner_id").first<{payload:string}>();
    const unlocks=await db.prepare("SELECT COALESCE(SUM(status IN ('paid','used')),0) paid,COALESCE(SUM(status='used'),0) used,COALESCE(SUM(method='paypal' AND status IN ('paid','used')),0) paypal,COALESCE(SUM(method='transfer' AND status IN ('paid','used')),0) transfer FROM cloud_exam_unlocks").first();
-   return accessJson({papers:ALL_PAPERS.map(p=>({id:p.id,version:p.version,level:p.level,form:formLabel(p),title:p.title,modelledOn:p.modelledOn,questions:paperItems(p).length})),upcoming:UPCOMING_LEVELS,
+   const approvedSet=await approvedPapers(db);
+   return accessJson({papers:ALL_PAPERS.map(p=>({id:p.id,version:p.version,level:p.level,form:formLabel(p),title:p.title,modelledOn:p.modelledOn,questions:paperItems(p).length,inUse:approvedEarlier(p,approvedSet)?.version??null})),upcoming:UPCOMING_LEVELS,
     decisions:JSON.parse(approved?.payload||'[]'),attempts:JSON.parse(attempts?.payload||'[]'),unlocks,settings:await examSettings(db),price:EXAM_PRICE});
   }
   if(action==='exam-paper'&&request.method==='GET'){const p=findPaper(url.searchParams.get('id')||'');if(!p)throw new ExamError('Paper not found.',404);return accessJson({paper:p});}

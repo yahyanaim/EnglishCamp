@@ -245,3 +245,28 @@ test('a retake gets the approved form the learner has not taken; one approved fo
  assert.equal(paperRes.paper?.id,b.id,JSON.stringify(paperRes).slice(0,200));
 });
 
+
+test('C1 Form A v2: learners keep the approved v1 until v2 is approved, and v1 attempts still open',async()=>{
+ const {EXAM_FORMS,RETIRED_PAPERS}=require('../cloudflare/exams/index.ts');
+ const f=fixture();
+ const{id,cookie}=await f.learner();const c=await owner(f);
+ const v2=EXAM_FORMS.C1[0],v1=RETIRED_PAPERS.find(p=>p.id===v2.id&&p.version===1);
+ assert.equal(v2.version,2);assert.ok(v1);
+ const decide=(p,action='approve')=>admin(f,'exam-paper-decide',{paperId:p.id,version:p.version,action},c);
+ const grant=n=>f.sql.prepare("INSERT INTO cloud_exam_unlocks(id,learner_id,level,method,status,created_at,paid_at) VALUES(?,?,'C1','admin','paid',unixepoch(),unixepoch())").run('u-c1-'+n,id);
+ const take=async n=>{grant(n);const r=await(await exam(f,'start',{level:'C1'},cookie)).json();assert.ok(r.attemptId,JSON.stringify(r));
+  const row=f.sql.prepare('SELECT paper_id p,paper_version v FROM cloud_exam_attempts WHERE id=?').get(r.attemptId);return [r.attemptId,row.p+'@'+row.v];};
+ // The owner had approved v1 (an earlier decision, made before v2 existed).
+ f.sql.prepare("INSERT INTO cloud_exam_papers(paper_id,version,status,decided_at) VALUES(?,1,'approved',unixepoch())").run(v1.id);
+ const st=await(await exam(f,'status',undefined,cookie)).json();assert.equal(st.levels.find(l=>l.level==='C1').available,true);
+ const [first,used]=await take(1);assert.equal(used,v1.id+'@1','v1 is still offered');
+ const listed=(await(await admin(f,'exams',undefined,c)).json()).papers.find(p=>p.id===v2.id);
+ assert.deepEqual([listed.version,listed.inUse],[2,1]);
+ // The v1 attempt is read back with the v1 paper.
+ const paperRes=await(await exam(f,'paper?attempt='+first,undefined,cookie)).json();
+ assert.equal(paperRes.paper?.version,1,JSON.stringify(paperRes).slice(0,200));
+ f.sql.prepare("UPDATE cloud_exam_attempts SET status='submitted',submitted_at=unixepoch() WHERE id=?").run(first);
+ // Once v2 is approved, new attempts get v2.
+ assert.equal((await decide(v2)).status,200);
+ assert.equal((await take(2))[1],v2.id+'@2');
+});
