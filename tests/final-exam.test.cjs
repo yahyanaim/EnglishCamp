@@ -213,3 +213,35 @@ test('M10: learners see the rule in the plan and on the final-exam card',()=>{
  const page=fs.readFileSync('src/app/final-exam/page.tsx','utf8');assert.match(page,/certificateProgress\(status\.certificate, sessionsDone\)/);assert.match(page,/const sessionsDone = status\.sessionsDone \?\? localDone/);
  assert.match(fs.readFileSync('migrations/0024_certificate_rule.sql','utf8'),/certificate_share INTEGER NOT NULL DEFAULT 75/);
 });
+
+test('a retake gets the approved form the learner has not taken; one approved form keeps working',async()=>{
+ const {EXAM_FORMS}=require('../cloudflare/exams/index.ts');
+ const f=fixture();
+ const{id,cookie}=await f.learner();const c=await owner(f);
+ const decide=(p,action='approve')=>admin(f,'exam-paper-decide',{paperId:p.id,version:p.version,action},c);
+ const grant=n=>f.sql.prepare("INSERT INTO cloud_exam_unlocks(id,learner_id,level,method,status,created_at,paid_at) VALUES(?,?,'A1','admin','paid',unixepoch(),unixepoch())").run('u-a1-'+n,id);
+ const take=async n=>{grant(n);const r=await(await exam(f,'start',{level:'A1'},cookie)).json();assert.ok(r.attemptId,JSON.stringify(r));
+  const paper=f.sql.prepare('SELECT paper_id p FROM cloud_exam_attempts WHERE id=?').get(r.attemptId).p;
+  f.sql.prepare("UPDATE cloud_exam_attempts SET status='submitted',submitted_at=unixepoch() WHERE id=?").run(r.attemptId);return paper;};
+ const [a,b]=EXAM_FORMS.A1;
+ // Only Form A approved: every attempt uses it.
+ assert.equal((await decide(a)).status,200);
+ assert.equal(await take(1),a.id);
+ // Form B approved: the retake gets it, then the least-taken form again.
+ assert.equal((await decide(b)).status,200);
+ assert.equal(await take(2),b.id,'the retake is a different paper');
+ assert.equal(await take(3),a.id);
+ // Withdrawing Form A leaves Form B, and the level stays open.
+ assert.equal((await decide(a,'withdraw')).status,200);
+ assert.equal(await take(4),b.id);
+ const st=await(await exam(f,'status',undefined,cookie)).json();assert.equal(st.levels.find(l=>l.level==='A1').available,true);
+ // The admin lists both forms.
+ const papers=(await(await admin(f,'exams',undefined,c)).json()).papers.filter(p=>p.level==='A1');
+ assert.deepEqual(papers.map(p=>[p.id,p.form]),[[a.id,'Form A'],[b.id,'Form B']]);
+ // An attempt on Form B is read back with Form B's paper.
+ const last=f.sql.prepare("SELECT id FROM cloud_exam_attempts WHERE paper_id=? ORDER BY started_at DESC LIMIT 1").get(b.id).id;
+ f.sql.prepare("UPDATE cloud_exam_attempts SET status='in_progress',deadline=unixepoch()+3600 WHERE id=?").run(last);
+ const paperRes=await(await exam(f,'paper?attempt='+last,undefined,cookie)).json();
+ assert.equal(paperRes.paper?.id,b.id,JSON.stringify(paperRes).slice(0,200));
+});
+

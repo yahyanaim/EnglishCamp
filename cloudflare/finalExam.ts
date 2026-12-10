@@ -1,5 +1,5 @@
 import {accessHash,accessJson,approvedLearner} from './access';
-import {EXAM_PAPERS,UPCOMING_LEVELS,paperItems,publicPaper,scoreObjective} from './exams';
+import {ALL_PAPERS,EXAM_FORMS,EXAM_PAPERS,UPCOMING_LEVELS,findPaper,formLabel,paperItems,publicPaper,scoreObjective} from './exams';
 import type {ExamPaper,SpeakingTask,WritingTask} from './exams/types';
 import {billingConfigured} from './membership';
 import {BillingError,paypal} from './paypal';
@@ -113,7 +113,7 @@ export async function examStatus(db:LearnerDatabase,learnerId:string,env:Learner
  return{
   plan:plan?{kind:plan.kind,startingLevel:plan.starting_level,target:targetOf(plan.starting_level),startDate:plan.start_date,examOpensAt:opensAt}:null,
   levels:[...Object.values(EXAM_PAPERS).map(p=>({level:p.level,title:p.title,modelledOn:p.modelledOn.exam,minutes:p.sections.reduce((n,s)=>n+s.minutes,0),
-   sections:p.sections.map(s=>({id:s.id,title:s.title,minutes:s.minutes})),available:approved.has(paperKey(p)),
+   sections:p.sections.map(s=>({id:s.id,title:s.title,minutes:s.minutes})),available:EXAM_FORMS[p.level].some(f=>approved.has(paperKey(f))),
    paid:unlocks.some(u=>u.level===p.level&&u.status==='paid'),adminGranted:unlocks.some(u=>u.level===p.level&&u.status==='paid'&&u.method==='admin'),
    transferPending:pendingTransfers.includes('exam-'+p.level)})),...UPCOMING_LEVELS.map(level=>({level,upcoming:true}))],
   attempts,
@@ -130,8 +130,16 @@ export async function examStatus(db:LearnerDatabase,learnerId:string,env:Learner
 async function paidUnlock(db:LearnerDatabase,learnerId:string,level:Level){
  return db.prepare("SELECT id,method FROM cloud_exam_unlocks WHERE learner_id=? AND level=? AND status='paid' ORDER BY paid_at LIMIT 1").bind(learnerId,level).first<{id:string;method:string}>();
 }
-async function requireApproved(db:LearnerDatabase,level:Level){
- const paper=EXAM_PAPERS[level];if(!(await approvedPapers(db)).has(paperKey(paper)))throw new ExamError('This exam is not open yet.',409);return paper;
+/**
+ * The approved form to give: the one this learner has taken least (Form A first). A retake gets a different paper.
+ * Without a learner it only checks that the level has an approved form.
+ */
+async function requireApproved(db:LearnerDatabase,level:Level,learnerId?:string){
+ const approved=await approvedPapers(db),forms=EXAM_FORMS[level].filter(p=>approved.has(paperKey(p)));
+ if(!forms.length)throw new ExamError('This exam is not open yet.',409);
+ if(!learnerId||forms.length===1)return forms[0];
+ const taken=JSON.parse((await db.prepare('SELECT json_group_object(paper_id,n) payload FROM (SELECT paper_id,COUNT(*) n FROM cloud_exam_attempts WHERE learner_id=? AND level=? GROUP BY paper_id)').bind(learnerId,level).first<{payload:string}>())?.payload||'{}') as Record<string,number>;
+ return forms.reduce((best,p)=>(taken[p.id]||0)<(taken[best.id]||0)?p:best,forms[0]);
 }
 
 /** PayPal Orders v2 checkout for one exam. The order's custom_id is the unlock id; capture verifies it. */
@@ -171,7 +179,7 @@ async function capture(db:LearnerDatabase,learnerId:string,env:LearnerEnv,input:
 
 async function start(db:LearnerDatabase,learnerId:string,input:Record<string,unknown>){
  if(!isLevel(input.level))throw new ExamError('Choose an exam level.');
- const paper=await requireApproved(db,input.level);
+ const paper=await requireApproved(db,input.level,learnerId);
  const open=await db.prepare("SELECT id FROM cloud_exam_attempts WHERE learner_id=? AND status='in_progress' AND deadline>?").bind(learnerId,now()).first<{id:string}>();
  if(open)throw new ExamError('You already have an exam in progress.',409);
  const unlock=await paidUnlock(db,learnerId,input.level);if(!unlock)throw new ExamError('Pay for this exam to unlock it.',402);
@@ -193,7 +201,7 @@ async function attempt(db:LearnerDatabase,learnerId:string|null,id:string){
  if(!uuid(id))throw new ExamError('Choose an exam attempt.');
  const row=await db.prepare(`SELECT * FROM cloud_exam_attempts WHERE id=?${learnerId?' AND learner_id=?':''}`).bind(...(learnerId?[id,learnerId]:[id])).first<AttemptRow>();
  if(!row)throw new ExamError('This exam attempt was not found.',404);
- const paper=EXAM_PAPERS[row.level];if(!paper||paper.id!==row.paper_id||paper.version!==row.paper_version)throw new ExamError('This paper version is no longer available. Contact the owner.',409);
+ const paper=findPaper(row.paper_id,row.paper_version);if(!paper||paper.level!==row.level)throw new ExamError('This paper version is no longer available. Contact the owner.',409);
  return{row,paper};
 }
 function parse<T>(s:string|null,fallback:T):T{try{return s?JSON.parse(s) as T:fallback;}catch{return fallback;}}
@@ -421,14 +429,14 @@ export async function examAdmin(action:string,request:Request,db:LearnerDatabase
    const approved=await db.prepare("SELECT json_group_array(json_object('paperId',paper_id,'version',version,'status',status,'decidedAt',decided_at,'note',note)) payload FROM cloud_exam_papers").first<{payload:string}>();
    const attempts=await db.prepare("SELECT json_group_array(json_object('id',a.id,'level',a.level,'status',a.status,'startedAt',a.started_at,'submittedAt',a.submitted_at,'passed',a.passed,'overall',json_extract(a.score_json,'$.overall'),'certificateId',a.certificate_id,'sessionsDone',a.sessions_done,'name',l.name,'number',l.number)) payload FROM (SELECT * FROM cloud_exam_attempts ORDER BY CASE status WHEN 'submitted' THEN 0 ELSE 1 END,started_at DESC LIMIT 50) a LEFT JOIN cloud_learners l ON l.id=a.learner_id").first<{payload:string}>();
    const unlocks=await db.prepare("SELECT COALESCE(SUM(status IN ('paid','used')),0) paid,COALESCE(SUM(status='used'),0) used,COALESCE(SUM(method='paypal' AND status IN ('paid','used')),0) paypal,COALESCE(SUM(method='transfer' AND status IN ('paid','used')),0) transfer FROM cloud_exam_unlocks").first();
-   return accessJson({papers:Object.values(EXAM_PAPERS).map(p=>({id:p.id,version:p.version,level:p.level,title:p.title,modelledOn:p.modelledOn,questions:paperItems(p).length})),upcoming:UPCOMING_LEVELS,
+   return accessJson({papers:ALL_PAPERS.map(p=>({id:p.id,version:p.version,level:p.level,form:formLabel(p),title:p.title,modelledOn:p.modelledOn,questions:paperItems(p).length})),upcoming:UPCOMING_LEVELS,
     decisions:JSON.parse(approved?.payload||'[]'),attempts:JSON.parse(attempts?.payload||'[]'),unlocks,settings:await examSettings(db),price:EXAM_PRICE});
   }
-  if(action==='exam-paper'&&request.method==='GET'){const p=Object.values(EXAM_PAPERS).find(x=>x.id===url.searchParams.get('id'));if(!p)throw new ExamError('Paper not found.',404);return accessJson({paper:p});}
+  if(action==='exam-paper'&&request.method==='GET'){const p=findPaper(url.searchParams.get('id')||'');if(!p)throw new ExamError('Paper not found.',404);return accessJson({paper:p});}
   if(action==='exam-attempt'&&request.method==='GET')return accessJson(await attemptReview(db,null,url.searchParams.get('id')||''));
   if(request.method!=='POST'||!input)return accessJson({error:'Not found.'},404);
   if(action==='exam-paper-decide'){
-   const p=Object.values(EXAM_PAPERS).find(x=>x.id===input.paperId&&x.version===input.version);if(!p)throw new ExamError('Paper not found.',404);
+   const p=typeof input.paperId==='string'&&typeof input.version==='number'?findPaper(input.paperId,input.version):undefined;if(!p)throw new ExamError('Paper not found.',404);
    if(!['approve','withdraw'].includes(input.action as string))throw new ExamError('Approve or withdraw the paper.');
    const status=input.action==='approve'?'approved':'withdrawn',at=now();
    await db.batch([db.prepare('INSERT INTO cloud_exam_papers(paper_id,version,status,decided_at,note) VALUES(?,?,?,?,?) ON CONFLICT(paper_id,version) DO UPDATE SET status=excluded.status,decided_at=excluded.decided_at,note=excluded.note').bind(p.id,p.version,status,at,typeof input.note==='string'?input.note.slice(0,300):null),

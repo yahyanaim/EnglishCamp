@@ -1,6 +1,6 @@
 require('./register.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
-const {EXAM_PAPERS,UPCOMING_LEVELS,publicPaper,scoreObjective,itemCorrect,paperItems}=require('../cloudflare/exams/index.ts');
+const {EXAM_PAPERS,EXAM_FORMS,ALL_PAPERS,UPCOMING_LEVELS,publicPaper,scoreObjective,itemCorrect,paperItems,formLabel}=require('../cloudflare/exams/index.ts');
 
 // Published formats the papers follow (parts and number of marked questions per section).
 const FORMAT={
@@ -13,8 +13,8 @@ const FORMAT={
 };
 
 test('each paper follows the published format of its model exam',()=>{
- for(const [level,paper] of Object.entries(EXAM_PAPERS)){
-  const f=FORMAT[level];assert.equal(paper.level,level);
+ for(const paper of ALL_PAPERS){
+  const level=paper.level,f=FORMAT[level];assert.equal(paper.level,level);
   for(const s of ['listening','reading']){const sec=paper.sections.find(x=>x.id===s);assert.deepEqual(sec.parts.map(p=>p.items.length),f[s],level+' '+s);}
   assert.equal(paper.sections.find(x=>x.id==='writing').parts.flatMap(p=>p.items).length,f.writing,level+' writing');
   assert.equal(paper.sections.find(x=>x.id==='speaking').parts.flatMap(p=>p.items).length,f.speaking,level+' speaking');
@@ -26,7 +26,7 @@ test('each paper follows the published format of its model exam',()=>{
 
 test('every question has a valid key and an explanation, and ids are unique',()=>{
  const ids=new Set();
- for(const paper of Object.values(EXAM_PAPERS))for(const {item,part} of paperItems(paper)){
+ for(const paper of ALL_PAPERS)for(const {item,part} of paperItems(paper)){
   assert.ok(!ids.has(item.id),'duplicate '+item.id);ids.add(item.id);
   if(item.kind==='choice'){
    const options=item.choices||part.options;assert.ok(options&&options.length>=3,item.id+' options');
@@ -39,7 +39,7 @@ test('every question has a valid key and an explanation, and ids are unique',()=
 });
 
 test('listening parts have recordings and every text gap is asked about',()=>{
- for(const paper of Object.values(EXAM_PAPERS))for(const section of paper.sections)for(const part of section.parts){
+ for(const paper of ALL_PAPERS)for(const section of paper.sections)for(const part of section.parts){
   if(section.id==='listening'){assert.ok(part.recordings?.length,part.id);assert.equal(part.plays,2,part.id);
    if(part.recordings.length>1)assert.equal(part.recordings.length,part.items.length,part.id+' one recording per question');}
   for(const text of part.texts||[]){const gaps=[...text.body.matchAll(/\((\d)\)/g)].map(m=>m[1]);
@@ -48,16 +48,16 @@ test('listening parts have recordings and every text gap is asked about',()=>{
 });
 
 test('matching parts leave extra options, as in the official tasks',()=>{
- for(const paper of Object.values(EXAM_PAPERS))for(const section of paper.sections)for(const part of section.parts){
+ for(const paper of ALL_PAPERS)for(const section of paper.sections)for(const part of section.parts){
   if(!part.options||section.id==='speaking')continue;
   const used=new Set(part.items.map(i=>i.answer));
   if(part.options.length>part.items.length)assert.ok(used.size<part.options.length,part.id);
-  if(part.id==='a1-r4'||part.id==='b1-r2'||part.id==='b1-r4'||part.id==='a2-l5'||part.id==='a1-r2')assert.equal(used.size,part.items.length,part.id+' each option used once');
+  if(/^(a1b?-r4|b1b?-r2|b1b?-r4|a2b?-l5|a1b?-r2)$/.test(part.id))assert.equal(used.size,part.items.length,part.id+' each option used once');
  }
 });
 
 test('the public paper hides keys, explanations and listening scripts',()=>{
- for(const paper of Object.values(EXAM_PAPERS)){
+ for(const paper of ALL_PAPERS){
   const json=JSON.stringify(publicPaper(paper));
   assert.ok(!/"answer"|"answers"|"explanation"|"turns"/.test(json),paper.id);
   for(const {item} of paperItems(paper))if(item.kind==='gap')for(const a of item.answers)if(a.length>5)assert.ok(!json.includes('"'+a+'"'),paper.id+' leaks '+a);
@@ -96,7 +96,7 @@ test('writing tasks match the length and type of each level’s official task',(
 });
 
 test('gapped texts number every gap once, and listening recordings give enough to listen for',()=>{
- for(const paper of Object.values(EXAM_PAPERS))for(const s of paper.sections)for(const p of s.parts){
+ for(const paper of ALL_PAPERS)for(const s of paper.sections)for(const p of s.parts){
   const body=(p.texts||[]).map(t=>t.body).join('\n'),gaps=[...body.matchAll(/\((\d+)\)/g)].map(m=>+m[1]);
   if(gaps.length&&p.items.every(i=>/^Gap \(\d+\)$/.test(i.prompt)))assert.deepEqual(gaps,p.items.map((_,n)=>n+1),p.id);
   // Short-reply items (A1 Part 2) are single sentences by design.
@@ -106,3 +106,19 @@ test('gapped texts number every gap once, and listening recordings give enough t
   }
  }
 });
+
+test('Form B has the same format and timing as Form A, with different content',()=>{
+ for(const [level,forms] of Object.entries(EXAM_FORMS)){
+  assert.equal(forms[0],EXAM_PAPERS[level],level+' Form A first');assert.equal(formLabel(forms[0]),'Form A');
+  for(const form of forms.slice(1)){
+   const a=forms[0];assert.equal(formLabel(form),'Form B');assert.notEqual(form.id,a.id);assert.equal(form.level,level);
+   assert.deepEqual(form.sections.map(s=>[s.id,s.minutes,s.weight,s.parts.length,s.parts.map(p=>[p.items.length,p.items.map(i=>i.kind).join(),p.options?.length??0,p.recordings?.length??0,!!p.chooseOne])]),
+    a.sections.map(s=>[s.id,s.minutes,s.weight,s.parts.length,s.parts.map(p=>[p.items.length,p.items.map(i=>i.kind).join(),p.options?.length??0,p.recordings?.length??0,!!p.chooseOne])]),form.id+' mirrors '+a.id);
+   assert.deepEqual(paperItems(form).filter(x=>x.item.kind==='writing').map(x=>[x.item.minWords,x.item.maxWords,x.item.marks]),paperItems(a).filter(x=>x.item.kind==='writing').map(x=>[x.item.minWords,x.item.maxWords,x.item.marks]));
+   const texts=p=>new Set([...p.sections.flatMap(s=>s.parts.flatMap(x=>[...(x.texts||[]).map(t=>t.body),...(x.recordings||[]).flatMap(r=>r.turns.map(t=>t.text))])),...paperItems(p).filter(x=>x.item.kind==='choice'&&x.item.prompt.length>25).map(x=>x.item.prompt)]);
+   const shared=[...texts(form)].filter(t=>texts(a).has(t));assert.deepEqual(shared,[],form.id+' repeats Form A');
+  }
+ }
+ assert.deepEqual(Object.entries(EXAM_FORMS).filter(([,f])=>f.length>1).map(([l])=>l),['A1','A2','B1']);
+});
+
