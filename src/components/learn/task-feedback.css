@@ -3,12 +3,9 @@
 .camp-task-label { display:block; margin-bottom:6px; font:700 13px/1.4 var(--font-body),sans-serif; color:var(--color-text-primary); }
 .camp-task-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
 .camp-task-saved { display:flex; align-items:center; gap:6px; margin:10px 0 0; font:600 13px/1.5 var(--font-body),sans-serif; color:var(--color-success-dark,#15803d); }
-.camp-task-feedback { display:grid; gap:12px; padding:20px; border:1px solid var(--color-border-default); border-radius:12px; background:var(--color-surface); outline:none; }
 .camp-task-feedback:focus-visible { box-shadow:0 0 0 2px var(--camp-focus,var(--camp-purple)); }
 .camp-task-feedback header h2 { margin:0; font:800 17px/1.3 var(--font-display),sans-serif; color:var(--color-text-primary); }
 .camp-task-feedback header p { margin:4px 0 0; font:500 13px/1.5 var(--font-body),sans-serif; color:var(--color-text-secondary); }
-.camp-task-check { padding:12px 14px; border:1px solid var(--color-border-default); border-left:4px solid var(--camp-warning,#d97706); border-radius:10px; background:var(--color-surface-alt); }
-.camp-task-check[data-ok] { border-left-color:var(--color-success,#16a34a); }
 .camp-task-check h3 { margin:0 0 6px; font:800 13.5px/1.4 var(--font-display),sans-serif; color:var(--color-text-primary); }
 .camp-task-check p { margin:0; font:400 14px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
 .camp-task-check p + p { margin-top:4px; }
@@ -31,3 +28,13 @@
 .camp-analyzer-bars b { font-weight:600; font-size:13px; color:var(--color-text-secondary); white-space:nowrap; }
 .camp-analyzer-bar { height:8px; border-radius:999px; background:color-mix(in srgb,var(--camp-purple) 12%,transparent); overflow:hidden; }
 .camp-analyzer-bar > span { display:block; height:100%; border-radius:inherit; background:var(--camp-purple); }
+
+/* The feedback follows the EnglishCamp liquid glass: a glass card with lighter inset sheets, like the hub cards. */
+.camp-frame main.camp-content .camp-task-feedback { position:relative; display:grid; gap:12px; padding:22px; border-radius:20px; outline:none; background:var(--g-sheen), var(--g-card) !important; border:1px solid var(--g-rim) !important; box-shadow:var(--g-card-shadow) !important; }
+@media (min-width:640px) { .camp-frame main.camp-content .camp-task-feedback { -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur); } }
+.camp-frame main.camp-content .camp-task-check { padding:14px 16px; border-radius:14px; background:var(--g-control) !important; box-shadow:0 0 0 1px var(--g-hair), inset 0 1px 0 var(--g-shine) !important; border:0 !important; }
+.camp-frame main.camp-content .camp-task-check h3 { display:flex; align-items:center; gap:8px; }
+.camp-frame main.camp-content .camp-task-check h3::before { content:""; flex:none; width:9px; height:9px; border-radius:50%; background:var(--camp-warning,#d97706); box-shadow:0 0 0 3px color-mix(in srgb,var(--camp-warning,#d97706) 18%,transparent); }
+.camp-frame main.camp-content .camp-task-check[data-ok] h3::before { background:var(--color-success,#16a34a); box-shadow:0 0 0 3px color-mix(in srgb,var(--color-success,#16a34a) 18%,transparent); }
+.camp-frame main.camp-content .camp-task-feedback:focus-visible { box-shadow:var(--g-card-shadow), 0 0 0 2px var(--camp-focus,var(--camp-purple)) !important; }
+.camp-frame main.camp-content .camp-writing-plan { background:var(--g-sheen), var(--g-card) !important; border:1px solid var(--g-rim) !important; box-shadow:var(--g-card-shadow) !important; border-radius:20px; }
