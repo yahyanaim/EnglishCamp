@@ -1,0 +1,108 @@
+import type { TaskChecks } from "@/lib/taskFeedback";
+
+/**
+ * Phase 2: what the Text Analyzer checks for each A1–B1 writing task. The points are the items the task's own
+ * instructions ask for, in the same order; the cues are words that usually show a point is there (a missing cue
+ * only gives a hint, the learner ticks the point). The focus is the language the task's hints practise.
+ */
+const DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "weekend", "tomorrow", "today", "tonight"];
+const TIMES = ["o'clock", "am", "pm", "morning", "afternoon", "evening", "noon", "half past", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+
+export const WRITING_TASK_CHECKS: Record<string, TaskChecks> = {
+  "a1-write-about-me": { focus: ["present-simple"], points: [
+    { label: "Your name", cues: ["my name is", "i'm", "i am"] },
+    { label: "Your age", cues: ["years old", "years"] },
+    { label: "Where you live", cues: ["i live", "live in", "from"] },
+    { label: "What you do", cues: ["i study", "i work", "student", "i am a", "i'm a", "job"] },
+    { label: "One thing you like", cues: ["i like", "i love", "i enjoy", "favourite", "favorite"] },
+  ] },
+  "a1-my-family": { focus: ["present-simple"], points: [
+    { label: "How many people", cues: ["people in my family", "there are", "we are"] },
+    { label: "Their names", cues: ["name is", "names are", "called", "@name"] },
+    { label: "One thing about each person", cues: ["he is", "she is", "he has", "she has", "he likes", "she likes", "he loves", "she loves", "is a"] },
+  ] },
+  "a1-my-day": { focus: ["time-prepositions", "frequency"], points: [
+    { label: "The morning", cues: ["morning", "get up", "breakfast", "wake up"] },
+    { label: "The afternoon", cues: ["afternoon", "lunch"] },
+    { label: "The evening", cues: ["evening", "dinner", "night", "bed"] },
+    { label: "Times", cues: ["o'clock", "at seven", "at eight", "at six", "at one", "at nine", "half past", "am", "pm", "at 7", "at 8", "at 6", "at 1"] },
+  ] },
+  "a1-postcard-holiday": { focus: ["present-simple", "frequency"], points: [
+    { label: "Where you are", cues: ["i am in", "i'm in", "we are in", "we're in", "here in", "i am at", "i'm at"] },
+    { label: "The weather", cues: ["sunny", "hot", "cold", "warm", "rain", "raining", "windy", "weather", "cloudy", "snow"] },
+    { label: "What you do every day", cues: ["every day", "every morning", "we swim", "i swim", "we go", "i go", "we eat", "i eat", "we visit", "i visit"] },
+  ] },
+  "a1-my-room": { focus: ["there-is"], points: [
+    { label: "What is in it", cues: ["there is", "there are", "bed", "desk", "chair", "table", "wardrobe", "window"] },
+    { label: "Where things are", cues: ["next to", "under", "on the", "in the corner", "near", "behind", "in front of", "between", "opposite"] },
+    { label: "What you like about it", cues: ["i like", "i love", "because"] },
+  ] },
+  "a1-invite-friend": { focus: ["time-prepositions", "question"], points: [
+    { label: "The day", cues: DAYS },
+    { label: "The time", cues: TIMES },
+    { label: "The place", cues: ["café", "cafe", "near", "street", "station", "square", "at the", "in the"] },
+  ] },
+  "a2-email-weekend": { focus: ["past-simple", "question"], points: [
+    { label: "Where you went", cues: ["went to", "visited", "we went", "i went", "travelled", "traveled", "drove to"] },
+    { label: "Who you were with", cues: ["with my", "with friends", "with a friend", "with family", "with my family", "alone", "with"] },
+    { label: "What you enjoyed most", cues: ["enjoyed", "the best", "my favourite", "my favorite", "loved", "liked", "most"] },
+  ] },
+  "a2-thank-you-note": { focus: ["going-to"], points: [
+    { label: "Thank them for the present", cues: ["thank you", "thanks"] },
+    { label: "What the present was", cues: ["for the", "present", "gift"] },
+    { label: "Why you like it", cues: ["because", "i like", "i love", "perfect", "useful", "beautiful"] },
+    { label: "How you are going to use it", cues: ["going to", "i will", "i'll", "use it", "wear it", "read it"] },
+  ] },
+  "a2-story-lost-phone": { focus: ["past-simple"], points: [
+    { label: "Begin with the given sentence", cues: ["yesterday i lost my phone on the bus"] },
+    { label: "What you did", cues: ["i called", "i went", "i asked", "i looked", "i ran", "i told", "i searched"] },
+    { label: "How the story ended", cues: ["finally", "in the end", "at last", "at the end", "found", "got it back", "back"] },
+  ] },
+  "a2-plans-summer": { focus: ["going-to"], points: [
+    { label: "Where you are going", cues: ["going to", "i'm going", "i am going", "we are going", "we're going", "travel to", "visit"] },
+    { label: "Who with", cues: ["with my", "with friends", "with a friend", "with family", "alone", "with"] },
+    { label: "What you are going to do there", cues: ["going to learn", "going to visit", "going to swim", "going to see", "going to stay", "going to go", "going to try", "going to"] },
+  ] },
+  "a2-favourite-place": { focus: ["can", "comparative"], points: [
+    { label: "Where it is", cues: ["near", "opposite", "next to", "in the centre", "in the center", "behind", "on the", "in my town", "in the"] },
+    { label: "What you can do there", cues: ["you can", "i can", "we can", "people can"] },
+    { label: "Why it is better than other places", cues: ["than", "because", "better", "best"] },
+  ] },
+  "a2-reply-classmate": { focus: ["time-prepositions"], points: [
+    { label: "When the classes are", cues: [...DAYS, "from", "o'clock", "pm", "am"] },
+    { label: "Where they are", cues: ["room", "floor", "building", "centre", "center", "school", "next to", "near", "street"] },
+    { label: "What to bring", cues: ["bring", "need", "notebook", "pen", "book", "dictionary", "laptop"] },
+  ] },
+  "b1-email-visit-city": { focus: ["advice", "comparative"], points: [
+    { label: "What to see", cues: ["see", "visit", "go to", "garden", "museum", "square", "market", "park"] },
+    { label: "Where to eat", cues: ["eat", "restaurant", "food", "café", "cafe", "try the", "dinner", "lunch"] },
+    { label: "How to get around", cues: ["walk", "taxi", "bus", "tram", "train", "metro", "bike", "getting around", "get around", "on foot"] },
+  ] },
+  "b1-article-hobby": { focus: ["past-simple", "present-perfect", "since-for"], points: [
+    { label: "How you started", cues: ["started", "began", "ago", "first time", "when i was", "invited me"] },
+    { label: "What you do", cues: ["every", "now i", "i usually", "i practise", "i practice", "each week", "on sundays", "on saturdays"] },
+    { label: "How it changed you", cues: ["changed", "has made", "have become", "i have become", "has helped", "now i", "i feel"] },
+  ] },
+  "b1-story-door": { focus: ["past-simple", "past-continuous", "past-perfect"], points: [
+    { label: "Begin with the given sentence", cues: ["when i opened the door, i couldn't believe my eyes", "when i opened the door i couldn't believe my eyes"] },
+    { label: "Feelings and sounds", cues: ["felt", "scared", "happy", "surprised", "shocked", "embarrassed", "heard", "shouting", "noise", "laughing", "music", "screamed"] },
+    { label: "An ending: a surprise or a lesson", cues: ["finally", "in the end", "later", "realised", "realized", "learned", "learnt", "lesson", "never again", "since that day"] },
+  ] },
+  "b1-email-wrong-order": { focus: ["formal-email", "contrast"], points: [
+    { label: "The order number and date", cues: ["order number", "order no", "number", "placed on", "ordered on", "on 1", "on 2", "on 3", "march", "april", "may", "june"] },
+    { label: "The problem: wrong size and colour", cues: ["size", "colour", "color", "wrong", "instead of", "however"] },
+    { label: "What you want them to do", cues: ["exchange", "refund", "replace", "send me", "i would like", "i'd like", "money back"] },
+  ] },
+  "b1-opinion-phones-class": { focus: ["contrast"], points: [
+    { label: "The question in your own words", cues: ["whether", "should", "allowed", "question"] },
+    { label: "Reasons for phones", cues: ["on the one hand", "useful", "advantage", "can help", "helpful", "for example"] },
+    { label: "Reasons against phones", cues: ["on the other hand", "however", "distracting", "disadvantage", "problem", "cheat"] },
+    { label: "Your conclusion", cues: ["in my opinion", "i think", "i believe", "to conclude", "in conclusion", "overall"] },
+  ] },
+  "b1-review-film": { focus: ["contrast"], points: [
+    { label: "What it is about", cues: ["about", "follows", "tells the story", "the story", "it is a", "it's a"] },
+    { label: "What you liked", cues: ["i liked", "i loved", "liked most", "the best", "i enjoyed", "great", "brilliant"] },
+    { label: "What you disliked", cues: ["however", "didn't like", "did not like", "disliked", "slow", "boring", "weak", "too"] },
+    { label: "Who should watch it", cues: ["recommend", "anyone", "should watch", "if you like", "perfect for", "great for"] },
+  ] },
+};

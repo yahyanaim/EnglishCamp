@@ -331,7 +331,7 @@
     },
     "src/app/text-analyzer/page.tsx": {
       "before": "4017490feb3c3b1a3bb72b2bb7df15ca91d33eafe85501eaca45db5aa331770a",
-      "after": "e55fad0da3e197e0ece1ea44f6a2b54f69ab26d23acf79951aee0e14e97205bc"
+      "after": "2b1d76b45c54d4ffd6db86631df28207dca3b39d6526463ff7923d781a4e725e"
     },
     "src/app/themen-vokabeln/page.tsx": {
       "before": "1d2e2ff9008ea56104584c460e04dd5627b44d7a60b7e701406d1fdc1fe5da04",
@@ -407,7 +407,7 @@
     },
     "src/app/writing/page.tsx": {
       "before": "488f6b543d54dd171fcb0afae2573ad3b40c2dc64e7e2df49fdd50657e69f2c1",
-      "after": "83428ad678a6ddb742ca54ac3f7d649fc796385a89d4cdc9feaa3581073a3357"
+      "after": "e50ee4102ab514db2c48e9e268e2fef3bdd5c5054ea17e5de388bc8ce1a2be70"
     },
     "src/app/zweiteilige-konnektoren/page.tsx": {
       "before": "447458b3a3acf980a372c56020f1b6eafa227cdba253cac283d725b826602f95",
