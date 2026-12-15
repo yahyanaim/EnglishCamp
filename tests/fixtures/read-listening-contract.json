@@ -127,7 +127,7 @@
     },
     "src/components/layout/LayoutShell.tsx": {
       "before": "1a03fb08cd1508dbc056b67ddf7dcf6cbff0e9bedb34e4ef2ed68e11ed8c18bd",
-      "after": "d5aa73050c9a8a45dd002923b3aca3ee5c4e65805c3357562fb482d71a171f23"
+      "after": "7f54faad630376c79c8d0a8f4a86ae364477490337e7b8f1c17a9f24a9af8781"
     },
     "src/store/useVocabulary.ts": {
       "before": "06314e7c0beaa7928e694f766246d7d6c8c824f2d51e812a505b6f1e71aa8939",

@@ -12,6 +12,8 @@ test('the access boundary leaves the existing workspace chrome and original font
  const shell=fs.readFileSync('src/components/layout/LayoutShell.tsx','utf8')
   // Reviewed addition: GridBalance evens out incomplete grid rows inside the content area.
   .replace('import { GridBalance } from "./GridBalance";\n','').replace('<GridBalance/>','')
+  // Reviewed addition (A1–B1 plan, phase 1): Back to my plan / Mark session done on a lesson opened from the plan.
+  .replace('import { PlanReturnBar } from "@/components/placement/PlanReturnBar";\n','').replace('<PlanReturnBar/>','')
   // Reviewed additions (audit U04/U05): per-page document titles, a skip link and a focus target for it.
   .replace('import { DocumentTitle } from "./DocumentTitle";\n','').replace('<DocumentTitle/>','')
   .replace('\n      <a href="#main-content" className="camp-skip-link">Skip to content</a>','')

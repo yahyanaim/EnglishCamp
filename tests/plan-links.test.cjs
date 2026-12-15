@@ -62,3 +62,29 @@ test('M5: an admin can pause a link; the API only accepts internal addresses',()
  assert.match(fs.readFileSync('src/components/admin/adminNavigation.ts','utf8'),/id:'plan-links'/);
  assert.match(fs.readFileSync('src/components/admin/AdminPlanLinks.tsx','utf8'),/adminRequest\('plan-links-pause'/);
 });
+
+test('a plan page that comes back is labelled Review, and the plan remembers where a lesson was opened from', () => {
+  const { buildSixMonthRoute } = require('../src/lib/sixMonthRoute.ts');
+  const { FIXED_PLAN_FORMAT, studyDaysWithout } = require('../src/lib/placement.ts');
+  for (const startingLevel of ['A1', 'A2', 'B1']) {
+    const route = buildSixMonthRoute({ id: 'review-check', updatedAt: '2026-12-15T10:00:00Z', startDate: '2026-12-16', time: '18:00', goal: 'everyday', startingLevel, weeks: 26, minutes: 90, format: FIXED_PLAN_FORMAT, restDay: 0, days: studyDaysWithout(0) });
+    const seen = new Set(); let reviews = 0;
+    for (const s of route.sessions) for (const p of s.parts ?? []) {
+      if (!['main', 'wrap-up'].includes(p.key) || !/[?#]/.test(p.href)) continue;
+      const key = p.href + '|' + p.title.replace(/^Review: /, '');
+      if (p.title.startsWith('Review: ')) reviews++;
+      else assert.ok(!seen.has(key), `${startingLevel}: ${p.title} repeats without Review`);
+      seen.add(key);
+    }
+    assert.ok(reviews > 0, startingLevel);
+  }
+  const { planReturnPath, readPlanReturn, rememberPlanReturn, PLAN_RETURN_HOURS } = require('../src/lib/planReturn.ts');
+  const store = {}; global.sessionStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+  assert.equal(planReturnPath('/reading?lesson=a2-lost-phone'), '/reading'); assert.equal(planReturnPath('/grammar#id-like'), '/grammar');
+  const t = Date.parse('2026-12-15T10:00:00Z');
+  rememberPlanReturn('plan-1-w3-d2', 'Read for the main idea · A2', '/reading?lesson=a2-lost-phone', t);
+  assert.equal(readPlanReturn('/reading', t + 60_000)?.sessionId, 'plan-1-w3-d2');
+  assert.equal(readPlanReturn('/listening', t + 60_000), null, 'other pages do not show it');
+  assert.equal(readPlanReturn('/reading', t + PLAN_RETURN_HOURS * 3_600_000 + 1), null, 'it expires');
+  delete global.sessionStorage;
+});
