@@ -1,6 +1,7 @@
 "use client";
 
 
+import "@/components/learn/task-feedback.css";
 import { HubContinue, HubHero } from "@/components/learn/HubHero";
 import { useWritingDone } from "@/lib/writingProgress";
 import { ArabicText } from "@/components/ui/ArabicText";
@@ -13,6 +14,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { WRITING_PROMPTS, type WritingPrompt } from "@/data/writing";
 import { useApproved } from "@/lib/reviewGate";
+import { useRouter } from "next/navigation";
+import { WRITING_TASK_CHECKS } from "@/data/writing-task-checks";
+import { readTaskDrafts, saveCurrentText } from "@/lib/writingDrafts";
 import { useProgress } from "@/store/useProgress";
 import { playCorrect, playXP } from "@/lib/audio";
 import { RotateCcw, Send, ChevronDown, ChevronUp, CheckCircle2, ChevronRight, Search, X } from "lucide-react";
@@ -54,6 +58,14 @@ export default function WritingPage() {
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const { done, mark } = useWritingDone();
   const [showHints, setShowHints] = useState(true);
+  const router = useRouter();
+  const checks = selectedPrompt ? WRITING_TASK_CHECKS[selectedPrompt.id] : undefined;
+  /** Phase 2: the draft stays on this device and the Text Analyzer opens with the task (the text is never in the address). */
+  function analyse() {
+    if (!selectedPrompt || !text.trim()) return;
+    saveCurrentText(selectedPrompt.id, text);
+    router.push(`/text-analyzer?task=${selectedPrompt.id}`);
+  }
 
   const types = Array.from(new Set(PROMPTS.map((p) => p.type)));
 
@@ -84,7 +96,7 @@ export default function WritingPage() {
 
   function handleSelect(prompt: WritingPrompt) {
     setSelectedPrompt(prompt);
-    setText("");
+    setText(readTaskDrafts(prompt.id).current);
     setSubmitted(false);
     setShowCorrection(false);
     setShowHints(true);
@@ -199,6 +211,15 @@ export default function WritingPage() {
                 </div>
               </div>
 
+              {/* Plan: the points the task asks for, in order */}
+              {checks && (
+                <div className="camp-writing-panel camp-writing-plan">
+                  <p className="font-display font-extrabold text-sm text-[var(--color-text-primary)]">Your plan</p>
+                  <p className="font-body text-xs text-[var(--color-text-secondary)] mt-0.5">Write one or two sentences for each point, in this order. The Text Analyzer checks them for you.</p>
+                  <ol>{checks.points.map(p => <li key={p.label}>{p.label}</li>)}</ol>
+                </div>
+              )}
+
               {/* Hints */}
               <div>
                 <Button variant="ghost" onClick={() => setShowHints(!showHints)} aria-expanded={showHints}
@@ -232,7 +253,7 @@ export default function WritingPage() {
                 <Textarea
                   id="writing-response"
                   value={text}
-                  onChange={(e) => { if (!submitted) setText(e.target.value); }}
+                  onChange={(e) => { if (!submitted) { setText(e.target.value); saveCurrentText(selectedPrompt.id, e.target.value); } }}
                   placeholder="Write your text here..."
                   disabled={submitted}
                   rows={10}
@@ -259,6 +280,11 @@ export default function WritingPage() {
                     {text && !submitted && (
                       <Button variant="ghost" onClick={() => setText("")}>
                         <RotateCcw className="w-3 h-3" /> Clear
+                      </Button>
+                    )}
+                    {!submitted && (
+                      <Button variant="outline" onClick={analyse} disabled={!text.trim()}>
+                        <LearningArt name="FileText" size={14} className="w-3.5 h-3.5" /> Analyse my text
                       </Button>
                     )}
                     {!submitted && (

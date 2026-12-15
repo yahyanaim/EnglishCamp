@@ -1,7 +1,10 @@
 "use client";
 
 import { LearningArt } from "@/components/brand/LearningArt";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { WRITING_PROMPTS, type WritingPrompt } from "@/data/writing";
+import { useApproved } from "@/lib/reviewGate";
+import { TaskFeedbackPanel } from "@/components/learn/TaskFeedbackPanel";
 import { motion, AnimatePresence } from "framer-motion";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { FileText, Hash, Type, AlignLeft, PieChart, BarChart3, Sparkles, RotateCcw, BookOpen } from "lucide-react";
@@ -29,6 +32,11 @@ function isEnglishModalVerb(word: string): boolean {
 
 export default function TextAnalyzerPage() {
   const [text, setText] = useState("");
+  // Task mode: /text-analyzer?task=<id> opens the feedback for one writing task; the text itself never goes in the address.
+  const approved = useApproved();
+  const [taskId, setTaskId] = useState<string | null>(null);
+  useEffect(() => { setTaskId(new URLSearchParams(window.location.search).get("task")); }, []);
+  const task: WritingPrompt | null = useMemo(() => (taskId ? WRITING_PROMPTS.filter(approved).find(p => p.id === taskId) ?? null : null), [taskId, approved]);
 
   const analysis = useMemo(() => {
     if (!text.trim()) return null;
@@ -78,8 +86,10 @@ export default function TextAnalyzerPage() {
           <LearningArt name="FileText" className="w-6 h-6 text-[var(--color-primary)]" />
           <h1 className="font-display text-2xl font-extrabold text-[var(--color-text-primary)]">Text Analyzer</h1>
         </div>
-        <p className="text-sm text-[var(--color-text-secondary)]">Paste text to analyze its complexity and structure</p>
+        <p className="text-sm text-[var(--color-text-secondary)]">{task ? "Feedback on your text for this writing task" : "Paste text to analyze its complexity and structure"}</p>
       </motion.div>
+
+      {task ? <div className="mt-6"><TaskFeedbackPanel prompt={task} /></div> : <>
 
       <div className="mt-6 space-y-2">
         <textarea
@@ -184,6 +194,7 @@ export default function TextAnalyzerPage() {
           </motion.div>
         )}
       </AnimatePresence>
+      </>}
     </PageWrapper>
   );
 }

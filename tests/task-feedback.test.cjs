@@ -1,0 +1,65 @@
+require('./register.cjs');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const {analyseTask,DRAFTS_KEY}=require('../src/lib/taskFeedback.ts');
+const {WRITING_TASK_CHECKS}=require('../src/data/writing-task-checks.ts');
+const {WRITING_PROMPTS}=require('../src/data/writing.ts');
+const task=id=>{const p=WRITING_PROMPTS.find(x=>x.id===id);return {level:p.cefr,wordCount:p.wordCount,checks:WRITING_TASK_CHECKS[id]};};
+
+test('2: every A1–B1 writing task has its points (from its instructions) and the language it practises',()=>{
+ const tasks=WRITING_PROMPTS.filter(p=>['A1','A2','B1'].includes(p.cefr));
+ assert.equal(tasks.length,18);
+ for(const p of tasks){const c=WRITING_TASK_CHECKS[p.id];assert.ok(c,'checks for '+p.id);assert.ok(c.points.length>=3&&c.focus.length>=1,p.id);
+  for(const pt of c.points)assert.ok(pt.label&&pt.cues.length,p.id+' '+pt.label);}
+ for(const id of Object.keys(WRITING_TASK_CHECKS))assert.ok(tasks.some(p=>p.id===id),'checks only for existing tasks: '+id);
+});
+
+test('2: each model answer meets its own task: all points, the language, the length, no frequent mistakes',()=>{
+ for(const id of Object.keys(WRITING_TASK_CHECKS)){
+  const p=WRITING_PROMPTS.find(x=>x.id===id),f=analyseTask(p.correction.en,task(id));
+  assert.equal(f.words.status,'good',id+' length');
+  assert.deepEqual(f.points.filter(x=>!x.found).map(x=>x.label),[],id+' points');
+  assert.deepEqual(f.focus.filter(x=>!x.found.length).map(x=>x.key),[],id+' language');
+  assert.deepEqual(f.mistakes.map(m=>m.found),[],id+' mistakes');
+  assert.ok(f.level.fits,id+' level: '+f.level.note);
+ }
+});
+
+test('2: three different tasks give feedback tied to the task',()=>{
+ // A1 invitation: no time, too short, lower-case i.
+ let f=analyseTask('hi Sara. are you free on Saturday? i want to go to the café near the park.',task('a1-invite-friend'));
+ assert.equal(f.words.status,'short');
+ assert.deepEqual(f.points.map(p=>[p.label,p.found]),[['The day',true],['The time',false],['The place',true]]);
+ assert.ok(f.mistakes.some(m=>m.id==='lower-i'&&m.fix==='I'));
+ assert.ok(f.mistakes.some(m=>m.id==='sentence-capital'&&m.fix==='. Are'));
+ // A2 weekend email in the present: the past simple is missing, and a did + past mistake.
+ f=analyseTask('Hi Emma, last weekend I go to the beach with my sister. We swim and we eat fish. I didn\'t went to the market because it was hot. I like the beach most because the water is clean. And you, what you do at the weekend? Love, Aya',task('a2-email-weekend'));
+ assert.equal(f.words.status,'good');
+ assert.ok(f.points.find(p=>p.label==='Who you were with').found);
+ assert.ok(f.mistakes.some(m=>m.id==='did-past'&&m.fix==="didn't go"));
+ assert.deepEqual(f.linking.tryNext.slice(0,2),['first','then'],'A2 linking words to try');
+ // B1 complaint without a formal opening or what the writer wants.
+ f=analyseTask('Hello. I bought trainers on your website but you sent the wrong size and colour. I am very angry because i need them for a race. Please answer me soon.',task('b1-email-wrong-order'));
+ assert.deepEqual(f.focus.find(x=>x.key==='formal-email').found,[]);
+ assert.equal(f.points.find(p=>p.label==='What you want them to do').found,false);
+});
+
+test('2: frequent-mistake rules find the mistake and leave correct English alone',()=>{
+ const level={level:'A2',wordCount:{min:1,max:500}};
+ const wrong={'I am agree with you.':'I agree','He have a car.':'He has','She like music.':'She likes','People is friendly.':'People are','I have 22 years old.':'I am 22 years old','It is more better.':'better',
+  'I can to swim.':'can swim','Please explain me the rule.':'explain to me','I ate a apple.':'an apple','I need some informations.':'information','I go there in monday.':'on monday','I have lived here since three years.':'for three years'};
+ for(const [text,fix] of Object.entries(wrong)){
+  const m=analyseTask(text,level).mistakes;
+  assert.ok(m.some(x=>x.fix.includes(fix)),`${text} → ${fix}: ${JSON.stringify(m)}`);
+ }
+ const right=['Does he have a car?','She doesn\'t like tea.','I agree with you.','He can swim and she likes music.','I have lived here for three years and since 2020 in this flat.','A university, a uniform and an hour.','We met on Monday at 7 a.m. and went home.','I think it is better than the old one.','My sister Nora is a student.'];
+ for(const text of right)assert.deepEqual(analyseTask(text,level).mistakes.map(x=>x.found),[],text);
+});
+
+test('2: the text stays on the device: the address carries the task only, drafts are not synced',()=>{
+ const writing=fs.readFileSync('src/app/writing/page.tsx','utf8'),panel=fs.readFileSync('src/components/learn/TaskFeedbackPanel.tsx','utf8'),drafts=fs.readFileSync('src/lib/writingDrafts.ts','utf8');
+ assert.match(writing,/router\.push\(`\/text-analyzer\?task=\$\{selectedPrompt\.id\}`\)/);
+ for(const src of [writing,panel])assert.doesNotMatch(src,/[?&](text|draft)=/,'no text in an address');
+ assert.match(drafts,/learnerStorage/);assert.equal(DRAFTS_KEY,'englishcamp-writing-drafts');
+ for(const f of fs.readdirSync('src/components/session'))assert.doesNotMatch(fs.readFileSync('src/components/session/'+f,'utf8'),/writing-drafts/,f+' does not sync drafts');
+ assert.match(fs.readFileSync('src/app/text-analyzer/page.tsx','utf8'),/get\("task"\)/,'the Text Analyzer opens a task from the address');
+});

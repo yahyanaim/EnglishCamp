@@ -1,0 +1,31 @@
+/* Phase 2: the writing plan and the Text Analyzer in task mode. */
+.camp-writing-plan ol { margin:10px 0 0; padding-left:22px; list-style:decimal; display:grid; gap:4px; font:500 14px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-task-back { display:inline-flex; align-items:center; gap:6px; min-height:40px; font:700 14px/1 var(--font-body),sans-serif; color:var(--camp-control-ink,var(--camp-purple)); text-decoration:none; }
+.camp-task-back:hover { text-decoration:underline; text-underline-offset:3px; }
+.camp-task-kicker { margin:0 0 4px; font:700 11.5px/1.4 var(--font-body),sans-serif; letter-spacing:.04em; text-transform:uppercase; }
+.camp-task-label { display:block; margin-bottom:6px; font:700 13px/1.4 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-task-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
+.camp-task-saved { display:flex; align-items:center; gap:6px; margin:10px 0 0; font:600 13px/1.5 var(--font-body),sans-serif; color:var(--color-success-dark,#15803d); }
+.camp-task-feedback { display:grid; gap:12px; padding:20px; border:1px solid var(--color-border-default); border-radius:12px; background:var(--color-surface); outline:none; }
+.camp-task-feedback:focus-visible { box-shadow:0 0 0 2px var(--camp-focus,var(--camp-purple)); }
+.camp-task-feedback header h2 { margin:0; font:800 17px/1.3 var(--font-display),sans-serif; color:var(--color-text-primary); }
+.camp-task-feedback header p { margin:4px 0 0; font:500 13px/1.5 var(--font-body),sans-serif; color:var(--color-text-secondary); }
+.camp-task-check { padding:12px 14px; border:1px solid var(--color-border-default); border-left:4px solid var(--camp-warning,#d97706); border-radius:10px; background:var(--color-surface-alt); }
+.camp-task-check[data-ok] { border-left-color:var(--color-success,#16a34a); }
+.camp-task-check h3 { margin:0 0 6px; font:800 13.5px/1.4 var(--font-display),sans-serif; color:var(--color-text-primary); }
+.camp-task-check p { margin:0; font:400 14px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-task-check p + p { margin-top:4px; }
+.camp-task-try { color:var(--color-text-secondary) !important; }
+.camp-task-chip { display:inline-block; margin:2px 4px 2px 0; padding:1px 8px; border-radius:999px; background:color-mix(in srgb,var(--camp-purple) 12%,transparent); font-weight:600; font-size:13px; }
+.camp-task-points,.camp-task-focus,.camp-task-mistakes { display:grid; gap:8px; margin:0; padding:0; list-style:none; font:400 14px/1.55 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-task-points label { display:flex; align-items:center; gap:10px; min-height:32px; cursor:pointer; }
+.camp-task-points input { width:18px; height:18px; accent-color:var(--camp-purple); }
+.camp-task-points small,.camp-task-mistakes small { display:flex; align-items:flex-start; gap:5px; margin:2px 0 0 28px; font-size:12.5px; line-height:1.5; color:var(--color-text-secondary); }
+.camp-task-mistakes small { margin-left:0; }
+.camp-task-focus li { display:flex; align-items:flex-start; gap:8px; }
+.camp-task-focus li > svg { flex:none; margin-top:3px; color:var(--camp-warning,#d97706); }
+.camp-task-focus li[data-found] > svg { color:var(--color-success,#16a34a); }
+.camp-task-mistakes li { display:grid; gap:2px; padding-bottom:8px; border-bottom:1px dashed var(--color-border-default); }
+.camp-task-mistakes li:last-child { border-bottom:0; padding-bottom:0; }
+.camp-task-mistakes s { color:var(--color-text-error,#b91c1c); }
+.camp-task-note { margin:0; font:400 12.5px/1.5 var(--font-body),sans-serif; color:var(--color-text-secondary); }
