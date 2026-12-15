@@ -1,0 +1,3 @@
+/* "Read more" under a grammar lesson: a quiet text link to the longer topic page. */
+.camp-frame main.camp-content .camp-grammar-read-more { margin: 10px 0 0; font-size: 14px; }
+.camp-frame main.camp-content .camp-grammar-read-more a { color: var(--camp-control-ink, var(--camp-purple)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
