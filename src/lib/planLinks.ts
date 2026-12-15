@@ -37,6 +37,7 @@ export const planHref = {
   conversation: (id: string) => `/conversation?scenario=${id}`,
   shadowing: (id: string) => `/shadowing-english?lesson=${id}`,
   writing: (id: string) => `/writing?task=${id}`,
+  vocabulary: (id: string) => `/topic-vocabulary?topic=${id}`,
   trainer: (id: string) => `/practice?trainer=${id}`,
 };
 
@@ -129,9 +130,15 @@ export function createPlanLinker() {
     conversation: { title: i => `Conversation: ${i.title}`, href: i => planHref.conversation(i.id), check: i => ({ kind: 'conversation', id: i.id }) },
     shadowing: { title: i => `Shadowing: ${i.title}`, href: i => planHref.shadowing(i.id), check: () => undefined },
     writing: { title: i => `Write: ${i.title}`, href: i => planHref.writing(i.id), check: i => ({ kind: 'writing', id: i.id }) },
+    vocabulary: { title: i => `Words: ${i.title}`, href: i => planHref.vocabulary(i.id), check: () => undefined },
   };
 
   function main(component: RouteComponent, level: PlacementLevel, fallback: { title: string; href: string }): PlanBlock {
+    // Every third language session learns a topic word set at the learner's level (never a higher one), when one exists.
+    if (component === 'language' && (used['language-main'] = (used['language-main'] ?? 0) + 1) % 3 === 0) {
+      const words = from('vocabulary', level, true);
+      if (words) return linked('main', words, LINKS.vocabulary.title, LINKS.vocabulary.href, LINKS.vocabulary.check, section(component, level, fallback));
+    }
     const kind: Kind | null = KIND_OF[component] ?? ((used['speaking-main'] = (used['speaking-main'] ?? 0) + 1) % 2 ? 'conversation' : 'shadowing');
     // Writing tasks never come from a higher level: an A1 learner gets the writing section instead of a B2 essay.
     const r = from(kind, level, kind === 'writing');

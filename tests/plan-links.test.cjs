@@ -8,7 +8,7 @@ const routes=fs.readFileSync('src/lib/english-routes.mjs','utf8');
 const aliases=new Set([...routes.matchAll(/:\s*"([a-z0-9-]+)"/g)].map(m=>m[1]));
 const plan=l=>buildSixMonthRoute({id:'test-plan-0001',updatedAt:'2026-12-08T10:00:00Z',startDate:'2027-01-04',time:'18:00',goal:'everyday',startingLevel:l,weeks:26,minutes:90,format:FIXED_PLAN_FORMAT,restDay:0,days:studyDaysWithout(0)});
 const LEVELS=['A1','A2','B1','B2','C1'];
-const KIND={reading:'reading',listening:'listening',grammar:'grammar',conversation:'conversation','shadowing-english':'shadowing',writing:'writing'};
+const KIND={reading:'reading',listening:'listening',grammar:'grammar',conversation:'conversation','shadowing-english':'shadowing',writing:'writing','topic-vocabulary':'vocabulary'};
 const trainers=new Set(Object.values(TRAINER_POOLS).flat().map(t=>t.id));
 
 test('M5: the plan catalogue is up to date with the lesson data',()=>{
@@ -23,7 +23,7 @@ test('M5: every block of every plan opens a real page or a real item',()=>{
   for(const p of s.parts){
    assert.ok(p.title&&p.href.startsWith('/'),'block has a title and an internal address');
    if(/^\/(study-plan\/lesson|levels)\//.test(p.href))continue;
-   const m=p.href.match(/^\/([a-z0-9-]+)(?:\?(lesson|scenario|task|trainer)=([a-z0-9-]+)|#([a-z0-9-]+))?$/);
+   const m=p.href.match(/^\/([a-z0-9-]+)(?:\?(lesson|scenario|task|trainer|topic)=([a-z0-9-]+)|#([a-z0-9-]+))?$/);
    assert.ok(m,'valid address '+p.href);
    const[,page,,id,anchor]=m;
    assert.ok(fs.existsSync('src/app/'+page)||aliases.has(page),'page exists: '+page);
@@ -87,4 +87,18 @@ test('a plan page that comes back is labelled Review, and the plan remembers whe
   assert.equal(readPlanReturn('/listening', t + 60_000), null, 'other pages do not show it');
   assert.equal(readPlanReturn('/reading', t + PLAN_RETURN_HOURS * 3_600_000 + 1), null, 'it expires');
   delete global.sessionStorage;
+});
+
+test('vocabulary topics have a CEFR level, and plans open them only at the learner level or below', () => {
+  const { TOPICS } = require('../src/data/themen-wortschatz.ts'), { TOPIC_LEVELS } = require('../src/data/topic-levels.ts');
+  assert.deepEqual(Object.keys(TOPIC_LEVELS).sort(), TOPICS.map(t => t.id).sort(), 'every topic has a level');
+  const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], topics = new Map(PLAN_CATALOGUE.vocabulary.map(i => [i.id, i.level]));
+  for (const l of LEVELS) {
+    let opened = 0;
+    for (const s of plan(l).sessions) for (const p of s.parts || []) {
+      const m = p.href.match(/^\/topic-vocabulary\?topic=([a-z0-9-]+)$/); if (!m) continue; opened++;
+      assert.ok(order.indexOf(topics.get(m[1])) <= order.indexOf(s.level), `${l}: ${m[1]} (${topics.get(m[1])}) in a ${s.level} session`);
+    }
+    if (order.indexOf(l) >= order.indexOf('B1')) assert.ok(opened > 0, `${l} plans open topic words`);
+  }
 });

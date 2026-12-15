@@ -16,6 +16,8 @@ const { SHADOW_LESSONS } = require(path.join(root, 'src/data/shadowing.ts'));
 const { WRITING_PROMPTS } = require(path.join(root, 'src/data/writing.ts'));
 const { GRAMMAR_ADVANCED } = require(path.join(root, 'src/data/grammar-reference-advanced.ts'));
 const { GRAMMAR_CORE_NEW } = require(path.join(root, 'src/data/grammar-reference-core.ts'));
+const { TOPICS } = require(path.join(root, 'src/data/themen-wortschatz.ts'));
+const { topicLevel } = require(path.join(root, 'src/data/topic-levels.ts'));
 
 // `review: true` marks a lesson waiting for the owner's approval: the session step opens its section until then.
 const item = (id, level, title, review) => ({ id, level, title, ...(review ? { review: true } : {}) });
@@ -29,6 +31,7 @@ const catalogue = {
   shadowing: SHADOW_LESSONS.map(s => item(s.id, s.level, s.title, s.review)),
   // Older writing prompts are graded in exam bands and ask for B2+ length; newer ones carry a CEFR level.
   writing: WRITING_PROMPTS.map(p => item(p.id, writingLevel(p), p.titleEn, p.review)),
+  vocabulary: TOPICS.map(t => item(t.id, topicLevel(t.id), t.label)),
 };
 const reading = READING_LESSONS.filter(l => l.status === 'review'), listening = BUNDLED_LISTENING.filter(l => l.status === 'review');
 
