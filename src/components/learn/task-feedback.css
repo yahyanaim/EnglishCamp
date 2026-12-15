@@ -38,3 +38,4 @@
 .camp-frame main.camp-content .camp-task-check[data-ok] h3::before { background:var(--color-success,#16a34a); box-shadow:0 0 0 3px color-mix(in srgb,var(--color-success,#16a34a) 18%,transparent); }
 .camp-frame main.camp-content .camp-task-feedback:focus-visible { box-shadow:var(--g-card-shadow), 0 0 0 2px var(--camp-focus,var(--camp-purple)) !important; }
 .camp-frame main.camp-content .camp-writing-plan { background:var(--g-sheen), var(--g-card) !important; border:1px solid var(--g-rim) !important; box-shadow:var(--g-card-shadow) !important; border-radius:20px; }
+.camp-writing-why ul { margin:0; padding-left:20px; list-style:disc; display:grid; gap:4px; font:400 14px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
