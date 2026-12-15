@@ -1,0 +1,20 @@
+/*
+ * The verb table on the liquid glass, like the lesson tables (glass-tables.css): a glass card, the subject in grey and
+ * the form in bold violet, both columns as wide as their words. No white edge fade: the table never needs to scroll.
+ */
+.camp-frame main.camp-content .camp-conjugation-table:not(#_):not(#__) {
+  overflow: hidden;
+  border: 1px solid var(--g-rim);
+  border-radius: 18px;
+  background: var(--g-sheen), var(--g-card);
+  box-shadow: var(--g-card-shadow);
+}
+.camp-frame main.camp-content .camp-conjugation-table .camp-conjugation-table-heading:not(#_):not(#__) {
+  background: color-mix(in srgb, var(--g-tint, var(--camp-purple)) 6%, transparent);
+  border-bottom: 1px solid var(--g-hair);
+}
+.camp-frame main.camp-content .camp-conjugation-table table:not(#_):not(#__) { width: auto; min-width: 0; table-layout: auto; margin: 6px 6px 8px; border-collapse: separate; border-spacing: 0; }
+.camp-frame main.camp-content .camp-conjugation-table :is(th, td):not(#_):not(#__) { padding: 9px 16px; border-bottom: 1px solid var(--g-hair); background: transparent; font-size: 15px; line-height: 1.5; white-space: nowrap; }
+.camp-frame main.camp-content .camp-conjugation-table tr:last-child > :is(th, td):not(#_):not(#__) { border-bottom: 0; }
+.camp-frame main.camp-content .camp-conjugation-table th:not(#_):not(#__) { width: auto; min-width: 8rem; font-weight: 500; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conjugation-table td:not(#_):not(#__) { font-weight: 700; color: var(--camp-control-ink, var(--camp-purple)); }

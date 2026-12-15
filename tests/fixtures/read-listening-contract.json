@@ -123,7 +123,7 @@
     },
     "src/data/speech-catalogue.json": {
       "before": "3597f0ff04aaa2abc53cbf4f94728147685e1ed45b55f33d156f3057b4ab5578",
-      "after": "e59210fc51223c50b17dc305305878ad9c1961c64fe5d51c7d6d7d6cf9830a6a"
+      "after": "7d068580ee984cb12b14acaf305976352f856ccb60f36cd04f1b7f59eca23279"
     },
     "src/components/layout/LayoutShell.tsx": {
       "before": "1a03fb08cd1508dbc056b67ddf7dcf6cbff0e9bedb34e4ef2ed68e11ed8c18bd",
@@ -251,7 +251,7 @@
     },
     "src/components/learn/GrammarFoundationLesson.tsx": {
       "before": "50e2b4b9804ecd31573162f611db549c1d4804729c9a5c248f9bb3b3d65b7316",
-      "after": "2de86d3692262f69a7949f02c72f59734b613b060363608cd5705f23a87777f7"
+      "after": "6800343c33abc580ef767b12ad64ebbe83aab3ef17f4b5877cdd2ae3f190effb"
     },
     "src/components/learn/ThemenVokabeln.tsx": {
       "before": "f68732dcf668c471857f53fbc091337f7ed95b072d2014a983854b013b929c49",

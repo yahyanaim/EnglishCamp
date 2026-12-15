@@ -1,6 +1,7 @@
 "use client";
 
 
+import "./conjugation-table.css";
 import { BackButton } from "@/components/ui/BackButton";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PageBanner } from "@/components/ui/PageBanner";

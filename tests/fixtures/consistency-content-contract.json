@@ -35,7 +35,7 @@
     },
     "src/app/conjugaise/page.tsx": {
       "before": "ff008e3f5c12b2fc2ee61790247bd8160357c29b69ca0b9af8db12d6e1c98450",
-      "after": "6b9f77b54e04271897482fec82a7d3e5a0ff70b4bca39ffba2f75bf4b175dd07"
+      "after": "e0eec690ee00552bda7e70918a1d790c461d14a28b07391ccd545c0791c394b3"
     },
     "src/app/conversation/page.tsx": {
       "before": "b72ab5258bd307ef13e17976d3b42e8d1b3641c22fd124dbbdb7c5f04253cf9e",
