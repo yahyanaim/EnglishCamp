@@ -1,4 +1,5 @@
 "use client";
+import { drawQuestions } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useEffect } from "react";
@@ -41,7 +42,7 @@ export function GenitiveTrainer() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    setPool([...ITEMS].sort(() => Math.random() - 0.5).slice(0, 12));
+    setPool(drawQuestions(ITEMS, 12));
   }, []);
 
   const current = pool[index];
@@ -69,7 +70,7 @@ export function GenitiveTrainer() {
   }
 
   function handleRestart() {
-    setPool([...ITEMS].sort(() => Math.random() - 0.5).slice(0, 12));
+    setPool(drawQuestions(ITEMS, 12));
     setIndex(0);
     setSelected(null);
     setScore(0);

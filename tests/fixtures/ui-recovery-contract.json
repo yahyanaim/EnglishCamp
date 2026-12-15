@@ -39,7 +39,7 @@
     },
     "src/app/conversation/page.tsx": {
       "before": "4c843b59222c407d50aa53d86bf732488a4aa6acde57f70d86326dbe98fdc973",
-      "after": "c93db61d13ad3a200ae185855f157b3baadfd5f3c269276f1c62c727ebc71716"
+      "after": "6eae15b8ca1e7f94635a68e837f1ec1c958acd3c5e8fed6c9a38889c0ee61505"
     },
     "src/app/custom-flashcards/page.tsx": {
       "before": "ba137692ade4b8d930b779430a5e69e5dc22c7d3d641062e3c032d856cd27a5f",

@@ -282,7 +282,7 @@
     "src/app/vocabulary/page.tsx": "947fc863a86084f469fbb1b1a90a7f22d656f1abc585d204efc8797829622452",
     "src/app/writing/page.tsx": "7fa20b0c1e2380125ff82e506120ea724d533c73cc6663ccb4908b78a4ebcb50",
     "src/components/course/ModuleExperience.tsx": "88c843403e477602cc56a6e5a1b45cb13c799b98321625226423390e13a8a6f2",
-    "src/components/learn/ClozeTextTrainer.tsx": "c23305d191a899023e6b69212117c5f5768d92d04f60616efd727d7c5cc3cee9",
+    "src/components/learn/ClozeTextTrainer.tsx": "6f39b7dd33e62953ade2dae019758515b978bd25a1e43f62272b4ba81c1f4813",
     "src/components/mock-exam/ExamAudio.tsx": "fd8bd14e96282c8694b0cc8ee7976d3e78e3e186cca44baeff714c4fb8c4d878"
   },
   "fontSetup": "aeed29b7ba90cc97ff2b5d6ca48b9185379860ee0e003f8b53400f20a8a7e3df"

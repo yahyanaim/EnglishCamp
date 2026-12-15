@@ -1,6 +1,7 @@
 "use client";
+import { mixChoice } from "@/lib/choiceOrder";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowLeft, CheckCircle2, Clock, GraduationCap, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { SpeakerButton } from "@/components/ui/SpeakerButton";
@@ -14,10 +15,11 @@ const XP = 25;
 export function RouteLessonView({ lesson }: { lesson: RouteLesson }) {
   const key = routeLessonExerciseId(lesson.id);
   const done = useProgress(s => !!s.exercisesDone[key]), completeExercise = useProgress(s => s.completeExercise);
+  const practice = useMemo(() => lesson.practice.map((item, i) => { const m = mixChoice({ options: item.options, correct: item.answer }, `${lesson.id}:${i}`); return { ...item, options: m.options, answer: m.correct }; }), [lesson]);
   const [answers, setAnswers] = useState<(number | null)[]>(() => lesson.practice.map(() => null));
   const [checked, setChecked] = useState(false), [ticks, setTicks] = useState<boolean[]>(() => lesson.task.checklist.map(() => false)), [earned, setEarned] = useState<number | null>(null);
   const phase = ROUTE_PHASES[lesson.phase - 1], exam = ROUTE_EXAMS[lesson.target];
-  const score = lesson.practice.filter((item, i) => answers[i] === item.answer).length, allAnswered = answers.every(a => a !== null);
+  const score = practice.filter((item, i) => answers[i] === item.answer).length, allAnswered = answers.every(a => a !== null);
 
   return (
     <article className="camp-route-lesson">
@@ -55,7 +57,7 @@ export function RouteLessonView({ lesson }: { lesson: RouteLesson }) {
       <section className="camp-route-lesson-card" aria-labelledby="rl-practice">
         <h2 id="rl-practice">Practice</h2>
         <ol className="camp-route-quiz">
-          {lesson.practice.map((item, i) => {
+          {practice.map((item, i) => {
             const chosen = answers[i], right = chosen === item.answer;
             return (
               <li key={item.prompt}>
@@ -76,9 +78,9 @@ export function RouteLessonView({ lesson }: { lesson: RouteLesson }) {
           })}
         </ol>
         <div className="camp-route-quiz-actions" role="status">
-          {checked ? <><strong>{score} / {lesson.practice.length} correct</strong><Button variant="outline" onClick={() => { setChecked(false); setAnswers(lesson.practice.map(() => null)); }}>Try again</Button></>
+          {checked ? <><strong>{score} / {practice.length} correct</strong><Button variant="outline" onClick={() => { setChecked(false); setAnswers(practice.map(() => null)); }}>Try again</Button></>
             : <Button disabled={!allAnswered} onClick={() => setChecked(true)}>Check answers</Button>}
-          {!checked && !allAnswered && <span>Answer all {lesson.practice.length} questions to check.</span>}
+          {!checked && !allAnswered && <span>Answer all {practice.length} questions to check.</span>}
         </div>
       </section>
 

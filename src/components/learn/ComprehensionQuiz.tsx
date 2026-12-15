@@ -1,5 +1,6 @@
 "use client";
 
+import { stableOrder } from "@/lib/choiceOrder";
 import { useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { logMistake } from "@/lib/mistakes";
@@ -52,7 +53,7 @@ export function ComprehensionQuiz({ questions, heading, intro, onSubmit, previou
                 <legend><span className="camp-question-type">{tag}</span>{index + 1}. {question.type === "true-false" ? `True or false: ${question.prompt}` : question.prompt}</legend>
                 {question.type === "multiple-choice" || question.type === "true-false" ? (
                   <div className="camp-listening-options">
-                    {(question.type === "true-false" ? [["True", true], ["False", false]] as const : question.choices.map((choice, i) => [choice, i] as const)).map(([label, value], choiceIndex) => {
+                    {(question.type === "true-false" ? [["True", true], ["False", false]] as const : stableOrder(question.choices.map((choice, i) => [choice, i] as const), question.id)).map(([label, value], choiceIndex) => {
                       const selected = answer === value;
                       const outcome = checked && (value === question.correct ? "correct" : selected ? "incorrect" : undefined);
                       return (

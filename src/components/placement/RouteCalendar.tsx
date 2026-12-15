@@ -370,10 +370,19 @@ function SessionSteps({ parts, locked, onOpen }: { parts: NonNullable<CalendarSe
   return <section><h3>Session steps</h3><ol className="camp-cal-steps">{parts.filter(p => p.minutes > 0).map((part, i) => {
     // A step whose lesson still waits for the owner's review shows its published stand-in.
     const p = resolve(part), done = isDone(p.check), held = !!p.href && paused.has(p.href), href = p.href && (held ? sectionOf(p.href) : p.href);
+    // A practice block with several activities lists each one with its own time and link.
+    const steps = p.steps && p.steps.length > 1 ? p.steps : null, time = steps ? steps.reduce((n, x) => n + x.minutes, 0) : p.estimate ?? p.minutes;
     return <li key={i} data-done={done || undefined}>
       <span className="camp-cal-step-copy"><small>{p.label}</small>{p.title ? <span>{p.title}</span> : null}{held && <em>This link is being checked; it opens the section instead.</em>}</span>
-      <b>{duration(p.minutes)}</b>
-      {href && !locked && <Link className="camp-cal-step-open" href={href} onClick={() => onOpen?.(href)} aria-label={`Open: ${p.title ?? p.label}`}>{done ? "Done · open again" : "Open"}</Link>}
+      <b title={time !== p.minutes ? `About ${time} minutes of study in a ${p.minutes}-minute block` : undefined}>{time !== p.minutes ? `≈ ${duration(time)}` : duration(p.minutes)}</b>
+      {href && !locked && !steps && <Link className="camp-cal-step-open" href={href} onClick={() => onOpen?.(href)} aria-label={`Open: ${p.title ?? p.label}`}>{done ? "Done · open again" : "Open"}</Link>}
+      {steps && <ol className="camp-cal-substeps">{steps.map((x, k) => {
+        const xDone = isDone(x.check), xHeld = paused.has(x.href), xHref = xHeld ? sectionOf(x.href) : x.href;
+        return <li key={k} data-done={xDone || undefined}>
+          <span>{x.title}</span><b>{duration(x.minutes)}</b>
+          {!locked && <Link href={xHref} onClick={() => onOpen?.(xHref)} aria-label={`Open: ${x.title}`}>{xDone ? "Done · again" : "Open"}</Link>}
+        </li>;
+      })}</ol>}
     </li>;
   })}</ol></section>;
 }

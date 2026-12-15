@@ -1,4 +1,6 @@
 "use client";
+import { useMemo } from "react";
+import { mixChoice } from "@/lib/choiceOrder";
 import { useDrillAttempt } from "@/hooks/useDrillAttempt";
 import { motion, AnimatePresence } from "framer-motion";
 import { useProgress } from "@/store/useProgress";
@@ -16,7 +18,8 @@ export interface MultipleChoiceData {
   id: string;
 }
 
-export function MultipleChoice({ data }: { data: MultipleChoiceData }) {
+export function MultipleChoice({ data: bank }: { data: MultipleChoiceData }) {
+  const data = useMemo(() => mixChoice(bank, bank.id), [bank]);
   const { state: { selected, checked, award }, patch, loaded } = useDrillAttempt(data.id, data, { selected: null as number | null, checked: false, award: 0 });
   const setSelected = (selected: number) => patch({ selected });
   const setChecked = (checked: boolean) => patch({ checked });

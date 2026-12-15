@@ -172,9 +172,12 @@ test('J6: after the CEFR check, the study plan builds a 26-week route to the nex
  await cal.locator('.camp-cal-event:visible').first().click();
  const drawer=p.getByRole('dialog');
  // M5: each session lists its four steps, each opening an exact page.
- assert.equal(await drawer.locator('.camp-cal-steps li').count(),4,'four session steps');
- const opens=await drawer.locator('.camp-cal-step-open').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
- assert.equal(opens.length,4,'every step has an Open link');assert.ok(opens.every(h=>/^\/[a-z]/.test(h)),'internal links: '+opens.join(' '));
+ assert.equal(await drawer.locator('.camp-cal-steps > li').count(),4,'four session steps');
+ // Phase 1b: a practice block with several activities lists each one with its own time and Open link.
+ const opens=await drawer.locator('.camp-cal-step-open, .camp-cal-substeps a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+ const activities=await drawer.locator('.camp-cal-substeps > li').count();
+ assert.equal(opens.length,activities?3+activities:4,'every step or activity has an Open link');assert.ok(opens.every(h=>/^\/[a-z]/.test(h)),'internal links: '+opens.join(' '));
+ assert.ok(activities>=2,'the practice block lists its activities');
  if(process.env.E2E_SHOTS)await drawer.screenshot({path:process.env.E2E_SHOTS+'/drawer.png'});
  await drawer.getByRole('button',{name:'Mark session done'}).click();
  assert.equal(await drawer.locator('.camp-cal-chip-state').innerText(),'Done');

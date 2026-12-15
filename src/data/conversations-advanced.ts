@@ -160,7 +160,7 @@ export const ADVANCED_CONVERSATIONS: ConversationScenario[] = [
     ],
     blanks: [
       { lineIndex: 3, correctAnswer: "judgement", options: ["judgement", "judge", "justice", "jury"] },
-      { lineIndex: 5, correctAnswer: "unreasonable", options: ["unreasonable", "unseasonable", "reasonably", "irrational"] },
+      { lineIndex: 5, correctAnswer: "unreasonable", options: ["unreasonable", "unseasonable", "reasonably", "reasoning"] },
       { lineIndex: 9, correctAnswer: "agreement", options: ["agreement", "argument", "agreeing", "agenda"] },
     ],
   },

@@ -1,4 +1,5 @@
 "use client";
+import { mixChoice } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { logMistake } from "@/lib/mistakes";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
@@ -14,7 +15,7 @@ type Question = {
   explanation: string;
 };
 
-const QUESTIONS: Question[] = [
+const QUESTION_BANK: Question[] = [
   { prompt: "Choose the correct conjunction: 'I stay home ___ it is raining.'", options: ["because", "although", "unless", "so"], correct: 0, explanation: "'because' introduces the reason for staying home." },
   { prompt: "___ it is raining, I go for a walk.", options: ["Because", "Although", "Since", "So"], correct: 1, explanation: "'Although' (or 'Though') expresses contrast — going despite the rain." },
   { prompt: "I study English ___ I can work in London.", options: ["for", "so that", "because", "that"], correct: 1, explanation: "'so that' introduces a purpose clause with a different subject." },
@@ -31,6 +32,7 @@ const QUESTIONS: Question[] = [
   { prompt: "The more you learn, ___ better you become.", options: ["the", "than", "as", "so"], correct: 0, explanation: "'the + comparative, the + comparative' — proportional comparison." },
   { prompt: "You can improve your English ___ reading a lot.", options: ["so that", "by", "because", "although"], correct: 1, explanation: "'by + gerund' expresses the means or method." },
 ];
+const QUESTIONS = QUESTION_BANK.map((q, i) => mixChoice(q, `SubordinateClauses-${i}`));
 
 export function SubordinateClausesTrainer() {
   const { completeExercise } = useProgress();

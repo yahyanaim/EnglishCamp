@@ -1,4 +1,5 @@
 "use client";
+import { drawQuestions } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useEffect } from "react";
@@ -166,7 +167,7 @@ export function ImperativeTrainer() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const shuffled = [...IMPERATIVE_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 10);
+    const shuffled = drawQuestions(IMPERATIVE_QUESTIONS, 10);
     setPool(shuffled);
   }, []);
 
@@ -206,7 +207,7 @@ export function ImperativeTrainer() {
   }
 
   function handleRestart() {
-    const shuffled = [...IMPERATIVE_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 10);
+    const shuffled = drawQuestions(IMPERATIVE_QUESTIONS, 10);
     setPool(shuffled);
     setIndex(0);
     setSelected(null);

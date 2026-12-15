@@ -4,2348 +4,2783 @@
    "id": "a1-omar-morning",
    "level": "A1",
    "title": "Omar’s Morning",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-new-classmate",
    "level": "A1",
    "title": "A New Classmate",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-saturday-market",
    "level": "A1",
    "title": "Saturday at the Market",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-leila-family",
    "level": "A1",
    "title": "Leila’s Family",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-rainy-day",
    "level": "A1",
    "title": "A Rainy Day",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-new-shoes",
    "level": "A1",
    "title": "New Shoes",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-karim-free-time",
    "level": "A1",
    "title": "Karim’s Free Time",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-my-cat-mimi",
    "level": "A1",
    "title": "My Cat Mimi",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-at-the-cafe",
    "level": "A1",
    "title": "At the Café",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-my-bedroom",
    "level": "A1",
    "title": "My Bedroom",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-a-visit-to-grandma",
    "level": "A1",
    "title": "A Visit to Grandma",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-my-school-day",
    "level": "A1",
    "title": "My School Day",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-the-weekend",
    "level": "A1",
    "title": "The Weekend",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-my-best-friend",
    "level": "A1",
    "title": "My Best Friend",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-at-the-doctor",
    "level": "A1",
    "title": "At the Doctor",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-my-town",
    "level": "A1",
    "title": "My Town",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-shopping-list",
    "level": "A1",
    "title": "The Shopping List",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-my-daily-routine",
    "level": "A1",
    "title": "Nadia's Day",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a1-the-new-bike",
    "level": "A1",
    "title": "The New Bike",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a2-lost-phone",
    "level": "A2",
    "title": "The Lost Phone",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-cooking-class",
    "level": "A2",
    "title": "My First Cooking Class",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-new-neighbours",
    "level": "A2",
    "title": "New Neighbours",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-train-to-marrakech",
    "level": "A2",
    "title": "The Train to Marrakech",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-a-trip-to-chefchaouen",
    "level": "A2",
    "title": "A Weekend in Chefchaouen",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-the-football-match",
    "level": "A2",
    "title": "The Big Match",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-learning-to-swim",
    "level": "A2",
    "title": "Learning to Swim at Thirty",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-a-surprise-party",
    "level": "A2",
    "title": "The Surprise Party",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-a-rainy-day-in-casablanca",
    "level": "A2",
    "title": "Stuck in the Rain",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-my-grandfathers-garden",
    "level": "A2",
    "title": "Grandfather's Garden",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-the-lost-cat",
    "level": "A2",
    "title": "Where Is Simba?",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-a-new-job",
    "level": "A2",
    "title": "My First Week at Work",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-cooking-harira",
    "level": "A2",
    "title": "Cooking Harira with Mum",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-the-school-trip",
    "level": "A2",
    "title": "The School Trip",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-moving-to-a-new-flat",
    "level": "A2",
    "title": "Moving House",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-a-phone-free-week",
    "level": "A2",
    "title": "A Week Without a Phone",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-the-street-musician",
    "level": "A2",
    "title": "The Street Musician",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-the-bakery-queue",
    "level": "A2",
    "title": "The Morning Queue",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "a2-a-letter-to-a-penfriend",
    "level": "A2",
    "title": "A Letter to Emma",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-the-recycling-project",
    "level": "A2",
    "title": "The Class Recycling Project",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-a-visit-to-the-dentist",
    "level": "A2",
    "title": "Afraid of the Dentist",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "a2-the-night-train",
    "level": "A2",
    "title": "The Night Train",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "tech-computers",
    "level": "A2",
-   "title": "How Do Computers Help Us?"
+   "title": "How Do Computers Help Us?",
+   "min": 15
   },
   {
    "id": "env-recycle",
    "level": "A2",
-   "title": "Why Should We Recycle?"
+   "title": "Why Should We Recycle?",
+   "min": 15
   },
   {
    "id": "health-stay-healthy",
    "level": "A2",
-   "title": "Simple Ways to Stay Healthy"
+   "title": "Simple Ways to Stay Healthy",
+   "min": 16
   },
   {
    "id": "edu-learning-english",
    "level": "A2",
-   "title": "My Experience Learning English"
+   "title": "My Experience Learning English",
+   "min": 16
   },
   {
    "id": "b1-night-market",
    "level": "B1",
    "title": "The Night Market",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-learning-to-drive",
    "level": "B1",
    "title": "Learning to Drive at Forty-One",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-beach-clean-up",
    "level": "B1",
    "title": "Cleaning the Beach",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-language-exchange",
    "level": "B1",
    "title": "A Friend from Another Country",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-working-from-home",
    "level": "B1",
    "title": "Working from Home",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-the-marathon",
    "level": "B1",
    "title": "Running My First Marathon",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-saving-money",
    "level": "B1",
    "title": "Learning to Save",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-volunteering-at-the-library",
    "level": "B1",
    "title": "Volunteering at the Library",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-a-wedding-in-the-family",
    "level": "B1",
    "title": "A Family Wedding",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-the-cooperative",
    "level": "B1",
    "title": "The Argan Cooperative",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-online-shopping-mistake",
    "level": "B1",
    "title": "An Online Shopping Mistake",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-the-community-garden",
    "level": "B1",
    "title": "A Garden on the Roof",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-learning-from-failure",
    "level": "B1",
    "title": "Failing My Driving Test",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-a-day-without-cars",
    "level": "B1",
    "title": "The Car-Free Sunday",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-the-language-app",
    "level": "B1",
    "title": "Can an App Teach You a Language?",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-a-volunteer-in-the-mountains",
    "level": "B1",
    "title": "Teaching in the Mountains",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-the-noisy-neighbour",
    "level": "B1",
    "title": "The Noisy Neighbour",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-street-food-business",
    "level": "B1",
    "title": "From Street Stall to Restaurant",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-sleep-and-exams",
    "level": "B1",
    "title": "Sleep Before Exams",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-the-family-business-decision",
    "level": "B1",
    "title": "Should I Join the Family Shop?",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-the-blood-donation",
    "level": "B1",
    "title": "My First Blood Donation",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-the-hiking-trip",
    "level": "B1",
    "title": "Lost on Toubkal",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b1-the-podcast",
    "level": "B1",
    "title": "Starting a Podcast",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-water-saving",
    "level": "B1",
    "title": "Every Drop Counts",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-the-mentor",
    "level": "B1",
    "title": "The Mentor",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-the-wedding-photographer",
    "level": "B1",
    "title": "Behind the Camera",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b1-electric-scooters",
    "level": "B1",
    "title": "Scooters in the City",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "community-garden",
    "level": "B1",
-   "title": "A Garden Between the Buildings"
+   "title": "A Garden Between the Buildings",
+   "min": 14
   },
   {
    "id": "library-of-things",
    "level": "B1",
-   "title": "A Library with More Than Books"
+   "title": "A Library with More Than Books",
+   "min": 14
   },
   {
    "id": "repair-cafe",
    "level": "B1",
-   "title": "Why People Meet at a Repair Café"
+   "title": "Why People Meet at a Repair Café",
+   "min": 15
   },
   {
    "id": "science-climate",
    "level": "B1",
-   "title": "Understanding Climate Change"
+   "title": "Understanding Climate Change",
+   "min": 16
   },
   {
    "id": "society-big-cities",
    "level": "B1",
-   "title": "Life in Big Cities"
+   "title": "Life in Big Cities",
+   "min": 16
   },
   {
    "id": "work-job-interview",
    "level": "B1",
-   "title": "How to Prepare for a Job Interview"
+   "title": "How to Prepare for a Job Interview",
+   "min": 17
   },
   {
    "id": "b2-fast-fashion",
    "level": "B2",
    "title": "The Cost of Cheap Clothes",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b2-sleep-and-screens",
    "level": "B2",
    "title": "Screens Before Sleep",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "b2-remote-villages-internet",
    "level": "B2",
    "title": "Connecting Remote Villages",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b2-the-four-minute-rule",
    "level": "B2",
    "title": "Why Small Tasks Pile Up",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b2-traditional-crafts",
    "level": "B2",
    "title": "Can Traditional Crafts Survive?",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b2-the-gig-economy",
    "level": "B2",
    "title": "Delivering for an App",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "b2-saving-the-oasis",
    "level": "B2",
    "title": "The Shrinking Oasis",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "quieter-commute",
    "level": "B2",
-   "title": "A Quieter Journey to Work"
+   "title": "A Quieter Journey to Work",
+   "min": 15
   },
   {
    "id": "team-changes-plan",
    "level": "B2",
-   "title": "When a Team Changes Its Plan"
+   "title": "When a Team Changes Its Plan",
+   "min": 15
   },
   {
    "id": "tech-artificial-intelligence",
    "level": "B2",
-   "title": "What is Artificial Intelligence?"
+   "title": "What is Artificial Intelligence?",
+   "min": 17
   },
   {
    "id": "renewable-energy",
    "level": "B2",
-   "title": "The Future of Renewable Energy"
+   "title": "The Future of Renewable Energy",
+   "min": 22
   },
   {
    "id": "mental-health",
    "level": "B2",
-   "title": "Understanding Mental Health"
+   "title": "Understanding Mental Health",
+   "min": 21
   },
   {
    "id": "online-learning-pros-cons",
    "level": "B2",
-   "title": "Online Learning: Pros and Cons"
+   "title": "Online Learning: Pros and Cons",
+   "min": 22
   },
   {
    "id": "c1-four-day-week",
    "level": "C1",
    "title": "The Four-Day Week",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c1-attention-and-reading",
    "level": "C1",
    "title": "Reading in an Age of Distraction",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c1-urban-heat",
    "level": "C1",
    "title": "Cooling Cities",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "what-maps-leave-out",
    "level": "C1",
-   "title": "What a Map Leaves Out"
+   "title": "What a Map Leaves Out",
+   "min": 15
   },
   {
    "id": "impact-of-globalization",
    "level": "C1",
-   "title": "The Impact of Globalization"
+   "title": "The Impact of Globalization",
+   "min": 22
   },
   {
    "id": "genetic-engineering",
    "level": "C1",
-   "title": "The Promise and Perils of Genetic Engineering"
+   "title": "The Promise and Perils of Genetic Engineering",
+   "min": 22
   },
   {
    "id": "cybersecurity-digital-age",
    "level": "C1",
-   "title": "Cybersecurity in the Digital Age"
+   "title": "Cybersecurity in the Digital Age",
+   "min": 24
   },
   {
    "id": "c2-the-attention-economy",
    "level": "C2",
    "title": "The Attention Economy",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c2-the-ethics-of-translation",
    "level": "C2",
    "title": "What Is Lost in Translation?",
-   "review": true
+   "review": true,
+   "min": 15
   },
   {
    "id": "cultural-diversity",
    "level": "C2",
-   "title": "Cultural Diversity in a Globalized World"
+   "title": "Cultural Diversity in a Globalized World",
+   "min": 23
   },
   {
    "id": "evolution-human-rights",
    "level": "C2",
-   "title": "The Evolution of Human Rights"
+   "title": "The Evolution of Human Rights",
+   "min": 25
   }
  ],
  "listening": [
   {
    "id": "meet-your-neighbor",
    "level": "A1",
-   "title": "Meeting a new neighbor"
+   "title": "Meeting a new neighbor",
+   "min": 11
   },
   {
    "id": "where-are-you-from",
    "level": "A1",
-   "title": "Asking where someone is from"
+   "title": "Asking where someone is from",
+   "min": 12
   },
   {
    "id": "find-a-pen",
    "level": "A1",
-   "title": "Finding a pen in your bag"
+   "title": "Finding a pen in your bag",
+   "min": 11
   },
   {
    "id": "check-the-weather",
    "level": "A1",
-   "title": "Checking the weather before going out"
+   "title": "Checking the weather before going out",
+   "min": 13
   },
   {
    "id": "wrong-number",
    "level": "A1",
-   "title": "Calling the wrong number"
+   "title": "Calling the wrong number",
+   "min": 14
   },
   {
    "id": "rooms-in-a-house",
    "level": "A1",
-   "title": "Rooms in a house"
+   "title": "Rooms in a house",
+   "min": 12
   },
   {
    "id": "first-day-at-work",
    "level": "A1",
-   "title": "First day at work"
+   "title": "First day at work",
+   "min": 15
   },
   {
    "id": "errands-in-the-neighborhood",
    "level": "A1",
-   "title": "Errands in the neighborhood"
+   "title": "Errands in the neighborhood",
+   "min": 14
   },
   {
    "id": "saying-sorry-at-work",
    "level": "A1",
-   "title": "Saying sorry at work"
+   "title": "Saying sorry at work",
+   "min": 14
   },
   {
    "id": "family-photos",
    "level": "A1",
-   "title": "Family photos"
+   "title": "Family photos",
+   "min": 16
   },
   {
    "id": "shakespeare-birthday",
    "level": "A1",
-   "title": "A birthday party for Shakespeare"
+   "title": "A birthday party for Shakespeare",
+   "min": 14
   },
   {
    "id": "people-watching",
    "level": "A1",
-   "title": "People-watching at lunch"
+   "title": "People-watching at lunch",
+   "min": 16
   },
   {
    "id": "interviewing-tourists",
    "level": "A1",
-   "title": "Interviewing tourists"
+   "title": "Interviewing tourists",
+   "min": 17
   },
   {
    "id": "just-the-facts",
    "level": "A1",
-   "title": "Just the facts"
+   "title": "Just the facts",
+   "min": 18
   },
   {
    "id": "a-new-assignment",
    "level": "A1",
-   "title": "A new assignment"
+   "title": "A new assignment",
+   "min": 16
   },
   {
    "id": "helping-pete-find-a-job",
    "level": "A1",
-   "title": "Helping Pete find a job"
+   "title": "Helping Pete find a job",
+   "min": 17
   },
   {
    "id": "find-the-gym",
    "level": "A2",
-   "title": "Finding the gym"
+   "title": "Finding the gym",
+   "min": 14
   },
   {
    "id": "directions-to-my-place",
    "level": "A2",
-   "title": "Giving directions to your home"
+   "title": "Giving directions to your home",
+   "min": 13
   },
   {
    "id": "choose-an-outfit",
    "level": "A2",
-   "title": "Choosing an outfit for an evening out"
+   "title": "Choosing an outfit for an evening out",
+   "min": 12
   },
   {
    "id": "accept-a-party-invitation",
    "level": "A2",
-   "title": "Responding to a party invitation"
+   "title": "Responding to a party invitation",
+   "min": 14
   },
   {
    "id": "planning-a-summer-show",
    "level": "A2",
-   "title": "Planning a summer show"
+   "title": "Planning a summer show",
+   "min": 16
   },
   {
    "id": "a-letter-about-a-festival",
    "level": "A2",
-   "title": "A letter about a festival"
+   "title": "A letter about a festival",
+   "min": 15
   },
   {
    "id": "watch-out",
    "level": "A2",
-   "title": "Watch out!"
+   "title": "Watch out!",
+   "min": 15
   },
   {
    "id": "catch-americana",
    "level": "A2",
-   "title": "Catch Americana"
+   "title": "Catch Americana",
+   "min": 14
   },
   {
    "id": "calling-in-sick",
    "level": "A2",
-   "title": "Calling in sick"
+   "title": "Calling in sick",
+   "min": 17
   },
   {
    "id": "the-driving-test",
    "level": "A2",
-   "title": "The driving test"
+   "title": "The driving test",
+   "min": 17
   },
   {
    "id": "childhood-dreams",
    "level": "A2",
-   "title": "Childhood dreams"
+   "title": "Childhood dreams",
+   "min": 17
   },
   {
    "id": "at-the-seafood-market",
    "level": "A2",
-   "title": "At the seafood market"
+   "title": "At the seafood market",
+   "min": 17
   },
   {
    "id": "going-to-a-baseball-game",
    "level": "A2",
-   "title": "Going to a baseball game"
+   "title": "Going to a baseball game",
+   "min": 17
   },
   {
    "id": "the-time-traveling-treehouse",
    "level": "A2",
-   "title": "The Time Traveling Treehouse"
+   "title": "The Time Traveling Treehouse",
+   "min": 18
   },
   {
    "id": "learning-americas-sport",
    "level": "A2",
-   "title": "Learning America’s sport"
+   "title": "Learning America’s sport",
+   "min": 18
   },
   {
    "id": "a-halloween-costume",
    "level": "A2",
-   "title": "A Halloween costume"
+   "title": "A Halloween costume",
+   "min": 18
   },
   {
    "id": "the-wrong-shopping-list",
    "level": "A2",
-   "title": "The wrong shopping list"
+   "title": "The wrong shopping list",
+   "min": 16
   },
   {
    "id": "make-plans-with-a-friend",
    "level": "B1",
-   "title": "Making plans with a friend"
+   "title": "Making plans with a friend",
+   "min": 16
   },
   {
    "id": "choose-lunch",
    "level": "B1",
-   "title": "Choosing what to order for lunch"
+   "title": "Choosing what to order for lunch",
+   "min": 16
   },
   {
    "id": "save-a-dinner-party",
    "level": "B1",
-   "title": "Making dinner when plans change"
+   "title": "Making dinner when plans change",
+   "min": 13
   },
   {
    "id": "borrow-office-supplies",
    "level": "B1",
-   "title": "Borrowing something at work"
+   "title": "Borrowing something at work",
+   "min": 15
   },
   {
    "id": "agree-to-disagree",
    "level": "B1",
-   "title": "City or country?"
+   "title": "City or country?",
+   "min": 17
   },
   {
    "id": "best-friend-visit",
    "level": "B1",
-   "title": "A best friend visits"
+   "title": "A best friend visits",
+   "min": 17
   },
   {
    "id": "the-audition",
    "level": "B1",
-   "title": "An audition"
+   "title": "An audition",
+   "min": 18
   },
   {
    "id": "time-for-plan-b",
    "level": "B1",
-   "title": "Time for Plan B"
+   "title": "Time for Plan B",
+   "min": 17
   },
   {
    "id": "dont-believe-every-ad",
    "level": "B1",
-   "title": "Don’t believe every ad"
+   "title": "Don’t believe every ad",
+   "min": 17
   },
   {
    "id": "a-work-review",
    "level": "B1",
-   "title": "A work review"
+   "title": "A work review",
+   "min": 17
   },
   {
    "id": "minding-my-own-business",
    "level": "B1",
-   "title": "Minding my own business"
+   "title": "Minding my own business",
+   "min": 16
   },
   {
    "id": "healthy-or-junk-food",
    "level": "B1",
-   "title": "Healthy food or junk food?"
+   "title": "Healthy food or junk food?",
+   "min": 17
   },
   {
    "id": "a-road-trip",
    "level": "B1",
-   "title": "A road trip"
+   "title": "A road trip",
+   "min": 18
   },
   {
    "id": "fixing-petes-car",
    "level": "B1",
-   "title": "Fixing Pete’s car"
+   "title": "Fixing Pete’s car",
+   "min": 16
   },
   {
    "id": "have-you-ever",
    "level": "B1",
-   "title": "Have you ever...?"
+   "title": "Have you ever...?",
+   "min": 17
   },
   {
    "id": "operation-spy",
    "level": "B1",
-   "title": "Operation Spy"
+   "title": "Operation Spy",
+   "min": 17
   },
   {
    "id": "back-to-school",
    "level": "B1",
-   "title": "Back to school"
+   "title": "Back to school",
+   "min": 17
   },
   {
    "id": "a-good-habit",
    "level": "B1",
-   "title": "A good habit"
+   "title": "A good habit",
+   "min": 16
   },
   {
    "id": "taking-chances",
    "level": "B1",
-   "title": "Taking chances"
+   "title": "Taking chances",
+   "min": 17
   },
   {
    "id": "budget-cuts",
    "level": "B1",
-   "title": "Budget cuts"
+   "title": "Budget cuts",
+   "min": 18
   },
   {
    "id": "he-said-she-said",
    "level": "B1",
-   "title": "He said, she said"
+   "title": "He said, she said",
+   "min": 20
   },
   {
    "id": "the-best-vacation-ever",
    "level": "B1",
-   "title": "The best vacation ever"
+   "title": "The best vacation ever",
+   "min": 20
   },
   {
    "id": "will-it-float",
    "level": "B1",
-   "title": "Will it float?"
+   "title": "Will it float?",
+   "min": 19
   },
   {
    "id": "the-big-snow",
    "level": "B1",
-   "title": "The big snow"
+   "title": "The big snow",
+   "min": 19
   },
   {
    "id": "run-bees",
    "level": "B1",
-   "title": "Run! Bees!"
+   "title": "Run! Bees!",
+   "min": 19
   },
   {
    "id": "save-the-bees",
    "level": "B1",
-   "title": "Save the bees"
+   "title": "Save the bees",
+   "min": 18
   },
   {
    "id": "made-for-each-other",
    "level": "B1",
-   "title": "Made for each other"
+   "title": "Made for each other",
+   "min": 19
   },
   {
    "id": "before-and-after",
    "level": "B1",
-   "title": "Before and after"
+   "title": "Before and after",
+   "min": 18
   },
   {
    "id": "a-job-offer",
    "level": "B2",
-   "title": "Talking about a new job offer"
+   "title": "Talking about a new job offer",
+   "min": 15
   },
   {
    "id": "too-many-commitments",
    "level": "B2",
-   "title": "Taking on too much"
+   "title": "Taking on too much",
+   "min": 13
   },
   {
    "id": "taking-a-city-tour",
    "level": "B2",
-   "title": "Taking a guided city tour"
+   "title": "Taking a guided city tour",
+   "min": 13
   },
   {
    "id": "covering-a-car-show",
    "level": "B2",
-   "title": "Reporting from a car show"
+   "title": "Reporting from a car show",
+   "min": 13
   },
   {
    "id": "find-your-joy",
    "level": "B2",
-   "title": "Find your joy"
+   "title": "Find your joy",
+   "min": 19
   },
   {
    "id": "flour-baby-part-1",
    "level": "B2",
-   "title": "Flour baby, part 1"
+   "title": "Flour baby, part 1",
+   "min": 18
   },
   {
    "id": "flour-baby-part-2",
    "level": "B2",
-   "title": "Flour baby, part 2"
+   "title": "Flour baby, part 2",
+   "min": 19
   },
   {
    "id": "movie-night",
    "level": "B2",
-   "title": "Movie night"
+   "title": "Movie night",
+   "min": 20
   },
   {
    "id": "trash-to-treasure-part-1",
    "level": "B2",
-   "title": "Trash to treasure, part 1"
+   "title": "Trash to treasure, part 1",
+   "min": 18
   },
   {
    "id": "trash-to-treasure-part-2",
    "level": "B2",
-   "title": "Trash to treasure, part 2"
+   "title": "Trash to treasure, part 2",
+   "min": 20
   },
   {
    "id": "i-feel-super",
    "level": "B2",
-   "title": "I feel super"
+   "title": "I feel super",
+   "min": 20
   },
   {
    "id": "fish-out-of-water",
    "level": "B2",
-   "title": "Fish out of water"
+   "title": "Fish out of water",
+   "min": 19
   },
   {
    "id": "for-the-birds",
    "level": "B2",
-   "title": "For the birds"
+   "title": "For the birds",
+   "min": 20
   },
   {
    "id": "c1-open-window",
    "level": "C1",
    "title": "The Open Window (Saki, 1914)",
-   "review": true
+   "review": true,
+   "min": 26
   },
   {
    "id": "c1-gift-of-the-magi",
    "level": "C1",
    "title": "The Gift of the Magi (O. Henry, 1905)",
-   "review": true
+   "review": true,
+   "min": 41
   },
   {
    "id": "c1-lady-or-the-tiger",
    "level": "C1",
    "title": "The Lady, or the Tiger? (Frank Stockton, 1882)",
-   "review": true
+   "review": true,
+   "min": 45
   },
   {
    "id": "c1-danger-of-lying-in-bed",
    "level": "C1",
    "title": "The Danger of Lying in Bed (Mark Twain)",
-   "review": true
+   "review": true,
+   "min": 27
   },
   {
    "id": "c2-gettysburg-address",
    "level": "C2",
    "title": "The Gettysburg Address (Abraham Lincoln, 1863)",
-   "review": true
+   "review": true,
+   "min": 18
   },
   {
    "id": "c2-jfk-inaugural",
    "level": "C2",
    "title": "Kennedy’s Inaugural Address (1961, his own voice)",
-   "review": true
+   "review": true,
+   "min": 41
   },
   {
    "id": "c2-tobermory",
    "level": "C2",
    "title": "Tobermory (Saki, 1911)",
-   "review": true
+   "review": true,
+   "min": 49
   }
  ],
  "grammar": [
   {
    "id": "verb-be",
    "level": "A1",
-   "title": "The verb be"
+   "title": "The verb be",
+   "min": 19
   },
   {
    "id": "word-order",
    "level": "A1",
-   "title": "Simple sentence word order"
+   "title": "Simple sentence word order",
+   "min": 30
   },
   {
    "id": "singular-and-plural",
    "level": "A1",
-   "title": "Singular and plural nouns"
+   "title": "Singular and plural nouns",
+   "min": 14
   },
   {
    "id": "articles",
    "level": "A1",
-   "title": "Articles: a, an, the"
+   "title": "Articles: a, an, the",
+   "min": 25
   },
   {
    "id": "this-that-these-those",
    "level": "A1",
-   "title": "This, that, these, those"
+   "title": "This, that, these, those",
+   "min": 10
   },
   {
    "id": "possessives",
    "level": "A1",
-   "title": "Possessives: my, your, ’s"
+   "title": "Possessives: my, your, ’s",
+   "min": 10
   },
   {
    "id": "there-is-are",
    "level": "A1",
-   "title": "There is / there are"
+   "title": "There is / there are",
+   "min": 10
   },
   {
    "id": "countable-and-uncountable",
    "level": "A1",
-   "title": "Countable and uncountable nouns"
+   "title": "Countable and uncountable nouns",
+   "min": 11
   },
   {
    "id": "present-tenses",
    "level": "A1",
-   "title": "Present simple and present continuous"
+   "title": "Present simple and present continuous",
+   "min": 25
   },
   {
    "id": "subject-verb-agreement",
    "level": "A1",
-   "title": "Subject–verb agreement"
+   "title": "Subject–verb agreement",
+   "min": 11
   },
   {
    "id": "frequency-adverbs",
    "level": "A1",
-   "title": "Adverbs of frequency"
+   "title": "Adverbs of frequency",
+   "min": 11
   },
   {
    "id": "like-love-hate-ing",
    "level": "A1",
    "title": "Like, love and hate + -ing",
-   "review": true
+   "review": true,
+   "min": 10
   },
   {
    "id": "can-ability",
    "level": "A1",
-   "title": "Can and can’t"
+   "title": "Can and can’t",
+   "min": 10
   },
   {
    "id": "id-like",
    "level": "A1",
    "title": "I’d like and would you like",
-   "review": true
+   "review": true,
+   "min": 19
   },
   {
    "id": "imperatives-a1",
    "level": "A1",
    "title": "Imperatives",
-   "review": true
+   "review": true,
+   "min": 10
   },
   {
    "id": "time-prepositions",
    "level": "A1",
-   "title": "Prepositions of time and place"
+   "title": "Prepositions of time and place",
+   "min": 11
   },
   {
    "id": "prepositions",
    "level": "A1",
-   "title": "Prepositions of time and place"
+   "title": "Prepositions of time and place",
+   "min": 25
   },
   {
    "id": "asking-questions",
    "level": "A1",
-   "title": "Questions and short answers"
+   "title": "Questions and short answers",
+   "min": 27
   },
   {
    "id": "was-were",
    "level": "A1",
    "title": "Was and were",
-   "review": true
+   "review": true,
+   "min": 18
   },
   {
    "id": "simple-past-guide",
    "level": "A2",
-   "title": "Past simple: regular and irregular"
+   "title": "Past simple: regular and irregular",
+   "min": 26
   },
   {
    "id": "past-tenses",
    "level": "A2",
-   "title": "Past simple: regular and irregular"
+   "title": "Past simple: regular and irregular",
+   "min": 25
   },
   {
    "id": "past-questions",
    "level": "A2",
    "title": "Questions in the past",
-   "review": true
+   "review": true,
+   "min": 22
   },
   {
    "id": "past-continuous",
    "level": "A2",
-   "title": "Past continuous"
+   "title": "Past continuous",
+   "min": 22
   },
   {
    "id": "past-tenses",
    "level": "A2",
-   "title": "Past continuous"
+   "title": "Past continuous",
+   "min": 25
   },
   {
    "id": "future-tenses",
    "level": "A2",
-   "title": "Future: will, going to, present continuous"
+   "title": "Future: will, going to, present continuous",
+   "min": 25
   },
   {
    "id": "present-perfect-experience",
    "level": "A2",
    "title": "Present perfect for experiences",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "comparatives",
    "level": "A2",
-   "title": "Comparatives and superlatives"
+   "title": "Comparatives and superlatives",
+   "min": 25
   },
   {
    "id": "quantities-and-determiners",
    "level": "A2",
-   "title": "Quantities: some, any, much, many"
+   "title": "Quantities: some, any, much, many",
+   "min": 11
   },
   {
    "id": "articles-countable",
    "level": "A2",
    "title": "A, some and the",
-   "review": true
+   "review": true,
+   "min": 11
   },
   {
    "id": "object-pronouns",
    "level": "A2",
-   "title": "Subject and object pronouns"
+   "title": "Subject and object pronouns",
+   "min": 10
   },
   {
    "id": "should-must",
    "level": "A2",
-   "title": "Advice and obligation: should, must, have to"
+   "title": "Advice and obligation: should, must, have to",
+   "min": 10
   },
   {
    "id": "modal-verbs",
    "level": "A2",
-   "title": "Advice and obligation: should, must, have to"
+   "title": "Advice and obligation: should, must, have to",
+   "min": 25
   },
   {
    "id": "zero-first-conditional",
    "level": "A2",
    "title": "Zero and first conditional",
-   "review": true
+   "review": true,
+   "min": 22
   },
   {
    "id": "verb-patterns",
    "level": "A2",
-   "title": "Verb + -ing or to + verb"
+   "title": "Verb + -ing or to + verb",
+   "min": 11
   },
   {
    "id": "phrasal-verbs-everyday",
    "level": "A2",
    "title": "Everyday phrasal verbs",
-   "review": true
+   "review": true,
+   "min": 10
   },
   {
    "id": "adverbs-of-manner",
    "level": "A2",
-   "title": "Adverbs of manner"
+   "title": "Adverbs of manner",
+   "min": 10
   },
   {
    "id": "prepositions-of-movement",
    "level": "A2",
    "title": "Prepositions of movement",
-   "review": true
+   "review": true,
+   "min": 18
   },
   {
    "id": "irregular-plurals-guide",
    "level": "A2",
-   "title": "Irregular plurals"
+   "title": "Irregular plurals",
+   "min": 17
   },
   {
    "id": "tense-overview",
    "level": "A2",
-   "title": "Tense review"
+   "title": "Tense review",
+   "min": 17
   },
   {
    "id": "perfect-simple-continuous",
    "level": "B1",
-   "title": "Present perfect simple and continuous"
+   "title": "Present perfect simple and continuous",
+   "min": 11
   },
   {
    "id": "for-since",
    "level": "B1",
-   "title": "Present perfect with for and since"
+   "title": "Present perfect with for and since",
+   "min": 10
   },
   {
    "id": "perfect-or-past",
    "level": "B1",
    "title": "Present perfect or past simple",
-   "review": true
+   "review": true,
+   "min": 22
   },
   {
    "id": "past-perfect-guide",
    "level": "B1",
-   "title": "Past perfect"
+   "title": "Past perfect",
+   "min": 24
   },
   {
    "id": "past-habits",
    "level": "B1",
-   "title": "Past habits: used to and would"
+   "title": "Past habits: used to and would",
+   "min": 11
   },
   {
    "id": "predictions-modals",
    "level": "B1",
    "title": "Predictions: will, might, may",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "will-going-to-predictions",
    "level": "B1",
    "title": "Will or going to for predictions",
-   "review": true
+   "review": true,
+   "min": 18
   },
   {
    "id": "conditionals",
    "level": "B1",
-   "title": "Zero, first and second conditionals"
+   "title": "Zero, first and second conditionals",
+   "min": 25
   },
   {
    "id": "present-deduction",
    "level": "B1",
    "title": "Must, can’t and might for guesses",
-   "review": true
+   "review": true,
+   "min": 10
   },
   {
    "id": "passive",
    "level": "B1",
-   "title": "Passive voice"
+   "title": "Passive voice",
+   "min": 25
   },
   {
    "id": "reported-speech-intro",
    "level": "B1",
    "title": "Reported speech: first steps",
-   "review": true
+   "review": true,
+   "min": 22
   },
   {
    "id": "relative-clauses-guide",
    "level": "B1",
-   "title": "Relative clauses"
+   "title": "Relative clauses",
+   "min": 32
   },
   {
    "id": "tag-questions",
    "level": "B1",
    "title": "Question tags",
-   "review": true
+   "review": true,
+   "min": 18
   },
   {
    "id": "clauses-guide",
    "level": "B1",
-   "title": "Main and subordinate clauses"
+   "title": "Main and subordinate clauses",
+   "min": 36
   },
   {
    "id": "linking-words-guide",
    "level": "B1",
-   "title": "Linking words and contrast"
+   "title": "Linking words and contrast",
+   "min": 37
   },
   {
    "id": "contrast-linkers",
    "level": "B1",
-   "title": "Linking words and contrast"
+   "title": "Linking words and contrast",
+   "min": 18
   },
   {
    "id": "participle-adjectives-guide",
    "level": "B1",
-   "title": "-ing and -ed adjectives"
+   "title": "-ing and -ed adjectives",
+   "min": 15
   },
   {
    "id": "prepositions-gerunds",
    "level": "B1",
-   "title": "Verb -ing after prepositions"
+   "title": "Verb -ing after prepositions",
+   "min": 10
   },
   {
    "id": "phrasal-verbs-b1",
    "level": "B1",
    "title": "Phrasal verbs for everyday life",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "enough-and-too",
    "level": "B1",
-   "title": "Enough and too"
+   "title": "Enough and too",
+   "min": 11
   },
   {
    "id": "third-mixed-conditionals",
    "level": "B2",
-   "title": "Third and mixed conditionals"
+   "title": "Third and mixed conditionals",
+   "min": 18
   },
   {
    "id": "wish-if-only",
    "level": "B2",
-   "title": "Wish and if only"
+   "title": "Wish and if only",
+   "min": 10
   },
   {
    "id": "reported-speech",
    "level": "B2",
-   "title": "Reported speech"
+   "title": "Reported speech",
+   "min": 25
   },
   {
    "id": "passive-reporting",
    "level": "B2",
-   "title": "Passive reporting verbs"
+   "title": "Passive reporting verbs",
+   "min": 18
   },
   {
    "id": "past-deduction",
    "level": "B2",
-   "title": "Modals of deduction in the past"
+   "title": "Modals of deduction in the past",
+   "min": 10
   },
   {
    "id": "future-continuous-perfect",
    "level": "B2",
-   "title": "Future continuous and future perfect"
+   "title": "Future continuous and future perfect",
+   "min": 18
   },
   {
    "id": "causative-have",
    "level": "B2",
-   "title": "Causative: have something done"
+   "title": "Causative: have something done",
+   "min": 10
   },
   {
    "id": "participle-clauses",
    "level": "B2",
-   "title": "Participle clauses"
+   "title": "Participle clauses",
+   "min": 10
   },
   {
    "id": "negative-inversion",
    "level": "B2",
-   "title": "Inversion for emphasis"
+   "title": "Inversion for emphasis",
+   "min": 10
   },
   {
    "id": "paired-conjunctions-guide",
    "level": "B2",
-   "title": "Paired conjunctions"
+   "title": "Paired conjunctions",
+   "min": 19
   },
   {
    "id": "discourse-markers-guide",
    "level": "B2",
-   "title": "Discourse markers"
+   "title": "Discourse markers",
+   "min": 24
   },
   {
    "id": "c1-inversion",
    "level": "C1",
    "title": "Inversion for emphasis",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c1-cleft-sentences",
    "level": "C1",
    "title": "Cleft sentences: it-clefts and what-clefts",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c1-mixed-conditionals",
    "level": "C1",
    "title": "Mixed conditionals and alternatives to if",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c1-participle-clauses",
    "level": "C1",
    "title": "Participle clauses",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c1-passive-reporting",
    "level": "C1",
    "title": "Reporting with the passive and causatives",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c1-past-speculation",
    "level": "C1",
    "title": "Speculating about the past and hedging",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c2-subjunctive-formal",
    "level": "C2",
    "title": "The subjunctive and formal structures",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c2-ellipsis-substitution",
    "level": "C2",
    "title": "Ellipsis and substitution",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c2-nominalisation",
    "level": "C2",
    "title": "Nominalisation in academic and formal writing",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c2-fronting-emphasis",
    "level": "C2",
    "title": "Fronting and advanced emphasis",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c2-stance-markers",
    "level": "C2",
    "title": "Stance and attitude markers",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c2-future-in-the-past",
    "level": "C2",
    "title": "The future seen from the past",
-   "review": true
+   "review": true,
+   "min": 14
   }
  ],
  "conversation": [
   {
    "id": "introducing-yourself",
    "level": "A2",
-   "title": "Introducing Yourself"
+   "title": "Introducing Yourself",
+   "min": 21
   },
   {
    "id": "ordering-food",
    "level": "A2",
-   "title": "Ordering Food at a Restaurant"
+   "title": "Ordering Food at a Restaurant",
+   "min": 21
   },
   {
    "id": "shopping-clothes",
    "level": "A2",
-   "title": "Shopping for Clothes"
+   "title": "Shopping for Clothes",
+   "min": 21
   },
   {
    "id": "asking-directions",
    "level": "A2",
-   "title": "Asking for Directions"
+   "title": "Asking for Directions",
+   "min": 21
   },
   {
    "id": "making-plans",
    "level": "B1",
-   "title": "Making Weekend Plans"
+   "title": "Making Weekend Plans",
+   "min": 19
   },
   {
    "id": "job-interview",
    "level": "B1",
-   "title": "Job Interview"
+   "title": "Job Interview",
+   "min": 21
   },
   {
    "id": "doctor-visit",
    "level": "B1",
-   "title": "Visiting the Doctor"
+   "title": "Visiting the Doctor",
+   "min": 21
   },
   {
    "id": "hotel-checkin",
    "level": "A2",
-   "title": "Hotel Check-in"
+   "title": "Hotel Check-in",
+   "min": 21
   },
   {
    "id": "phone-call",
    "level": "B1",
-   "title": "Making a Phone Call"
+   "title": "Making a Phone Call",
+   "min": 21
   },
   {
    "id": "meeting-new-people",
    "level": "B1",
-   "title": "Meeting New People at a Party"
+   "title": "Meeting New People at a Party",
+   "min": 21
   },
   {
    "id": "discussing-movies",
    "level": "B1",
-   "title": "Discussing Movies and Books"
+   "title": "Discussing Movies and Books",
+   "min": 21
   },
   {
    "id": "talking-hobbies",
    "level": "A2",
-   "title": "Talking About Hobbies"
+   "title": "Talking About Hobbies",
+   "min": 19
   },
   {
    "id": "small-talk-weather",
    "level": "A2",
-   "title": "Making Small Talk About the Weather"
+   "title": "Making Small Talk About the Weather",
+   "min": 21
   },
   {
    "id": "travel-booking",
    "level": "B1",
-   "title": "Booking a Trip"
+   "title": "Booking a Trip",
+   "min": 21
   },
   {
    "id": "coffee-shop",
    "level": "A1",
-   "title": "Ordering at a Coffee Shop"
+   "title": "Ordering at a Coffee Shop",
+   "min": 21
   },
   {
    "id": "complaining-service",
    "level": "B1",
-   "title": "Making a Complaint"
+   "title": "Making a Complaint",
+   "min": 21
   },
   {
    "id": "renting-apartment",
    "level": "B1",
-   "title": "Renting an Apartment"
+   "title": "Renting an Apartment",
+   "min": 21
   },
   {
    "id": "gym-membership",
    "level": "A2",
-   "title": "Joining a Gym"
+   "title": "Joining a Gym",
+   "min": 21
   },
   {
    "id": "airport-travel",
    "level": "A2",
-   "title": "At the Airport"
+   "title": "At the Airport",
+   "min": 21
   },
   {
    "id": "giving-opinion",
    "level": "B2",
-   "title": "Giving Your Opinion in a Meeting"
+   "title": "Giving Your Opinion in a Meeting",
+   "min": 21
   },
   {
    "id": "pharmacy-visit",
    "level": "B1",
-   "title": "At the Pharmacy"
+   "title": "At the Pharmacy",
+   "min": 21
   },
   {
    "id": "volunteering",
    "level": "B1",
-   "title": "Volunteering at a Charity"
+   "title": "Volunteering at a Charity",
+   "min": 21
   },
   {
    "id": "news-discussion",
    "level": "B2",
-   "title": "Discussing the News"
+   "title": "Discussing the News",
+   "min": 21
   },
   {
    "id": "c1-negotiating-job-offer",
    "level": "C1",
    "title": "Negotiating a job offer",
-   "review": true
+   "review": true,
+   "min": 22
   },
   {
    "id": "c1-calming-unhappy-client",
    "level": "C1",
    "title": "Calming an unhappy client",
-   "review": true
+   "review": true,
+   "min": 22
   },
   {
    "id": "c1-challenging-in-seminar",
    "level": "C1",
    "title": "Challenging a point in a seminar",
-   "review": true
+   "review": true,
+   "min": 22
   },
   {
    "id": "c1-feedback-to-colleague",
    "level": "C1",
    "title": "Giving feedback to a colleague",
-   "review": true
+   "review": true,
+   "min": 22
   },
   {
    "id": "c2-panel-ai-education",
    "level": "C2",
    "title": "A panel debate on AI in schools",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "c2-mediating-neighbours",
    "level": "C2",
    "title": "Mediating between neighbours",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "c2-pitching-to-investor",
    "level": "C2",
    "title": "Pitching to a sceptical investor",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "c2-difficult-news-team",
    "level": "C2",
    "title": "Breaking difficult news to a team",
-   "review": true
+   "review": true,
+   "min": 23
   }
  ],
  "shadowing": [
   {
    "id": "making-party-plans",
    "level": "A2",
-   "title": "Making plans together"
+   "title": "Making plans together",
+   "min": 13
   },
   {
    "id": "wait-a-moment",
    "level": "A2",
-   "title": "Asking someone for help"
+   "title": "Asking someone for help",
+   "min": 13
   },
   {
    "id": "productive-day",
    "level": "B1",
-   "title": "How was your day?"
+   "title": "How was your day?",
+   "min": 13
   },
   {
    "id": "sharing-difficult-news",
    "level": "B1",
-   "title": "Giving difficult news politely"
+   "title": "Giving difficult news politely",
+   "min": 13
   },
   {
    "id": "fresh-start",
    "level": "B2",
-   "title": "Talking about habits"
+   "title": "Talking about habits",
+   "min": 12
   },
   {
    "id": "break-the-ice",
    "level": "B1",
-   "title": "Meeting new people"
+   "title": "Meeting new people",
+   "min": 11
   },
   {
    "id": "obvious-choice",
    "level": "B1",
-   "title": "Sharing an opinion about a TV show"
+   "title": "Sharing an opinion about a TV show",
+   "min": 13
   },
   {
    "id": "plans-and-dreams",
    "level": "B2",
-   "title": "Discussing plans and ambitions"
+   "title": "Discussing plans and ambitions",
+   "min": 12
   },
   {
    "id": "give-and-take",
    "level": "B2",
-   "title": "Responding to criticism"
+   "title": "Responding to criticism",
+   "min": 12
   },
   {
    "id": "lunch-invitation",
    "level": "A2",
-   "title": "Inviting someone to get lunch"
+   "title": "Inviting someone to get lunch",
+   "min": 10
   },
   {
    "id": "change-your-routine",
    "level": "B1",
-   "title": "Trying something different in daily life"
+   "title": "Trying something different in daily life",
+   "min": 12
   },
   {
    "id": "talk-about-a-book",
    "level": "B1",
-   "title": "Sharing an interest in a person’s life"
+   "title": "Sharing an interest in a person’s life",
+   "min": 14
   },
   {
    "id": "a-day-at-the-fair",
    "level": "B1",
-   "title": "Catching up after games at a fair"
+   "title": "Catching up after games at a fair",
+   "min": 13
   },
   {
    "id": "talk-about-snacks",
    "level": "A2",
-   "title": "Talking about snacks with a friend"
+   "title": "Talking about snacks with a friend",
+   "min": 10
   },
   {
    "id": "couch-potato",
    "level": "A2",
-   "title": "Talking about a roommate’s habits"
+   "title": "Talking about a roommate’s habits",
+   "min": 14
   },
   {
    "id": "up-for-grabs",
    "level": "A2",
-   "title": "Inviting a friend to game night"
+   "title": "Inviting a friend to game night",
+   "min": 16
   },
   {
    "id": "the-bottom-line",
    "level": "B1",
-   "title": "Discussing last night’s game"
+   "title": "Discussing last night’s game",
+   "min": 14
   },
   {
    "id": "split-the-difference",
    "level": "B2",
-   "title": "Sharing the cost of an accident"
+   "title": "Sharing the cost of an accident",
+   "min": 14
   },
   {
    "id": "in-full-swing",
    "level": "A2",
-   "title": "Feeling holiday stress"
+   "title": "Feeling holiday stress",
+   "min": 12
   },
   {
    "id": "jump-ship",
    "level": "B1",
-   "title": "Talking about falling stock prices"
+   "title": "Talking about falling stock prices",
+   "min": 11
   },
   {
    "id": "dead-giveaway",
    "level": "A2",
-   "title": "Noticing a coworker’s new suit"
+   "title": "Noticing a coworker’s new suit",
+   "min": 12
   },
   {
    "id": "stick-out-like-a-sore-thumb",
    "level": "A2",
-   "title": "Dressing wrong for an event"
+   "title": "Dressing wrong for an event",
+   "min": 14
   },
   {
    "id": "read-into-something",
    "level": "B1",
-   "title": "Overthinking a short text message"
+   "title": "Overthinking a short text message",
+   "min": 13
   },
   {
    "id": "up-to-snuff",
    "level": "B1",
-   "title": "Packing for a camping trip"
+   "title": "Packing for a camping trip",
+   "min": 12
   },
   {
    "id": "stand-the-test-of-time",
    "level": "B1",
-   "title": "Recommending a new action film"
+   "title": "Recommending a new action film",
+   "min": 13
   },
   {
    "id": "i-can-feel-it-in-my-bones",
    "level": "B1",
-   "title": "Suspecting a neighbor"
+   "title": "Suspecting a neighbor",
+   "min": 12
   },
   {
    "id": "point-fingers",
    "level": "A2",
-   "title": "A complaint at the office coffee club"
+   "title": "A complaint at the office coffee club",
+   "min": 12
   },
   {
    "id": "drinking-from-a-fire-hose",
    "level": "B1",
-   "title": "Talking about intense job training"
+   "title": "Talking about intense job training",
+   "min": 12
   },
   {
    "id": "double-down",
    "level": "B1",
-   "title": "Asking a coach for less practice"
+   "title": "Asking a coach for less practice",
+   "min": 13
   },
   {
    "id": "bells-and-whistles",
    "level": "A2",
-   "title": "Describing a friend’s new car"
+   "title": "Describing a friend’s new car",
+   "min": 13
   },
   {
    "id": "let-off-steam",
    "level": "A2",
-   "title": "A coworker letting off steam"
+   "title": "A coworker letting off steam",
+   "min": 12
   },
   {
    "id": "swan-song",
    "level": "B1",
-   "title": "Inviting a friend to a concert"
+   "title": "Inviting a friend to a concert",
+   "min": 12
   },
   {
    "id": "sink-or-swim",
    "level": "B1",
-   "title": "Starting a new job with no training"
+   "title": "Starting a new job with no training",
+   "min": 11
   },
   {
    "id": "staycation",
    "level": "A2",
-   "title": "Plans for a long weekend"
+   "title": "Plans for a long weekend",
+   "min": 12
   },
   {
    "id": "proud-as-a-peacock",
    "level": "B1",
-   "title": "Talking about a proud winner"
+   "title": "Talking about a proud winner",
+   "min": 12
   },
   {
    "id": "bury-your-head-in-the-sand",
    "level": "B1",
-   "title": "Ignoring an environmental problem"
+   "title": "Ignoring an environmental problem",
+   "min": 11
   },
   {
    "id": "a-mixed-bag",
    "level": "A2",
-   "title": "Describing a party"
+   "title": "Describing a party",
+   "min": 12
   },
   {
    "id": "ahead-of-the-curve",
    "level": "B1",
-   "title": "An idea that became a trend"
+   "title": "An idea that became a trend",
+   "min": 11
   },
   {
    "id": "big-fish-in-a-small-pond",
    "level": "B1",
-   "title": "Talking about a friend’s promotion"
+   "title": "Talking about a friend’s promotion",
+   "min": 11
   },
   {
    "id": "dollars-to-donuts",
    "level": "B1",
-   "title": "Predicting how a party will go"
+   "title": "Predicting how a party will go",
+   "min": 11
   },
   {
    "id": "cant-see-the-forest-for-the-trees",
    "level": "B1",
-   "title": "Stuck on a long project"
+   "title": "Stuck on a long project",
+   "min": 11
   },
   {
    "id": "icing-on-the-cake",
    "level": "A2",
-   "title": "Telling a friend about a concert"
+   "title": "Telling a friend about a concert",
+   "min": 11
   },
   {
    "id": "backhanded-compliment",
    "level": "B1",
-   "title": "Receiving a strange compliment"
+   "title": "Receiving a strange compliment",
+   "min": 11
   },
   {
    "id": "swamped",
    "level": "A2",
-   "title": "Too much work, too little sleep"
+   "title": "Too much work, too little sleep",
+   "min": 12
   },
   {
    "id": "kill-two-birds-with-one-stone",
    "level": "A2",
-   "title": "Doing two things at once"
+   "title": "Doing two things at once",
+   "min": 12
   },
   {
    "id": "loose-cannon",
    "level": "B1",
-   "title": "A difficult family reunion"
+   "title": "A difficult family reunion",
+   "min": 11
   },
   {
    "id": "take-a-stab-at-something",
    "level": "A2",
-   "title": "Guessing the answer to a riddle"
+   "title": "Guessing the answer to a riddle",
+   "min": 12
   },
   {
    "id": "right-on-cue",
    "level": "B1",
-   "title": "A noisy neighbor at night"
+   "title": "A noisy neighbor at night",
+   "min": 13
   },
   {
    "id": "head-and-shoulders-above",
    "level": "A2",
-   "title": "Finding the best pizza place"
+   "title": "Finding the best pizza place",
+   "min": 12
   },
   {
    "id": "tickled-pink",
    "level": "A2",
-   "title": "A surprise party that went wrong"
+   "title": "A surprise party that went wrong",
+   "min": 13
   },
   {
    "id": "in-the-long-run",
    "level": "B1",
-   "title": "Learning new editing software"
+   "title": "Learning new editing software",
+   "min": 11
   },
   {
    "id": "chalk-it-up-to-something",
    "level": "B1",
-   "title": "Complaining about a wedding planner"
+   "title": "Complaining about a wedding planner",
+   "min": 12
   },
   {
    "id": "make-waves",
    "level": "B1",
-   "title": "Joining a new music group"
+   "title": "Joining a new music group",
+   "min": 13
   },
   {
    "id": "divide-and-conquer",
    "level": "B1",
-   "title": "Preparing a presentation in a hurry"
+   "title": "Preparing a presentation in a hurry",
+   "min": 11
   },
   {
    "id": "five-oclock-shadow",
    "level": "A2",
-   "title": "A beard that grows too fast"
+   "title": "A beard that grows too fast",
+   "min": 12
   },
   {
    "id": "get-your-act-together",
    "level": "B1",
-   "title": "Checking numbers before a meeting"
+   "title": "Checking numbers before a meeting",
+   "min": 12
   },
   {
    "id": "lip-service",
    "level": "B1",
-   "title": "A friend who never helps"
+   "title": "A friend who never helps",
+   "min": 14
   },
   {
    "id": "par-for-the-course",
    "level": "A2",
-   "title": "Waiting for party guests"
+   "title": "Waiting for party guests",
+   "min": 12
   },
   {
    "id": "the-third-degree",
    "level": "A2",
-   "title": "Too many questions from a coworker"
+   "title": "Too many questions from a coworker",
+   "min": 12
   },
   {
    "id": "sketchy",
    "level": "B1",
-   "title": "Weekend plans in a strange park"
+   "title": "Weekend plans in a strange park",
+   "min": 12
   },
   {
    "id": "to-be-all-thumbs",
    "level": "A2",
-   "title": "Helping out at a work party"
+   "title": "Helping out at a work party",
+   "min": 14
   },
   {
    "id": "see-the-light",
    "level": "A2",
-   "title": "Trying a new sport"
+   "title": "Trying a new sport",
+   "min": 11
   },
   {
    "id": "make-ones-head-swim",
    "level": "B1",
-   "title": "A printer problem before a meeting"
+   "title": "A printer problem before a meeting",
+   "min": 11
   },
   {
    "id": "shiner",
    "level": "A2",
-   "title": "Explaining a black eye"
+   "title": "Explaining a black eye",
+   "min": 11
   },
   {
    "id": "c1-ask-not",
    "level": "C1",
    "title": "JFK: “Ask not what your country can do for you”",
-   "review": true
+   "review": true,
+   "min": 15
   },
   {
    "id": "c1-pay-any-price",
    "level": "C1",
    "title": "JFK: “Pay any price, bear any burden”",
-   "review": true
+   "review": true,
+   "min": 13
   },
   {
    "id": "c1-let-us-begin",
    "level": "C1",
    "title": "JFK: “But let us begin”",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "c2-never-fear-to-negotiate",
    "level": "C2",
    "title": "JFK: “Let us never fear to negotiate”",
-   "review": true
+   "review": true,
+   "min": 12
   },
   {
    "id": "c2-torch-passed",
    "level": "C2",
    "title": "JFK: “The torch has been passed”",
-   "review": true
+   "review": true,
+   "min": 15
   },
   {
    "id": "c2-world-very-different",
    "level": "C2",
    "title": "JFK: “The world is very different now”",
-   "review": true
+   "review": true,
+   "min": 13
   }
  ],
  "writing": [
   {
    "id": "b2-essay-1",
    "level": "B2",
-   "title": "Environmental Responsibility: Government or Individuals?"
+   "title": "Environmental Responsibility: Government or Individuals?",
+   "min": 31
   },
   {
    "id": "b2-essay-2",
    "level": "B2",
-   "title": "The Impact of Social Media on Young People"
+   "title": "The Impact of Social Media on Young People",
+   "min": 31
   },
   {
    "id": "b2-essay-3",
    "level": "B2",
-   "title": "Online Learning vs Traditional Classroom Education"
+   "title": "Online Learning vs Traditional Classroom Education",
+   "min": 31
   },
   {
    "id": "b2-essay-4",
    "level": "B2",
-   "title": "The Importance of Learning Foreign Languages"
+   "title": "The Importance of Learning Foreign Languages",
+   "min": 31
   },
   {
    "id": "b2-essay-5",
    "level": "B2",
-   "title": "Should Students Have Part-Time Jobs?"
+   "title": "Should Students Have Part-Time Jobs?",
+   "min": 31
   },
   {
    "id": "b2-article-1",
    "level": "B2",
-   "title": "A Place You Must Visit"
+   "title": "A Place You Must Visit",
+   "min": 31
   },
   {
    "id": "b2-article-2",
    "level": "B2",
-   "title": "How to Stay Healthy: Tips That Actually Work"
+   "title": "How to Stay Healthy: Tips That Actually Work",
+   "min": 31
   },
   {
    "id": "b2-article-3",
    "level": "B2",
-   "title": "The Best Film I Have Seen Recently"
+   "title": "The Best Film I Have Seen Recently",
+   "min": 31
   },
   {
    "id": "b2-report-1",
    "level": "B2",
-   "title": "Report on School Facilities"
+   "title": "Report on School Facilities",
+   "min": 31
   },
   {
    "id": "b2-report-2",
    "level": "B2",
-   "title": "Report on a Language Course"
+   "title": "Report on a Language Course",
+   "min": 31
   },
   {
    "id": "b2-report-3",
    "level": "B2",
-   "title": "Report on Student Satisfaction Survey"
+   "title": "Report on Student Satisfaction Survey",
+   "min": 31
   },
   {
    "id": "b2-story-1",
    "level": "B2",
-   "title": "The Darkest Night"
+   "title": "The Darkest Night",
+   "min": 31
   },
   {
    "id": "b2-story-2",
    "level": "B2",
-   "title": "An Unexpected Journey"
+   "title": "An Unexpected Journey",
+   "min": 31
   },
   {
    "id": "b2-email-1",
    "level": "B2",
-   "title": "Email to a Friend About Weekend Plans"
+   "title": "Email to a Friend About Weekend Plans",
+   "min": 31
   },
   {
    "id": "b2-email-2",
    "level": "B2",
-   "title": "Email to a Colleague About a Project"
+   "title": "Email to a Colleague About a Project",
+   "min": 31
   },
   {
    "id": "b2-letter-1",
    "level": "B2",
-   "title": "Letter of Application for a Summer Job"
+   "title": "Letter of Application for a Summer Job",
+   "min": 31
   },
   {
    "id": "b2-letter-2",
    "level": "B2",
-   "title": "Letter to a Newspaper About a Local Issue"
+   "title": "Letter to a Newspaper About a Local Issue",
+   "min": 31
   },
   {
    "id": "b2-proposal-1",
    "level": "B2",
-   "title": "Proposal to Improve the School Library"
+   "title": "Proposal to Improve the School Library",
+   "min": 31
   },
   {
    "id": "b2-proposal-2",
    "level": "B2",
-   "title": "Proposal for a New Student Club"
+   "title": "Proposal for a New Student Club",
+   "min": 31
   },
   {
    "id": "b2-review-1",
    "level": "B2",
-   "title": "Review of a Restaurant"
+   "title": "Review of a Restaurant",
+   "min": 31
   },
   {
    "id": "b2-review-2",
    "level": "B2",
-   "title": "Review of a Book or TV Series"
+   "title": "Review of a Book or TV Series",
+   "min": 31
   },
   {
    "id": "a1-write-about-me",
    "level": "A1",
    "title": "About me",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "a1-my-family",
    "level": "A1",
    "title": "My family",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "a1-my-day",
    "level": "A1",
    "title": "My day",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "a1-postcard-holiday",
    "level": "A1",
    "title": "A postcard from a holiday",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "a1-my-room",
    "level": "A1",
    "title": "My room",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "a1-invite-friend",
    "level": "A1",
    "title": "Invite a friend for coffee",
-   "review": true
+   "review": true,
+   "min": 14
   },
   {
    "id": "a2-email-weekend",
    "level": "A2",
    "title": "Email: my weekend",
-   "review": true
+   "review": true,
+   "min": 17
   },
   {
    "id": "a2-thank-you-note",
    "level": "A2",
    "title": "Thank you for the present",
-   "review": true
+   "review": true,
+   "min": 17
   },
   {
    "id": "a2-story-lost-phone",
    "level": "A2",
    "title": "Story: the lost phone",
-   "review": true
+   "review": true,
+   "min": 17
   },
   {
    "id": "a2-plans-summer",
    "level": "A2",
    "title": "Email: my summer plans",
-   "review": true
+   "review": true,
+   "min": 17
   },
   {
    "id": "a2-favourite-place",
    "level": "A2",
    "title": "My favourite place in town",
-   "review": true
+   "review": true,
+   "min": 17
   },
   {
    "id": "a2-reply-classmate",
    "level": "A2",
    "title": "Reply to a classmate",
-   "review": true
+   "review": true,
+   "min": 17
   },
   {
    "id": "b1-email-visit-city",
    "level": "B1",
    "title": "Email: visiting my city",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "b1-article-hobby",
    "level": "B1",
    "title": "Article: a hobby that changed my life",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "b1-story-door",
    "level": "B1",
    "title": "Story: I couldn’t believe my eyes",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "b1-email-wrong-order",
    "level": "B1",
    "title": "Email: a problem with an order",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "b1-opinion-phones-class",
    "level": "B1",
    "title": "Opinion: phones in the classroom",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "b1-review-film",
    "level": "B1",
    "title": "Review: a film or series",
-   "review": true
+   "review": true,
+   "min": 23
   },
   {
    "id": "c1-essay-city-traffic",
    "level": "C1",
    "title": "Essay: reducing traffic in cities",
-   "review": true
+   "review": true,
+   "min": 40
   },
   {
    "id": "c1-report-language-course",
    "level": "C1",
    "title": "Report: evaluating a language course",
-   "review": true
+   "review": true,
+   "min": 40
   },
   {
    "id": "c1-proposal-community-space",
    "level": "C1",
    "title": "Proposal: a new use for an empty building",
-   "review": true
+   "review": true,
+   "min": 40
   },
   {
    "id": "c1-review-learning-app",
    "level": "C1",
    "title": "Review: a language-learning app",
-   "review": true
+   "review": true,
+   "min": 40
   },
   {
    "id": "c1-letter-editor-tourism",
    "level": "C1",
    "title": "Letter to the editor: tourism in my town",
-   "review": true
+   "review": true,
+   "min": 40
   },
   {
    "id": "c1-essay-lifelong-learning",
    "level": "C1",
    "title": "Essay: learning after school",
-   "review": true
+   "review": true,
+   "min": 40
   },
   {
    "id": "c2-article-silence",
    "level": "C2",
    "title": "Article: the value of silence",
-   "review": true
+   "review": true,
+   "min": 48
   },
   {
    "id": "c2-report-volunteering",
    "level": "C2",
    "title": "Report: a volunteering programme",
-   "review": true
+   "review": true,
+   "min": 48
   },
   {
    "id": "c2-letter-planning-proposal",
    "level": "C2",
    "title": "Letter: responding to a planning proposal",
-   "review": true
+   "review": true,
+   "min": 48
   },
   {
    "id": "c2-essay-expertise",
    "level": "C2",
    "title": "Essay: do we still trust experts?",
-   "review": true
+   "review": true,
+   "min": 48
   },
   {
    "id": "c2-essay-machine-translation",
    "level": "C2",
    "title": "Essay: will translation apps end language learning?",
-   "review": true
+   "review": true,
+   "min": 48
   },
   {
    "id": "c2-review-exhibition",
    "level": "C2",
    "title": "Review: an exhibition or event",
-   "review": true
+   "review": true,
+   "min": 48
   }
  ],
  "vocabulary": [
   {
    "id": "science-research",
    "level": "B2",
-   "title": "Science & Research"
+   "title": "Science & Research",
+   "min": 17
   },
   {
    "id": "cities-housing",
    "level": "B1",
-   "title": "Cities & Housing"
+   "title": "Cities & Housing",
+   "min": 17
   },
   {
    "id": "arts-culture",
    "level": "B2",
-   "title": "Arts & Culture"
+   "title": "Arts & Culture",
+   "min": 17
   },
   {
    "id": "public-services",
    "level": "B2",
-   "title": "Community & Public Services"
+   "title": "Community & Public Services",
+   "min": 17
   },
   {
    "id": "digital-life",
    "level": "B1",
-   "title": "Digital Life & Communication"
+   "title": "Digital Life & Communication",
+   "min": 17
   },
   {
    "id": "time-projects",
    "level": "B2",
-   "title": "Time, Planning & Projects"
+   "title": "Time, Planning & Projects",
+   "min": 17
   },
   {
    "id": "education",
    "level": "B1",
-   "title": "Education"
+   "title": "Education",
+   "min": 21
   },
   {
    "id": "work",
    "level": "B1",
-   "title": "Work & Employment"
+   "title": "Work & Employment",
+   "min": 21
   },
   {
    "id": "travel",
    "level": "B1",
-   "title": "Travel & Tourism"
+   "title": "Travel & Tourism",
+   "min": 21
   },
   {
    "id": "environment",
    "level": "B2",
-   "title": "Environment"
+   "title": "Environment",
+   "min": 21
   },
   {
    "id": "health",
    "level": "B1",
-   "title": "Health & Fitness"
+   "title": "Health & Fitness",
+   "min": 21
   },
   {
    "id": "technology",
    "level": "B2",
-   "title": "Technology"
+   "title": "Technology",
+   "min": 21
   },
   {
    "id": "media",
    "level": "B1",
-   "title": "Media & Entertainment"
+   "title": "Media & Entertainment",
+   "min": 21
   },
   {
    "id": "relationships",
    "level": "B2",
-   "title": "Relationships"
+   "title": "Relationships",
+   "min": 21
   },
   {
    "id": "finance",
    "level": "B2",
-   "title": "Money & Finance"
+   "title": "Money & Finance",
+   "min": 21
   },
   {
    "id": "crime",
    "level": "B2",
-   "title": "Crime & Punishment"
+   "title": "Crime & Punishment",
+   "min": 21
   },
   {
    "id": "food",
    "level": "B1",
-   "title": "Food & Cooking"
+   "title": "Food & Cooking",
+   "min": 21
   },
   {
    "id": "fashion",
    "level": "B1",
-   "title": "Fashion & Appearance"
+   "title": "Fashion & Appearance",
+   "min": 21
   }
  ]
 }

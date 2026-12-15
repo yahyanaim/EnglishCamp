@@ -1,4 +1,5 @@
 "use client";
+import { stableOrder } from "@/lib/choiceOrder";
 import { LEVEL_TITLE } from "@/data/levelTitles";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
@@ -246,7 +247,7 @@ export default function ConversationPage() {
                     <div className="camp-conv-answer">
                       <p>What did you say?</p>
                       <div className="camp-hub-chips" role="group" aria-label="Choose your answer">
-                        {blank.options.map((opt) => <button key={opt} type="button" onClick={() => handleSelectAnswer(opt)}>{opt}</button>)}
+                        {stableOrder(blank.options, `${scenario.id}:${blank.lineIndex}`).map((opt) => <button key={opt} type="button" onClick={() => handleSelectAnswer(opt)}>{opt}</button>)}
                       </div>
                     </div>
                   )}

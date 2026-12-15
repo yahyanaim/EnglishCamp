@@ -19,19 +19,65 @@ const { GRAMMAR_CORE_NEW } = require(path.join(root, 'src/data/grammar-reference
 const { TOPICS } = require(path.join(root, 'src/data/themen-wortschatz.ts'));
 const { topicLevel } = require(path.join(root, 'src/data/topic-levels.ts'));
 
+const { GRAMMAR_FOUNDATIONS } = require(path.join(root, 'src/data/grammar-foundations.ts'));
+const { GRAMMAR_LIBRARY } = require(path.join(root, 'src/data/grammar-reference-library.ts'));
+const { GRAMMAR_MORE } = require(path.join(root, 'src/data/grammar-reference-more.ts'));
+const { GRAMMAR_EXTENSIONS } = require(path.join(root, 'src/data/grammar-extensions.ts'));
+const { courseCatalogue } = require(path.join(root, 'src/data/course-catalogue.ts'));
+const { courseActivities } = require(path.join(root, 'src/data/course-activities.ts'));
+const { courseEnrichment } = require(path.join(root, 'src/data/course-enrichment/index.ts'));
+const { ROUTE_LESSONS } = require(path.join(root, 'src/data/route-lessons.ts'));
+
+/**
+ * Study-time estimates (minutes), worked out from each page's own content so a plan session can be filled to its time.
+ * Rates: careful reading 120 words a minute, listening at 130 words a minute and played twice, about 1.5 minutes per
+ * comprehension question, writing about 8 words a minute including thinking, and a few minutes to check answers.
+ * Estimates, not measurements: they decide how much a session holds, never a score.
+ */
+const textOf = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(textOf).join(' ') : v && typeof v === 'object' ? Object.values(v).map(textOf).join(' ') : '';
+const wordsIn = (...v) => textOf(v).split(/\s+/).filter(Boolean).length;
+const mins = n => Math.max(5, Math.round(n));
+const grammarLessons = new Map([...GRAMMAR_FOUNDATIONS, ...GRAMMAR_LIBRARY, ...GRAMMAR_MORE, ...GRAMMAR_EXTENSIONS, ...GRAMMAR_CORE_NEW, ...GRAMMAR_ADVANCED].map(l => [l.id, l]));
+const MINUTES = {
+  reading: l => mins((wordsIn(l.paragraphs) / 120) * 2 + l.questions.length * 1.5 + (l.glossary?.length ?? 0) * 0.5 + 3),
+  listening: l => mins(((l.seconds ? l.seconds / 60 : wordsIn(l.transcript) / 130) * 2) + l.questions.length * 1.5 + (l.words?.length ?? 0) * 0.5 + 3),
+  // Lessons without structured data (the older reference tables) count as one 25-minute lesson.
+  grammar: id => { const l = grammarLessons.get(id); return l ? mins(wordsIn(l.intro, l.content) / 100 + l.content.length * 3 + (l.practice ? 8 : 0)) : 25; },
+  conversation: c => mins(c.lines.length * 1.5 + c.blanks.length + 5),
+  shadowing: s => mins((((s.clipEnd ?? 0) - (s.clipStart ?? 0)) || s.duration || 60) * 6 / 60 + s.lines.length + 5),
+  writing: p => mins((p.wordCount.min + p.wordCount.max) / 2 / 8 + 10),
+  vocabulary: t => mins(t.words.length + 5),
+};
+/** A course module: its lesson, then each practice task at the course's own time plus feedback. */
+const taskMinutes = t => {
+  if (t.kind === 'listening') return mins((wordsIn(t.audio?.transcript) / 130) * 2 + (t.questions?.length ?? 0) * 1.5 + 2);
+  if (t.kind === 'speaking') return mins(((t.preparationSeconds ?? 0) + (t.seconds ?? 60) * 3) / 60 + 4);
+  return mins((t.seconds ?? 600) / 60 + 3);
+};
+const modules = Object.fromEntries(courseCatalogue.flatMap(c => c.lessons).map(l => {
+  const a = courseActivities.find(x => x.lessonId === l.id);
+  if (!a) return [l.id, { learn: 15, tasks: [] }];
+  // The lesson: its explanation, worked example and teaching notes, a short concept check, and the video segment when
+  // there is one (segment lengths are not stored, so a segment counts as 8 minutes).
+  const e = courseEnrichment[l.id] ?? {}, notes = [e.context, e.before, e.after, e.reasoning, e.rows, e.transfer, e.principle];
+  return [l.id, { learn: mins((wordsIn(a.data.learn, a.data.worked) + wordsIn(notes)) / 120 + 3 + (e.video ? 8 : 0)), tasks: a.data.tasks.map(t => ({ title: t.title, min: taskMinutes(t) })) }];
+}));
+// Route lessons carry their own study time.
+for (const l of ROUTE_LESSONS) modules[`route:${l.id}`] = { learn: l.minutes, tasks: [] };
+
 // `review: true` marks a lesson waiting for the owner's approval: the session step opens its section until then.
-const item = (id, level, title, review) => ({ id, level, title, ...(review ? { review: true } : {}) });
+const item = (id, level, title, review, min) => ({ id, level, title, ...(review ? { review: true } : {}), min });
 const writingLevel = p => p.cefr ?? (p.wordCount.min >= 140 ? 'B2' : 'B1');
 const catalogue = {
-  reading: READING_LESSONS.map(l => item(l.id, l.level, l.title, l.status === 'review')),
-  listening: BUNDLED_LISTENING.map(l => item(l.id, l.level, l.title, l.status === 'review')),
-  grammar: [...GRAMMAR_CURRICULUM.flatMap(level => level.points.flatMap(point => point.lessons.map(id => item(id, level.level, point.title, point.review)))),
-    ...GRAMMAR_ADVANCED.map(l => item(l.id, l.level, l.title, l.review))],
-  conversation: CONVERSATIONS.map(c => item(c.id, c.level, c.title, c.review)),
-  shadowing: SHADOW_LESSONS.map(s => item(s.id, s.level, s.title, s.review)),
+  reading: READING_LESSONS.map(l => item(l.id, l.level, l.title, l.status === 'review', MINUTES.reading(l))),
+  listening: BUNDLED_LISTENING.map(l => item(l.id, l.level, l.title, l.status === 'review', MINUTES.listening(l))),
+  grammar: [...GRAMMAR_CURRICULUM.flatMap(level => level.points.flatMap(point => point.lessons.map(id => item(id, level.level, point.title, point.review, MINUTES.grammar(id))))),
+    ...GRAMMAR_ADVANCED.map(l => item(l.id, l.level, l.title, l.review, MINUTES.grammar(l.id)))],
+  conversation: CONVERSATIONS.map(c => item(c.id, c.level, c.title, c.review, MINUTES.conversation(c))),
+  shadowing: SHADOW_LESSONS.map(s => item(s.id, s.level, s.title, s.review, MINUTES.shadowing(s))),
   // Older writing prompts are graded in exam bands and ask for B2+ length; newer ones carry a CEFR level.
-  writing: WRITING_PROMPTS.map(p => item(p.id, writingLevel(p), p.titleEn, p.review)),
-  vocabulary: TOPICS.map(t => item(t.id, topicLevel(t.id), t.label)),
+  writing: WRITING_PROMPTS.map(p => item(p.id, writingLevel(p), p.titleEn, p.review, MINUTES.writing(p))),
+  vocabulary: TOPICS.map(t => item(t.id, topicLevel(t.id), t.label, false, MINUTES.vocabulary(t))),
 };
 const reading = READING_LESSONS.filter(l => l.status === 'review'), listening = BUNDLED_LISTENING.filter(l => l.status === 'review');
 
@@ -47,7 +93,7 @@ const reviews = [
   ...[...GRAMMAR_CORE_NEW, ...GRAMMAR_ADVANCED].filter(l => l.review).map(l => ({ id: l.id, kind: 'grammar', level: l.level, title: l.title,
     preview: [clip(l.intro), ...l.content.map(c => `${c.title}: ${clip(c.formation)}\n  e.g. ${c.examples.map(e => clip(e.en)).join(' / ')}${c.notes ? `\n  note: ${c.notes.map(clip).join(' ')}` : ''}`)].join('\n') })),
 ];
-const outputs = { 'src/data/plan/catalogue.json': JSON.stringify(catalogue, null, 1) + '\n', 'src/data/plan/reviews.json': JSON.stringify(reviews, null, 1) + '\n' };
+const outputs = { 'src/data/plan/catalogue.json': JSON.stringify(catalogue, null, 1) + '\n', 'src/data/plan/module-minutes.json': JSON.stringify(modules, null, 1) + '\n', 'src/data/plan/reviews.json': JSON.stringify(reviews, null, 1) + '\n' };
 if (process.argv.includes('--check')) {
   for (const [name, text] of Object.entries(outputs)) {
     const file = path.join(root, name), current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';

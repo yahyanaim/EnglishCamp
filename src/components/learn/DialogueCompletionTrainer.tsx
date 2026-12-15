@@ -1,4 +1,5 @@
 "use client";
+import { drawQuestions } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useCallback } from "react";
@@ -23,7 +24,7 @@ const DIALOGUES: { context: string; lines: string[]; blankIndex: number; answer:
 export function DialogueCompletionTrainer() {
   const { completeExercise } = useProgress();
   const { addError } = useErrors();
-  const [pool, setPool] = useState(() => [...DIALOGUES].sort(() => Math.random() - 0.5).slice(0, 10));
+  const [pool, setPool] = useState(() => drawQuestions(DIALOGUES, 10));
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -52,7 +53,7 @@ export function DialogueCompletionTrainer() {
   }
 
   function handleRestart() {
-    const shuffled = [...DIALOGUES].sort(() => Math.random() - 0.5).slice(0, 10);
+    const shuffled = drawQuestions(DIALOGUES, 10);
     setPool(shuffled);
     setIndex(0);
     setSelected(null);

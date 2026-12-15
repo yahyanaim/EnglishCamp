@@ -1,4 +1,5 @@
 "use client";
+import { drawQuestions } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useEffect } from "react";
@@ -10,21 +11,21 @@ import { playCorrect, playWrong } from "@/lib/audio";
 type Item = { sentence: string; correct: string; options: string[]; explanation: string };
 
 const ITEMS: Item[] = [
-  { sentence: "___ , I don't think that's true.", correct: "Actually", options: ["Actually", "Basically", "Honestly", "Obviously"], explanation: "'Actually' is used to introduce a correction or new information." },
-  { sentence: "___ , you just need to practice every day.", correct: "Basically", options: ["Basically", "Actually", "Honestly", "Anyway"], explanation: "'Basically' introduces a simplified summary of the main point." },
-  { sentence: "___ , I have no idea what happened.", correct: "Honestly", options: ["Honestly", "Actually", "Basically", "Obviously"], explanation: "'Honestly' emphasizes that you are being sincere." },
-  { sentence: "___ , English is not very difficult!", correct: "Actually", options: ["Actually", "Anyway", "Basically", "Well"], explanation: "'Actually' can express a contrary opinion politely." },
-  { sentence: "___ , let's change the subject.", correct: "Anyway", options: ["Anyway", "Actually", "Basically", "So"], explanation: "'Anyway' is used to return to the main topic or change the subject." },
-  { sentence: "___ shall we go now?", correct: "So", options: ["So", "Well", "Anyway", "Basically"], explanation: "'So' is used to begin a question or transition." },
-  { sentence: "___ , I'm not sure about that.", correct: "Well", options: ["Well", "So", "Anyway", "Actually"], explanation: "'Well' is used as a hesitation marker or to politely disagree." },
-  { sentence: "___ , that was a great meal!", correct: "Well", options: ["Well", "So", "Anyway", "Basically"], explanation: "'Well' can express satisfaction or closure." },
-  { sentence: "It's ___ obvious that he's lying.", correct: "obviously", options: ["obviously", "basically", "honestly", "actually"], explanation: "'Obviously' emphasizes that something is easy to see or understand." },
-  { sentence: "I ___ don't know what to say.", correct: "honestly", options: ["honestly", "obviously", "basically", "anyway"], explanation: "'Honestly' adds sincerity to a statement." },
-  { sentence: "He's ___ a really nice person.", correct: "actually", options: ["actually", "basically", "obviously", "anyway"], explanation: "'Actually' adds a nuance of 'contrary to what you might think'." },
-  { sentence: "___ speaking, this is a bad idea.", correct: "Honestly", options: ["Honestly", "Actually", "Basically", "Anyway"], explanation: "'Honestly speaking' introduces a frank opinion." },
-  { sentence: "___ , that's all I wanted to say.", correct: "So", options: ["So", "Well", "Anyway", "Basically"], explanation: "'So' signals the conclusion of what you wanted to say." },
-  { sentence: "___ , it's quite simple once you understand.", correct: "Basically", options: ["Basically", "Actually", "Honestly", "Anyway"], explanation: "'Basically' simplifies a potentially complex explanation." },
-  { sentence: "What do you ___ think about this?", correct: "actually", options: ["actually", "basically", "obviously", "anyway"], explanation: "'Actually' in questions adds a sense of genuine curiosity." },
+  { sentence: "That's enough about my holiday. ___ , back to your question: how was your week?", correct: "Anyway", options: ["Anyway", "Honestly", "Obviously", "Basically"], explanation: "'Anyway' returns the conversation to the main topic." },
+  { sentence: "A: Do you like the new design? B: ___ … I'm not sure. Can I think about it?", correct: "Well", options: ["Well", "Obviously", "Anyway", "Basically"], explanation: "'Well' gives you time to think and softens an unsure answer." },
+  { sentence: "A: You're from Paris, right? B: ___ , I'm from Lyon. I just work in Paris.", correct: "Actually", options: ["Actually", "Obviously", "Anyway", "Basically"], explanation: "'Actually' politely corrects what the other person thinks." },
+  { sentence: "I'm not going to lie to you. ___ , I didn't enjoy the film.", correct: "Honestly", options: ["Honestly", "Anyway", "Meanwhile", "Otherwise"], explanation: "'Honestly' shows you are giving your sincere opinion." },
+  { sentence: "It's raining and we have no umbrella. ___ , shall we take a taxi?", correct: "So", options: ["So", "Honestly", "Meanwhile", "Otherwise"], explanation: "'So' introduces a suggestion that follows from the situation." },
+  { sentence: "The rules are long, but ___ , you just need to arrive on time and be polite.", correct: "basically", options: ["basically", "otherwise", "meanwhile", "instead"], explanation: "'Basically' gives the simple main idea." },
+  { sentence: "He has a cast on his arm, so he ___ can't play tennis this week.", correct: "obviously", options: ["obviously", "anyway", "meanwhile", "otherwise"], explanation: "'Obviously' means anyone can see this is true." },
+  { sentence: "A: Sorry I'm late! B: ___ , you're here now. Let's start.", correct: "Anyway", options: ["Anyway", "Obviously", "Honestly", "Basically"], explanation: "'Anyway' means 'it doesn't matter, let's move on'." },
+  { sentence: "I didn't study at all, ___ I failed the test.", correct: "so", options: ["so", "but", "although", "unless"], explanation: "'So' introduces a result." },
+  { sentence: "A: Can you explain the plan in one sentence? B: ___ , we sell the old car and buy a bike.", correct: "Basically", options: ["Basically", "Honestly", "Anyway", "Meanwhile"], explanation: "'Basically' introduces a short, simple summary." },
+  { sentence: "Everyone thinks he's rude, but he's ___ very kind when you know him.", correct: "actually", options: ["actually", "obviously", "anyway", "basically"], explanation: "'Actually' shows the truth is different from what people expect." },
+  { sentence: "A: What do you ___ want to do tonight? Tell me the truth.", correct: "honestly", options: ["honestly", "anyway", "obviously", "meanwhile"], explanation: "'Honestly' asks for a sincere answer." },
+  { sentence: "That's everything on the agenda. ___ , let's finish here and meet again on Monday.", correct: "So", options: ["So", "Honestly", "Obviously", "Meanwhile"], explanation: "'So' signals a conclusion and what happens next." },
+  { sentence: "A: When are you free? B: ___ … let me think. Maybe Tuesday?", correct: "Well", options: ["Well", "Obviously", "Basically", "Anyway"], explanation: "'Well' is a pause while you think." },
+  { sentence: "A: I thought you hated coffee. B: I ___ love it now. I drink three cups a day!", correct: "actually", options: ["actually", "obviously", "anyway", "basically"], explanation: "'Actually' corrects what the other person believed." },
 ];
 
 export function ModalParticlesTrainer() {
@@ -37,7 +38,7 @@ export function ModalParticlesTrainer() {
   const [total, setTotal] = useState(0);
   const [done, setDone] = useState(false);
 
-  useEffect(() => { setPool([...ITEMS].sort(() => Math.random() - 0.5).slice(0, 12)); }, []);
+  useEffect(() => { setPool(drawQuestions(ITEMS, 12)); }, []);
 
   const current = pool[index];
   if (!current && !done) return null;
@@ -57,7 +58,7 @@ export function ModalParticlesTrainer() {
   }
 
   function handleRestart() {
-    setPool([...ITEMS].sort(() => Math.random() - 0.5).slice(0, 12));
+    setPool(drawQuestions(ITEMS, 12));
     setIndex(0); setSelected(null); setScore(0); setTotal(0); setDone(false);
   }
 
