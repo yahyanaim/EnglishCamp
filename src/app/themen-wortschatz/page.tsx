@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Ar, EntryCard, HubEmpty, HubGroup, HubToolbar, LibraryCard, VocabHubPage } from "@/components/learn/VocabHub";
 import { nextToStudy, useStudied } from "@/lib/studyVisits";
 import { TOPICS } from "@/data/themen-wortschatz";
+import { topicLevel } from "@/data/topic-levels";
 
 const WORDS = TOPICS.reduce((n, t) => n + t.words.length, 0);
 const matches = (w: (typeof TOPICS)[number]["words"][number], q: string) => w.word.toLowerCase().includes(q) || w.definition.toLowerCase().includes(q) || w.arabic.includes(q);
@@ -22,6 +23,8 @@ export default function ThemenWortschatzPage() {
     return null;
   }, [q]);
   const open = (topicId: string) => { mark(topicId); setSelectedTopic(topicId); setWordSearch(""); };
+  // Study-plan sessions open a topic directly: /topic-vocabulary?topic=travel
+  useEffect(() => { const id = new URLSearchParams(window.location.search).get("topic"); if (id && TOPICS.some(t => t.id === id)) { mark(id); setSelectedTopic(id); } }, [mark]);
   const doneTopics = TOPICS.filter(t => has(t.id));
   const wordsLearned = doneTopics.reduce((n, t) => n + t.words.length, 0);
   const progress = { value: doneTopics.length, total: TOPICS.length, label: "Topics studied" };
@@ -31,11 +34,11 @@ export default function ThemenWortschatzPage() {
     const wq = wordSearch.trim().toLowerCase(), words = topic.words.filter(w => !wq || matches(w, wq));
     const at = TOPICS.indexOf(topic), after = TOPICS[at + 1];
     return (
-      <VocabHubPage eyebrow="Topic vocabulary" title={topic.label} art={topic.icon}
+      <VocabHubPage eyebrow={`Topic vocabulary · ${topicLevel(topic.id)}`} title={topic.label} art={topic.icon}
         description={`${topic.words.length} words for talking about ${topic.label.toLowerCase()}, each with a definition, an example and the Arabic.`}
         stats={[{ label: "Words", value: topic.words.length }, { label: "Word types", value: new Set(topic.words.map(w => w.pos)).size }, { label: "Topic", value: `${at + 1}/${TOPICS.length}` }, { label: "Topics studied", value: doneTopics.length }]}
         progress={progress}
-        next={after ? { kicker: "Next topic", title: after.label, meta: `${after.words.length} words`, art: after.icon, onClick: () => open(after.id) } : { kicker: "Done", title: "Back to all topics", art: "book", onClick: () => setSelectedTopic(null) }}
+        next={after ? { kicker: "Next topic", title: after.label, meta: `${topicLevel(after.id)} · ${after.words.length} words`, art: after.icon, onClick: () => open(after.id) } : { kicker: "Done", title: "Back to all topics", art: "book", onClick: () => setSelectedTopic(null) }}
         onBack={() => setSelectedTopic(null)} backLabel="Back to all topics">
         <HubToolbar label="Find a word in this topic"
           search={{ value: wordSearch, onChange: setWordSearch, placeholder: `Search ${topic.label.toLowerCase()} words…`, label: `Search ${topic.label} words` }}
@@ -72,7 +75,7 @@ export default function ThemenWortschatzPage() {
       )}
       {filteredTopics.length === 0 ? <HubEmpty onClear={() => setSearch("")}>No topic matches.</HubEmpty> : (
         <HubGroup id="topics" title="Topics" count={filteredTopics.length}>
-          {filteredTopics.map(t => <LibraryCard key={t.id} art={t.icon} title={t.label} lines={[t.words.slice(0, 4).map(w => w.word).join(" · ")]} meta={[`${t.words.length} words`]} done={has(t.id)} onClick={() => open(t.id)} />)}
+          {filteredTopics.map(t => <LibraryCard key={t.id} art={t.icon} title={t.label} lines={[t.words.slice(0, 4).map(w => w.word).join(" · ")]} meta={[topicLevel(t.id), `${t.words.length} words`]} done={has(t.id)} onClick={() => open(t.id)} />)}
         </HubGroup>
       )}
     </VocabHubPage>

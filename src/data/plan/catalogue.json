@@ -2255,5 +2255,97 @@
    "title": "Review: an exhibition or event",
    "review": true
   }
+ ],
+ "vocabulary": [
+  {
+   "id": "science-research",
+   "level": "B2",
+   "title": "Science & Research"
+  },
+  {
+   "id": "cities-housing",
+   "level": "B1",
+   "title": "Cities & Housing"
+  },
+  {
+   "id": "arts-culture",
+   "level": "B2",
+   "title": "Arts & Culture"
+  },
+  {
+   "id": "public-services",
+   "level": "B2",
+   "title": "Community & Public Services"
+  },
+  {
+   "id": "digital-life",
+   "level": "B1",
+   "title": "Digital Life & Communication"
+  },
+  {
+   "id": "time-projects",
+   "level": "B2",
+   "title": "Time, Planning & Projects"
+  },
+  {
+   "id": "education",
+   "level": "B1",
+   "title": "Education"
+  },
+  {
+   "id": "work",
+   "level": "B1",
+   "title": "Work & Employment"
+  },
+  {
+   "id": "travel",
+   "level": "B1",
+   "title": "Travel & Tourism"
+  },
+  {
+   "id": "environment",
+   "level": "B2",
+   "title": "Environment"
+  },
+  {
+   "id": "health",
+   "level": "B1",
+   "title": "Health & Fitness"
+  },
+  {
+   "id": "technology",
+   "level": "B2",
+   "title": "Technology"
+  },
+  {
+   "id": "media",
+   "level": "B1",
+   "title": "Media & Entertainment"
+  },
+  {
+   "id": "relationships",
+   "level": "B2",
+   "title": "Relationships"
+  },
+  {
+   "id": "finance",
+   "level": "B2",
+   "title": "Money & Finance"
+  },
+  {
+   "id": "crime",
+   "level": "B2",
+   "title": "Crime & Punishment"
+  },
+  {
+   "id": "food",
+   "level": "B1",
+   "title": "Food & Cooking"
+  },
+  {
+   "id": "fashion",
+   "level": "B1",
+   "title": "Fashion & Appearance"
+  }
  ]
 }
