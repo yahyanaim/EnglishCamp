@@ -1,5 +1,6 @@
 import type { BandId } from "./types";
 import { WRITING_LEVEL_PROMPTS } from "./writing-levels";
+import { WRITING_A2_BATCH } from "./writing-levels-a2";
 
 export type WritingPrompt = {
   id: string;
@@ -19,6 +20,8 @@ export type WritingPrompt = {
   cefr?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
   /** New task waiting for the owner's approval in Admin › Content. */
   review?: true;
+  /** Why the model answer works: short notes shown under it (phase 3 tasks). */
+  modelWhy?: string[];
 };
 
 const BAND_PROMPTS: WritingPrompt[] = [
@@ -393,4 +396,4 @@ const BAND_PROMPTS: WritingPrompt[] = [
 ];
 
 /** Exam-band tasks first, then the tasks written for one CEFR level (A1–C2), which wait for the owner's review. */
-export const WRITING_PROMPTS: WritingPrompt[] = [...BAND_PROMPTS, ...WRITING_LEVEL_PROMPTS];
+export const WRITING_PROMPTS: WritingPrompt[] = [...BAND_PROMPTS, ...WRITING_LEVEL_PROMPTS, ...WRITING_A2_BATCH];

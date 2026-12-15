@@ -7,7 +7,7 @@ const task=id=>{const p=WRITING_PROMPTS.find(x=>x.id===id);return {level:p.cefr,
 
 test('2: every A1–B1 writing task has its points (from its instructions) and the language it practises',()=>{
  const tasks=WRITING_PROMPTS.filter(p=>['A1','A2','B1'].includes(p.cefr));
- assert.equal(tasks.length,18);
+ assert.equal(tasks.length,26);
  for(const p of tasks){const c=WRITING_TASK_CHECKS[p.id];assert.ok(c,'checks for '+p.id);assert.ok(c.points.length>=3&&c.focus.length>=1,p.id);
   for(const pt of c.points)assert.ok(pt.label&&pt.cues.length,p.id+' '+pt.label);}
  for(const id of Object.keys(WRITING_TASK_CHECKS))assert.ok(tasks.some(p=>p.id===id),'checks only for existing tasks: '+id);
@@ -62,4 +62,23 @@ test('2: the text stays on the device: the address carries the task only, drafts
  assert.match(drafts,/learnerStorage/);assert.equal(DRAFTS_KEY,'englishcamp-writing-drafts');
  for(const f of fs.readdirSync('src/components/session'))assert.doesNotMatch(fs.readFileSync('src/components/session/'+f,'utf8'),/writing-drafts/,f+' does not sync drafts');
  assert.match(fs.readFileSync('src/app/text-analyzer/page.tsx','utf8'),/get\("task"\)/,'the Text Analyzer opens a task from the address');
+});
+
+test('3: the A2 writing batch follows the A2 Key style, with a model and why it works',()=>{
+ const {WRITING_A2_BATCH}=require('../src/data/writing-levels-a2.ts');
+ assert.equal(WRITING_A2_BATCH.length,8);
+ for(const p of WRITING_A2_BATCH){
+  assert.equal(p.cefr,'A2');assert.equal(p.review,true,p.id+' waits for approval');assert.ok(WRITING_PROMPTS.includes(p));
+  assert.ok(p.titleAr&&p.instructionsAr&&p.hintsAr.length===p.hints.length,p.id+' Arabic');
+  assert.ok(p.modelWhy&&p.modelWhy.length>=3,p.id+' model notes');
+  assert.equal(WRITING_TASK_CHECKS[p.id].points.length,3,p.id+' three points');
+  if(p.type==='email')assert.deepEqual([p.wordCount.min,p.wordCount.max],[25,40],p.id+' A2 Key length');
+ }
+ // The opening words of a task never tick the point that asks for a reason.
+ let f=analyseTask('The person I admire is my mum. She is nice and helpful.',task('a2-describe-person'));
+ assert.deepEqual(f.points.map(p=>p.found),[true,true,false]);
+ f=analyseTask('Dear Mr Haddad, could I borrow your drill because I am going to fix a shelf? Thank you, Karim',task('a2-email-borrow'));
+ assert.equal(f.points[2].found,false,'going to in the reason is not a return date');
+ const reviews=require('../src/data/plan/reviews.json');
+ for(const p of WRITING_A2_BATCH)assert.ok(reviews.some(r=>r.id===p.id&&/Why it works:/.test(r.preview)),p.id+' in Admin reviews');
 });

@@ -65,7 +65,7 @@ export const WRITING_TASK_CHECKS: Record<string, TaskChecks> = {
   ] },
   "a2-favourite-place": { focus: ["can", "comparative"], points: [
     { label: "Where it is", cues: ["near", "opposite", "next to", "in the centre", "in the center", "behind", "on the", "in my town", "in the"] },
-    { label: "What you can do there", cues: ["you can", "i can", "we can", "people can"] },
+    { label: "What you can do there", cues: ["you can", "i can", "we can", "people can", "i play", "i go", "we go", "people go", "i walk"] },
     { label: "Why it is better than other places", cues: ["than", "because", "better", "best"] },
   ] },
   "a2-reply-classmate": { focus: ["time-prepositions"], points: [
@@ -104,5 +104,45 @@ export const WRITING_TASK_CHECKS: Record<string, TaskChecks> = {
     { label: "What you liked", cues: ["i liked", "i loved", "liked most", "the best", "i enjoyed", "great", "brilliant"] },
     { label: "What you disliked", cues: ["however", "didn't like", "did not like", "disliked", "slow", "boring", "weak", "too"] },
     { label: "Who should watch it", cues: ["recommend", "anyone", "should watch", "if you like", "perfect for", "great for"] },
+  ] },
+  "a2-note-party": { focus: ["time-prepositions"], points: [
+    { label: "Invite your classmate", cues: ["would you like", "come to", "invite", "join", "can you come", "do you want to come"] },
+    { label: "When and where the party is", cues: [...DAYS, "o'clock", "pm", "evening", "at seven", "at eight", "at my house", "at my flat", "at my home", "my place", "at home"] },
+    { label: "What they can bring", cues: ["bring", "you can bring"] },
+  ] },
+  "a2-email-sorry": { focus: ["past-simple", "question"], points: [
+    { label: "Say sorry", cues: ["sorry", "apologise", "apologize"] },
+    { label: "Why you did not come", cues: ["because", "i was", "had to", "i couldn't", "i could not", "ill", "sick", "busy"] },
+    { label: "Another day to meet", cues: [...DAYS, "can we meet", "let's meet", "next week", "are you free", "how about", "what about"] },
+  ] },
+  "a2-message-study": { focus: ["can", "question"], points: [
+    { label: "Suggest studying together", cues: ["shall we", "why don't we", "let's", "study together", "together", "with me", "do you want", "would you like"] },
+    { label: "Where and when", cues: [...DAYS, "library", "café", "cafe", "my house", "my home", "after class", "at school", "after school", "pm", "o'clock"] },
+    { label: "What you can practise", cues: ["practise", "practice", "revise", "study the", "learn", "grammar", "vocabulary", "words", "exercises", "review"] },
+  ] },
+  "a2-email-borrow": { focus: ["going-to"], points: [
+    { label: "What you want to borrow", cues: ["borrow", "could i have", "can i use", "lend", "may i use", "could i use"] },
+    { label: "Why you need it", cues: ["because", "i need", "for my", "so that", "broken", "i want to"] },
+    { label: "When you are going to give it back", cues: ["give it back", "bring it back", "return", "back on", "back", "give back", "return it"] },
+  ] },
+  "a2-email-new-job": { focus: ["present-simple"], points: [
+    { label: "Where you work", cues: ["i work at", "i work in", "i work for", "my office", "company", "hotel", "shop", "school", "hospital", "restaurant", "office", "bank", "factory", "café", "work as", "i'm a", "i am a"] },
+    { label: "What you do every day", cues: ["every day", "every morning", "i answer", "i help", "i make", "i write", "i talk", "i serve", "i teach", "i clean", "i sell", "i check", "i work"] },
+    { label: "What you like about the job", cues: ["i like", "i love", "i enjoy", "because", "the best", "great", "nice", "interesting", "favourite"] },
+  ] },
+  "a2-message-cancel": { focus: ["question"], points: [
+    { label: "Say you can’t come", cues: ["can't come", "cannot come", "can not come", "won't be", "not be able", "can't go", "cannot go", "won't come", "can't be", "miss"] },
+    { label: "Say why", cues: ["because", "i have to", "ill", "sick", "doctor", "dentist", "appointment"] },
+    { label: "Ask for the homework", cues: ["homework", "notes", "send me", "could you", "can you", "email me", "exercises"] },
+  ] },
+  "a2-describe-person": { focus: ["present-simple"], points: [
+    { label: "Who the person is", cues: ["my mother", "my father", "my aunt", "my uncle", "my sister", "my brother", "my grandmother", "my grandfather", "my cousin", "the person i admire", "my mum", "my mom", "my dad", "my grandma", "my grandpa", "my wife", "my husband", "my son", "my daughter", "my parents"] },
+    { label: "What they are like", cues: ["kind", "patient", "funny", "friendly", "clever", "generous", "strong", "calm", "honest", "hard-working", "nice", "helpful", "lovely", "good", "smart", "brave", "hardworking", "hard working"] },
+    { label: "Why you admire them", cues: ["because", "that's why", "the reason"] },
+  ] },
+  "a2-describe-neighbourhood": { focus: ["there-is", "can"], points: [
+    { label: "Where it is", cues: ["i live in", "near", "in the centre", "in the center", "next to", "outside", "is in", "is near", "close to", "far from", "south of", "north of"] },
+    { label: "What there is", cues: ["there is", "there are", "park", "shop", "café", "cafe", "market", "school", "there's", "it has", "we have", "shops", "parks", "cafés", "cafes", "bakery", "beach", "restaurant", "restaurants"] },
+    { label: "What you can do there", cues: ["you can", "i can", "we can", "people can", "i play", "i go", "we go", "people go", "i walk"] },
   ] },
 };

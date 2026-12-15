@@ -2741,6 +2741,62 @@
    "title": "Review: an exhibition or event",
    "review": true,
    "min": 48
+  },
+  {
+   "id": "a2-note-party",
+   "level": "A2",
+   "title": "Note: invite a classmate to a party",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a2-email-sorry",
+   "level": "A2",
+   "title": "Email: sorry I missed your party",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a2-message-study",
+   "level": "A2",
+   "title": "Message: let’s study together",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a2-email-borrow",
+   "level": "A2",
+   "title": "Email: can I borrow…?",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a2-email-new-job",
+   "level": "A2",
+   "title": "Email: my new job",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a2-message-cancel",
+   "level": "A2",
+   "title": "Message: I can’t come to class",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a2-describe-person",
+   "level": "A2",
+   "title": "A person I admire",
+   "review": true,
+   "min": 16
+  },
+  {
+   "id": "a2-describe-neighbourhood",
+   "level": "A2",
+   "title": "My neighbourhood",
+   "review": true,
+   "min": 16
   }
  ],
  "vocabulary": [

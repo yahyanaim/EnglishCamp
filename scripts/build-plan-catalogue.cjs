@@ -85,7 +85,7 @@ const reading = READING_LESSONS.filter(l => l.status === 'review'), listening = 
 const clip = s => String(s).replace(/\s+/g, ' ').trim();
 const reviews = [
   ...WRITING_PROMPTS.filter(p => p.review).map(p => ({ id: p.id, kind: 'writing', level: writingLevel(p), title: p.titleEn,
-    preview: [`Task (${p.wordCount.min}–${p.wordCount.max} words): ${clip(p.instructions)}`, `Hints: ${p.hints.map(clip).join(' · ')}`, `Model answer: ${clip(p.correction.en)}`].join('\n\n') })),
+    preview: [`Task (${p.wordCount.min}–${p.wordCount.max} words): ${clip(p.instructions)}`, `Hints: ${p.hints.map(clip).join(' · ')}`, `Model answer: ${clip(p.correction.en)}`, ...(p.modelWhy ? [`Why it works: ${p.modelWhy.map(clip).join(' · ')}`] : [])].join('\n\n') })),
   ...CONVERSATIONS.filter(c => c.review).map(c => ({ id: c.id, kind: 'conversation', level: c.level, title: c.title,
     preview: [...(c.canDo ? [`Can-do: ${clip(c.canDo)}`, `Function: ${clip(c.func ?? '')}`] : []), clip(c.context), ...c.lines.map(l => `${l.speaker === 'user' ? 'You' : 'Partner'}: ${clip(l.text)}`),
       ...c.blanks.map(b => `Gap in line ${b.lineIndex + 1}: ${b.correctAnswer} (options: ${b.options.join(', ')})`), ...(c.phrases ? [`Useful phrases: ${c.phrases.map(p => clip(p.en)).join(' · ')}`] : [])].join('\n') })),

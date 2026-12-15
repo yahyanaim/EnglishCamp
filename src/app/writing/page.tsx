@@ -318,12 +318,13 @@ export default function WritingPage() {
                       <div className="camp-writing-panel camp-writing-model">
                         <div className="flex items-center gap-2 mb-3">
                           <LearningArt name="Sparkles" className="w-4 h-4 text-[var(--color-text-success)]" />
-                          <h4 className="font-display font-extrabold text-xs text-[var(--color-success-dark)] uppercase tracking-wider">Model Answer</h4>
+                          <h2 className="font-display font-extrabold text-xs text-[var(--color-success-dark)] uppercase tracking-wider">Model Answer</h2>
                         </div>
                         <div className="space-y-3">
                           <div>
                             <p className="font-display font-bold text-xs text-[var(--color-success-dark)] mb-1">English</p>
                             <p className="font-body text-sm text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">{selectedPrompt.correction.en}</p>
+                            {selectedPrompt.modelWhy && <div className="camp-writing-why"><p className="font-display font-bold text-xs text-[var(--color-success-dark)] mt-3 mb-1">Why this model works</p><ul>{selectedPrompt.modelWhy.map(w => <li key={w}>{w}</li>)}</ul></div>}
                             </div>
                           {selectedPrompt.correction.ar && <div className="camp-writing-model-arabic"><p className="camp-writing-language-label">العربية</p><ArabicText text={selectedPrompt.correction.ar} className="text-sm text-[var(--color-text-primary)] whitespace-pre-wrap mt-1" /></div>}
                         </div>
