@@ -331,7 +331,7 @@
     },
     "src/app/text-analyzer/page.tsx": {
       "before": "4017490feb3c3b1a3bb72b2bb7df15ca91d33eafe85501eaca45db5aa331770a",
-      "after": "2b1d76b45c54d4ffd6db86631df28207dca3b39d6526463ff7923d781a4e725e"
+      "after": "a2bcc28273f6a2a2dd0d86e41e4e979f2e20245d9c78cc605db89c2b59b6d656"
     },
     "src/app/themen-vokabeln/page.tsx": {
       "before": "1d2e2ff9008ea56104584c460e04dd5627b44d7a60b7e701406d1fdc1fe5da04",

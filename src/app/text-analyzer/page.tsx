@@ -1,200 +1,122 @@
 "use client";
 
-import { LearningArt } from "@/components/brand/LearningArt";
-import { useState, useMemo, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { RotateCcw } from "lucide-react";
+import { PageWrapper } from "@/components/layout/PageWrapper";
+import { HubContinue, HubHero } from "@/components/learn/HubHero";
+import { BackButton } from "@/components/ui/BackButton";
+import { Button } from "@/components/ui/shadcn/button";
+import { Textarea } from "@/components/ui/shadcn/textarea";
+import { TaskFeedbackPanel } from "@/components/learn/TaskFeedbackPanel";
 import { WRITING_PROMPTS, type WritingPrompt } from "@/data/writing";
 import { useApproved } from "@/lib/reviewGate";
-import { TaskFeedbackPanel } from "@/components/learn/TaskFeedbackPanel";
-import { motion, AnimatePresence } from "framer-motion";
-import { PageWrapper } from "@/components/layout/PageWrapper";
-import { FileText, Hash, Type, AlignLeft, PieChart, BarChart3, Sparkles, RotateCcw, BookOpen } from "lucide-react";
+import { useWritingDone } from "@/lib/writingProgress";
+import "@/components/learn/task-feedback.css";
 
-function countSyllables(word: string): number {
-  const vowels = word.match(/[aeiouAEIOU]/g);
-  return vowels ? vowels.length : 1;
-}
+const ARTICLES = ["a", "an", "the"];
+const PREPOSITIONS = ["about", "above", "across", "after", "against", "along", "among", "around", "at", "before", "behind", "below", "beneath", "beside", "between", "beyond", "by", "down", "during", "except", "for", "from", "in", "inside", "into", "like", "near", "of", "off", "on", "onto", "out", "outside", "over", "past", "through", "throughout", "to", "toward", "under", "underneath", "until", "up", "upon", "with", "within", "without"];
+const CONJUNCTIONS = ["and", "or", "but", "because", "so", "if", "when", "while", "although", "though", "unless", "since", "after", "before", "until", "as", "than", "whether", "yet", "nor", "once", "whereas", "wherever", "whenever"];
+const MODALS = ["can", "could", "may", "might", "must", "shall", "should", "will", "would"];
+const TYPE_LABELS: Record<string, string> = { essay: "Essay", email: "Email", letter: "Letter", description: "Description", argumentation: "Argument", summary: "Summary", report: "Report", dialogue: "Dialogue" };
 
-function isEnglishArticle(word: string): boolean {
-  return ["a", "an", "the"].includes(word.toLowerCase());
-}
-
-function isEnglishPreposition(word: string): boolean {
-  return ["about", "above", "across", "after", "against", "along", "among", "around", "at", "before", "behind", "below", "beneath", "beside", "between", "beyond", "by", "down", "during", "except", "for", "from", "in", "inside", "into", "like", "near", "of", "off", "on", "onto", "out", "outside", "over", "past", "through", "throughout", "to", "toward", "under", "underneath", "until", "up", "upon", "with", "within", "without"].includes(word.toLowerCase());
-}
-
-function isEnglishConjunction(word: string): boolean {
-  return ["and", "or", "but", "because", "so", "if", "when", "while", "although", "though", "unless", "since", "after", "before", "until", "as", "than", "whether", "yet", "nor", "once", "whereas", "wherever", "whenever"].includes(word.toLowerCase());
-}
-
-function isEnglishModalVerb(word: string): boolean {
-  return ["can", "could", "may", "might", "must", "shall", "should", "will", "would"].includes(word.toLowerCase());
+/** Length, sentence level and grammar words of any English text (free mode). */
+function analyse(text: string) {
+  const clean = text.trim();
+  if (!clean) return null;
+  const words = clean.split(/\s+/).filter(Boolean), wordCount = words.length;
+  const sentenceCount = clean.split(/[.!?]+/).filter(s => s.trim()).length || 1;
+  const syllables = words.reduce((n, w) => n + ((w.match(/[aeiouAEIOU]/g) ?? []).length || 1), 0);
+  const avgWordsPerSentence = Math.round((wordCount / sentenceCount) * 10) / 10, avgSyllablesPerWord = Math.round((syllables / wordCount) * 10) / 10;
+  const avgWordLength = Math.round((clean.length / wordCount) * 10) / 10;
+  const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z]/g, ""))).size;
+  const count = (list: string[]) => words.filter(w => list.includes(w.toLowerCase().replace(/[^a-z]/g, ""))).length;
+  const level = avgWordsPerSentence < 10 && avgSyllablesPerWord < 1.5 ? "A1 — Beginner" : avgWordsPerSentence < 15 && avgSyllablesPerWord < 1.8 ? "A2 — Elementary"
+    : avgWordsPerSentence < 20 && avgSyllablesPerWord < 2.1 ? "B1 — Intermediate" : avgWordsPerSentence < 25 ? "B2 — Upper intermediate" : "C1+ — Advanced";
+  return { wordCount, chars: clean.length, sentenceCount, avgWordsPerSentence, avgSyllablesPerWord, avgWordLength, uniqueWords, level,
+    groups: [["Articles", count(ARTICLES)], ["Prepositions", count(PREPOSITIONS)], ["Linking words", count(CONJUNCTIONS)], ["Modal verbs", count(MODALS)]] as [string, number][] };
 }
 
 export default function TextAnalyzerPage() {
+  const router = useRouter();
   const [text, setText] = useState("");
-  // Task mode: /text-analyzer?task=<id> opens the feedback for one writing task; the text itself never goes in the address.
+  // Task mode: /text-analyzer?task=<id> gives feedback on one writing task; the text itself never goes in the address.
   const approved = useApproved();
+  const { done } = useWritingDone();
   const [taskId, setTaskId] = useState<string | null>(null);
   useEffect(() => { setTaskId(new URLSearchParams(window.location.search).get("task")); }, []);
   const task: WritingPrompt | null = useMemo(() => (taskId ? WRITING_PROMPTS.filter(approved).find(p => p.id === taskId) ?? null : null), [taskId, approved]);
+  const result = useMemo(() => analyse(text), [text]);
 
-  const analysis = useMemo(() => {
-    if (!text.trim()) return null;
-
-    const clean = text.trim();
-    const chars = clean.length;
-    const words = clean.split(/\s+/).filter(Boolean);
-    const wordCount = words.length;
-    const sentences = clean.split(/[.!?]+/).filter(Boolean);
-    const sentenceCount = sentences.length;
-    const avgWordLength = wordCount > 0 ? Math.round((chars / wordCount) * 10) / 10 : 0;
-    const avgSyllablesPerWord = wordCount > 0 ? Math.round((words.reduce((s, w) => s + countSyllables(w), 0) / wordCount) * 10) / 10 : 0;
-    const avgWordsPerSentence = sentenceCount > 0 ? Math.round((wordCount / sentenceCount) * 10) / 10 : 0;
-    const uniqueWords = new Set(words.map((w) => w.toLowerCase().replace(/[^a-z]/g, ""))).size;
-
-    const articles = words.filter(isEnglishArticle).length;
-    const prepositions = words.filter(isEnglishPreposition).length;
-    const conjunctions = words.filter(isEnglishConjunction).length;
-    const modals = words.filter(isEnglishModalVerb).length;
-
-    const sentenceFeatures: string[] = [];
-    if (words.length >= 2 && ["what", "where", "when", "why", "how", "who", "whose", "whom", "do", "does", "did", "is", "are", "was", "were", "have", "has", "had", "will", "would", "can", "could", "should", "may", "might", "must"].includes(words[0].toLowerCase())) {
-      sentenceFeatures.push("Question or inverted structure detected");
-    }
-    if (words.length >= 3 && words[words.length - 1].endsWith(".")) {
-      sentenceFeatures.push("Declarative sentence ending");
-    }
-
-    let difficulty: string;
-    if (avgWordsPerSentence < 10 && avgSyllablesPerWord < 1.5) difficulty = "A1 — Beginner";
-    else if (avgWordsPerSentence < 15 && avgSyllablesPerWord < 1.8) difficulty = "A2 — Elementary";
-    else if (avgWordsPerSentence < 20 && avgSyllablesPerWord < 2.1) difficulty = "B1 — Intermediate";
-    else if (avgWordsPerSentence < 25) difficulty = "B2 — Upper Intermediate";
-    else difficulty = "C1+ — Advanced";
-
-    return {
-      wordCount, chars, sentenceCount, avgWordLength, avgSyllablesPerWord,
-      avgWordsPerSentence, uniqueWords, articles, prepositions, conjunctions, modals,
-      difficulty, sentenceFeatures, words,
-    };
-  }, [text]);
+  if (task) {
+    const level = task.cefr ?? task.levelId.replace("band", "Band ").replace("-", "–");
+    return (
+      <PageWrapper>
+        <div className="camp-hub-v2 camp-writing camp-writing-detail space-y-5">
+          <BackButton onClick={() => router.push(`/writing?task=${task.id}`)}>Back to the task</BackButton>
+          <HubHero eyebrow={`Text Analyzer · ${TYPE_LABELS[task.type] ?? task.type}`} title={task.titleEn} art="FileText"
+            description={task.titleAr ? <span lang="ar" dir="rtl">{task.titleAr}</span> : "Check your text against the task, correct it, then analyse again."}
+            stats={[
+              { label: "Level", value: level },
+              { label: "Length", value: `${task.wordCount.min}–${task.wordCount.max} words` },
+              { label: "Feedback", value: "Fixed rules" },
+              { label: "Status", value: done.includes(task.id) ? "Written" : "To write" },
+            ]} />
+          <TaskFeedbackPanel prompt={task} />
+        </div>
+      </PageWrapper>
+    );
+  }
 
   return (
     <PageWrapper>
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-        <div className="flex items-center gap-3 mb-1">
-          <LearningArt name="FileText" className="w-6 h-6 text-[var(--color-primary)]" />
-          <h1 className="font-display text-2xl font-extrabold text-[var(--color-text-primary)]">Text Analyzer</h1>
+      <div className="camp-hub-v2 camp-writing space-y-6">
+        <HubHero eyebrow="Writing" title="Text Analyzer" art="FileText"
+          description="Paste any English text to see its length, how long its sentences are and which grammar words it uses. For feedback on a writing task, open the task and press Analyse my text."
+          stats={[
+            { label: "Words", value: result?.wordCount ?? 0 },
+            { label: "Sentences", value: result?.sentenceCount ?? 0 },
+            { label: "Different words", value: result?.uniqueWords ?? 0 },
+            { label: "Sentence level", value: result ? result.level.split(" — ")[0] : "—" },
+          ]}
+          action={<HubContinue art="document" kicker="Writing tasks" title="Write for a task and get feedback" meta="A plan, a model answer and feedback on each draft" onClick={() => router.push("/writing")} />} />
+
+        <div>
+          <label htmlFor="analyzer-text" className="camp-task-label">Your text</label>
+          <Textarea id="analyzer-text" value={text} onChange={e => setText(e.target.value)} placeholder="Paste or write an English text here…" rows={8}
+            className="camp-writing-response p-4 font-body resize-y" />
+          <div className="camp-task-actions">
+            <span className="text-xs text-[var(--color-text-secondary)]" aria-live="polite">{result?.wordCount ?? 0} words · {result?.chars ?? 0} characters</span>
+            {text && <Button variant="ghost" onClick={() => setText("")}><RotateCcw className="w-3 h-3" aria-hidden="true" />Clear</Button>}
+          </div>
         </div>
-        <p className="text-sm text-[var(--color-text-secondary)]">{task ? "Feedback on your text for this writing task" : "Paste text to analyze its complexity and structure"}</p>
-      </motion.div>
 
-      {task ? <div className="mt-6"><TaskFeedbackPanel prompt={task} /></div> : <>
-
-      <div className="mt-6 space-y-2">
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Paste your text here..."
-          rows={8}
-          className="w-full bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded-[var(--radius-lg)] p-4 text-sm text-[var(--color-text-primary)] outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-300 shadow-sm resize-y transition-all"
-        />
-        <div className="flex items-center justify-between">
-          <p className="text-xs text-[var(--color-text-secondary)]">{analysis?.wordCount ?? 0} words, {analysis?.chars ?? 0} characters</p>
-          {text && (
-            <button onClick={() => setText("")} className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-secondary)] transition-colors flex items-center gap-1">
-              <RotateCcw className="w-3 h-3" /> Clear
-            </button>
-          )}
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {analysis && (
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-6">
-            <div className="camp-analyzer-difficulty">
-              <div className="flex items-center gap-2 mb-1">
-                <LearningArt name="Sparkles" size={20} className="w-5 h-5" />
-                <span className="text-sm font-semibold">Estimated Difficulty</span>
-              </div>
-              <p className="text-2xl font-display font-extrabold">{analysis.difficulty}</p>
-              <p className="text-sm mt-1">
-                Based on avg sentence length ({analysis.avgWordsPerSentence} words) and avg syllables per word ({analysis.avgSyllablesPerWord})
-              </p>
+        {result && (
+          <section className="camp-task-feedback" aria-labelledby="analyzer-results">
+            <header>
+              <h2 id="analyzer-results">What your text shows</h2>
+              <p>These figures describe the text. They are not a mark.</p>
+            </header>
+            <div className="camp-task-check" data-ok>
+              <h3>Sentence level: {result.level}</h3>
+              <p>Worked out from the sentence length ({result.avgWordsPerSentence} words on average) and the word length ({result.avgSyllablesPerWord} vowel groups per word).</p>
             </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {[
-                { icon: Hash, label: "Words", value: analysis.wordCount.toString() },
-                { icon: Type, label: "Characters", value: analysis.chars.toString() },
-                { icon: AlignLeft, label: "Sentences", value: analysis.sentenceCount.toString() },
-                { icon: BarChart3, label: "Unique Words", value: `${analysis.uniqueWords} (${Math.round((analysis.uniqueWords / analysis.wordCount) * 100)}%)` },
-              ].map((s) => (
-                <div key={s.label} className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-4 shadow-sm">
-                  <div className="flex items-center gap-2 mb-1">
-                    <LearningArt name={s.icon.displayName || "book"} className="w-4 h-4 text-[var(--color-primary)]" />
-                    <span className="text-xs text-[var(--color-text-secondary)]">{s.label}</span>
-                  </div>
-                  <p className="text-lg font-bold text-[var(--color-text-primary)]">{s.value}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-5 shadow-sm">
-              <h3 className="text-sm font-semibold text-[var(--color-text-primary)] mb-3 flex items-center gap-2">
-                <PieChart className="w-4 h-4 text-[var(--color-primary)]" />
-                Grammar Structure Detected
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {[
-                  { label: "Articles", value: analysis.articles, color: "bg-[var(--color-info-bg)]" },
-                  { label: "Prepositions", value: analysis.prepositions, color: "bg-[var(--color-success-bg)]" },
-                  { label: "Conjunctions", value: analysis.conjunctions, color: "bg-[#9B59B6]" },
-                  { label: "Modal Verbs", value: analysis.modals, color: "bg-[var(--color-warning-bg)]" },
-                ].map((s) => {
-                  const pct = analysis.wordCount > 0 ? Math.round((s.value / analysis.wordCount) * 100) : 0;
-                  return (
-                    <div key={s.label}>
-                      <div className="flex justify-between text-xs mb-1">
-                        <span className="text-[var(--color-text-secondary)]">{s.label}</span>
-                        <span className="text-[var(--color-text-secondary)]">{s.value} ({pct}%)</span>
-                      </div>
-                      <div className="w-full h-2 bg-[var(--color-surface-alt)] rounded-full overflow-hidden">
-                        <div className={`h-full rounded-full ${s.color} transition-all duration-500`} style={{ width: `${Math.min(pct, 100)}%` }} />
-                      </div>
-                    </div>
-                  );
+            <div className="camp-task-check" data-ok>
+              <h3>Grammar words</h3>
+              <ul className="camp-analyzer-bars">
+                {result.groups.map(([label, value]) => {
+                  const pct = Math.round((value / result.wordCount) * 100);
+                  return <li key={label}><span>{label}</span><span className="camp-analyzer-bar" aria-hidden="true"><span style={{ width: `${Math.min(pct * 3, 100)}%` }} /></span><b>{value} ({pct}%)</b></li>;
                 })}
-              </div>
+              </ul>
             </div>
-
-            {analysis.sentenceFeatures.length > 0 && (
-              <div className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-5 shadow-sm">
-                <h3 className="text-sm font-semibold text-[var(--color-text-primary)] mb-2 flex items-center gap-2">
-                  <LearningArt name="BookOpen" className="w-4 h-4 text-[var(--color-primary)]" />
-                  Sentence Structure Analysis
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {analysis.sentenceFeatures.map((f, i) => (
-                    <span key={i} className="camp-analyzer-feature">{f}</span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-5 shadow-sm">
-              <h3 className="text-sm font-semibold text-[var(--color-text-primary)] mb-2">Readability Metrics</h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                <div><span className="text-[var(--color-text-secondary)]">Avg word length:</span> <span className="font-semibold text-[var(--color-text-primary)]">{analysis.avgWordLength} chars</span></div>
-                <div><span className="text-[var(--color-text-secondary)]">Avg syllables/word:</span> <span className="font-semibold text-[var(--color-text-primary)]">{analysis.avgSyllablesPerWord}</span></div>
-                <div><span className="text-[var(--color-text-secondary)]">Avg words/sentence:</span> <span className="font-semibold text-[var(--color-text-primary)]">{analysis.avgWordsPerSentence}</span></div>
-                <div><span className="text-[var(--color-text-secondary)]">Lexical diversity:</span> <span className="font-semibold text-[var(--color-text-primary)]">{Math.round((analysis.uniqueWords / analysis.wordCount) * 100)}%</span></div>
-              </div>
+            <div className="camp-task-check" data-ok>
+              <h3>Words and variety</h3>
+              <p>Average word length {result.avgWordLength} letters · {Math.round((result.uniqueWords / result.wordCount) * 100)}% different words ({result.uniqueWords} of {result.wordCount}).</p>
             </div>
-          </motion.div>
+          </section>
         )}
-      </AnimatePresence>
-      </>}
+      </div>
     </PageWrapper>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 import "./task-feedback.css";
-import Link from "next/link";
+import { LearningArt } from "@/components/brand/LearningArt";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, CheckCircle2, CircleAlert, Lightbulb, Save } from "lucide-react";
+import { CheckCircle2, CircleAlert, Lightbulb, Save } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Textarea } from "@/components/ui/shadcn/textarea";
 import { ArabicText } from "@/components/ui/ArabicText";
@@ -56,13 +56,16 @@ export function TaskFeedbackPanel({ prompt }: { prompt: WritingPrompt }) {
 
   return (
     <div className="camp-task-analyzer space-y-5">
-      <Link href={`/writing?task=${prompt.id}`} className="camp-task-back"><ArrowLeft size={15} aria-hidden="true" />Back to the task</Link>
-      <section className="camp-writing-panel camp-writing-instructions" aria-labelledby="task-title">
-        <p className="camp-task-kicker">Writing task · {level} · {prompt.wordCount.min}–{prompt.wordCount.max} words</p>
-        <h2 id="task-title" className="font-display font-extrabold text-base text-[var(--color-text-primary)]">{prompt.titleEn}</h2>
-        <p className="font-body text-sm text-[var(--color-text-primary)] mt-1">{prompt.instructions}</p>
-        {prompt.instructionsAr && <ArabicText text={prompt.instructionsAr} className="text-sm text-[var(--color-text-secondary)] mt-1" />}
-      </section>
+      <div className="camp-writing-panel camp-writing-instructions">
+        <div className="flex items-start gap-3">
+          <LearningArt name="FileText" size={20} className="w-5 h-5 text-[var(--color-text-info)] mt-0.5 shrink-0" />
+          <div>
+            <p className="font-display font-extrabold text-sm text-[var(--color-info-dark)]">Instructions</p>
+            <p className="font-body text-sm text-[var(--color-text-primary)] mt-1">{prompt.instructions}</p>
+            {prompt.instructionsAr && <ArabicText text={prompt.instructionsAr} className="text-sm text-[var(--color-text-primary)] mt-1" />}
+          </div>
+        </div>
+      </div>
 
       <div>
         <label htmlFor="task-text" className="camp-task-label">Your text{drafts.length ? ` · draft ${drafts.length + (latest && latest.text !== text ? 1 : 0)}` : ""}</label>
