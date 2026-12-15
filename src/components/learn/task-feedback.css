@@ -1,8 +1,5 @@
 /* Phase 2: the writing plan and the Text Analyzer in task mode. */
 .camp-writing-plan ol { margin:10px 0 0; padding-left:22px; list-style:decimal; display:grid; gap:4px; font:500 14px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
-.camp-task-back { display:inline-flex; align-items:center; gap:6px; min-height:40px; font:700 14px/1 var(--font-body),sans-serif; color:var(--camp-control-ink,var(--camp-purple)); text-decoration:none; }
-.camp-task-back:hover { text-decoration:underline; text-underline-offset:3px; }
-.camp-task-kicker { margin:0 0 4px; font:700 11.5px/1.4 var(--font-body),sans-serif; letter-spacing:.04em; text-transform:uppercase; }
 .camp-task-label { display:block; margin-bottom:6px; font:700 13px/1.4 var(--font-body),sans-serif; color:var(--color-text-primary); }
 .camp-task-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
 .camp-task-saved { display:flex; align-items:center; gap:6px; margin:10px 0 0; font:600 13px/1.5 var(--font-body),sans-serif; color:var(--color-success-dark,#15803d); }
@@ -29,3 +26,8 @@
 .camp-task-mistakes li:last-child { border-bottom:0; padding-bottom:0; }
 .camp-task-mistakes s { color:var(--color-text-error,#b91c1c); }
 .camp-task-note { margin:0; font:400 12.5px/1.5 var(--font-body),sans-serif; color:var(--color-text-secondary); }
+.camp-analyzer-bars { display:grid; gap:8px; margin:0; padding:0; list-style:none; font:400 14px/1.5 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-analyzer-bars li { display:grid; grid-template-columns:minmax(110px,auto) minmax(0,1fr) auto; align-items:center; gap:10px; }
+.camp-analyzer-bars b { font-weight:600; font-size:13px; color:var(--color-text-secondary); white-space:nowrap; }
+.camp-analyzer-bar { height:8px; border-radius:999px; background:color-mix(in srgb,var(--camp-purple) 12%,transparent); overflow:hidden; }
+.camp-analyzer-bar > span { display:block; height:100%; border-radius:inherit; background:var(--camp-purple); }

@@ -66,7 +66,7 @@ export const LEARNING_SECTIONS: Record<string, "grammar" | "practice" | "vocabul
   "/subordinate-clauses": "grammar",
   "/tenses-guide": "grammar",
   "/tenses-quiz": "practice",
-  "/text-analyzer": "vocabulary",
+  "/text-analyzer": "practice",
   "/topic-vocabulary": "vocabulary",
   "/topic-vocabulary-practice": "practice",
   "/useful-phrases": "vocabulary",

@@ -275,7 +275,7 @@
     },
     "src/lib/learningNavigation.ts": {
       "before": "14cfaa1f3599d68e3cd3611deaedb55390cf7c0f69b8749fabcc8561fa4d35ae",
-      "after": "acc0b71b9e6a33cc7bcf07c1e1de99c6da4fd6c8eccb21c4d97ddd365285e25b"
+      "after": "574299f654656e95b86a2dc2ecaf6a7f90b54ebc5aa7545f31ecd7dac9406d75"
     },
     "src/app/daily-challenge/page.tsx": {
       "before": "577563ea4e9e164b34da5a0160cc1c9058237e708d8d11e2923f62ac5a5f4488",
