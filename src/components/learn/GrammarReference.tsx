@@ -7,6 +7,7 @@ import { GRAMMAR_EXTENSIONS } from "@/data/grammar-extensions";
 import { GRAMMAR_MORE } from "@/data/grammar-reference-more";
 import { GRAMMAR_LIBRARY } from "@/data/grammar-reference-library";
 import { GRAMMAR_ADVANCED } from "@/data/grammar-reference-advanced";
+import { GRAMMAR_CORE_NEW } from "@/data/grammar-reference-core";
 import { useApproved } from "@/lib/reviewGate";
 import { GRAMMAR_FOUNDATIONS } from "@/data/grammar-foundations";
 import { GrammarFoundationLesson } from "./GrammarFoundationLesson";
@@ -408,8 +409,8 @@ export const SECTIONS: Section[] = [
 ].map(section=>({...section,level:GRAMMAR_LESSON_LEVELS[section.id] ?? section.level}))
  .sort((a,b)=>(TEACHING_ORDER[a.id] ?? 999)-(TEACHING_ORDER[b.id] ?? 999));
 
-/** C1–C2 lessons waiting for (or past) the owner's review; shown only once approved. Not part of SECTIONS, which other pages reuse. */
-const REVIEW_SECTIONS: Section[] = GRAMMAR_ADVANCED.map(lesson=>({id:lesson.id,title:lesson.title,level:asLevel(lesson.level),summary:lesson.intro,parts:lesson.content.length,review:lesson.review,content:<GrammarFoundationLesson lesson={lesson}/>}));
+/** A1–B1 additions and C1–C2 lessons waiting for (or past) the owner's review; shown only once approved. Not part of SECTIONS, which other pages reuse. */
+const REVIEW_SECTIONS: Section[] = [...GRAMMAR_CORE_NEW, ...GRAMMAR_ADVANCED].map(lesson=>({id:lesson.id,title:lesson.title,level:asLevel(lesson.level),summary:lesson.intro,parts:lesson.content.length,review:lesson.review,content:<GrammarFoundationLesson lesson={lesson}/>}));
 
 type LevelFilter = "all" | GrammarLevel;
 const sectionLevel = (section: Section): GrammarLevel => section.level ?? "B1";
@@ -417,7 +418,7 @@ const PREVIEW = 6;
 
 export function GrammarReference() {
   const approved = useApproved();
-  const ALL = useMemo(()=>[...SECTIONS,...REVIEW_SECTIONS.filter(approved)],[approved]);
+  const ALL = useMemo(()=>[...SECTIONS,...REVIEW_SECTIONS.filter(approved)].sort((a,b)=>(TEACHING_ORDER[a.id] ?? 999)-(TEACHING_ORDER[b.id] ?? 999)),[approved]);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const [level, setLevel] = useState<LevelFilter>("all");
   const [query, setQuery] = useState("");
@@ -426,7 +427,7 @@ export function GrammarReference() {
   const completeExercise = useProgress(s => s.completeExercise);
   const [earned, setEarned] = useState<number | null>(null);
   const learned = (id: string) => !!done[grammarLessonKey(id)];
-  const path = grammarLevelProgress(done);
+  const path = grammarLevelProgress(done, id=>approved({ id, review: true }));
   useEffect(()=>{const reveal=()=>{const id=window.location.hash.slice(1);setOpenSection(ALL.some(section=>section.id===id)?id:null);};reveal();window.addEventListener("hashchange",reveal);return()=>window.removeEventListener("hashchange",reveal);},[ALL]);
   const counts = useMemo(()=>Object.fromEntries(LEVELS.map(l=>[l,ALL.filter(s=>sectionLevel(s)===l).length])) as Record<GrammarLevel,number>,[ALL]);
   const needle = query.trim().toLowerCase();
