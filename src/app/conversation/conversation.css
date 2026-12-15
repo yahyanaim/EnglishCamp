@@ -50,3 +50,15 @@
   .camp-frame main.camp-content .camp-conv-chat, .camp-frame main.camp-content .camp-conv-tips { padding: 16px; border-radius: 20px; }
   .camp-frame main.camp-content .camp-conv-bubble, .camp-frame main.camp-content .camp-conv-translation { max-width: 92%; }
 }
+/* Phase 3: goal, useful phrases and role-play (same glass sections as the tips). */
+.camp-frame main.camp-content .camp-conv-goal p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-text-primary); }
+.camp-frame main.camp-content .camp-conv-goal .camp-conv-func { margin-top: 6px; font-size: 13px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conv-tips ul.camp-conv-phrases { padding-inline-start: 0; list-style: none; gap: 8px; }
+.camp-frame main.camp-content .camp-conv-phrases li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--color-text-primary); }
+.camp-frame main.camp-content .camp-conv-phrases li > span[lang="ar"] { flex-basis: 100%; padding-inline-start: 2px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conv-roleplay > p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conv-roleplay ol { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.camp-frame main.camp-content .camp-conv-roleplay li { display: grid; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-conv-roleplay li:last-child { border-bottom: 0; padding-bottom: 0; }
+.camp-frame main.camp-content .camp-conv-roleplay-partner { margin: 0; font-size: 13px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-conv-roleplay-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; color: var(--color-text-primary); }

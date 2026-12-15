@@ -123,7 +123,7 @@
     },
     "src/data/speech-catalogue.json": {
       "before": "3597f0ff04aaa2abc53cbf4f94728147685e1ed45b55f33d156f3057b4ab5578",
-      "after": "062dcd98fe26aee16b4c6f31dcd65b84ea9d6192f6bedabec30bd56fa17d4fea"
+      "after": "e59210fc51223c50b17dc305305878ad9c1961c64fe5d51c7d6d7d6cf9830a6a"
     },
     "src/components/layout/LayoutShell.tsx": {
       "before": "1a03fb08cd1508dbc056b67ddf7dcf6cbff0e9bedb34e4ef2ed68e11ed8c18bd",
@@ -435,7 +435,7 @@
     },
     "src/components/shadowing/ShadowRecorder.tsx": {
       "before": "2733e6b72b22bae9c49ef296c00883648949ca27ac59a7ad60e9949d7809f321",
-      "after": "0f5904d815f819597f524d904230f0d1d53c0e8ea84d8b7dceebc2d030181cee"
+      "after": "5a75dd651ac6fadc63fcb7e25d0fd801cf73cdb2914362c2d176c20bc2ff043c"
     },
     "src/components/placement/StudyTimetable.tsx": {
       "before": "eac76d7d2f601c0e20583618ddb5cee864102156aaa90d289711f770007bf7fd",

@@ -136,7 +136,7 @@
     "src/lib/activityState.ts": "eacd39091494db806bbad657bcb1163ee750e83b5f707453632037309c7c7df3",
     "src/lib/animations.ts": "67f592770dbfc2a343629d7162c54197008d9e71a91747fce07071226a431ada",
     "src/data/fragen.ts": "3c057cf76133fc2f16feba1245db5746465760297ac60f0d0e47955c366d0437",
-    "src/data/conversations.ts": "174f7717617944c196ec3f3db88cc96331326cde37ef5997984ab195167502c3",
+    "src/data/conversations.ts": "3540c911930e10abec7a6bec9e362f33a28f4a0102d02cca08dc2e8854165908",
     "src/data/kollokationen-index.ts": "67c8c4fc9f63409336467c047c05259b6501af62937382b8b09338e98eb205ee",
     "src/data/vergleiche.ts": "db5da06f04d66ca265df59bbb5726ae02441eaf94fe57a834e53c952c8b3503d",
     "src/data/tenses-guide.ts": "68a3d6416e1207cb49c4cb61fdf163011fed8767e088030a93907cf923a68c10",

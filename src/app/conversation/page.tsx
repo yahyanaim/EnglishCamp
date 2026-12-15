@@ -13,6 +13,7 @@ import { CONVERSATIONS, type ConversationScenario } from "@/data/conversations";
 import { useApproved } from "@/lib/reviewGate";
 import { conversationRecording, stopNaturalSpeech } from "@/lib/naturalSpeech";
 import { NaturalSpeechButton } from "@/components/ui/NaturalSpeechButton";
+import { ShadowRecorder } from "@/components/shadowing/ShadowRecorder";
 import { learnerStorage } from "@/lib/learnerStorage";
 import { Check, CheckCircle2, ChevronRight, MessageSquare, RotateCcw, X } from "lucide-react";
 import "./conversation.css";
@@ -204,6 +205,19 @@ export default function ConversationPage() {
               <Button variant="ghost" onClick={reset}>All conversations</Button>
             </div>
           </section>
+          {scenario.phrases && (
+            <section className="camp-conv-tips camp-conv-roleplay" aria-labelledby="conv-roleplay">
+              <h2 id="conv-roleplay"><LearningArt name="chat" size={18} />Role-play: say your part</h2>
+              <p>Listen to each of your lines, record yourself saying it, then play your voice and compare it with the model.{scenario.canDo ? ` ${scenario.canDo.replace(/^You can/, "Now you can")}` : ""}</p>
+              <ol>{scenario.lines.map((l, i) => l.speaker !== "user" ? null : (
+                <li key={i}>
+                  <p className="camp-conv-roleplay-partner">{scenario.lines[i - 1] ? <>Partner: {scenario.lines[i - 1].text}</> : null}</p>
+                  <div className="camp-conv-roleplay-line"><NaturalSpeechButton src={conversationRecording(scenario.id, i)} text={l.text} label="Model" /><strong>{l.text}</strong></div>
+                  <ShadowRecorder key={`roleplay:${scenario.id}:${i}`} lineId={`conversation:${scenario.id}:${i}`} maxSeconds={20} instruction="Say your line, then listen to your voice" label={`Record your line: ${l.text}`} />
+                </li>
+              ))}</ol>
+            </section>
+          )}
         </div>
       </PageWrapper>
     );
@@ -213,10 +227,23 @@ export default function ConversationPage() {
     <PageWrapper back={back}>
       <div className="camp-hub-v2 camp-conversation-hub space-y-6">
         {header}
+        {scenario.canDo && currentLine === 0 && (
+          <section className="camp-conv-tips camp-conv-goal" aria-labelledby="conv-goal">
+            <h2 id="conv-goal"><LearningArt name="flag" size={18} />Your goal</h2>
+            <p>{scenario.canDo}</p>
+            {scenario.func && <p className="camp-conv-func">Language function: {scenario.func}</p>}
+          </section>
+        )}
         {scenario.tips.length > 0 && currentLine === 0 && (
           <section className="camp-conv-tips" aria-labelledby="conv-tips">
             <h2 id="conv-tips"><LearningArt name="Lightbulb" size={18} />Tips before you start</h2>
             <ul>{scenario.tips.map((tip, i) => <li key={i}>{tip}</li>)}</ul>
+          </section>
+        )}
+        {scenario.phrases && currentLine === 0 && (
+          <section className="camp-conv-tips" aria-labelledby="conv-phrases">
+            <h2 id="conv-phrases"><LearningArt name="chat" size={18} />Useful phrases</h2>
+            <ul className="camp-conv-phrases">{scenario.phrases.map(p => <li key={p.en}><NaturalSpeechButton text={p.en} /><span>{p.en}</span>{p.ar && scenario.level === "A1" && <span lang="ar" dir="rtl">{p.ar}</span>}</li>)}</ul>
           </section>
         )}
         <section className="camp-conv-chat" aria-label="Conversation">
@@ -229,7 +256,7 @@ export default function ConversationPage() {
                 <motion.li key={i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="camp-conv-line" data-speaker={isUserLine ? "you" : "partner"}>
                   <div className="camp-conv-bubble">
                     <small>{isUserLine ? "You" : "Partner"}</small>
-                    <p>{l.text}</p>
+                    <p>{isCurrent && blank && !selectedAnswer ? l.text.replace(blank.correctAnswer, "_____") : l.text}</p>
                   </div>
                   <div className="camp-conv-tools">
                     <NaturalSpeechButton src={conversationRecording(scenario.id, i)} text={l.text} />

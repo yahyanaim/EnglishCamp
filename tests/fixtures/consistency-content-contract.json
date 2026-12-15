@@ -39,7 +39,7 @@
     },
     "src/app/conversation/page.tsx": {
       "before": "b72ab5258bd307ef13e17976d3b42e8d1b3641c22fd124dbbdb7c5f04253cf9e",
-      "after": "6eae15b8ca1e7f94635a68e837f1ec1c958acd3c5e8fed6c9a38889c0ee61505"
+      "after": "3f02ea04636c4ed211aabee6654ad00310b68aa1794fee3ec443f56fd490e1aa"
     },
     "src/app/custom-flashcards/page.tsx": {
       "before": "cdffb351277f08adc3b0bc36735074d832e873ca34f05f9cb205028268c26ce1",
@@ -1495,7 +1495,7 @@
     "src/data/cases-guide.ts": "a8584bc16d88e8843045365d33b4073892faa2cf8c22084401910c82d9e85734",
     "src/data/conjugaise.ts": "92be117542c6a001601e19518ace12e9665ef37379720900b323f8a9bd37dea2",
     "src/data/content.ts": "812b65fe4f559006dca76f80291ede7f62817aa7cac4000f0560c149d6a2e3de",
-    "src/data/conversations.ts": "174f7717617944c196ec3f3db88cc96331326cde37ef5997984ab195167502c3",
+    "src/data/conversations.ts": "3540c911930e10abec7a6bec9e362f33a28f4a0102d02cca08dc2e8854165908",
     "src/data/course-activities.ts": "9840e027ac8ab788a1b2962b4512afa712f2c29a25255019f2d73e564487c518",
     "src/data/course-catalogue.ts": "c10c0532a6d05539351d531b9c2ef743f725179c96c08536346374e2c157fb39",
     "src/data/course-enrichment/academic.ts": "0a14981a46db61208a8082036415e1065e6fee8b4f609bffc0e5cfec0df54f26",
