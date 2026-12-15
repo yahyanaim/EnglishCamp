@@ -88,11 +88,14 @@ export function createPlanLinker() {
     }
     return null;
   };
-  type Pick = { item: Item; gap?: string };
+  /** `repeat`: every page of this pool was used before, so this one comes back as a review. */
+  type Pick = { item: Item; gap?: string; repeat?: true };
   const pick = (kind: Kind, list: Item[], level: PlacementLevel, key: string, lowerOnly: boolean): Pick | null => {
-    const p = pool(list, level, lowerOnly), href = planHref[kind];
-    const item = p.items.length ? next(`${key}:${p.level}`, p.items, i => href(i.id)) : null;
-    return item ? { item, gap: p.level !== level ? `No ${kind} page at ${level} yet; uses ${p.level}.` : undefined } : null;
+    const p = pool(list, level, lowerOnly), href = planHref[kind], k = `${key}:${p.level}`;
+    const item = p.items.length ? next(k, p.items, i => href(i.id)) : null;
+    if (!item) return null;
+    const repeat = (used[k] ?? 0) - 1 >= p.items.length;
+    return { item, gap: p.level !== level ? `No ${kind} page at ${level} yet; uses ${p.level}.` : undefined, ...(repeat ? { repeat: true as const } : {}) };
   };
   /** A page for `kind`; when it waits for review, `alt` is the published page to show until it is approved. */
   const from = (kind: Kind, level: PlacementLevel, lowerOnly = false): (Pick & { alt?: Pick | null }) | null => {
@@ -102,9 +105,10 @@ export function createPlanLinker() {
   };
   /** Builds a block from a pick: the reviewed page, or the draft page with its published stand-in. */
   const linked = (key: PlanBlockKey, r: Pick & { alt?: Pick | null }, title: (i: Item) => string, href: (i: Item) => string, check: (i: Item) => PlanCheck | undefined, fallback: PlanAlt): PlanBlock => {
-    const block: PlanBlock = { key, ...BLOCK_META[key], title: title(r.item), href: href(r.item), check: check(r.item), gap: r.gap };
+    const named = (p: Pick) => (p.repeat ? `Review: ${title(p.item)}` : title(p.item));
+    const block: PlanBlock = { key, ...BLOCK_META[key], title: named(r), href: href(r.item), check: check(r.item), gap: r.gap };
     if (!r.item.review) return block;
-    const alt = r.alt ? { title: title(r.alt.item), href: href(r.alt.item), check: check(r.alt.item), gap: r.alt.gap } : fallback;
+    const alt = r.alt ? { title: named(r.alt), href: href(r.alt.item), check: check(r.alt.item), gap: r.alt.gap } : fallback;
     if (r.alt) thisWeek.add(alt.href);
     return { ...block, reviewId: r.item.id, alt };
   };

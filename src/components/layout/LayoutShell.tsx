@@ -1,6 +1,7 @@
 "use client";
 import { SpeechFeedback } from "@/components/ui/SpeechFeedback";
 import { PlacementOffer } from "@/components/placement/PlacementOffer";
+import { PlanReturnBar } from "@/components/placement/PlanReturnBar";
 import { LevelCelebration } from "@/components/session/LevelCelebration";
 import { useCallback, useState } from "react";
 import { Sidebar } from "./Sidebar";
@@ -37,7 +38,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
       <div className="camp-centre flex min-w-0 flex-col">
         <TopBar onMenuClick={() => setMobileSidebarOpen(true)} menuOpen={mobileSidebarOpen} />
         <main id="main-content" tabIndex={-1} className="app-canvas camp-content flex-1">
-          <InvitationContent><PlacementOffer/>{children}</InvitationContent>
+          <InvitationContent><PlacementOffer/><PlanReturnBar/>{children}</InvitationContent>
         </main>
       </div>
       <LearningRail />

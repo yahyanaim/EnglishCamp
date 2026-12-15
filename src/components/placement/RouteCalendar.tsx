@@ -1,4 +1,5 @@
 "use client";
+import { rememberPlanReturn } from "@/lib/planReturn";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -328,15 +329,15 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessio
                 <button type="button" className="camp-cal-primary" data-done={done} onClick={onToggle}>{done ? <>Done · undo</> : <><Check size={15} aria-hidden="true" />Mark session done</>}</button>
                 {session.external
                   ? <a className="camp-cal-chip" href={session.href} target="_blank" rel="noreferrer">Open <ExternalLink size={13} aria-hidden="true" /></a>
-                  : <Link className="camp-cal-chip" href={mainHref} onClick={onClose}>{session.kind === "final" ? "Open the final exam" : session.kind === "exam" ? "Exam guide" : session.kind === "mock" ? "Open the practice paper" : session.lesson ? "Open lesson" : "Open practice"}</Link>}
+                  : <Link className="camp-cal-chip" href={mainHref} onClick={() => { if (session.kind === "study") rememberPlanReturn(session.id, session.title, mainHref); onClose(); }}>{session.kind === "final" ? "Open the final exam" : session.kind === "exam" ? "Exam guide" : session.kind === "mock" ? "Open the practice paper" : session.lesson ? "Open lesson" : "Open practice"}</Link>}
                 <a className="camp-cal-chip" href={googleCalendarUrl(session, origin)} target="_blank" rel="noreferrer">Google Calendar <ExternalLink size={13} aria-hidden="true" /></a>
               </div>
               <div className="camp-cal-drawer-body">
                 <section><h3>What to do</h3><p>{session.task}</p></section>
                 {session.lesson && (
-                  <section><h3>Course lesson</h3><p><b>{session.lesson.course.title}</b></p><p><Link href={session.lesson.href} onClick={onClose}>{session.lesson.title}</Link></p><p className="camp-cal-muted">{ROUTE_COMPONENT_LABEL[session.lesson.component]} · done when you mark the lesson complete.</p></section>
+                  <section><h3>Course lesson</h3><p><b>{session.lesson.course.title}</b></p><p><Link href={session.lesson.href} onClick={() => { rememberPlanReturn(session.id, session.title, session.lesson!.href); onClose(); }}>{session.lesson.title}</Link></p><p className="camp-cal-muted">{ROUTE_COMPONENT_LABEL[session.lesson.component]} · done when you mark the lesson complete.</p></section>
                 )}
-                {!!session.parts?.length && <SessionSteps parts={session.parts} locked={!!lock} />}
+                {!!session.parts?.length && <SessionSteps parts={session.parts} locked={!!lock} onOpen={href => rememberPlanReturn(session.id, session.title, href)} />}
                 {session.output && <section><h3>This week&rsquo;s output</h3><p>{session.output}</p></section>}
                 {session.check && <section><h3>How to check</h3><p>{session.check}</p></section>}
                 <section><h3>Level and skill</h3><p>{session.level} · {sessionSkill(session)}</p></section>
@@ -364,7 +365,7 @@ function SessionDrawer({ session, lock, done, phaseAim, phaseNoun, phase, sessio
 }
 
 /** M5: the four blocks of a session, each with the page it opens and a tick once that page is finished. */
-function SessionSteps({ parts, locked }: { parts: NonNullable<CalendarSession["parts"]>; locked?: boolean }) {
+function SessionSteps({ parts, locked, onOpen }: { parts: NonNullable<CalendarSession["parts"]>; locked?: boolean; onOpen?: (href: string) => void }) {
   const paused = usePausedPlanLinks(), isDone = usePlanBlockDone(), resolve = useResolvedBlock();
   return <section><h3>Session steps</h3><ol className="camp-cal-steps">{parts.filter(p => p.minutes > 0).map((part, i) => {
     // A step whose lesson still waits for the owner's review shows its published stand-in.
@@ -372,7 +373,7 @@ function SessionSteps({ parts, locked }: { parts: NonNullable<CalendarSession["p
     return <li key={i} data-done={done || undefined}>
       <span className="camp-cal-step-copy"><small>{p.label}</small>{p.title ? <span>{p.title}</span> : null}{held && <em>This link is being checked; it opens the section instead.</em>}</span>
       <b>{duration(p.minutes)}</b>
-      {href && !locked && <Link className="camp-cal-step-open" href={href} aria-label={`Open: ${p.title ?? p.label}`}>{done ? "Done · open again" : "Open"}</Link>}
+      {href && !locked && <Link className="camp-cal-step-open" href={href} onClick={() => onOpen?.(href)} aria-label={`Open: ${p.title ?? p.label}`}>{done ? "Done · open again" : "Open"}</Link>}
     </li>;
   })}</ol></section>;
 }
