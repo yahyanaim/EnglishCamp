@@ -1,4 +1,5 @@
 "use client";
+import { mixChoice } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { logMistake } from "@/lib/mistakes";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
@@ -14,7 +15,7 @@ type Question = {
   explanation: string;
 };
 
-const QUESTIONS: Question[] = [
+const QUESTION_BANK: Question[] = [
   { prompt: "Yesterday I ___ to the cinema. (go)", options: ["goed", "went", "gone", "go"], correct: 1, explanation: "go → went (irregular past tense)" },
   { prompt: "He ___ for a long time yesterday. (work)", options: ["worked", "workt", "works", "was work"], correct: 0, explanation: "work → worked (regular past tense: verb + -ed)" },
   { prompt: "After I ___ breakfast, I drove to work. (have)", options: ["have", "had", "was having", "have had"], correct: 1, explanation: "have → had (irregular past tense)" },
@@ -31,6 +32,7 @@ const QUESTIONS: Question[] = [
   { prompt: "I ___ work for a long time yesterday. (must - past)", options: ["musted", "had to", "must", "was must"], correct: 1, explanation: "must → had to (past form of must)" },
   { prompt: "By the time the doctor came, the patient ___ already ___ for a long time. (wait)", options: ["has...waited", "had...waited", "was...waiting", "waited"], correct: 1, explanation: "Past perfect 'had waited' for action completed before another past action" },
 ];
+const QUESTIONS = QUESTION_BANK.map((q, i) => mixChoice(q, `NarrativePast-${i}`));
 
 export function NarrativePastTrainer() {
   const { completeExercise } = useProgress();

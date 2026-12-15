@@ -1,6 +1,7 @@
 "use client";
+import { mixChoice } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
-import { useState, useEffect, useCallback } from "react";
+import { useMemo, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useProgress } from "@/store/useProgress";
 import { useErrors } from "@/store/useErrors";
@@ -142,7 +143,7 @@ function getAstuce(question: string, options: string[], correct: number, explain
 }
 
 export function QuizEngine({ levelId }: Props) {
-  const questions = quizQuestions.filter((q) => q.levelId === levelId);
+  const questions = useMemo(() => quizQuestions.filter((q) => q.levelId === levelId).map((q) => mixChoice(q, q.id)), [levelId]);
   const { recordQuizResult } = useProgress();
   const { addError } = useErrors();
 

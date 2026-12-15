@@ -1,4 +1,5 @@
 "use client";
+import { drawQuestions } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useEffect } from "react";
@@ -52,7 +53,7 @@ export function CaseTrainer() {
   const [done, setDone] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
 
-  useEffect(() => { setPool([...CASE_QS].sort(() => Math.random() - 0.5).slice(0, 12)); }, []);
+  useEffect(() => { setPool(drawQuestions(CASE_QS, 12)); }, []);
 
   const item = pool[current];
 
@@ -88,7 +89,7 @@ export function CaseTrainer() {
   }
 
   function restart() {
-    setPool([...CASE_QS].sort(() => Math.random() - 0.5).slice(0, 12));
+    setPool(drawQuestions(CASE_QS, 12));
     setCurrent(0);
     setScore(0);
     setTotal(0);

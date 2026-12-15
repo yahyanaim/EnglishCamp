@@ -5,7 +5,7 @@ import { HOURS_PER_LEVEL, ROUTE_CHECKPOINT_WEEKS, ROUTE_COMPONENTS, ROUTE_EXAMS,
 import { localDateKey, parseStudyDate } from './studyPlanner';
 import { routeCourseLessons, type RouteCourseLesson } from './routeCourses';
 import { isFixedPlan, type StudyAdaptation, type StudyPriority, type StudySchedule } from './placement';
-import { createPlanLinker, type PlanBlock } from './planLinks';
+import { createPlanLinker, planModule, type PlanBlock } from './planLinks';
 
 export type RouteLink = { label: string; href: string; external?: boolean };
 export type RouteSession = { id: string; week: number; phase: number; start: Date; end: Date; minutes: number; component: RouteComponent; level: PlacementLevel; kind: 'study' | 'mock' | 'retest' | 'final'; title: string; task: string; href: string; external?: boolean; lesson?: RouteCourseLesson; /** M4/M5: the four timed blocks of a 90-minute session (fixed-format plans), each with the page it opens */ parts?: PlanBlock[]; /** the skill the weighted mix gave this slot, before a course lesson was placed */ allocated: RouteComponent };
@@ -137,7 +137,7 @@ export function buildSixMonthRoute(schedule: StudySchedule, adaptation?: StudyAd
     for (const x of sessions) {
       const slot = weekSlot.get(x.week) ?? 0; weekSlot.set(x.week, slot + 1);
       if (x.kind !== 'study') continue;
-      x.parts = link({ week: x.week, component: x.component, level: x.level, slot, main: { title: x.title, href: x.href ?? '/practice' }, lesson: !!x.lesson });
+      x.parts = link({ week: x.week, component: x.component, level: x.level, slot, main: { title: x.title, href: x.href ?? '/practice' }, lesson: !!x.lesson, module: x.lesson && planModule(x.lesson) });
       x.href = x.parts[1].href;
     }
   }

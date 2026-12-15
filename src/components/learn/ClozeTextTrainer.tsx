@@ -1,5 +1,6 @@
 "use client";
 
+import { stableOrder } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { SelectField } from "@/components/ui/shadcn/select-field";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
@@ -108,7 +109,7 @@ export function ClozeTextTrainer() {
                       }`}
                     >
                       <option value="" disabled>___</option>
-                      {blank.options.map((o) => (
+                      {stableOrder(blank.options, `${current.title}:${blank.index}`).map((o) => (
                         <option key={o} value={o}>{o}</option>
                       ))}
                     </SelectField>

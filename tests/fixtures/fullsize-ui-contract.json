@@ -91,7 +91,7 @@
     },
     "src/components/mock-exam/ExamElements.tsx": {
       "before": "98ad838c5298243594a447a8a8640d3950b4339d97566934c999e505af09eb68",
-      "after": "b6775ce1dfaf5ad9dd54553914b08437562199f9246390c61647a986f60c185f"
+      "after": "ffbb417dbe072a5579efcbc7e6c8681ac5fe160446a2ab0ff2e76432315d5738"
     },
     "src/components/ui/Button.tsx": {
       "before": "b954bcfe30835c311efe83474f1de19a3e8e0c4d45d497a3a99e87b93cbf886e",

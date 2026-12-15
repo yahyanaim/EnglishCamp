@@ -4,7 +4,7 @@ import { courseCatalogue } from '@/data/course-catalogue';
 import { HOURS_PER_LEVEL, ROUTE_COMPONENT_LABEL, type RouteComponent } from './sixMonthRouteData';
 import { allocateSlots } from './sixMonthRoute';
 import { localDateKey, parseStudyDate } from './studyPlanner';
-import { createPlanLinker, type PlanBlock } from './planLinks';
+import { createPlanLinker, planModule, type PlanBlock } from './planLinks';
 import type { RouteCourseLesson } from './routeCourses';
 import { addDaysIso, examWindowDays, EXAM_MAX_MOVES, EXAM_SESSION_MINUTES, type ExamId, type ExamSchedule } from './examSchedule';
 
@@ -110,7 +110,8 @@ export function buildExamRoute(s: ExamSchedule): ExamRoute {
       const phase = phaseOf(d.week);
       const base = { id: `${s.id}-exam-${d.date}`, week: d.week, phase, start, end, minutes: EXAM_SESSION_MINUTES, level };
       const slot = weekSlot.get(d.week) ?? 0; weekSlot.set(d.week, slot + 1);
-      const parts = (component: RouteComponent, main: { title: string; href: string }, lesson: boolean) => link({ week: d.week, component, level, slot, main, lesson });
+      const parts = (component: RouteComponent, main: { title: string; href: string }, lesson: boolean, extra: { module?: RouteCourseLesson; review?: boolean } = {}) =>
+        link({ week: d.week, component, level, slot, main, lesson, exam: true, review: extra.review, module: extra.module && planModule(extra.module) });
       if (d.part === 'exam') {
         sessions.push({ ...base, component: 'reading', kind: 'exam', title: `Exam day · ${info.name}`, task: 'Your exam. No new study today: check the time, the place and the ID you need, and arrive early.', href: info.guide });
       } else if (d.part === 'mock') {
@@ -133,13 +134,13 @@ export function buildExamRoute(s: ExamSchedule): ExamRoute {
         const title = m ? `Review week · ${m.title}` : 'Review week · your mistakes', href = m ? m.href : '/weak-areas', component = m?.component ?? 'language';
         sessions.push({ ...base, component, kind: 'study', review: true, title, href, lesson: m ?? undefined,
           task: m ? 'Review week: redo this module\'s practice without notes, compare with your first attempt and fix what you still miss.' : 'Review week: go back over the mistakes you saved and practise each one again.',
-          parts: parts(component, { title, href }, !!m) });
+          parts: parts(component, { title, href }, !!m, { module: m ?? undefined, review: true }) });
       } else {
         const m = moduleAt.get(d.index);
         if (m) {
           placed.add(m.key); reviewed.push(m);
           const x: ExamSession = { ...base, component: m.component, kind: 'study', title: m.title, href: m.href, lesson: m, task: `${m.course.title} module: work through it, do the practice, then mark it complete.` };
-          x.parts = parts(m.component, { title: m.title, href: m.href }, true); x.href = x.parts[1]?.href ?? m.href;
+          x.parts = parts(m.component, { title: m.title, href: m.href }, true, { module: m }); x.href = x.parts[1]?.href ?? m.href;
           sessions.push(x);
         } else {
           const component = slotOf.get(d.index)!, title = `${info.short} ${ROUTE_COMPONENT_LABEL[component].toLowerCase()} practice`;

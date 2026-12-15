@@ -1,4 +1,5 @@
 "use client";
+import { stableOrder } from "@/lib/choiceOrder";
 import { Input } from "@/components/ui/shadcn/input";
 import {
   Button as ControlButton,
@@ -239,7 +240,7 @@ export function QuestionCard({
         </div>
       ) : q.options ? (
         <div className="space-y-2 pt-1">
-          {q.options.map((opt) => (
+          {stableOrder(q.options, q.id).map((opt) => (
             <label
               key={opt}
               className={`flex items-center gap-3 p-3 rounded-[var(--radius-md)] border cursor-pointer text-xs font-body transition-all ${answer === opt ? "bg-blue-50/70 dark:bg-blue-950/30 border-blue-500 text-blue-900 dark:text-blue-100 font-bold" : "border-[var(--color-border-default)] hover:bg-[var(--color-surface-alt)] text-[var(--color-text-primary)]"}`}

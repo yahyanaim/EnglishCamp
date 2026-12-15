@@ -1,5 +1,6 @@
 "use client";
 
+import { mixChoice } from "@/lib/choiceOrder";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { useMemo,useState } from "react";
 import { useDailyChallenge } from "@/store/useDailyChallenge";
@@ -17,7 +18,7 @@ import { playCorrect,playWrong } from "@/lib/audio";
 export default function DailyChallengePage(){
  const {ready}=useSessionProfile();const daily=useDailyChallenge();const complete=useProgress(s=>s.completeExercise);const addError=useErrors(s=>s.addError);
  const [day]=useState(localDay),[started,setStarted]=useState(false),[index,setIndex]=useState<number|null>(null);
- const questions=useMemo(()=>dailyQuestions(day,quizQuestions),[day]);const answers=daily.attempt?.day===day?daily.attempt.answers:[];
+ const questions=useMemo(()=>dailyQuestions(day,quizQuestions.map(q=>mixChoice(q,q.id))),[day]);const answers=daily.attempt?.day===day?daily.attempt.answers:[];
  const current=index??Math.min(answers.length,questions.length-1),q=questions[current],chosen=answers[current],answered=chosen!==undefined;
  const result=dailyScore(questions,answers),done=ready&&daily.completed&&daily.lastDate===day;
  function answer(choice:number){if(answered||!q)return;daily.saveAnswer(day,current,choice);if(choice===q.correct)playCorrect();else{playWrong();addError({question:q.question,userAnswer:q.options[choice],correctAnswer:q.options[q.correct],explanation:q.explain,source:"quiz",sourceId:q.id});}}

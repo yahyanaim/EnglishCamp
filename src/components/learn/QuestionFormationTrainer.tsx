@@ -1,4 +1,5 @@
 "use client";
+import { mixChoice } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { logMistake } from "@/lib/mistakes";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
@@ -14,7 +15,7 @@ type Question = {
   explanation: string;
 };
 
-const QUESTIONS: Question[] = [
+const QUESTION_BANK: Question[] = [
   { prompt: "Which is the correct question for 'I live in London'?", options: ["Where do you live?", "What do you live?", "When do you live?", "Who do you live?"], correct: 0, explanation: "'Where' asks about a place/location." },
   { prompt: "Which is the correct indirect question?", options: ["I know where is the station.", "I know where the station is.", "I know where the station?", "Do you know where is the station?"], correct: 1, explanation: "Indirect question: subject + verb (no inversion)." },
   { prompt: "Which question tag is correct? 'You like coffee, ___?'", options: ["isn't it?", "don't you?", "aren't you?", "doesn't it?"], correct: 1, explanation: "Positive statement → negative tag. 'You like' → 'don't you?'" },
@@ -31,6 +32,7 @@ const QUESTIONS: Question[] = [
   { prompt: "'How far is the station?' asks about...", options: ["Direction", "Distance", "Time", "Method"], correct: 1, explanation: "'How far' asks about distance." },
   { prompt: "'Which book are you reading?' vs 'What kind of book are you reading?' — difference?", options: ["No difference", "'Which' = specific one, 'What kind of' = type/category", "'Which' = type, 'What kind of' = specific", "'Which' is wrong"], correct: 1, explanation: "'Which' asks for a specific item; 'What kind of' asks about the type." },
 ];
+const QUESTIONS = QUESTION_BANK.map((q, i) => mixChoice(q, `QuestionFormation-${i}`));
 
 export function QuestionFormationTrainer() {
   const { completeExercise } = useProgress();

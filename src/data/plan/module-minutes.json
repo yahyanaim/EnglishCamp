@@ -1,0 +1,1870 @@
+{
+ "band1-ielts-intro": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided multiple-choice cloze",
+    "min": 13
+   },
+   {
+    "title": "Independent open cloze",
+    "min": 11
+   },
+   {
+    "title": "Assessment: key word transformations",
+    "min": 11
+   }
+  ]
+ },
+ "band1-toefl-intro": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "A community garden",
+    "min": 11
+   },
+   {
+    "title": "An accessible museum",
+    "min": 11
+   },
+   {
+    "title": "A volunteer survey",
+    "min": 11
+   }
+  ]
+ },
+ "band1-ielts-vs-toefl": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided timeline: a college exhibition",
+    "min": 11
+   },
+   {
+    "title": "Independent timeline: a research visit",
+    "min": 11
+   },
+   {
+    "title": "Assessment: change the viewpoint",
+    "min": 11
+   }
+  ]
+ },
+ "band1-listening-format": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided extract: a changed plan",
+    "min": 5
+   },
+   {
+    "title": "Independent extracts: purpose and detail",
+    "min": 6
+   },
+   {
+    "title": "Assessment: new extract",
+    "min": 6
+   }
+  ]
+ },
+ "band1-listening-gist": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided completion: a workshop",
+    "min": 6
+   },
+   {
+    "title": "Independent completion: a community radio project",
+    "min": 11
+   },
+   {
+    "title": "Assessment: a new activity",
+    "min": 7
+   }
+  ]
+ },
+ "band1-listening-attitude": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided speaker attitudes",
+    "min": 6
+   },
+   {
+    "title": "Independent multiple matching",
+    "min": 11
+   },
+   {
+    "title": "Assessment: new speakers",
+    "min": 8
+   }
+  ]
+ },
+ "band1-reading-skimming": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: purpose and evidence",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: purpose and evidence",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: purpose and evidence",
+    "min": 15
+   }
+  ]
+ },
+ "band1-reading-scanning": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Choosing a weekend course",
+    "min": 13
+   },
+   {
+    "title": "Four accounts of learning a skill",
+    "min": 13
+   },
+   {
+    "title": "Volunteer opportunities",
+    "min": 13
+   }
+  ]
+ },
+ "band1-reading-completion": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided gapped text: a new route",
+    "min": 13
+   },
+   {
+    "title": "Independent gapped text: a community exhibition",
+    "min": 13
+   },
+   {
+    "title": "Assessment gapped text: a shared workshop",
+    "min": 13
+   }
+  ]
+ },
+ "band1-writing-task1-overview": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided thesis and plan",
+    "min": 13
+   },
+   {
+    "title": "Independent essay",
+    "min": 43
+   },
+   {
+    "title": "Assessment essay: a new topic",
+    "min": 43
+   }
+  ]
+ },
+ "band1-writing-trends": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided article opening",
+    "min": 13
+   },
+   {
+    "title": "Independent article",
+    "min": 43
+   },
+   {
+    "title": "Assessment: a fresh article paragraph",
+    "min": 13
+   }
+  ]
+ },
+ "band1-writing-integrated": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided email paragraph",
+    "min": 13
+   },
+   {
+    "title": "Independent email",
+    "min": 43
+   },
+   {
+    "title": "Assessment: formal request",
+    "min": 13
+   }
+  ]
+ },
+ "band1-writing-essay-structure": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evaluation",
+    "min": 13
+   },
+   {
+    "title": "Independent review",
+    "min": 43
+   },
+   {
+    "title": "Assessment report",
+    "min": 43
+   }
+  ]
+ },
+ "band1-writing-brainstorming": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: argument development",
+    "min": 13
+   },
+   {
+    "title": "Independent paragraph: argument development",
+    "min": 13
+   },
+   {
+    "title": "Transfer assessment: argument development",
+    "min": 13
+   }
+  ]
+ },
+ "band1-speaking-part1-intro": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided interview",
+    "min": 6
+   },
+   {
+    "title": "Independent interview",
+    "min": 9
+   },
+   {
+    "title": "Assessment interview",
+    "min": 7
+   }
+  ]
+ },
+ "band1-speaking-independent": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided visual comparison",
+    "min": 7
+   },
+   {
+    "title": "Independent long turn",
+    "min": 7
+   },
+   {
+    "title": "Assessment: partner follow-up",
+    "min": 6
+   }
+  ]
+ },
+ "band1-speaking-hometown": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided collaboration",
+    "min": 7
+   },
+   {
+    "title": "Independent decision rehearsal",
+    "min": 13
+   },
+   {
+    "title": "Assessment discussion",
+    "min": 9
+   }
+  ]
+ },
+ "band1-grammar-articles": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided articles: first mention and reference",
+    "min": 11
+   },
+   {
+    "title": "Independent articles: a museum visit",
+    "min": 11
+   },
+   {
+    "title": "Assessment articles: general and specific",
+    "min": 11
+   }
+  ]
+ },
+ "band1-grammar-agreement": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided agreement",
+    "min": 11
+   },
+   {
+    "title": "Independent open cloze",
+    "min": 11
+   },
+   {
+    "title": "Assessment agreement",
+    "min": 11
+   }
+  ]
+ },
+ "band1-vocab-awl1": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided collocations",
+    "min": 11
+   },
+   {
+    "title": "Independent vocabulary in context",
+    "min": 11
+   },
+   {
+    "title": "Assessment: transfer to a new topic",
+    "min": 11
+   }
+  ]
+ },
+ "band1-vocab-synonyms": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paraphrase",
+    "min": 11
+   },
+   {
+    "title": "Independent transformations",
+    "min": 11
+   },
+   {
+    "title": "Assessment: new meanings",
+    "min": 11
+   }
+  ]
+ },
+ "band1-time-reading": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: timed reading",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: timed reading",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: timed reading",
+    "min": 15
+   }
+  ]
+ },
+ "band1-time-writing": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: planning and focused drafting",
+    "min": 13
+   },
+   {
+    "title": "Independent paragraph: planning and focused drafting",
+    "min": 13
+   },
+   {
+    "title": "Transfer assessment: planning and focused drafting",
+    "min": 13
+   }
+  ]
+ },
+ "band1-practice-listening": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided interview excerpt",
+    "min": 5
+   },
+   {
+    "title": "Independent interview: an urban beekeeper",
+    "min": 11
+   },
+   {
+    "title": "Assessment interview: a different project",
+    "min": 6
+   }
+  ]
+ },
+ "band1-review": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided language review",
+    "min": 11
+   },
+   {
+    "title": "Independent review reflection",
+    "min": 13
+   },
+   {
+    "title": "Assessment discussion",
+    "min": 9
+   }
+  ]
+ },
+ "band2-listening-mcq": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "A course booking",
+    "min": 6
+   },
+   {
+    "title": "A repair appointment",
+    "min": 11
+   },
+   {
+    "title": "A room reservation",
+    "min": 8
+   }
+  ]
+ },
+ "band2-listening-maps": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "A centre orientation",
+    "min": 6
+   },
+   {
+    "title": "A park tour",
+    "min": 10
+   },
+   {
+    "title": "Facilities matching",
+    "min": 7
+   }
+  ]
+ },
+ "band2-listening-form-completion": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Research planning",
+    "min": 6
+   },
+   {
+    "title": "A student project discussion",
+    "min": 12
+   },
+   {
+    "title": "A short academic talk",
+    "min": 8
+   }
+  ]
+ },
+ "band2-reading-tfng": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: True/False/Not Given and Yes/No/Not Given",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: True/False/Not Given and Yes/No/Not Given",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: True/False/Not Given and Yes/No/Not Given",
+    "min": 15
+   }
+  ]
+ },
+ "band2-reading-headings": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Headings, Information and Features",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Headings, Information and Features",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Headings, Information and Features",
+    "min": 15
+   }
+  ]
+ },
+ "band2-reading-mcq": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Multiple Choice, Inference and Time Management",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Multiple Choice, Inference and Time Management",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Multiple Choice, Inference and Time Management",
+    "min": 15
+   }
+  ]
+ },
+ "band2-writing-line-graphs": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided graph overview",
+    "min": 13
+   },
+   {
+    "title": "Independent line-graph report",
+    "min": 23
+   },
+   {
+    "title": "Assessment: a new bar chart",
+    "min": 23
+   }
+  ]
+ },
+ "band2-writing-bar-pie": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided table comparisons",
+    "min": 13
+   },
+   {
+    "title": "Independent pie-chart report",
+    "min": 23
+   },
+   {
+    "title": "Assessment table report",
+    "min": 23
+   }
+  ]
+ },
+ "band2-writing-letter": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided map overview",
+    "min": 13
+   },
+   {
+    "title": "Independent map report",
+    "min": 23
+   },
+   {
+    "title": "Assessment: process report",
+    "min": 23
+   }
+  ]
+ },
+ "band2-writing-opinion": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided argument paragraph",
+    "min": 13
+   },
+   {
+    "title": "Independent full Task 2",
+    "min": 43
+   },
+   {
+    "title": "Assessment: opinion essay",
+    "min": 43
+   }
+  ]
+ },
+ "band2-writing-problem-solution": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided argument paragraph",
+    "min": 13
+   },
+   {
+    "title": "Independent full Task 2",
+    "min": 43
+   },
+   {
+    "title": "Assessment: full two-part essay",
+    "min": 43
+   }
+  ]
+ },
+ "band2-writing-cohesion": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: Coherence and purposeful paragraphing",
+    "min": 13
+   },
+   {
+    "title": "Independent paragraph: Coherence and purposeful paragraphing",
+    "min": 13
+   },
+   {
+    "title": "Transfer assessment: Coherence and purposeful paragraphing",
+    "min": 13
+   }
+  ]
+ },
+ "band2-speaking-cue-card": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided response",
+    "min": 9
+   },
+   {
+    "title": "Independent response",
+    "min": 11
+   },
+   {
+    "title": "Transfer assessment",
+    "min": 9
+   }
+  ]
+ },
+ "band2-speaking-describe": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided response",
+    "min": 6
+   },
+   {
+    "title": "Independent response",
+    "min": 11
+   },
+   {
+    "title": "Transfer assessment",
+    "min": 9
+   }
+  ]
+ },
+ "band2-speaking-integrated": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided response",
+    "min": 9
+   },
+   {
+    "title": "Independent response",
+    "min": 9
+   },
+   {
+    "title": "Transfer assessment",
+    "min": 9
+   }
+  ]
+ },
+ "band2-grammar-tenses": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: Accurate time reference in academic reporting",
+    "min": 13
+   },
+   {
+    "title": "Independent paragraph: Accurate time reference in academic reporting",
+    "min": 13
+   },
+   {
+    "title": "Transfer assessment: Accurate time reference in academic reporting",
+    "min": 13
+   }
+  ]
+ },
+ "band2-grammar-complex": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: Complex clauses that preserve meaning",
+    "min": 13
+   },
+   {
+    "title": "Independent paragraph: Complex clauses that preserve meaning",
+    "min": 13
+   },
+   {
+    "title": "Transfer assessment: Complex clauses that preserve meaning",
+    "min": 13
+   }
+  ]
+ },
+ "band2-vocab-awl2": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading and Vocabulary: Paraphrase, Summary and Sentence Completion",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading and Vocabulary: Paraphrase, Summary and Sentence Completion",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading and Vocabulary: Paraphrase, Summary and Sentence Completion",
+    "min": 15
+   }
+  ]
+ },
+ "band2-vocab-collocations": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: Precise comparisons and collocations",
+    "min": 13
+   },
+   {
+    "title": "Independent paragraph: Precise comparisons and collocations",
+    "min": 13
+   },
+   {
+    "title": "Transfer assessment: Precise comparisons and collocations",
+    "min": 13
+   }
+  ]
+ },
+ "band2-vocab-environment": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "A lecture introduction",
+    "min": 6
+   },
+   {
+    "title": "An academic talk on urban streams",
+    "min": 12
+   },
+   {
+    "title": "A lecture on reusable packaging",
+    "min": 8
+   }
+  ]
+ },
+ "band2-vocab-technology": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: Two-part questions and technology arguments",
+    "min": 13
+   },
+   {
+    "title": "Independent full advantages/disadvantages essay",
+    "min": 43
+   },
+   {
+    "title": "Transfer assessment: Two-part questions and technology arguments",
+    "min": 13
+   }
+  ]
+ },
+ "band2-mistakes-prepositions": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: Prepositions, rates and evidence",
+    "min": 13
+   },
+   {
+    "title": "Independent paragraph: Prepositions, rates and evidence",
+    "min": 13
+   },
+   {
+    "title": "Transfer assessment: Prepositions, rates and evidence",
+    "min": 13
+   }
+  ]
+ },
+ "band2-mistakes-countable": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided paragraph: Countability and accurate academic vocabulary",
+    "min": 13
+   },
+   {
+    "title": "Independent paragraph: Countability and accurate academic vocabulary",
+    "min": 13
+   },
+   {
+    "title": "Transfer assessment: Countability and accurate academic vocabulary",
+    "min": 13
+   }
+  ]
+ },
+ "band2-practice-reading": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Evidence-Based Mixed-Question Practice",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Evidence-Based Mixed-Question Practice",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Evidence-Based Mixed-Question Practice",
+    "min": 15
+   }
+  ]
+ },
+ "band2-review": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided review",
+    "min": 13
+   },
+   {
+    "title": "Independent improvement plan",
+    "min": 13
+   },
+   {
+    "title": "Assessment reflection",
+    "min": 9
+   }
+  ]
+ },
+ "band3-listening-section3": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided exchange",
+    "min": 5
+   },
+   {
+    "title": "Independent short exchanges",
+    "min": 9
+   },
+   {
+    "title": "Assessment exchange",
+    "min": 5
+   }
+  ]
+ },
+ "band3-listening-lecture": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided academic talk",
+    "min": 5
+   },
+   {
+    "title": "Independent academic talk",
+    "min": 9
+   },
+   {
+    "title": "Assessment academic talk",
+    "min": 5
+   }
+  ]
+ },
+ "band3-listening-multiple-speakers": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided campus conversation",
+    "min": 5
+   },
+   {
+    "title": "Independent conversation",
+    "min": 10
+   },
+   {
+    "title": "Assessment conversation",
+    "min": 5
+   }
+  ]
+ },
+ "band3-reading-summary-completion": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided missing-letter completion",
+    "min": 13
+   },
+   {
+    "title": "Independent Complete the Words",
+    "min": 13
+   },
+   {
+    "title": "Assessment missing-letter completion",
+    "min": 13
+   }
+  ]
+ },
+ "band3-reading-matching-features": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Read in Daily Life—Notices and Practical Conditions",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Read in Daily Life—Notices and Practical Conditions",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Read in Daily Life—Notices and Practical Conditions",
+    "min": 15
+   }
+  ]
+ },
+ "band3-reading-flowchart": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Academic Passages, Evidence and Author Purpose",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Academic Passages, Evidence and Author Purpose",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Academic Passages, Evidence and Author Purpose",
+    "min": 15
+   }
+  ]
+ },
+ "band3-writing-multiple-charts": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided discussion extension",
+    "min": 13
+   },
+   {
+    "title": "Independent Academic Discussion",
+    "min": 13
+   },
+   {
+    "title": "Assessment: a fresh academic discussion",
+    "min": 13
+   }
+  ]
+ },
+ "band3-writing-maps-processes": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided task planning",
+    "min": 13
+   },
+   {
+    "title": "Independent Write an Email",
+    "min": 10
+   },
+   {
+    "title": "Assessment: a fresh email",
+    "min": 10
+   }
+  ]
+ },
+ "band3-writing-discussion": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: agreement and embedded clauses",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: agreement and embedded clauses",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: agreement and embedded clauses",
+    "min": 13
+   }
+  ]
+ },
+ "band3-writing-advantages": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: statements and questions",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: statements and questions",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: statements and questions",
+    "min": 13
+   }
+  ]
+ },
+ "band3-writing-task-response": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided task planning",
+    "min": 13
+   },
+   {
+    "title": "Independent Email task fulfilment",
+    "min": 10
+   },
+   {
+    "title": "Assessment: a fresh email",
+    "min": 10
+   }
+  ]
+ },
+ "band3-writing-formality": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided task planning",
+    "min": 13
+   },
+   {
+    "title": "Independent Academic Discussion development",
+    "min": 13
+   },
+   {
+    "title": "Assessment: a fresh academic discussion",
+    "min": 13
+   }
+  ]
+ },
+ "band3-speaking-part3": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided repetition",
+    "min": 6
+   },
+   {
+    "title": "Independent seven-sentence set",
+    "min": 6
+   },
+   {
+    "title": "Transfer repetition assessment",
+    "min": 6
+   }
+  ]
+ },
+ "band3-speaking-opinions": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided interview",
+    "min": 6
+   },
+   {
+    "title": "Independent four-question interview",
+    "min": 6
+   },
+   {
+    "title": "Transfer interview assessment",
+    "min": 6
+   }
+  ]
+ },
+ "band3-speaking-toefl4": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided repetition",
+    "min": 6
+   },
+   {
+    "title": "Independent seven-sentence set",
+    "min": 6
+   },
+   {
+    "title": "Transfer repetition assessment",
+    "min": 6
+   }
+  ]
+ },
+ "band3-grammar-conditionals": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: conditions and indirect questions",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: conditions and indirect questions",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: conditions and indirect questions",
+    "min": 13
+   }
+  ]
+ },
+ "band3-grammar-passive": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: active, passive and clear reference",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: active, passive and clear reference",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: active, passive and clear reference",
+    "min": 13
+   }
+  ]
+ },
+ "band3-vocab-awl3": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading and Vocabulary: Word Families, Evidence and Hedging",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading and Vocabulary: Word Families, Evidence and Hedging",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading and Vocabulary: Word Families, Evidence and Hedging",
+    "min": 15
+   }
+  ]
+ },
+ "band3-vocab-health": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Health Research, Comparisons and Causal Limits",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Health Research, Comparisons and Causal Limits",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Health Research, Comparisons and Causal Limits",
+    "min": 15
+   }
+  ]
+ },
+ "band3-vocab-education": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided announcement",
+    "min": 6
+   },
+   {
+    "title": "Independent campus announcement",
+    "min": 10
+   },
+   {
+    "title": "Assessment announcement",
+    "min": 5
+   }
+  ]
+ },
+ "band3-vocab-work": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Daily-Life Messages and Workplace Inference",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Daily-Life Messages and Workplace Inference",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Daily-Life Messages and Workplace Inference",
+    "min": 15
+   }
+  ]
+ },
+ "band3-paraphrasing": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided interview",
+    "min": 6
+   },
+   {
+    "title": "Independent four-question interview",
+    "min": 6
+   },
+   {
+    "title": "Transfer interview assessment",
+    "min": 6
+   }
+  ]
+ },
+ "band3-error-analysis": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: meaning-preserving revision",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: meaning-preserving revision",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: meaning-preserving revision",
+    "min": 13
+   }
+  ]
+ },
+ "band3-practice-essay": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided task planning",
+    "min": 13
+   },
+   {
+    "title": "Independent Timed Email and Discussion transfer",
+    "min": 13
+   },
+   {
+    "title": "Assessment: a fresh email",
+    "min": 10
+   }
+  ]
+ },
+ "band3-review": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided format and evidence check",
+    "min": 13
+   },
+   {
+    "title": "Independent evidence-based plan",
+    "min": 13
+   },
+   {
+    "title": "Assessment: fresh interview",
+    "min": 6
+   }
+  ]
+ },
+ "band4-listening-accents": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided correction",
+    "min": 5
+   },
+   {
+    "title": "Independent workplace induction",
+    "min": 14
+   },
+   {
+    "title": "Assessment: a changed appointment",
+    "min": 6
+   }
+  ]
+ },
+ "band4-listening-inference": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided attitude",
+    "min": 5
+   },
+   {
+    "title": "Independent discussion",
+    "min": 9
+   },
+   {
+    "title": "Assessment: a new speaker",
+    "min": 5
+   }
+  ]
+ },
+ "band4-listening-distractors": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided changed plan",
+    "min": 5
+   },
+   {
+    "title": "Independent service conversation",
+    "min": 11
+   },
+   {
+    "title": "Assessment: booking conditions",
+    "min": 5
+   }
+  ]
+ },
+ "band4-reading-writers-views": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Identifying Writer's Views",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Identifying Writer's Views",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Identifying Writer's Views",
+    "min": 15
+   }
+  ]
+ },
+ "band4-reading-difficult-texts": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Dealing with Difficult Texts",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Dealing with Difficult Texts",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Dealing with Difficult Texts",
+    "min": 15
+   }
+  ]
+ },
+ "band4-reading-time-pressure": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Reading: Time Pressure Strategies",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Reading: Time Pressure Strategies",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Reading: Time Pressure Strategies",
+    "min": 15
+   }
+  ]
+ },
+ "band4-writing-sophisticated": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided formal letter",
+    "min": 23
+   },
+   {
+    "title": "Independent semi-formal letter",
+    "min": 23
+   },
+   {
+    "title": "Assessment informal letter",
+    "min": 23
+   }
+  ]
+ },
+ "band4-writing-complex-comparisons": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: IELTS General Reading: Workplace & Public Notices Masterclass",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: IELTS General Reading: Workplace & Public Notices Masterclass",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: IELTS General Reading: Workplace & Public Notices Masterclass",
+    "min": 15
+   }
+  ]
+ },
+ "band4-writing-complex-ideas": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided position paragraph",
+    "min": 13
+   },
+   {
+    "title": "Independent full Task 2",
+    "min": 43
+   },
+   {
+    "title": "Assessment: fresh argument",
+    "min": 13
+   }
+  ]
+ },
+ "band4-writing-lexical-resource": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: Lexical precision and natural register",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: Lexical precision and natural register",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: Lexical precision and natural register",
+    "min": 13
+   }
+  ]
+ },
+ "band4-writing-grammatical-range": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: Grammatical range with control",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: Grammatical range with control",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: Grammatical range with control",
+    "min": 13
+   }
+  ]
+ },
+ "band4-writing-band8-essay": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided argument analysis",
+    "min": 13
+   },
+   {
+    "title": "Independent full essay",
+    "min": 43
+   },
+   {
+    "title": "Assessment: fresh paragraph comparison",
+    "min": 13
+   }
+  ]
+ },
+ "band4-speaking-storytelling": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided rehearsal",
+    "min": 9
+   },
+   {
+    "title": "Independent spoken response",
+    "min": 11
+   },
+   {
+    "title": "Transfer assessment",
+    "min": 9
+   }
+  ]
+ },
+ "band4-speaking-abstract-topics": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided rehearsal",
+    "min": 9
+   },
+   {
+    "title": "Independent spoken response",
+    "min": 9
+   },
+   {
+    "title": "Transfer assessment",
+    "min": 9
+   }
+  ]
+ },
+ "band4-speaking-pronunciation": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided rehearsal",
+    "min": 9
+   },
+   {
+    "title": "Independent spoken response",
+    "min": 9
+   },
+   {
+    "title": "Transfer assessment",
+    "min": 9
+   }
+  ]
+ },
+ "band4-grammar-inversion": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: Inversion and cleft sentences without forced complexity",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: Inversion and cleft sentences without forced complexity",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: Inversion and cleft sentences without forced complexity",
+    "min": 13
+   }
+  ]
+ },
+ "band4-grammar-participles": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided sentence building: Participle clauses and unambiguous subjects",
+    "min": 13
+   },
+   {
+    "title": "Independent sentence building: Participle clauses and unambiguous subjects",
+    "min": 13
+   },
+   {
+    "title": "Transfer sentence assessment: Participle clauses and unambiguous subjects",
+    "min": 13
+   }
+  ]
+ },
+ "band4-vocab-awl4": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Vocabulary: AWL Sublists 4-5",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Vocabulary: AWL Sublists 4-5",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Vocabulary: AWL Sublists 4-5",
+    "min": 15
+   }
+  ]
+ },
+ "band4-vocab-science": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Vocabulary: Topic-Specific — Science & Research",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Vocabulary: Topic-Specific — Science & Research",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Vocabulary: Topic-Specific — Science & Research",
+    "min": 15
+   }
+  ]
+ },
+ "band4-vocab-globalization": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: Vocabulary: Topic-Specific — Globalization",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: Vocabulary: Topic-Specific — Globalization",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: Vocabulary: Topic-Specific — Globalization",
+    "min": 15
+   }
+  ]
+ },
+ "band4-vocab-idioms": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided rehearsal",
+    "min": 9
+   },
+   {
+    "title": "Independent spoken response",
+    "min": 9
+   },
+   {
+    "title": "Transfer assessment",
+    "min": 9
+   }
+  ]
+ },
+ "band4-mock-ielts-listening": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided checkpoint: hours and plan labelling",
+    "min": 10
+   },
+   {
+    "title": "Independent academic talk",
+    "min": 8
+   },
+   {
+    "title": "Assessment: a new announcement",
+    "min": 6
+   }
+  ]
+ },
+ "band4-mock-toefl-reading": {
+  "learn": 14,
+  "tasks": [
+   {
+    "title": "Guided evidence reading: General Training reading",
+    "min": 10
+   },
+   {
+    "title": "Independent passage: General Training reading",
+    "min": 15
+   },
+   {
+    "title": "Transfer assessment: General Training reading",
+    "min": 15
+   }
+  ]
+ },
+ "band4-exam-day-strategies": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided logistics check",
+    "min": 13
+   },
+   {
+    "title": "Independent final-day plan",
+    "min": 13
+   },
+   {
+    "title": "Assessment: explain a contingency",
+    "min": 9
+   }
+  ]
+ },
+ "band4-review": {
+  "learn": 15,
+  "tasks": [
+   {
+    "title": "Guided evidence review",
+    "min": 13
+   },
+   {
+    "title": "Independent preparation plan",
+    "min": 13
+   },
+   {
+    "title": "Assessment reflection",
+    "min": 9
+   }
+  ]
+ },
+ "route:a2-about-you": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:a2-everyday-messages": {
+  "learn": 30,
+  "tasks": []
+ },
+ "route:a2-past-simple": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:a2-plans": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:a2-key-reading": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:a2-key-listening": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:a2-key-writing-email": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:a2-key-speaking": {
+  "learn": 30,
+  "tasks": []
+ },
+ "route:a2-key-story": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:a2-comparing": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:a2-key-exam-rw": {
+  "learn": 45,
+  "tasks": []
+ },
+ "route:a2-key-exam-ls": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:a1-alphabet-numbers": {
+  "learn": 30,
+  "tasks": []
+ },
+ "route:a1-daily-routine": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:a1-there-is-places": {
+  "learn": 30,
+  "tasks": []
+ },
+ "route:a1-can-abilities": {
+  "learn": 30,
+  "tasks": []
+ },
+ "route:a1-food-shopping": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:a1-right-now": {
+  "learn": 30,
+  "tasks": []
+ },
+ "route:a1-was-were": {
+  "learn": 30,
+  "tasks": []
+ },
+ "route:a1-people-things": {
+  "learn": 30,
+  "tasks": []
+ },
+ "route:b1-past-stories": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b1-practical-messages": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:b1-present-perfect": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b1-opinions": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:b1-prelim-reading": {
+  "learn": 45,
+  "tasks": []
+ },
+ "route:b1-prelim-listening": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b1-prelim-email": {
+  "learn": 45,
+  "tasks": []
+ },
+ "route:b1-prelim-photo": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:b1-prelim-article-story": {
+  "learn": 45,
+  "tasks": []
+ },
+ "route:b1-conditionals": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b1-prelim-discussion": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b1-prelim-exam-day": {
+  "learn": 45,
+  "tasks": []
+ },
+ "route:b2-narrative-tenses": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b2-passive-causative": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:b2-reported-speech": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b2-conditionals-wishes": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b2-first-use-of-english": {
+  "learn": 45,
+  "tasks": []
+ },
+ "route:b2-first-listening": {
+  "learn": 40,
+  "tasks": []
+ },
+ "route:b2-first-essay": {
+  "learn": 45,
+  "tasks": []
+ },
+ "route:b2-first-speaking": {
+  "learn": 35,
+  "tasks": []
+ },
+ "route:b2-first-part2": {
+  "learn": 45,
+  "tasks": []
+ },
+ "route:b2-first-exam-day": {
+  "learn": 45,
+  "tasks": []
+ }
+}

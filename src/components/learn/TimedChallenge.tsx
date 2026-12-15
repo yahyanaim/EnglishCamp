@@ -1,5 +1,6 @@
 "use client";
 
+import { shuffled } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useEffect, useCallback } from "react";
@@ -39,7 +40,7 @@ function generateQuestions(): ChallengeQ[] {
     { type: "preposition", question: "I'll see you ___ Monday.", options: ["on", "in", "at", "for"], correct: 0, explanation: "on + day of the week" },
     { type: "preposition", question: "The meeting is ___ 3 pm.", options: ["at", "in", "on", "by"], correct: 0, explanation: "at + specific time" },
   ];
-  return pool.sort(() => Math.random() - 0.5);
+  return shuffled(pool).map((q) => { const options = shuffled(q.options); return { ...q, options, correct: options.indexOf(q.options[q.correct]) }; });
 }
 
 const DURATION = 60;

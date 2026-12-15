@@ -20,7 +20,7 @@ test('M5: every block of every plan opens a real page or a real item',()=>{
  for(const l of LEVELS)for(const s of plan(l).sessions){
   if(s.kind!=='study')continue;
   assert.equal(s.parts.length,4,'four blocks');assert.equal(s.href,s.parts[1].href,'the session opens its main lesson');
-  for(const p of s.parts){
+  for(const p of s.parts.flatMap(b=>[b,...(b.steps||[])])){
    assert.ok(p.title&&p.href.startsWith('/'),'block has a title and an internal address');
    if(/^\/(study-plan\/lesson|levels)\//.test(p.href))continue;
    const m=p.href.match(/^\/([a-z0-9-]+)(?:\?(lesson|scenario|task|trainer|topic)=([a-z0-9-]+)|#([a-z0-9-]+))?$/);
@@ -38,9 +38,12 @@ test('M5: no page repeats inside a week; a gap note marks every fallback',()=>{
  for(const l of LEVELS){
   const weeks=new Map();
   for(const s of plan(l).sessions)for(const p of s.parts||[]){
-   if(/^\/(review|flashcards|daily-challenge|weak-areas|vocabulary|my-notes)$/.test(p.href))continue;
-   const w=weeks.get(s.week)||new Set();assert.ok(!w.has(p.href),`${l} week ${s.week} repeats ${p.href}`);w.add(p.href);weeks.set(s.week,w);
    if(!/[?#]/.test(p.href)&&p.key==='main')assert.ok(p.gap||/^\/(study-plan|levels)\//.test(p.href),'a section page as main lesson carries a gap note');
+   // Practice steps count too; a module's own practice tab may come back when the module continues in a later session.
+   for(const href of new Set([p.href,...(p.steps||[]).map(x=>x.href)])){
+    if(/^\/(review|flashcards|daily-challenge|weak-areas|vocabulary|my-notes|text-analyzer|pronunciation)$/.test(href)||/^\/levels\/[^#]+#practice$/.test(href))continue;
+    const w=weeks.get(s.week)||new Set();assert.ok(!w.has(href),`${l} week ${s.week} repeats ${href}`);w.add(href);weeks.set(s.week,w);
+   }
   }
  }
 });
@@ -101,4 +104,32 @@ test('vocabulary topics have a CEFR level, and plans open them only at the learn
     }
     if (order.indexOf(l) >= order.indexOf('B1')) assert.ok(opened > 0, `${l} plans open topic words`);
   }
+});
+
+test('1b: every session holds about 90 minutes of study, worked out from its pages (72–108)',()=>{
+ const {sessionEstimate}=require('../src/lib/planLinks.ts'),{buildExamRoute}=require('../src/lib/examRoute.ts'),{defaultExamDate}=require('../src/lib/examSchedule.ts');
+ const exam=e=>buildExamRoute({id:'exam-plan-0001',updatedAt:'2026-12-10T10:00:00Z',kind:'exam',exam:e,startDate:'2027-01-04',examDate:defaultExamDate('2027-01-04'),time:'18:00',restDay:0,startingLevel:'B1',levelSource:'cefr'});
+ const plans={'General English B1':plan('B1'),'General English A1':plan('A1'),'IELTS Academic':exam('ielts-academic'),'TOEFL iBT':exam('toefl-ibt'),'B2 First':exam('b2-first')};
+ for(const [name,r] of Object.entries(plans))for(const s of r.sessions.filter(x=>x.parts)){
+  const t=sessionEstimate(s.parts),practice=s.parts.find(p=>p.key==='practice');
+  assert.ok(t>=72&&t<=108,`${name} week ${s.week} ${s.title}: ${t} min`);
+  assert.ok(practice.steps.length>=1&&practice.steps.every(x=>x.minutes>0),'the practice block lists timed activities');
+  assert.equal(practice.href,practice.steps[0].href,'the practice block opens its first activity');
+ }
+});
+
+test('1b: exam calendars keep to the course: module sessions carry all the module tasks, and other sessions revisit them first',()=>{
+ const {buildExamRoute,examModules}=require('../src/lib/examRoute.ts'),{defaultExamDate}=require('../src/lib/examSchedule.ts'),{moduleTime}=require('../src/lib/planLinks.ts');
+ for(const e of ['ielts-academic','toefl-ibt']){
+  const r=buildExamRoute({id:'exam-plan-0001',updatedAt:'2026-12-10T10:00:00Z',kind:'exam',exam:e,startDate:'2027-01-04',examDate:defaultExamDate('2027-01-04'),time:'18:00',restDay:0,startingLevel:'B1',levelSource:'cefr'});
+  const study=r.sessions.filter(s=>s.kind==='study'&&s.parts);
+  for(const m of examModules(e)){
+   const time=moduleTime(m.key.replace(/^course:/,''));assert.ok(time&&time.tasks.length,'timing for '+m.key);
+   // Every task after the guided one appears once: in the module's own session or a session that continues it.
+   const titles=study.flatMap(s=>s.parts.flatMap(p=>[p.title,...(p.steps||[]).map(x=>x.title)]));
+   for(const t of time.tasks.slice(1))assert.ok(titles.some(x=>x.includes(t.title)&&x.includes(m.title)),`${m.title}: ${t.title} is scheduled`);
+  }
+  const fromCourse=study.filter(s=>/^\/levels\//.test(s.parts[1].href)).length;
+  assert.ok(fromCourse/study.length>=0.7,`${e}: ${fromCourse}/${study.length} sessions open a course module`);
+ }
 });

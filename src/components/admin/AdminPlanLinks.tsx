@@ -19,17 +19,17 @@ const FILTERS=[{key:'all',label:'All links'},{key:'gap',label:'Not linked yet'},
 type Row={week:number;day:string;session:string;block:PlanBlock;status:'ok'|'broken';reason:string;waiting:boolean};
 const PAGE_SIZE=40;
 /** Pages a plan block may open without an item ID. */
-const SECTION_PAGES=new Set(['/review','/flashcards','/daily-challenge','/weak-areas','/vocabulary','/my-notes','/english-coach','/pronunciation','/useful-phrases','/picture-description','/conversation','/writing','/letter-writing','/essay-templates','/reading','/listening','/listening-lab','/shadowing-english','/practice','/grammar','/mock-exam']);
+const SECTION_PAGES=new Set(['/text-analyzer','/review','/flashcards','/daily-challenge','/weak-areas','/vocabulary','/my-notes','/english-coach','/pronunciation','/useful-phrases','/picture-description','/conversation','/writing','/letter-writing','/essay-templates','/reading','/listening','/listening-lab','/shadowing-english','/practice','/grammar','/mock-exam']);
 
 function check(href:string,hidden:Set<string>):{status:'ok'|'broken';reason:string}{
  const has=(kind:keyof typeof PLAN_CATALOGUE,id:string)=>PLAN_CATALOGUE[kind].some(i=>i.id===id);
- const m=href.match(/^\/([a-z-]+)(?:\?(?:lesson|scenario|task|trainer)=([a-z0-9-]+)|#([a-z0-9-]+))?$/);
+ const m=href.match(/^\/([a-z-]+)(?:\?(?:lesson|scenario|task|trainer|topic)=([a-z0-9-]+)|#([a-z0-9-]+))?$/);
  if(href.startsWith('/study-plan/lesson/')||href.startsWith('/levels/'))return{status:'ok',reason:''};
  if(!m)return{status:'broken',reason:'Unknown address'};
  const[,page,id,anchor]=m;
  if(!id&&!anchor)return SECTION_PAGES.has('/'+page)?{status:'ok',reason:''}:{status:'broken',reason:'Unknown page'};
  const key=id||anchor;
- const kind=({reading:'reading',listening:'listening',grammar:'grammar',conversation:'conversation','shadowing-english':'shadowing',writing:'writing'} as const)[page as 'reading'];
+ const kind=({reading:'reading',listening:'listening',grammar:'grammar',conversation:'conversation','shadowing-english':'shadowing',writing:'writing','topic-vocabulary':'vocabulary'} as const)[page as 'reading'];
  if(page==='practice')return Object.values(TRAINER_POOLS).flat().some(t=>t.id===key)?{status:'ok',reason:''}:{status:'broken',reason:'Trainer not found'};
  if(!kind||!has(kind,key))return{status:'broken',reason:'Item not found'};
  if(hidden.has(key))return{status:'broken',reason:'Hidden in Content'};
@@ -47,7 +47,7 @@ export function AdminPlanLinks(){
  const hidden=useMemo(()=>new Set((content.data?.library||[]).filter(i=>i.status==='hidden'&&i.defaultStatus!=='review').map(i=>i.id)),[content.data]);
  const paused=useMemo(()=>new Map<string,{pausedAt:number;note:string}>((data?.paused||[]).map((p:{href:string;pausedAt:number;note:string})=>[p.href,p])),[data]);
  const route=useMemo(()=>buildSixMonthRoute({id:'admin-plan-'+start,updatedAt:'2026-01-01T00:00:00Z',startDate:'2027-01-04',time:'18:00',goal:'everyday',startingLevel:start,weeks:26,minutes:90,format:FIXED_PLAN_FORMAT,restDay:0,days:studyDaysWithout(0)}),[start]);
- const rows:Row[]=useMemo(()=>route.sessions.flatMap(s=>(s.parts||[]).map(block=>({week:s.week,day:DAY[(s.start.getDay()+6)%7],session:s.title,block,waiting:!!block.reviewId&&waiting.has(block.reviewId),...check(block.href,hidden)}))),[route,hidden,waiting]);
+ const rows:Row[]=useMemo(()=>route.sessions.flatMap(s=>(s.parts||[]).flatMap(b=>[b,...(b.steps||[]).slice(b.steps&&b.steps[0].href===b.href?1:0).map((x):PlanBlock=>({...x,key:b.key,label:'Practice activity'}))]).map(block=>({week:s.week,day:DAY[(s.start.getDay()+6)%7],session:s.title,block,waiting:!!block.reviewId&&waiting.has(block.reviewId),...check(block.href,hidden)}))),[route,hidden,waiting]);
  const gaps=rows.filter(r=>r.block.gap),broken=rows.filter(r=>r.status==='broken'),pausedRows=rows.filter(r=>paused.has(r.block.href));
  const shown=rows.filter(r=>(!week||r.week===week)&&(filter==='all'||(filter==='gap'?!!r.block.gap:filter==='review'?r.waiting:filter==='broken'?r.status==='broken':paused.has(r.block.href))));
  const report=useMemo(()=>{const m=new Map<string,number>();for(const r of gaps)m.set(r.block.gap!,(m.get(r.block.gap!)||0)+1);return Array.from(m.entries()).sort((a,b)=>b[1]-a[1]);},[gaps]);

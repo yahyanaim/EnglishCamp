@@ -1,12 +1,14 @@
 "use client";
-import { useState } from "react";
+import { mixChoice } from "@/lib/choiceOrder";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import type { QuizQuestion } from "@/data/types";
 import { CheckCircle, XCircle } from "lucide-react";
 
 interface Props { question: QuizQuestion; onAnswer: (correct: boolean) => void; }
 
-export function QuestionCard({ question, onAnswer }: Props) {
+export function QuestionCard({ question: bank, onAnswer }: Props) {
+  const question = useMemo(() => mixChoice(bank, bank.id), [bank]);
   const [selected, setSelected] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
 

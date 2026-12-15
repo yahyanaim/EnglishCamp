@@ -1,4 +1,5 @@
 "use client";
+import { drawQuestions } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useEffect } from "react";
@@ -37,7 +38,7 @@ export function CollocationTrainer() {
   const [total, setTotal] = useState(0);
   const [done, setDone] = useState(false);
 
-  useEffect(() => { setPool([...ITEMS].sort(() => Math.random() - 0.5).slice(0, 12)); }, []);
+  useEffect(() => { setPool(drawQuestions(ITEMS, 12)); }, []);
 
   const current = pool[index];
   if (!current && !done) return null;
@@ -57,7 +58,7 @@ export function CollocationTrainer() {
   }
 
   function handleRestart() {
-    setPool([...ITEMS].sort(() => Math.random() - 0.5).slice(0, 12));
+    setPool(drawQuestions(ITEMS, 12));
     setIndex(0); setSelected(null); setScore(0); setTotal(0); setDone(false);
   }
 

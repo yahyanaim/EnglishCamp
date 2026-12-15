@@ -1,5 +1,6 @@
 "use client";
 
+import { drawQuestions } from "@/lib/choiceOrder";
 import { LearningArt } from "@/components/brand/LearningArt";
 import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useEffect } from "react";
@@ -20,7 +21,7 @@ export function WordOrderTrainer() {
   const [current, setCurrent] = useState(0); const [score, setScore] = useState(0); const [total, setTotal] = useState(0);
   const [selected, setSelected] = useState<string | null>(null); const [answered, setAnswered] = useState(false); const [correct, setCorrect] = useState(false); const [done, setDone] = useState(false);
 
-  useEffect(() => { setPool([...WO].sort(() => Math.random() - 0.5)); }, []);
+  useEffect(() => { setPool(drawQuestions(WO, WO.length)); }, []);
 
   const item = pool[current];
 
@@ -38,7 +39,7 @@ export function WordOrderTrainer() {
     setCurrent((c) => c + 1); setSelected(null); setAnswered(false); setCorrect(false);
   }
 
-  function restart() { setPool([...WO].sort(() => Math.random() - 0.5)); setCurrent(0); setScore(0); setTotal(0); setSelected(null); setAnswered(false); setCorrect(false); setDone(false); }
+  function restart() { setPool(drawQuestions(WO, WO.length)); setCurrent(0); setScore(0); setTotal(0); setSelected(null); setAnswered(false); setCorrect(false); setDone(false); }
 
   if (done) return <div data-practice-surface="result" className="practice-card text-center py-8"><LearningArt name="🏆" size={36} className=" block mb-3" /><h3 className="text-xl font-display font-extrabold text-[var(--color-text-primary)] mb-1">Word Order Done!</h3><p className="text-lg font-display font-extrabold text-[var(--color-text-link)]">{score}/{total}</p><PracticeButton onClick={restart} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all mt-4">Play Again <LearningArt name="🔄" size={16} /></PracticeButton></div>;
   if (!item) return null;

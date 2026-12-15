@@ -39,7 +39,7 @@
     },
     "src/app/conversation/page.tsx": {
       "before": "b72ab5258bd307ef13e17976d3b42e8d1b3641c22fd124dbbdb7c5f04253cf9e",
-      "after": "c93db61d13ad3a200ae185855f157b3baadfd5f3c269276f1c62c727ebc71716"
+      "after": "6eae15b8ca1e7f94635a68e837f1ec1c958acd3c5e8fed6c9a38889c0ee61505"
     },
     "src/app/custom-flashcards/page.tsx": {
       "before": "cdffb351277f08adc3b0bc36735074d832e873ca34f05f9cb205028268c26ce1",
@@ -55,7 +55,7 @@
     },
     "src/app/daily-challenge/page.tsx": {
       "before": "e4b37ffbdaa2b9357cb6204c1b33b253653491be4d0bfa024a262e4a9b28d2cd",
-      "after": "376322e3b48c4d74d93dfa1b41f1eeb1bac0548e2a3b8a63bc5db0424c8fd8e0"
+      "after": "577563ea4e9e164b34da5a0160cc1c9058237e708d8d11e2923f62ac5a5f4488"
     },
     "src/app/dashboard/page.tsx": {
       "before": "a898f5ef7c4c7e66ec81475d0ebe79b0ea49f173c3377fdef8ade26dcaeb6924",
@@ -527,15 +527,15 @@
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "d511f6f389069b167423139f85723fb8d5b5a7bc30c664b09b50213534bd88cd",
-      "after": "0dd2106e7e3b7d22727cdfce46b1a8803516e6d38b41b3f96517c46e92585633"
+      "after": "051cb0f96c69c1593993b97779cc39184d2a604190f229b4533e1865fc5ef130"
     },
     "src/components/learn/ClozeTextTrainer.tsx": {
       "before": "0fd6ee42424e7392211f381fbccaaea511f43e321b4f2f281a79749dafdcac75",
-      "after": "c4dfa7e464aab4c3f44a8d415a5130e86eed2567f1e653deb48c29f24f4d82c9"
+      "after": "cd277038dd9023c525d974ab043e54e9bf5f212e9a9c50bc994e00ee2e94508a"
     },
     "src/components/learn/CollocationTrainer.tsx": {
       "before": "1ef4337fffc661759beee912c6361349efc00756e163484a21b53071c116e6b4",
-      "after": "e497c70237592662326a337f2445341433d927be1bbe39a545409c13d6f9b53e"
+      "after": "7e3c68768c7313c259596415e76c24f396f277e8ab67987d0559de445905d5a3"
     },
     "src/components/learn/ComparativeTrainer.tsx": {
       "before": "1d782a41b53f114de7e5145a37e66ac8dcb9debd4a33960bdeefc6a748e7b369",
@@ -543,7 +543,7 @@
     },
     "src/components/learn/CompoundNounTrainer.tsx": {
       "before": "357975ab95eeba3663b439ee32f503442786b8c18d221ac76aae7f3224ef71c0",
-      "after": "d4358d8da930c31fc51228d9af546bb8e4555ab7ac6ba4c1a3a1b93cc2b92168"
+      "after": "921b1a27f2efce3c1d68589614306e71aeb91598a93da6cd0c0fde8936110853"
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "d4143c5a4438848b091dde6490aa656020b218d2cd5b5eb40c98907b362e43c0",
@@ -559,11 +559,11 @@
     },
     "src/components/learn/DaCompoundsTrainer.tsx": {
       "before": "b5e4b72c097dd7c30d62c7cb41d0dbb90a472e1a81c0bc0645cb13bde82ed135",
-      "after": "c75c05b5656fa34289910bc590d54eeb0788d155057d9364b6b0e8f0895358c1"
+      "after": "7babc5e761ef7ecc380dd3fe4465a27e6c759167f90283377c2f949ad747b23c"
     },
     "src/components/learn/DialogueCompletionTrainer.tsx": {
       "before": "28e5019a34a83a2d34ffc5e77f2a09d10b2e3eccf806187c68ed6b7d5284fb23",
-      "after": "4ab22b63f7a0f9a9cd446aac250d368dc3ed1a87203285c95c7c2f66bbea6dce"
+      "after": "b9549204528b3ea99c4f2e473c4bb1bb8f47433cbdb2c76360dc5eea9bfe6c45"
     },
     "src/components/learn/Dictation.tsx": {
       "before": "631c2619162e5ed5613928d040273fff7b9c198390179990cf9bd1e7940bbbf8",
@@ -571,7 +571,7 @@
     },
     "src/components/learn/DoubleInfinitiveTrainer.tsx": {
       "before": "269259f3d417584b5b5fa4ee5137aa95942ae777ea1b4d6d9639b9404ef23eec",
-      "after": "4f3fa31f248592a49701b81c7e9cd747a14ae6f1c12ab4adf3a4b62c65d6c167"
+      "after": "eae792979fd1e3706bf0ac6fa38026aff678354afb1c34263f74e1e1fcbefae9"
     },
     "src/components/learn/ErrorReview.tsx": {
       "before": "595a33395ef72a401561c6ba638f405179145fc52cbc7e96943f3fbcd90b2199",
@@ -579,7 +579,7 @@
     },
     "src/components/learn/FalseFriendsTrainer.tsx": {
       "before": "0d21baa4d4df658c435c00247b58cdd2282fdef6df21d0d3df07a9bf7f1b01c9",
-      "after": "f183e453f4af91d65c0b58c3a5ae5a1b4c0fa7bfee21a86d9251de8a5a38ff96"
+      "after": "d766e3ba4da46e345af87e4ed382b0ce674f03d461e96793e17810ed6b8ca316"
     },
     "src/components/learn/FalseFriendsUebersetzer.tsx": {
       "before": "9c0ac2a97a98688ddc5213cc5fb90a43604a048ff2f2649c3cf8549ec9e9f6d8",
@@ -591,15 +591,15 @@
     },
     "src/components/learn/FragewörterTrainer.tsx": {
       "before": "03740f6060969b732db769ff13d432e597d3bcc89f9c0c7782d76e478fc42d32",
-      "after": "c936f6f1b3f03a1d95eb2bcc0e2f3a62de117058320a220647913d45bf7ac414"
+      "after": "d31f4deb4de60bb09d6aff18c673acd93464d62e933849fbb124a2a666d527a2"
     },
     "src/components/learn/FutureTenseTrainer.tsx": {
       "before": "65375ede24c734feda20711fa7ec63098c62b4a2ca878899059ebe131890008c",
-      "after": "4eef906fbd1fa94a93bb56b07542d0fc2d085c46e2e526d0bfc76741166b8419"
+      "after": "0d8d9693d32d84ffd33b8aa950ce4cca4caf94125530e6c08fe938d8671d5ccb"
     },
     "src/components/learn/GenitiveTrainer.tsx": {
       "before": "3b8caede9d9a3b2b084de6fbc9078549ad50c3a0ccae84fecc18d78220eb29da",
-      "after": "725d7860cc0cbfb5987c3c63466ecbce6102bed7c643163b58850a42b84f3362"
+      "after": "9eb9c98b2ef605776fc219cf086149f4edd4a96c73afd0e34edf22684acde52f"
     },
     "src/components/learn/GrammarReference.tsx": {
       "before": "a67934465a39090dc3814bd9f2047477c33cc399523d826bafb9c847e2c11a97",
@@ -615,15 +615,15 @@
     },
     "src/components/learn/IdiomsTrainer.tsx": {
       "before": "2b6485d04704ddb29f7e8092c665616da94f53fecad0927769a436d2ddf2ce8c",
-      "after": "87d1ce9bdbdfb9abce9856450beeffb5e21df53209a6851da17223e49ada19f4"
+      "after": "bb4d17a62bdcce305a5c999f3fe4972b100d9cff4fb87b36d25920ac74a5f3b9"
     },
     "src/components/learn/ImperativeTrainer.tsx": {
       "before": "2171fb1a1690b0ff51e424e42d6ba18f0fa7fc1e20a21c1dfe183e6a04ec3ab3",
-      "after": "d0e0be2dbad626914f8fbbead63016e3e42fa1abc614aa135854083fe862c5df"
+      "after": "f3a857085dc8347db727fe6a8dc1162a75e05644f655e4753b702f60d41c2801"
     },
     "src/components/learn/InfinitivMitZuTrainer.tsx": {
       "before": "e8afb7c12aca2be13a02febc8aaf470a60d6feb4ddf001bdcc55771e867d7b81",
-      "after": "8e7b9486e2a221a09115528a7becec3705e04250ead81d46fe8ecb04c2dbbb81"
+      "after": "ea6feb5d7b63f18513550c65abd79e973b5baea929a3b2a7b1f0552cefdd8f3f"
     },
     "src/components/learn/KnowledgeCheck.tsx": {
       "before": "8bb4846f88db30daf9f99b071157de72af8fab92646a7e9c28bdda5a93b22a95",
@@ -635,7 +635,7 @@
     },
     "src/components/learn/KonjunktivIITrainer.tsx": {
       "before": "e6fbf963c2a52f264a17e3f7642a1f0dc231bec440f597963cdf9c5b3b2d3045",
-      "after": "a386a866bc475bc5bf607f6526da85f775e4b21718cb614a267f752102259910"
+      "after": "5358aa2b26a4299e3dba9dc68a393948712aadbed0fe6a66df151c5a21e287de"
     },
     "src/components/learn/Korrekturlesen.tsx": {
       "before": "9724bd3970b6372c41a40da97befefa4c9a192819e9314d280e9972cdce2b222",
@@ -655,7 +655,7 @@
     },
     "src/components/learn/ModalParticlesTrainer.tsx": {
       "before": "a488d0dbea1d993ee51c60fe42de15cba751273212c6323245faaa428a047d9f",
-      "after": "a2bfc62acf7aebf59594995f410801c0a9dd9f0c39ac040e6a10e8cbb1d296f0"
+      "after": "4331edc63681dd5f11e1dedc421d089ab6c60b19dddf2f15a79893da13f176a0"
     },
     "src/components/learn/ModalVerbsTrainer.tsx": {
       "before": "6d0c5f5947bf3e211d22537785c8608993e0c4114cd69719cf0fbff247e35ce4",
@@ -671,7 +671,7 @@
     },
     "src/components/learn/NegationTrainer.tsx": {
       "before": "be2c21ecab9c68ae410de130a9bbad2b5527e2e3d2b0f56124949ab981f72a41",
-      "after": "b2b01ffc96350cafa7a976072d242aed00b67aa15b35063abbbd15e6cebd831c"
+      "after": "88ebd09f5c748144c24ea629b57eaaf8ed8618bad5c818394dad0b87fd1184ad"
     },
     "src/components/learn/NounGenderTrainer.tsx": {
       "before": "ec66600be57dec7e60e87ce137f313026a1004ebfea472cce2598d007857a0e3",
@@ -695,11 +695,11 @@
     },
     "src/components/learn/PrefixVerbsTrainer.tsx": {
       "before": "6c2b9bca01a86d608c7b442b2c6bfcaadb12407489450b298d3e030a50acec1f",
-      "after": "912e3c8ffd4d7e91954b13c470f875d05336cf67647e45f3a312a72623af06cb"
+      "after": "78a58c489a5717065d3013be2d068c398baffdce5ac0c1076ceaf2d6963c3ff5"
     },
     "src/components/learn/PrepositionalContractionsTrainer.tsx": {
       "before": "bfee30f80410ce763444d26bd05e077e798e28fd92b80dce7f3c06349942ff7c",
-      "after": "5a4d176f1b04bb45439a36aaef67522fe5195626c15904bbf4c134fae7d6713c"
+      "after": "706424b6bd50cd7ff975c9f38a21acfda18ce86f9ca4adef21f8b0927eaa7ee6"
     },
     "src/components/learn/PrepositionsTrainer.tsx": {
       "before": "798c7acec4414c69fed8578dc1af67b49bcfede6b0c3e4a8da0df2496ddb5312",
@@ -723,7 +723,7 @@
     },
     "src/components/learn/RelativeClausesTrainer.tsx": {
       "before": "6e8074bf5f16a54e99b9804f2bc30d786f644aed7ab3a9a34f69ffcb14c15862",
-      "after": "41fdae802087946980a16ddb35dde52146f871c7c9b592e64f05bfcc88868ecd"
+      "after": "827307b43b5fbdd262b4638499d91cf5a7fa6187afe459956039ab3539a42e3d"
     },
     "src/components/learn/RewendungenUebersetzer.tsx": {
       "before": "ef65043df9d51b1ce57bb80edc584891efed091e0f6716c4d56d3618f5f7f4c3",
@@ -747,7 +747,7 @@
     },
     "src/components/learn/SpellingTrainer.tsx": {
       "before": "2d431f3628d3d53d514bd2263ca9bd6cef6560c1e0d2c747247f8da885a87b6e",
-      "after": "f309039a838b0a4daa73a85de50a9610a6c23a7df6f05513a4efddbdf1e3cc37"
+      "after": "bcafba03334f74a7f26a5d143b12d2b93277932618c82edf8b13c1030ac595f8"
     },
     "src/components/learn/Sprint.tsx": {
       "before": "65e2afe8dbcd3b4761d583182cf21736426f3167a8cdfaf30c257982284bde22",
@@ -759,7 +759,7 @@
     },
     "src/components/learn/SynonymTrainer.tsx": {
       "before": "b38a41e2831586de02ef0d33ba697657934369d52f0c88b83dc3abcf789b327e",
-      "after": "8889b427eb039249bd408bd615176b779524ae0f2f265e7c9e7ba9c5658e3a78"
+      "after": "fea2f301480737e73b688900673804c89937003655306ee312b51a23f4a5af85"
     },
     "src/components/learn/TensesQuiz.tsx": {
       "before": "540b264070c36b6424cfd587a52083c57f9e071e4b2620df6c52137cbf52c5ef",
@@ -771,7 +771,7 @@
     },
     "src/components/learn/TimedChallenge.tsx": {
       "before": "e92633f362dc5406079646538c68c0cfce9dcb28e4e29387801066252233ba50",
-      "after": "c0e5899639d1280ebf8cd9614f3ef61f5720f98423610e602fe23be2bb5fed9a"
+      "after": "ab1454532bb3a0622cc0a13fb0744fad23df0054219c33296dfcc937cc2ca1a1"
     },
     "src/components/learn/TranslationPractice.tsx": {
       "before": "6ac248cce0986b9b2ea3b22829fb3d0476a23bf9d7593364527895dd4793a5cb",
@@ -795,15 +795,15 @@
     },
     "src/components/learn/WeakNounsTrainer.tsx": {
       "before": "b322f5d81cab35e7aec6ead23e861a8c909eca6b7de3b6dba4d1546576cef55b",
-      "after": "1f72c1256d92dbc68c8bc69c73501e2a5b9dfa3bceebf9e5d829144d3f06b2ca"
+      "after": "306473175269004d06cfe30fe7af8edc697264f454b07e7f684476ae1f085f2f"
     },
     "src/components/learn/WordFormationTrainer.tsx": {
       "before": "b031481456ed4e57f50b17581a3d2d437b44b4435e80a2ab77dbfbb0b8c4f2c2",
-      "after": "dd591a0c616c6fc8388a4b7280ba67038cb29f3779c0286b6a4a0a6469163908"
+      "after": "e0d6d4f5d1605baf09d1b66a42d76c570333a692c27de8e734c9067ae319f1f8"
     },
     "src/components/learn/WordOrderTrainer.tsx": {
       "before": "7245a92ca8638df009306ea404f88119bafd824c053556b5132efb75ca5ffd81",
-      "after": "26ded28795fac578d06f982895e63126b6bed313dd41d504c64f379504f53353"
+      "after": "3af6f9aeea18ec778dc5f73da8691f5962d28494063acc06c3f958daecd8a4dc"
     },
     "src/components/learn/WordSearch.tsx": {
       "before": "68f54c19f1a59a42469251a5245096f90db161bc7a28b94765db48c235eebee5",
@@ -1186,15 +1186,15 @@
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "f3928be030511a4f3b55acaf40b44b80b87f496723437a3e527b84c1e16e984a",
-      "after": "6be1049487f5a17279e9ba89e4955de4c9f7d7aecb4064f05a340e2b7eaf5786"
+      "after": "2195fa04e99c13336deeb70a5779fdb635adf8ec9ab5c485ac1e6ee096357fe6"
     },
     "src/components/learn/ClozeTextTrainer.tsx": {
       "before": "afdf474072b6762cf89682056691fad190afe5a1903179747d28329fc6c17c5c",
-      "after": "43d51e74cda053ec0b2ac0558160dc11451ecd3a6062a955c8ab3b841d2014c4"
+      "after": "4ba88478902aac5065e5e837ab8ade96093bfba61f5cca7b67674b67ae8917e6"
     },
     "src/components/learn/CollocationTrainer.tsx": {
       "before": "05210f1906b8c1365e8c40eb0aa52b5a60c46edf38422d4749b5708b0e239c16",
-      "after": "4807546f878fbfe2ebfaeeba32b9621b04d1f96de9eca7ddeb721dd547627984"
+      "after": "81297f90b717555ce7147f334f1693587f9aa8663095763af6e403def89e7427"
     },
     "src/components/learn/ComparativeTrainer.tsx": {
       "before": "fe8c9efab1cdbdc92249a02c9ddb7de68a2b5d396c8894a3571438b6c7a3b3d7",
@@ -1202,7 +1202,7 @@
     },
     "src/components/learn/CompoundNounTrainer.tsx": {
       "before": "1ea0e36ab3ea6de735572dc63e6774897fef1bb7d9c4af78b0a139b476b56970",
-      "after": "ae5662ced3d4063b1d73d8f206c4e288d8eb23a5538bf254b0e2503a4749decd"
+      "after": "60f610cc9acc789d1f75f6e4b86e8b66026cb6c08320f5c8010c13b2f367d7c4"
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "a8f910f77ca6ffa5cedbbe98bdb36c3bbf3ec5e64a95ca983a6cec18f5acd3e0",
@@ -1218,11 +1218,11 @@
     },
     "src/components/learn/DaCompoundsTrainer.tsx": {
       "before": "78ac340a92aa444831628e635544bf8c0dcd8791a1d33fa84818bab9f02a8d4f",
-      "after": "190eafc6008f28a3fd14d4115827c17b46a7db11fe7d04dc6cf5ada3c72b633f"
+      "after": "6541b62b551dc0170a1ca55b870ac8d9c12f1c74cc839f6bb982bb76d404c18f"
     },
     "src/components/learn/DialogueCompletionTrainer.tsx": {
       "before": "94a04896b856ef59047dec2b5d23f2b313d8d98e30560e3a8f10cea42e44dfcd",
-      "after": "bd9c58d2ed513b23d251a8877454656cce77c263b9f84a9b8de38bd02cb680e1"
+      "after": "8e8c40995541085fb09927b796a44d46f899468a74150086e06691fba2d99d34"
     },
     "src/components/learn/Dictation.tsx": {
       "before": "76ad0cda5ceefadf347a8451697b761bb9a76ab1b38b062ad6fd987538845b8a",
@@ -1230,7 +1230,7 @@
     },
     "src/components/learn/DoubleInfinitiveTrainer.tsx": {
       "before": "eb6f705318cd90f322fdcf708909da3c8a7b97d9bb46be86f57362c894ff8d40",
-      "after": "c19087a3ec168bc40851d71cdea5871f51902f04ffce9ac94d6c5cb6db3f5121"
+      "after": "82b33fed634333bde93391cb63cbf36b51198a302a24b169c8fa022aa3e7a4c6"
     },
     "src/components/learn/ErrorReview.tsx": {
       "before": "30358150bddea73b2503c3628deaaf17e9a689de4aaccf8a8f8672690b71fd77",
@@ -1238,7 +1238,7 @@
     },
     "src/components/learn/FalseFriendsTrainer.tsx": {
       "before": "c59e5ff7c5a7aec0acc647604836cccafbf25650cb881a4b81f79062a08faf07",
-      "after": "0f7fabe2d69439fb70eb64de26aa5f9182f4ab65f0a7cfab3e5a18d952230b1f"
+      "after": "2cfac4db9e242d4225ae436189c6e24d68e147164f18c976271356b6a7bdc02d"
     },
     "src/components/learn/FalseFriendsUebersetzer.tsx": {
       "before": "7f1ba166e16f6ad9aa69bd13b17ee3cfaafd17dccd93b08f16b031c8d057c83e",
@@ -1250,15 +1250,15 @@
     },
     "src/components/learn/FragewörterTrainer.tsx": {
       "before": "28d93862860743a53cba8b6f859134877d7f435c0ce3792ee49be1eda2084ee9",
-      "after": "2c2aef73955f1179bce2f44b6579e69dd1d35de82087a2855295309768cd4bd8"
+      "after": "bb6ed066c5170702c0629cd2623d3d5f9e2bb41950aac3910a6449322fc8e247"
     },
     "src/components/learn/FutureTenseTrainer.tsx": {
       "before": "9e170d8cc24bcc6ba57693a2bde2a91f381f512255236212f2c68eb83506751e",
-      "after": "6a338a12d35306524e28343f1f0808fdabd7d54d4ba8ae7e8cf92d76a9cd396f"
+      "after": "c4fd3cee8e76f732728308e1e5c0bdb3725a587b296253c2a374f0f6db331685"
     },
     "src/components/learn/GenitiveTrainer.tsx": {
       "before": "aa0b73fd6820864940985487b209eafebd6a2828e191b35184bc9ff472af72ee",
-      "after": "4e1110a13f1e50ce64642dba84f583c0af6e9fe335c9723a36f5280a7c408cd2"
+      "after": "d429b251da952e93993db0fe81dcc738100a0b10baa623969a187b862538d904"
     },
     "src/components/learn/GrammarReference.tsx": {
       "before": "26e7958c81cf35b50a9a44e133d6a67c94b68e811c0963cc2c993b0033a46269",
@@ -1274,15 +1274,15 @@
     },
     "src/components/learn/IdiomsTrainer.tsx": {
       "before": "9f5dfbe146179104e6a05f1a06473d3d3da854f56a83928f8d4fb2432ebdb109",
-      "after": "a04cacb9a6229d3bf48f7ec688c279947f20d6d03a79bb16c0dbff6224a86277"
+      "after": "e8579532ead9c66a9a5579b9137fc03b9425ca6cc79cda3c0be38e39a2a13d50"
     },
     "src/components/learn/ImperativeTrainer.tsx": {
       "before": "bfd5e4b69ca005c461128f96b05fab66b36ad61dad66bce5471a22779a4f206e",
-      "after": "2bf80d673ab9745b4b27ae26527775cf5d79941ef6410d689f1ae32d5bed9519"
+      "after": "655b27a55761d554c11e3daa5a6db2e8a0294da3c94626e09ad4b54032688a00"
     },
     "src/components/learn/InfinitivMitZuTrainer.tsx": {
       "before": "56cc1c81d8a614bb4b570888c897a70c1c677269b97d2ce94a2d6fbc9e449744",
-      "after": "7ae5ac43fcf9e503efa8507bce97e6dec09639e645ac7ea8b32e52fa6fb1d336"
+      "after": "0ae63c70fd4b58b1d7ec7e807a42553a60317e73035b82cfe4d73e9c62b928fb"
     },
     "src/components/learn/KnowledgeCheck.tsx": {
       "before": "6d20c082320b3294eb910052eef0ea67bc5b269631c2eea927b6afc0411c875a",
@@ -1294,7 +1294,7 @@
     },
     "src/components/learn/KonjunktivIITrainer.tsx": {
       "before": "25be4240af6bcb81dfb97741b9aa337e7bf0c45693cb6316540b605328a6614f",
-      "after": "3420edf425aa07603057c0fb06df17260641fdd47f49db2bbdcb129d14d26027"
+      "after": "f2e16930ceb4f1370c90083e50c328a0009d5d4ca8fbac4cdef504c2c5701957"
     },
     "src/components/learn/Korrekturlesen.tsx": {
       "before": "2540ed06e80a1574984b85f23ce39ebbbe35564d9719df41408bb2ea7b562b41",
@@ -1314,7 +1314,7 @@
     },
     "src/components/learn/ModalParticlesTrainer.tsx": {
       "before": "b3260d5271735a1279390d927e3cd7fa62854c632df1d725f373075cb938ae29",
-      "after": "4e0d684f8ba9d5d9abb7633dbea3615f8146766d2f0b68b08758291795463354"
+      "after": "f6c08cc79c926452eb7eab9ef2a6e17d889935a9ffde77c7b54f4168400a2d47"
     },
     "src/components/learn/ModalVerbsTrainer.tsx": {
       "before": "ebeb1def9a0b842bd7a8b419cb095871b6e9f77bd17a1a6af58ac7c95603ce4a",
@@ -1330,7 +1330,7 @@
     },
     "src/components/learn/NegationTrainer.tsx": {
       "before": "d4f072d64396e206213eaa687069e3013635bd0281d73687900e317e82b20cbe",
-      "after": "2d34661cdccd5a1ba3c66ec78c8926d5580033cf47cac72b8298c2bd16806ffe"
+      "after": "819d701dd5f911f73aa87d7c6b7674be2b5545b506da5e27fa8ee9c6cab5c42a"
     },
     "src/components/learn/NounGenderTrainer.tsx": {
       "before": "97ba0007316c71137dfae6c456db0e431c8050e6a39fa2c38177f53aec91dfe6",
@@ -1354,11 +1354,11 @@
     },
     "src/components/learn/PrefixVerbsTrainer.tsx": {
       "before": "859dbc6a3a89241ce90981996737bc8872d4b2705c4b0ed59b81666bbc54071a",
-      "after": "45baa270dc1bf84b157204b2e7817c7d7b010e0d9a30822983e4f1f155efd893"
+      "after": "030f7aa7207d757f0140d2923b399e6cf41cd37e445cad8e396eee8d78833f92"
     },
     "src/components/learn/PrepositionalContractionsTrainer.tsx": {
       "before": "8e2b312aabe8b04750bb5fa62a74e36a00fab875db7ccf333cb62d1e6f708eb5",
-      "after": "9b6a199e172adceaef9ffdb491be90cdecbc6edce077dd92df80cf200bf47b91"
+      "after": "25c0abdc3a1976f33e946217a8811d6ad1cc99bbdc4c1f8497fc01088a436347"
     },
     "src/components/learn/PrepositionsTrainer.tsx": {
       "before": "4e793e0be1d7214a7707b1363b51aa380b8d0074fdd0173da3c254d229ae8210",
@@ -1382,7 +1382,7 @@
     },
     "src/components/learn/RelativeClausesTrainer.tsx": {
       "before": "a2bef9f923aa4b00b07145b75e9b28ae993bec0e4150a1a29b9826c4f1d884bd",
-      "after": "24f7edbdc62e1ebd84aad14ee36b36e2cafc123cdd8c92d53793c700ae222be4"
+      "after": "265a60455fc562eb5c398231ae98b088606c2267c75a68b50b137b2af3ff9689"
     },
     "src/components/learn/RewendungenUebersetzer.tsx": {
       "before": "6ca16a471a741137cf575c330e1718d89e8601ee079c7e22146f31bd184ea304",
@@ -1406,7 +1406,7 @@
     },
     "src/components/learn/SpellingTrainer.tsx": {
       "before": "70b49c54f6bf691eb58e3a3ec363235be0df5efd69e955727ee09e80887e9b7b",
-      "after": "1eb005f329931c03308457e2e6cbe54ae1ebf2a0e00f0373839956152b965475"
+      "after": "fef20cbbc214f114715c20cc818bcdb004b0cb3e88087d13d2d0a5a97e1a7b99"
     },
     "src/components/learn/Sprint.tsx": {
       "before": "db3613f1688b7146a38e0299c98976673066933415dceafa4f0e6c6c7d619792",
@@ -1418,7 +1418,7 @@
     },
     "src/components/learn/SynonymTrainer.tsx": {
       "before": "0ca64147830fd748681b0a5fc4f18e059345d260b05fc4d44712d5cfa00d9200",
-      "after": "3bda2d65e5d34e287be11bfffeed0469e585be5373096e4d02dbe5232ae450b6"
+      "after": "3844549f269f03df25273ddc6f5c42720d5b0f0062df77480087835fc0a6b199"
     },
     "src/components/learn/TensesQuiz.tsx": {
       "before": "c6bfaacc71761e423ef7e1438b06b64958a78cfb7544d6b50f403c3f328c64ab",
@@ -1430,7 +1430,7 @@
     },
     "src/components/learn/TimedChallenge.tsx": {
       "before": "24fb0b810c614e430d1a5def9a635e2443c65122d0747fd1bb027c614066616d",
-      "after": "5cb0aaa5f2a47c02fd685eff889322d23ea8a9013776d8b40959a694b04d9d9f"
+      "after": "32fae91116ddd6cf8c06cd6c199b3dfc6374964bd4d88ce3ab83fe7fad1c2b5f"
     },
     "src/components/learn/TranslationPractice.tsx": {
       "before": "80e7cc2f4ffebf11046224bd23a9804683aa9671baf21bbc49d559cdc4f85080",
@@ -1454,15 +1454,15 @@
     },
     "src/components/learn/WeakNounsTrainer.tsx": {
       "before": "2a59507f70c3bc4948a397308b4c117775b929694e6520ce925eb3797be9bc6d",
-      "after": "9f21ffa37d32f3ccb5d6d8be93642cccac2c76e7fe494f131b02e9b21442e02d"
+      "after": "30db6ee67db710c44832e720ed7aa31012779ff62c31b1183acf4a0c248dc704"
     },
     "src/components/learn/WordFormationTrainer.tsx": {
       "before": "cb7572f8738d3636d971d523256de4b8464eb28cc798923f034e636fde4733e8",
-      "after": "dac13d6a57859168d396b78173e0a9644a5634f714025cd665391b094138f86a"
+      "after": "eb6ac438c90c5f50ea8a1342ee2d78e71f9ce3beb1f3dd81dcd21f3ac13fae3c"
     },
     "src/components/learn/WordOrderTrainer.tsx": {
       "before": "3265c4de91eee03e091ad8062d9def32774ef5a1ba45c0f4a6e6982e5bf0c78c",
-      "after": "ca37a764b4c68a4f16976e43779d60d6a4db569219809ee63bc57ddf4724d54c"
+      "after": "4ae4a836fdc44dc23821d82d915a185450e4945084206e88e78e009e9002a86f"
     },
     "src/components/learn/WordSearch.tsx": {
       "before": "d36cf9cd223b2302e3e57680031ab72a8e20ed73eba39e081c8c36d5594206f3",
