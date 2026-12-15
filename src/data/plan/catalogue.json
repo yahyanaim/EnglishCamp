@@ -1851,6 +1851,76 @@
    "min": 21
   },
   {
+   "id": "a1-hello-im",
+   "level": "A1",
+   "title": "Hello, I’m…",
+   "review": true,
+   "min": 25
+  },
+  {
+   "id": "a1-spell-that",
+   "level": "A1",
+   "title": "Can you spell that?",
+   "review": true,
+   "min": 28
+  },
+  {
+   "id": "a1-how-much",
+   "level": "A1",
+   "title": "How much is it?",
+   "review": true,
+   "min": 26
+  },
+  {
+   "id": "a1-where-is",
+   "level": "A1",
+   "title": "Excuse me, where is…?",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "a1-my-family",
+   "level": "A1",
+   "title": "This is my family",
+   "review": true,
+   "min": 26
+  },
+  {
+   "id": "a1-my-day",
+   "level": "A1",
+   "title": "My day",
+   "review": true,
+   "min": 25
+  },
+  {
+   "id": "a1-opening-hours",
+   "level": "A1",
+   "title": "What time does it open?",
+   "review": true,
+   "min": 25
+  },
+  {
+   "id": "a1-hotel-reception",
+   "level": "A1",
+   "title": "At the hotel reception",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "a1-do-you-like",
+   "level": "A1",
+   "title": "Do you like…?",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "a1-simple-plan",
+   "level": "A1",
+   "title": "Let’s meet on Saturday",
+   "review": true,
+   "min": 26
+  },
+  {
    "id": "c1-negotiating-job-offer",
    "level": "C1",
    "title": "Negotiating a job offer",

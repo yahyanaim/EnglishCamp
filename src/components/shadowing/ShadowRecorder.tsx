@@ -9,7 +9,7 @@ import {PronunciationFeedback} from '@/components/speaking/PronunciationFeedback
 import type {PronunciationReference} from '@/lib/pronunciationAssessment';
 
 /** Recording is local; each optional upload needs a separate deliberate submission. */
-export function ShadowRecorder({ lineId,reference,onTake,onBusy,maxSeconds=60,disabled=false,instruction="Repeat the sentence, then listen to your voice" }: { lineId: string;reference?:PronunciationReference;onTake?:(blob:Blob)=>void;onBusy?:(busy:boolean)=>void;maxSeconds?:number;disabled?:boolean;instruction?:string }) {
+export function ShadowRecorder({ lineId,reference,onTake,onBusy,maxSeconds=60,disabled=false,instruction="Repeat the sentence, then listen to your voice",label="Record your practice" }: {label?:string; lineId: string;reference?:PronunciationReference;onTake?:(blob:Blob)=>void;onBusy?:(busy:boolean)=>void;maxSeconds?:number;disabled?:boolean;instruction?:string }) {
   const [phase, setPhase] = useState<"idle" | "requesting" | "recording">("idle");
   const [url, setUrl] = useState(""), [error, setError] = useState(""), [extension, setExtension] = useState("webm");
   const [blob,setBlob]=useState<Blob|null>(null),[played,setPlayed]=useState(false),[elapsed,setElapsed]=useState(0);
@@ -41,7 +41,7 @@ export function ShadowRecorder({ lineId,reference,onTake,onBusy,maxSeconds=60,di
   ];
   const title = phase === "requesting" ? "Waiting for microphone…" : phase === "recording" ? "Tap to stop" : url ? "Record again" : "Tap to record";
   const subtitle = phase === "recording" ? "Say the line now — we are listening" : url ? "Not happy? Record a new take" : instruction;
-  return <section className="camp-rec" aria-label="Record your practice" data-phase={phase}>
+  return <section className="camp-rec" aria-label={label} data-phase={phase}>
     <ol className="camp-rec-steps">{steps.map((step, i) => <li key={step.label} data-state={step.state} aria-current={step.state === "current" ? "step" : undefined}><span aria-hidden="true">{step.state === "done" ? <Check size={13}/> : i + 1}</span>{step.label}</li>)}</ol>
     <div className="camp-rec-stage">
       <button type="button" className="camp-rec-button" data-phase={phase} disabled={phase === "requesting" || disabled} onClick={() => { if (phase === "recording") session.current?.stop(); else void start(); }}>

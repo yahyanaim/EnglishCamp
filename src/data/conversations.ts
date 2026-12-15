@@ -1,4 +1,5 @@
 import { ADVANCED_CONVERSATIONS } from "./conversations-advanced";
+import { A1_CONVERSATIONS } from "./conversations-a1";
 export type ConversationLine = {
   speaker: "user" | "partner";
   text: string;
@@ -15,6 +16,10 @@ export type ConversationScenario = {
   level: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
   /** New scenario waiting for the owner's approval in Admin › Content. */
   review?: true;
+  /** Phase 3: what the learner can do after the conversation, the Core Inventory function it practises, and six useful phrases. */
+  canDo?: string;
+  func?: string;
+  phrases?: { en: string; ar?: string }[];
   context: string;
   contextAr?: string;
   tips: string[];
@@ -650,4 +655,4 @@ const BASE_CONVERSATIONS: ConversationScenario[] = [
 ];
 
 /** A1–B2 scenarios, then the C1–C2 scenarios that wait for the owner's review. */
-export const CONVERSATIONS: ConversationScenario[] = [...BASE_CONVERSATIONS, ...ADVANCED_CONVERSATIONS];
+export const CONVERSATIONS: ConversationScenario[] = [...BASE_CONVERSATIONS, ...A1_CONVERSATIONS, ...ADVANCED_CONVERSATIONS];
