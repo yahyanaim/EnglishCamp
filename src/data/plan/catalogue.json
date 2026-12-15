@@ -1062,9 +1062,27 @@
    "title": "Adverbs of frequency"
   },
   {
+   "id": "like-love-hate-ing",
+   "level": "A1",
+   "title": "Like, love and hate + -ing",
+   "review": true
+  },
+  {
    "id": "can-ability",
    "level": "A1",
    "title": "Can and can’t"
+  },
+  {
+   "id": "id-like",
+   "level": "A1",
+   "title": "I’d like and would you like",
+   "review": true
+  },
+  {
+   "id": "imperatives-a1",
+   "level": "A1",
+   "title": "Imperatives",
+   "review": true
   },
   {
    "id": "time-prepositions",
@@ -1082,6 +1100,12 @@
    "title": "Questions and short answers"
   },
   {
+   "id": "was-were",
+   "level": "A1",
+   "title": "Was and were",
+   "review": true
+  },
+  {
    "id": "simple-past-guide",
    "level": "A2",
    "title": "Past simple: regular and irregular"
@@ -1090,6 +1114,12 @@
    "id": "past-tenses",
    "level": "A2",
    "title": "Past simple: regular and irregular"
+  },
+  {
+   "id": "past-questions",
+   "level": "A2",
+   "title": "Questions in the past",
+   "review": true
   },
   {
    "id": "past-continuous",
@@ -1107,6 +1137,12 @@
    "title": "Future: will, going to, present continuous"
   },
   {
+   "id": "present-perfect-experience",
+   "level": "A2",
+   "title": "Present perfect for experiences",
+   "review": true
+  },
+  {
    "id": "comparatives",
    "level": "A2",
    "title": "Comparatives and superlatives"
@@ -1115,6 +1151,12 @@
    "id": "quantities-and-determiners",
    "level": "A2",
    "title": "Quantities: some, any, much, many"
+  },
+  {
+   "id": "articles-countable",
+   "level": "A2",
+   "title": "A, some and the",
+   "review": true
   },
   {
    "id": "object-pronouns",
@@ -1132,14 +1174,32 @@
    "title": "Advice and obligation: should, must, have to"
   },
   {
+   "id": "zero-first-conditional",
+   "level": "A2",
+   "title": "Zero and first conditional",
+   "review": true
+  },
+  {
    "id": "verb-patterns",
    "level": "A2",
    "title": "Verb + -ing or to + verb"
   },
   {
+   "id": "phrasal-verbs-everyday",
+   "level": "A2",
+   "title": "Everyday phrasal verbs",
+   "review": true
+  },
+  {
    "id": "adverbs-of-manner",
    "level": "A2",
    "title": "Adverbs of manner"
+  },
+  {
+   "id": "prepositions-of-movement",
+   "level": "A2",
+   "title": "Prepositions of movement",
+   "review": true
   },
   {
    "id": "irregular-plurals-guide",
@@ -1162,6 +1222,12 @@
    "title": "Present perfect with for and since"
   },
   {
+   "id": "perfect-or-past",
+   "level": "B1",
+   "title": "Present perfect or past simple",
+   "review": true
+  },
+  {
    "id": "past-perfect-guide",
    "level": "B1",
    "title": "Past perfect"
@@ -1172,9 +1238,27 @@
    "title": "Past habits: used to and would"
   },
   {
+   "id": "predictions-modals",
+   "level": "B1",
+   "title": "Predictions: will, might, may",
+   "review": true
+  },
+  {
+   "id": "will-going-to-predictions",
+   "level": "B1",
+   "title": "Will or going to for predictions",
+   "review": true
+  },
+  {
    "id": "conditionals",
    "level": "B1",
    "title": "Zero, first and second conditionals"
+  },
+  {
+   "id": "present-deduction",
+   "level": "B1",
+   "title": "Must, can’t and might for guesses",
+   "review": true
   },
   {
    "id": "passive",
@@ -1182,9 +1266,21 @@
    "title": "Passive voice"
   },
   {
+   "id": "reported-speech-intro",
+   "level": "B1",
+   "title": "Reported speech: first steps",
+   "review": true
+  },
+  {
    "id": "relative-clauses-guide",
    "level": "B1",
    "title": "Relative clauses"
+  },
+  {
+   "id": "tag-questions",
+   "level": "B1",
+   "title": "Question tags",
+   "review": true
   },
   {
    "id": "clauses-guide",
@@ -1210,6 +1306,12 @@
    "id": "prepositions-gerunds",
    "level": "B1",
    "title": "Verb -ing after prepositions"
+  },
+  {
+   "id": "phrasal-verbs-b1",
+   "level": "B1",
+   "title": "Phrasal verbs for everyday life",
+   "review": true
   },
   {
    "id": "enough-and-too",
