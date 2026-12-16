@@ -323,16 +323,12 @@ const TRAINER_COMPONENTS: Record<TrainerId, ComponentType> = {
 const GAME_HEADINGS: Partial<Record<TrainerId, string>> = {
   "memory-match": "Find the pairs: each English word and its meaning",
   "crossword": "Fill in the crossword from the clues",
-  "sprint": "Answer as many questions as you can in 60 seconds",
   "speed-match": "Match each word with its meaning, as fast as you can",
   "word-search": "Find the hidden words in the grid",
   "flashcard-race": "Say what each word means before time runs out",
   "hangman": "Guess the word one letter at a time",
-  "buchstabensalat": "Put the letters in order to make the word",
   "verb-puzzle": "Complete the verb tables",
   "idiom-match": "Match each idiom with its meaning",
-  "konjunktionen": "Choose the linking word that fits",
-  "timed-challenge": "Answer before the time runs out",
 };
 
 function trainerLabel(trainer: { id: TrainerId; label: string }) {
@@ -387,10 +383,10 @@ export default function PracticePage() {
           <HubHero eyebrow={`Practice · ${(category?.label ?? "Practice").replace(/ Trainers$/, "")}`} title={trainer ? trainerLabel(trainer) : "Practice"} art={trainer?.icon ?? "Brain"}
             description={trainer?.desc ?? ""} />
           <PracticeFrame illustration="none" topic={activeTrainer} layout={layout}>
-            {GAME_HEADINGS[activeTrainer] ? <div className="camp-game-practice">
-              <header className="camp-game-practice-head"><span className="camp-lesson-exercise-eyebrow">Practice</span><h2>{GAME_HEADINGS[activeTrainer]}</h2></header>
-              <Component />
-            </div> : <Component />}
+            {GAME_HEADINGS[activeTrainer] ? <section className="camp-lesson-exercise camp-game-practice" aria-label="Practice game">
+              <header><span className="camp-lesson-exercise-eyebrow">Practice</span><h2>{GAME_HEADINGS[activeTrainer]}</h2></header>
+              <div className="camp-game-body"><Component /></div>
+            </section> : <Component />}
           </PracticeFrame>
         </div>
       </PageWrapper>
