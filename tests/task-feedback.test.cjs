@@ -7,7 +7,7 @@ const task=id=>{const p=WRITING_PROMPTS.find(x=>x.id===id);return {level:p.cefr,
 
 test('2: every A1–B1 writing task has its points (from its instructions) and the language it practises',()=>{
  const tasks=WRITING_PROMPTS.filter(p=>['A1','A2','B1'].includes(p.cefr));
- assert.equal(tasks.length,32);
+ assert.equal(tasks.length,46);
  for(const p of tasks){const c=WRITING_TASK_CHECKS[p.id];assert.ok(c,'checks for '+p.id);assert.ok(c.points.length>=3&&c.focus.length>=1,p.id);
   for(const pt of c.points)assert.ok(pt.label&&pt.cues.length,p.id+' '+pt.label);}
  for(const id of Object.keys(WRITING_TASK_CHECKS))assert.ok(tasks.some(p=>p.id===id),'checks only for existing tasks: '+id);
@@ -93,4 +93,27 @@ test('3: A2 picture stories: three original pictures each, in order, with a desc
   const f=analyseTask(p.correction.en,task(p.id));assert.deepEqual(f.points.map(x=>x.found),[true,true,true],p.id);
   assert.ok(require('../src/data/plan/reviews.json').some(r=>r.id===p.id&&/Pictures: 1\. /.test(r.preview)),p.id+' in Admin reviews with its pictures');
  }
+});
+
+test('3: the B1 writing batch follows the B1 Preliminary style: emails, articles and stories of about 100 words',()=>{
+ const {WRITING_B1_BATCH}=require('../src/data/writing-levels-b1.ts');
+ assert.equal(WRITING_B1_BATCH.length,14);
+ const types={email:0,essay:0,description:0};
+ for(const p of WRITING_B1_BATCH){
+  assert.equal(p.cefr,'B1');assert.equal(p.review,true,p.id+' waits for approval');assert.ok(WRITING_PROMPTS.includes(p));
+  assert.ok(p.titleAr&&p.instructionsAr&&p.hintsAr.length===p.hints.length,p.id+' Arabic');
+  assert.ok(p.modelWhy&&p.modelWhy.length>=3,p.id+' model notes');
+  assert.ok(WRITING_TASK_CHECKS[p.id].points.length>=3,p.id+' a point for each part of the task');
+  assert.deepEqual([p.wordCount.min,p.wordCount.max],[90,120],p.id+' B1 Preliminary length');
+  types[p.type]++;
+  // A story starts with the given sentence, and its first point checks exactly that sentence.
+  const given=p.instructions.match(/must begin with this sentence: “(.+)”$/);
+  if(given){assert.ok(p.correction.en.startsWith(given[1]),p.id+' begins with the given sentence');assert.equal(WRITING_TASK_CHECKS[p.id].points[0].label,'Begin with the given sentence');}
+ }
+ assert.deepEqual(types,{email:6,essay:4,description:4});
+ // A story that does not start with the given sentence does not tick that point.
+ const f=analyseTask('The train left and I was on it. I had made a mistake.',task('b1-story-wrong-train'));
+ assert.equal(f.points[0].found,false);
+ const reviews=require('../src/data/plan/reviews.json');
+ for(const p of WRITING_B1_BATCH)assert.ok(reviews.some(r=>r.id===p.id&&/Why it works:/.test(r.preview)),p.id+' in Admin reviews');
 });

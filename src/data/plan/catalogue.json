@@ -2909,6 +2909,104 @@
    "title": "Picture story: the hat",
    "review": true,
    "min": 16
+  },
+  {
+   "id": "b1-email-english-course",
+   "level": "B1",
+   "title": "Email: tell me about your English course",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-email-weekend-trip",
+   "level": "B1",
+   "title": "Email: our weekend trip",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-email-sports-centre",
+   "level": "B1",
+   "title": "Email: asking a sports centre for information",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-email-summer-job",
+   "level": "B1",
+   "title": "Email: applying for a summer job",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-email-advice-choice",
+   "level": "B1",
+   "title": "Email: help me choose",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-email-thank-host",
+   "level": "B1",
+   "title": "Email: thank you for having me",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-article-young-people",
+   "level": "B1",
+   "title": "Article: the best place in my town for young people",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-article-no-phone",
+   "level": "B1",
+   "title": "Article: a week without my phone",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-article-learn-outside",
+   "level": "B1",
+   "title": "Article: how I learn English outside class",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-article-celebration",
+   "level": "B1",
+   "title": "Article: a celebration in my country",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-story-wrong-train",
+   "level": "B1",
+   "title": "Story: the wrong train",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-story-phone-call",
+   "level": "B1",
+   "title": "Story: a call in the night",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-story-wallet",
+   "level": "B1",
+   "title": "Story: the wallet on the bench",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-story-power-cut",
+   "level": "B1",
+   "title": "Story: the party in the dark",
+   "review": true,
+   "min": 23
   }
  ],
  "vocabulary": [

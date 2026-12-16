@@ -175,4 +175,76 @@ export const WRITING_TASK_CHECKS: Record<string, TaskChecks> = {
     { label: "Picture 2: the hat goes into the sea", cues: ["blew", "blew away", "flew away", "into the sea", "into the water", "fell", "wind took"] },
     { label: "Picture 3: a boy brings the hat back", cues: ["boy", "brought", "brought it back", "gave", "returned", "child", "swam", "thanked"] },
   ] },
+  // Phase 3, B1 batch: B1 Preliminary emails, articles and stories.
+  "b1-email-english-course": { focus: ["present-perfect", "advice"], points: [
+    { label: "What you have learned so far", cues: ["learned", "learnt", "practised", "practiced", "studied", "improved", "so far"] },
+    { label: "What the teacher is like", cues: ["my teacher", "our teacher", "the teacher", "patient", "funny", "friendly", "strict", "kind"] },
+    { label: "Whether you recommend the course", cues: ["recommend", "you should", "worth it", "go for it", "definitely", "sign up"] },
+  ] },
+  "b1-email-weekend-trip": { focus: ["going-to", "comparative"], points: [
+    { label: "Where to go", cues: ["let's go", "we could go", "go to", "visit", "how about", "what about"] },
+    { label: "How to travel", cues: ["bus", "train", "coach", "car", "taxi", "drive", "fly", "plane", "ticket", "tickets"] },
+    { label: "What to bring", cues: ["bring", "don't forget", "take your", "you need", "pack"] },
+  ] },
+  "b1-email-sports-centre": { focus: ["formal-email", "question"], points: [
+    { label: "What you want to do there", cues: ["interested in", "swimming", "swim", "yoga", "gym", "fitness", "tennis", "dance", "football"] },
+    { label: "Prices", cues: ["cost", "costs", "price", "prices", "how much", "fee", "membership"] },
+    { label: "Opening times", cues: ["opening times", "opening hours", "open", "close", "hours", "what time"] },
+    { label: "Classes for beginners", cues: ["beginner", "beginners", "never done", "first time", "new to"] },
+  ] },
+  "b1-email-summer-job": { focus: ["formal-email", "present-perfect"], points: [
+    { label: "Why you want the job", cues: ["would love", "would like to work", "enjoy", "i want to", "interested in", "because i"] },
+    { label: "Your experience", cues: ["experience", "have worked", "worked in", "worked as", "worked at", "part-time", "volunteer", "know how"] },
+    { label: "When you can start", cues: ["can start", "start on", "available from", "i am available", "i can begin", "from 1 july", "in july"] },
+  ] },
+  "b1-email-advice-choice": { focus: ["advice", "comparative", "contrast"], points: [
+    { label: "The big city", cues: ["big city", "city", "far from"] },
+    { label: "The university near home", cues: ["near home", "close to home", "local university", "live at home", "smaller university", "is smaller"] },
+    { label: "Your advice", cues: ["if i were you", "you should", "my advice", "i think you should", "why don't you"] },
+  ] },
+  "b1-email-thank-host": { focus: ["past-simple", "present-perfect"], points: [
+    { label: "Thank them", cues: ["thank", "thanks", "grateful"] },
+    { label: "What you enjoyed most", cues: ["the best", "loved", "enjoyed", "favourite", "favorite", "i liked", "really liked"] },
+    { label: "What you have done since you got home", cues: ["since i got home", "since i came back", "since i returned", "since i arrived", "since my return", "since then", "i have been", "have shown", "have started"] },
+  ] },
+  "b1-article-young-people": { focus: ["comparative", "can"], points: [
+    { label: "The place", cues: ["centre", "center", "park", "club", "café", "cafe", "beach", "library", "stadium", "square"] },
+    { label: "What you can do there", cues: ["you can", "can play", "can join", "can do", "can meet", "can watch"] },
+    { label: "Why it is better than other places", cues: ["than", "better", "cheaper"] },
+  ] },
+  "b1-article-no-phone": { focus: ["past-simple", "contrast"], points: [
+    { label: "Why you tried it", cues: ["decided", "wanted to", "discovered", "times a day", "too much time", "addicted"] },
+    { label: "What was difficult", cues: ["hard", "difficult", "bored", "missed", "lost", "problem", "couldn't"] },
+    { label: "What you learned", cues: ["i learned that", "i learnt that", "taught me", "realised", "realized", "lesson", "now i"] },
+  ] },
+  "b1-article-learn-outside": { focus: ["frequency", "advice"], points: [
+    { label: "What you do", cues: ["listen", "watch", "read", "talk", "write", "podcast", "series", "app", "songs"] },
+    { label: "How often", cues: ["every", "usually", "once a week", "twice", "sometimes", "always", "often"] },
+    { label: "Which method helps you most", cues: ["helps me most", "most useful", "works best", "the best", "my favourite", "my favorite"] },
+  ] },
+  "b1-article-celebration": { focus: ["present-simple", "past-simple", "frequency"], points: [
+    { label: "What people usually do", cues: ["usually", "always", "every year", "traditionally", "people wear", "people eat"] },
+    { label: "What you did at the last one", cues: ["last year", "last time", "i spent", "we went", "i went", "we sat", "we had"] },
+    { label: "Why it is special for you", cues: ["special for me", "special because", "for me", "important to me", "i love", "means a lot"] },
+  ] },
+  "b1-story-wrong-train": { focus: ["past-simple", "past-perfect"], points: [
+    { label: "Begin with the given sentence", cues: ["as soon as the train left, i knew i had made a mistake", "as soon as the train left i knew i had made a mistake"] },
+    { label: "Feelings and what you did next", cues: ["felt", "worried", "panic", "heart", "scared", "angry", "told", "asked", "called", "got off"] },
+    { label: "A clear ending", cues: ["in the end", "finally", "luckily", "at last", "arrived", "never again"] },
+  ] },
+  "b1-story-phone-call": { focus: ["past-simple", "past-continuous"], points: [
+    { label: "Begin with the given sentence", cues: ["the phone rang at three o'clock in the morning"] },
+    { label: "Who called and what happened", cues: ["it was my", "i heard", "answered", "picked up", "on the phone", "a voice", "shouted", "told me"] },
+    { label: "A surprise or a feeling at the end", cues: ["happy", "smiled", "surprised", "shocked", "relieved", "couldn't believe", "cried", "never forget"] },
+  ] },
+  "b1-story-wallet": { focus: ["past-simple"], points: [
+    { label: "Begin with the given sentence", cues: ["i found the wallet on a bench outside the library"] },
+    { label: "What was in it and what you decided", cues: ["inside", "there was", "there were", "money", "card", "decided", "took it", "i gave"] },
+    { label: "What happened in the end", cues: ["finally", "in the end", "gave it back", "returned", "owner", "reward", "thanked"] },
+  ] },
+  "b1-story-power-cut": { focus: ["past-simple", "past-continuous"], points: [
+    { label: "Begin with the given sentence", cues: ["everything went dark in the middle of the party"] },
+    { label: "What people were doing and how they felt", cues: ["were dancing", "were eating", "were singing", "was playing", "screamed", "laughing", "scared", "surprised"] },
+    { label: "How the problem was solved", cues: ["candles", "candle", "torch", "phone light", "power came back", "lights came back", "came back on", "fixed"] },
+  ] },
 };
