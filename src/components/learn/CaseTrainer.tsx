@@ -1,12 +1,5 @@
 "use client";
-import { drawQuestions } from "@/lib/choiceOrder";
-import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { useProgress } from "@/store/useProgress";
-import { useErrors } from "@/store/useErrors";
-import { playCorrect, playWrong } from "@/lib/audio";
+import { ChoicePractice } from "@/components/learn/ChoicePractice";
 import { SpeakerButton } from "@/components/ui/SpeakerButton";
 
 const CASE_QS: { sentence: string; answer: "subject" | "object" | "possessive" | "reflexive"; word: string; options: string[]; en: string }[] = [
@@ -41,113 +34,11 @@ export function PronounQuestion({ sentence, word, answered }: { sentence: string
   return <><div className="flex items-start gap-2 mb-2"><p className="text-base font-medium text-[var(--color-text-primary)]">{word === "herself" ? "She learned without a teacher. " : ""}{sentence}</p>{answered && <SpeakerButton text={sentence.replace("___", word)} />}</div><p className="text-xs text-[var(--color-text-secondary)] italic">Choose the word that completes the sentence. Review its grammatical role after answering.</p></>;
 }
 
+const toChoice = (x: (typeof CASE_QS)[number]) => ({ text: (x.word === "herself" ? "She learned without a teacher. " : "") + x.sentence, options: x.options, answer: x.word,
+  why: `${x.word} is ${CASE_NAMES[x.answer]}. ${x.en}`, speak: undefined as string | undefined });
+
+/** Pronoun cases: the shared liquid-glass practice screen; questions, progress ids and the mistake log are unchanged. */
 export function CaseTrainer() {
-  const { completeExercise } = useProgress();
-  const { addError } = useErrors();
-  const [pool, setPool] = useState<typeof CASE_QS>([]);
-  const [current, setCurrent] = useState(0);
-  const [score, setScore] = useState(0);
-  const [total, setTotal] = useState(0);
-  const [answered, setAnswered] = useState(false);
-  const [correct, setCorrect] = useState(false);
-  const [done, setDone] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
-
-  useEffect(() => { setPool(drawQuestions(CASE_QS, 12)); }, []);
-
-  const item = pool[current];
-
-  function handleAnswer(choice: string) {
-    if (answered || !item) return;
-    const isCorrect = choice === item.word;
-    setSelected(choice);
-    setCorrect(isCorrect);
-    setAnswered(true);
-    setTotal((t) => t + 1);
-    if (isCorrect) { setScore((s) => s + 1); playCorrect(); }
-    else {
-      playWrong();
-      addError({
-        question: `Pronoun Case for: "${item.sentence.replace("___", "…")}"`,
-        userAnswer: choice,
-        correctAnswer: `${item.word} (${CASE_NAMES[item.answer]})`,
-        explanation: `${item.word} is ${CASE_NAMES[item.answer]}: ${item.en}`,
-        source: "exercise",
-        sourceId: `case-${current}`
-      });
-    }
-  }
-
-  function next() {
-    if (!item) return;
-    if (correct) completeExercise(`case-${current}`, 5);
-    if (current + 1 >= pool.length) { setDone(true); return; }
-    setCurrent((c) => c + 1);
-    setAnswered(false);
-    setCorrect(false);
-    setSelected(null);
-  }
-
-  function restart() {
-    setPool(drawQuestions(CASE_QS, 12));
-    setCurrent(0);
-    setScore(0);
-    setTotal(0);
-    setAnswered(false);
-    setCorrect(false);
-    setDone(false);
-    setSelected(null);
-  }
-
-  if (done) {
-    const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-    return (
-      <div data-practice-surface="result" className="practice-card text-center">
-        <LearningArt name="trophy" size={30} className="camp-result-art"/>
-        <h3 className="text-xl font-display font-extrabold text-[var(--color-text-primary)] mb-1">Pronoun Cases Trainer Done!</h3>
-        <p className="text-lg font-display font-extrabold text-[var(--color-text-link)]">{score}/{total} ({pct}%)</p>
-        <PracticeButton onClick={restart} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all mt-4">Play Again <LearningArt name="🔄" size={16} /></PracticeButton>
-      </div>
-    );
-  }
-
-  if (!item) return null;
-
-  return (
-    <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-6 shadow-sm" style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}>
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-semibold text-[var(--camp-control-ink)] uppercase tracking-wider">Pronoun &amp; Noun Cases</span>
-        <span className="text-xs text-[var(--color-text-secondary)]">{current + 1}/{pool.length}</span>
-      </div>
-        <motion.div key={current} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="mb-4">
-          <PronounQuestion sentence={item.sentence} word={item.word} answered={answered} />
-        </motion.div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
-        {item.options.map((c) => {
-          let style = "bg-[var(--color-surface-alt)] border-[var(--color-border-default)] hover:bg-[var(--color-primary-subtle)] hover:border-[var(--color-primary)]";
-          if (answered) {
-            if (c === item.word) style = "bg-[var(--color-success-bg)] text-[var(--color-text-success)] border-[var(--color-success)] ring-2 ring-[var(--color-success)]";
-            else if (c === selected) style = "bg-[var(--color-error-bg)] text-[var(--color-text-error)] border-[var(--color-error)]";
-          }
-          return (
-            <PracticeButton key={c} onClick={() => handleAnswer(c)} disabled={answered}
-              className={`p-3 rounded-[var(--radius-lg)] border text-sm font-semibold transition-all text-left ${style}`}>
-              {c}
-            </PracticeButton>
-          );
-        })}
-      </div>
-      {answered && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center">
-          <p className={`text-sm font-medium mb-2 ${correct ? "text-[var(--color-text-success)]" : "text-[var(--color-text-error)]"}`}>
-            {correct ? "✓ Correct!" : `✗ Correct: "${item.word}" is ${CASE_NAMES[item.answer]}`}
-          </p>
-          <p className="text-xs text-[var(--color-text-secondary)] mb-3">{item.en}</p>
-          <PracticeButton onClick={next} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all">
-            {current + 1 >= pool.length ? "Results" : "Next →"}
-          </PracticeButton>
-        </motion.div>
-      )}
-    </PracticeCard>
-  );
+  return <ChoicePractice title="Pronoun cases" instruction="Choose the right pronoun" items={CASE_QS} toChoice={toChoice} count={12} xp={5}
+    progressId={i => `case-${i}`} error={{ question: x => `Pronoun Case for: "${x.text.replace(/_{3,}/, "…")}"`, source: "exercise", sourceId: i => `case-${i}` }} />;
 }

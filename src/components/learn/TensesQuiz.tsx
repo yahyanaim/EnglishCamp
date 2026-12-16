@@ -1,184 +1,21 @@
 "use client";
+import { ChoicePractice } from "@/components/learn/ChoicePractice";
 
-import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
-import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { playCorrect, playWrong, playXP } from "@/lib/audio";
-import { useProgress } from "@/store/useProgress";
 import { TENSE_IDENTIFICATION_PRACTICE, type PracticeTense } from "@/data/practice-audit-corrections";
-import { RefreshCw, Sparkles, Clock, CheckCircle2, XCircle, ArrowRight } from "lucide-react";
 
 type Tense = PracticeTense;
 type TenseItem = (typeof TENSE_IDENTIFICATION_PRACTICE)[number];
 
-function shuffle<T>(a: T[]): T[] {
-  const arr = [...a];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
 
-function buildItems(count: number): TenseItem[] { return shuffle(TENSE_IDENTIFICATION_PRACTICE).slice(0,count); }
 const ALL_TENSES: Tense[] = ["Present Simple", "Present Continuous", "Past Simple", "Present Perfect", "Past Perfect", "Future"];
 
-const MotionPracticeButton = motion.create(PracticeButton);
 
+const ITEMS = TENSE_IDENTIFICATION_PRACTICE.map((item, key) => ({ ...item, key }));
+const toChoice = (current: TenseItem & { key?: number }) => ({ text: current.sentence, detail: `Verb: ${current.verb}`, options: ALL_TENSES, answer: current.tense,
+  why: current.explanation, key: String(current.key) });
+
+/** Tenses quiz: which tense is it? The shared liquid-glass practice screen, ten sentences a round. */
 export function TensesQuiz() {
-  const { addXP } = useProgress();
-  const [items, setItems] = useState<TenseItem[]>([]);
-  const [index, setIndex] = useState(0);
-  const [selected, setSelected] = useState<Tense | null>(null);
-  const [score, setScore] = useState(0);
-  const [phase, setPhase] = useState<"ready" | "playing" | "done">("ready");
-  const [rounds, setRounds] = useState(10);
-
-  function initGame() {
-    setItems(buildItems(rounds));
-    setIndex(0);
-    setSelected(null);
-    setScore(0);
-    setPhase("playing");
-  }
-
-  const current = items[index];
-
-  function handleSelect(opt: Tense) {
-    if (selected !== null) return;
-    setSelected(opt);
-    if (opt === current.tense) {
-      setScore((s) => s + 10);
-      playCorrect();
-    } else {
-      playWrong();
-    }
-  }
-
-  function handleNext() {
-    if (index + 1 >= items.length) {
-      setPhase("done");
-      addXP(score + (score >= rounds * 8 ? 20 : 0));
-      playXP();
-      return;
-    }
-    setIndex((i) => i + 1);
-    setSelected(null);
-  }
-
-  if (phase === "ready") {
-    return (
-      <PracticeCard data-practice-surface="intro" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-5 sm:p-6 text-center shadow-[var(--shadow-1)] max-w-lg mx-auto">
-        <LearningArt name="Clock" className="w-14 h-14 text-[var(--color-primary)] mx-auto mb-4" />
-        <h2 className="text-xl font-display font-extrabold text-[var(--color-text-primary)]">Tenses Quiz</h2>
-        <p className="text-sm text-[var(--color-text-secondary)] mt-2">Identify the tense of English sentences</p>
-        <div className="flex items-center justify-center gap-2 mt-5">
-          {[5, 10, 15].map((n) => (
-            <PracticeButton key={n} onClick={() => setRounds(n)}
-              className={`rounded-[10px] px-4 py-2 text-xs font-bold transition-all ${rounds === n ? "bg-[var(--color-primary)] text-[var(--color-on-brand)]" : "bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] hover:bg-[var(--color-border-default)]"}`}
-            >{n} rounds</PracticeButton>
-          ))}
-        </div>
-        <PracticeButton onClick={initGame}
-          className="mt-6 px-8 py-3 rounded-[14px] bg-[var(--color-primary)] text-[var(--color-on-brand)] font-bold text-sm hover:bg-[var(--color-primary-hover)] transition-all inline-flex items-center gap-2 shadow-[var(--shadow-1)]"
-        >
-          <LearningArt name="Clock" size={16} className="w-4 h-4" /> Start Quiz
-        </PracticeButton>
-      </PracticeCard>
-    );
-  }
-
-  if (phase === "done") {
-    const maxScore = items.length * 10;
-    const pct = Math.round((score / maxScore) * 100);
-    return (
-      <PracticeCard data-practice-surface="result" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-5 sm:p-6 text-center shadow-[var(--shadow-1)] max-w-lg mx-auto">
-        <span className="text-5xl block mb-4"><LearningArt name={pct >= 80 ? "🎉" : pct >= 50 ? "💪" : "📚"} size={28} /></span>
-        <h2 className="text-xl font-display font-extrabold text-[var(--color-text-primary)]">Quiz Complete!</h2>
-        <div className="flex items-center justify-center gap-6 mt-4">
-          <div>
-            <p className="text-3xl font-display font-extrabold text-[var(--color-text-success)]">{score}<span className="text-lg text-[var(--color-text-secondary)]">/{maxScore}</span></p>
-            <p className="text-xs text-[var(--color-text-secondary)]">Points</p>
-          </div>
-          <div className="w-px h-10 bg-[var(--color-border-default)]" />
-          <div>
-            <p className="text-3xl font-display font-extrabold text-[var(--color-text-link)]">{pct}%</p>
-            <p className="text-xs text-[var(--color-text-secondary)]">Accuracy</p>
-          </div>
-        </div>
-        <p className="mt-4 text-sm font-bold bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] font-extrabold shadow-sm px-4 py-2 rounded-[10px] inline-flex items-center gap-1.5">
-          <LearningArt name="Sparkles" size={16} className="w-4 h-4" /> +{score + (pct >= 80 ? 20 : 0)} XP
-        </p>
-        <PracticeButton onClick={() => setPhase("ready")}
-          className="mt-6 px-8 py-3 rounded-[14px] bg-[var(--color-primary)] text-[var(--color-on-brand)] font-bold text-sm hover:bg-[var(--color-primary-hover)] transition-all inline-flex items-center gap-2"
-        >
-          <RefreshCw className="w-4 h-4" /> Play Again
-        </PracticeButton>
-      </PracticeCard>
-    );
-  }
-
-  if (!current) return null;
-
-  const pct = ((index + (selected ? 1 : 0)) / items.length) * 100;
-
-  return (
-    <div className="space-y-4 max-w-lg mx-auto">
-      <div className="camp-quiz-status flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[var(--color-primary-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-text-link)]">
-          <LearningArt name="Clock" size={12} className="w-3 h-3" /> {index + 1}/{items.length}
-        </span>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[var(--color-success-bg)] text-[var(--color-text-success)] px-3 py-1 text-xs font-semibold">
-            <LearningArt name="Sparkles" size={12} className="w-3 h-3" /> {score}
-          </span>
-          <span className="text-[10px] text-[var(--color-text-secondary)] bg-[var(--color-surface-alt)] px-2 py-1 rounded-[var(--radius-pill)]">{current.verb}</span>
-        </div>
-      </div>
-
-      <div className="w-full h-1.5 rounded-[var(--radius-pill)] bg-[var(--color-surface-alt)] overflow-hidden">
-        <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.3 }} className="h-full rounded-[var(--radius-pill)] bg-[var(--color-primary)]" />
-      </div>
-
-      <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-5 sm:p-6 shadow-[var(--shadow-1)] text-center">
-        <div className="mb-1">
-          <span className="text-xs text-[var(--color-text-secondary)] font-medium uppercase tracking-wide">What tense is this sentence?</span>
-        </div>
-
-        <p className="text-xl font-display font-extrabold text-[var(--color-text-primary)] mb-6 leading-relaxed">{current.sentence}</p>
-
-        <div className="space-y-2">
-          {ALL_TENSES.map((tense) => {
-            let cls = "bg-[var(--color-surface)] border border-[var(--color-border-default)] text-[var(--color-text-primary)] hover:ring-[var(--color-primary)] hover:bg-[var(--color-primary-subtle)]";
-            if (selected === tense && tense === current.tense) cls = "bg-[var(--color-success-bg)] text-[var(--color-text-success)] ring-2 ring-[var(--color-success)]";
-            else if (selected === tense && tense !== current.tense) cls = "bg-[var(--color-error-bg)] text-[var(--color-text-error)] ring-2 ring-[var(--color-error)]";
-            else if (selected !== null && tense === current.tense) cls = "bg-[var(--color-success-bg)] text-[var(--color-text-success)] ring-1 ring-[var(--color-success)]";
-
-            return (
-              <MotionPracticeButton key={tense} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-                onClick={() => handleSelect(tense)} disabled={selected !== null}
-                className={`flex items-center justify-center w-full px-4 py-3 rounded-[14px] text-sm font-medium transition-all ${cls}`}
-              >
-                {selected !== null && tense === current.tense && <CheckCircle2 className="w-4 h-4 text-[var(--color-text-success)] mr-2" />}
-                {selected === tense && tense !== current.tense && <XCircle className="w-4 h-4 text-[var(--color-text-error)] mr-2" />}
-                <span>{tense}</span>
-              </MotionPracticeButton>
-            );
-          })}
-        </div>
-      </PracticeCard>
-
-      {selected !== null && <div className="camp-daily-feedback" role="status"><strong>{selected===current.tense?'Correct':`Correct tense: ${current.tense}`}</strong><p>{current.explanation}</p></div>}
-      {selected !== null && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="camp-quiz-actions flex justify-center">
-          <PracticeButton onClick={handleNext}
-            className="px-8 py-3 rounded-[14px] bg-[var(--color-primary)] text-[var(--color-on-brand)] font-bold text-sm hover:bg-[var(--color-primary-hover)] transition-all shadow-[var(--shadow-1)] inline-flex items-center gap-1.5"
-          >
-            {index + 1 >= items.length ? "See results" : "Next"} <ArrowRight className="w-4 h-4" />
-          </PracticeButton>
-        </motion.div>
-      )}
-    </div>
-  );
+  return <ChoicePractice title="Tenses quiz" instruction="Which tense is used in this sentence?" items={ITEMS} toChoice={toChoice} count={10} xp={10}
+    progressId={(_, x) => `tenses-${x.key}`} error={{ question: x => `Tense of: "${x.text}"`, source: "tenses", sourceId: (_, x) => `tenses-${x.key}` }} />;
 }

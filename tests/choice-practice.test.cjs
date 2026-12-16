@@ -7,7 +7,9 @@ const PORTED={
  'FragewörterTrainer':'frage-${i}',FutureTenseTrainer:'future-${i}',GenitiveTrainer:'genitive-${i}',IdiomsTrainer:'idiom-${i}',InfinitivMitZuTrainer:'infinitiv-${i}',
  KonjunktivIITrainer:'konjunktiv2-${i}',ModalParticlesTrainer:'modalpart-${i}',PrepositionalContractionsTrainer:'prepcontr-${i}',RelativeClausesTrainer:'relative-${i}',
  SpellingTrainer:'spelling-${i}',SynonymTrainer:'synonym-${i}',WeakNounsTrainer:'weak-${x.key}-${i}',WordFormationTrainer:'wordform-${i}',WordOrderTrainer:'wo-${i}',
- NarrativePastTrainer:'narrative-past-${x.key}',QuestionFormationTrainer:'questions-${x.key}',SubordinateClausesTrainer:'sub-clauses-${x.key}',
+ NarrativePastTrainer:'narrative-past-${x.key}',
+ CaseTrainer:'case-${i}',NegationTrainer:'neg-${i}',DialogueCompletionTrainer:'dialogue-${i}',ImperativeTrainer:'imperative-${x.key}-${i}',PossessivesTrainer:'poss-${x.key}',
+ PassiveVoiceTrainer:'passive-${i}',PrepositionsTrainer:'prep-${x.key}',TensesQuiz:'tenses-${x.key}',QuestionFormationTrainer:'questions-${x.key}',SubordinateClausesTrainer:'sub-clauses-${x.key}',
 };
 
 test('practice trainers share the lesson practice screen and keep their progress keys and mistake log',()=>{
@@ -20,7 +22,7 @@ test('practice trainers share the lesson practice screen and keep their progress
  }
  const c=fs.readFileSync('src/components/learn/ChoicePractice.tsx','utf8');
  assert.match(c,/className="camp-lesson-exercise camp-choice-practice"/,'the same glass surfaces as the lesson practice');
- assert.match(c,/drawQuestions\(items/,'new order and mixed answers every round');
+ assert.match(c,/shuffled\(items\)/,'new order every round');assert.match(c,/stableOrder\(base\.options/,'mixed answers');
  assert.match(c,/role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___<\/span>/,'the gap keeps ___ in the text');
  assert.match(c,/camp-lesson-exercise-feedback" role="status"/);
 });

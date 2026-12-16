@@ -303,7 +303,7 @@
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "a77bbcbd716912df9479db692785eae3b4dedb216e8fe3c8ce4854c9194a9dc3",
-      "after": "051cb0f96c69c1593993b97779cc39184d2a604190f229b4533e1865fc5ef130"
+      "after": "3c28eb2b8364fabc16b7acadb604988d181b594bb9bac7e4b2bcd878864762ec"
     },
     "src/components/learn/CheatSheetContent.tsx": {
       "before": "71c29e4793ba0f237a23976a0c689cc8b9f3d9e67820d2074ee36cc915746a96",
@@ -339,7 +339,7 @@
     },
     "src/components/learn/DialogueCompletionTrainer.tsx": {
       "before": "24f5034416f899b4451ee28509da4f477170bad601dc8dc6054300683a0707f2",
-      "after": "b9549204528b3ea99c4f2e473c4bb1bb8f47433cbdb2c76360dc5eea9bfe6c45"
+      "after": "08ab30611e52da0ae4478bbd8d1524915e97c962affbee4662119262daac92ad"
     },
     "src/components/learn/Dictation.tsx": {
       "before": "ed6fc3323c0f4748dc321fe103ec573560cf16d94f8a9a39dafbdc48b18bb5d9",
@@ -427,7 +427,7 @@
     },
     "src/components/learn/PassiveVoiceTrainer.tsx": {
       "before": "1135a28d5fd53b8e9e4f0e80d0bbb38595d43b14e0e18892808f8c3bc3de41c3",
-      "after": "67d51a2b635a530a6cb903e3671cdc113db054e7aada68cf2f119464ba3daa23"
+      "after": "0f89cba3addd1523cb6f6b2e1207659c3e2eabd5293220141e3f39c740834de1"
     },
     "src/components/learn/PluralTrainer.tsx": {
       "before": "c79db455843e1c739cb05310a11b7980ec580f3b9d594bae8d58c40bc1a9f641",
@@ -435,7 +435,7 @@
     },
     "src/components/learn/PossessivesTrainer.tsx": {
       "before": "70b80f42f7443b6412773441a7848779a55b446646f221e9e86e644d0cea3f24",
-      "after": "1639013155b7f749c09be364dd77800c747d308b943b5061906395b803547ee2"
+      "after": "7a99fb5c7a4d14036c863c902c314aea4cd12b911a271fecef82bb6fdf2a75f9"
     },
     "src/components/learn/PrefixVerbsTrainer.tsx": {
       "before": "1fa55bdbab9311c99ee0f39ffd93ad905edc0afa7a16ffabc8b8d7db3e3fba44",

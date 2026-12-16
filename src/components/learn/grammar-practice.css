@@ -59,3 +59,9 @@
 /* In the Practice page the frame stretches buttons: keep the answers centred and Next its own size, as in lessons. */
 .camp-frame main.camp-content .camp-choice-practice .camp-lesson-exercise-options:not([data-long]) button:not(#_) { justify-content:center; text-align:center; }
 .camp-frame main.camp-content .camp-choice-practice .camp-lesson-exercise-next:not(#_) { width:auto; justify-self:start; }
+/* A dialogue question: one line per turn, the missing turn as the gap. */
+.camp-choice-dialogue { flex-basis:100%; display:grid; gap:6px; margin:6px 0 0; padding:0; list-style:none; font:500 16px/1.5 var(--font-body),sans-serif; }
+.camp-choice-dialogue li:nth-child(odd) { color:var(--color-text-secondary); }
+.camp-choice-dialogue li[data-gap] .camp-lesson-exercise-gap { min-width:160px; }
+/* The trainer title gets focus when a trainer opens (for screen readers); no box around it. */
+.camp-practice-activity .camp-hub-hero h1[tabindex="-1"]:focus { outline:none; }

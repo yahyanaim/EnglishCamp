@@ -37,7 +37,7 @@ test('phrasal particles are concealed and every generated verb-puzzle cell has a
 test('tense questions have explicit labels, cover six patterns, and distinguish main have from perfect auxiliaries',()=>{
  const items=bank('TensesQuiz.tsx','TENSE_IDENTIFICATION_PRACTICE');assert.equal(items.length,30);assert.equal(new Set(items.map(i=>i.sentence)).size,30);assert.equal(new Set(items.map(i=>i.tense)).size,6);for(const item of items)assert.ok(item.explanation.length>40);
  assert.equal(items.find(i=>i.sentence==='We are having lunch at the moment.').tense,'Present Continuous');assert.equal(items.find(i=>i.sentence==='He has had three meetings today.').tense,'Present Perfect');assert.equal(items.find(i=>i.sentence==='They will have more time next week.').tense,'Future');
- const source=fs.readFileSync(require.resolve('../src/components/learn/TensesQuiz.tsx'),'utf8');assert.ok(!source.includes('function detectTense'));assert.ok(source.includes('{current.explanation}'));
+ const source=fs.readFileSync(require.resolve('../src/components/learn/TensesQuiz.tsx'),'utf8');assert.ok(!source.includes('function detectTense'));assert.ok(source.includes('why: current.explanation'),'the explanation is shown after each answer');
 });
 test('six sourced extension lessons keep original examples and reference-only teaching',()=>{
  assert.equal(G.length,6);assert.equal(new Set(G.map(s=>s.id)).size,6);

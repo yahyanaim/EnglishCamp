@@ -19,7 +19,7 @@ test('each hub page has exactly one h1 after the banner was replaced by the hero
  for(const page of ['src/app/reading/page.tsx','src/app/grammar/page.tsx'])assert.ok(!src(page).includes('<h1')&&!src(page).includes('PageBanner'),page);
  const practice=src('src/app/practice/page.tsx'),hub=practice.slice(practice.indexOf('const open = (id: string)'));
  assert.ok(!hub.includes('<h1')&&!hub.includes('<PageBanner'),'Practice hub heading comes from the hero');
- assert.match(practice,/<h1 ref=\{activityHeading\}/,'the trainer view keeps its focused heading');
+ assert.match(practice,/<HubHero eyebrow=\{`Practice · /,'the trainer view uses the same hub header as lesson practice');assert.match(practice,/camp-practice-activity \.camp-hub-hero h1"\);\n\s+if \(heading\) \{ heading\.tabIndex = -1; heading\.focus\(\); \}/,'the trainer view keeps its focused heading');
 });
 
 test('lesson views use a module header with an h1, position and previous/next navigation',()=>{
