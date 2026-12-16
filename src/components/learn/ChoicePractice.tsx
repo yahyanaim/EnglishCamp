@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { shuffled, stableOrder } from "@/lib/choiceOrder";
 import { useProgress } from "@/store/useProgress";
 import { useErrors } from "@/store/useErrors";
@@ -14,15 +14,21 @@ export type ChoiceItem = { text: string; options: readonly string[]; answer: str
   /** Read aloud after the answer (e.g. the completed sentence). */
   listen?: string;
   /** A short dialogue: the line at `blank` is the gap (null lines are hidden turns). */
-  lines?: readonly (string | null)[]; blank?: number };
+  lines?: readonly (string | null)[]; blank?: number;
+  /** Language of the sentence and of the answers when not English (Arabic is shown right to left). */
+  textLang?: "ar" | "en"; optionsLang?: "ar" | "en" };
+
+const langProps = (lang?: "ar" | "en") => lang === "ar" ? { lang: "ar", dir: "rtl" as const, className: "font-arabic" } : lang ? { lang, dir: "ltr" as const } : {};
 
 /**
  * The practice look shared with the grammar lessons' Quick practice (liquid glass): the sentence in a glass box with the
  * gap as a pill, large answer buttons, the reason after each answer, a progress bar and a result with a new round.
  * Trainers keep their own questions and progress ids; only the screen is shared.
  */
-export function ChoicePractice<T>({ title, heading, instruction, items, toChoice, count, progressId, xp, error }: {
+export function ChoicePractice<T>({ title, heading, instruction, items, toChoice, count, progressId, xp, error, above }: {
   title: string; heading?: string; instruction?: string;
+  /** Choices shown above the question (a topic or a direction); changing them starts a new round through `items`. */
+  above?: ReactNode;
   /** The trainer's own questions, kept as they are; `toChoice` says which field is the sentence, the answer and the reason. */
   items: readonly T[]; toChoice: (item: T) => ChoiceItem; count?: number;
   /** The progress key for the question at this place in the round (kept from each trainer, so earned XP is not lost). */
@@ -55,6 +61,7 @@ export function ChoicePractice<T>({ title, heading, instruction, items, toChoice
     <header>
       <span className="camp-lesson-exercise-eyebrow">Practice</span>
       <h2>{heading ?? instruction ?? title}</h2>
+      {above}
       {!done && <div className="camp-lesson-exercise-progress"><span>{at + 1} / {round.length}</span><span className="camp-lesson-exercise-bar" aria-hidden="true"><span style={{ width: `${(at / round.length) * 100}%` }} /></span></div>}
     </header>
     {done || !item ? <div className="camp-lesson-exercise-result" role="status">
@@ -63,7 +70,7 @@ export function ChoicePractice<T>({ title, heading, instruction, items, toChoice
       <button type="button" className="camp-lesson-exercise-next" onClick={start}>Try a new round</button>
     </div> : <>
             <div className="camp-lesson-exercise-sentence">
-        {after === undefined ? <span>{before}</span> : <>{before}{picked !== null ? <span className="camp-lesson-exercise-gap" data-filled="">{right ? picked : item.answer}</span> : <span className="camp-lesson-exercise-gap" role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___</span></span>}{after}</>}
+        {after === undefined ? <span {...langProps(item.textLang)}>{before}</span> : <>{before}{picked !== null ? <span className="camp-lesson-exercise-gap" data-filled="">{right ? picked : item.answer}</span> : <span className="camp-lesson-exercise-gap" role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___</span></span>}{after}</>}
         {item.lines && <ol className="camp-choice-dialogue">{item.lines.map((line, i) => i === item.blank
           ? <li key={i} data-gap="">{picked !== null ? <span className="camp-lesson-exercise-gap" data-filled="">{right ? picked : item.answer}</span> : <span className="camp-lesson-exercise-gap" role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___</span></span>}</li>
           : line === null ? null : <li key={i}>{line}</li>)}</ol>}
@@ -72,10 +79,10 @@ export function ChoicePractice<T>({ title, heading, instruction, items, toChoice
       </div>
       <div className="camp-lesson-exercise-options" role="group" aria-label="Choose the answer" data-long={item.options.some(o => o.length > 18) ? "" : undefined}>
         {item.options.map(option => <button key={option} type="button" aria-pressed={picked === option} disabled={picked !== null}
-          data-state={picked === null ? undefined : ok.includes(option) ? "right" : option === picked ? "wrong" : "other"} onClick={() => choose(option)}>{option}</button>)}
+          data-state={picked === null ? undefined : ok.includes(option) ? "right" : option === picked ? "wrong" : "other"} onClick={() => choose(option)}><span {...langProps(item.optionsLang)}>{option}</span></button>)}
       </div>
       <div className="camp-lesson-exercise-feedback" role="status">{picked !== null && <>
-        <strong>{right ? "Correct." : `Not quite. The answer is ${ok.map(a => `“${a}”`).join(" or ")}.`}</strong>{item.why && <> <span>{item.why}</span></>}{item.listen && <> <SpeakerButton text={item.listen} /></>}
+        <strong>{right ? "Correct." : <>Not quite. The answer is {ok.map((a, i) => <span key={a}>{i ? " or " : ""}“<span {...langProps(item.optionsLang)}>{a}</span>”</span>)}{/[.!?؟]$/.test(ok[ok.length - 1] ?? "") ? "" : "."}</>}</strong>{item.why && <> <span>{item.why}</span></>}{item.listen && <> <SpeakerButton text={item.listen} /></>}
       </>}</div>
       {picked !== null && <button type="button" className="camp-lesson-exercise-next" onClick={() => { setAt(n => n + 1); setPicked(null); }}>{at === round.length - 1 ? "See my score" : "Next question"}</button>}
     </>}

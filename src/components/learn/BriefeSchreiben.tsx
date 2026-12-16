@@ -3,15 +3,14 @@
 
 import { BackButton } from "@/components/ui/BackButton";
 import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
+import { PracticeShell } from "@/components/learn/PracticeShell";
 import { StudyTips } from "@/components/ui/StudyTips";
 import { LETTER_PROMPTS } from "@/data/letter-prompts";
 import { useEffect, useState } from "react";
 import { useWritingDone } from "@/lib/writingProgress";
-import { motion, AnimatePresence } from "framer-motion";
 import { useProgress } from "@/store/useProgress";
 import { BRIEFE, ASTUCES_BRIEFE, BRIEF_PHRASES } from "@/data/briefe";
-import { FileText, RefreshCw, Sparkles, Eye, EyeOff, ChevronRight, CheckCircle2, Lightbulb, BookOpen, Languages } from "lucide-react";
+import { ChevronRight, CheckCircle2 } from "lucide-react";
 
 /** `openRequest` lets the page hero open a letter ("Next letter"); `n` changes on every request. */
 export function BriefeSchreiben({ openRequest }: { openRequest?: { id: string; n: number } | null }) {
@@ -39,90 +38,34 @@ export function BriefeSchreiben({ openRequest }: { openRequest?: { id: string; n
   }
 
   if (brief) {
+    const draft = drafts[brief.id] || "", words = draft.trim().split(/\s+/).filter(Boolean).length, isDone = completed.includes(brief.id);
     return (
-      <div className="space-y-4 camp-letter-workspace">
+      <div className="camp-practice-stack camp-letter-workspace">
         <BackButton onClick={handleReset}>Back to topics</BackButton>
-
-        <div className="camp-letter-writing-grid"><div className={`rounded-[16px] p-4 ring-1 shadow-[0_2px_8px_rgba(0,0,0,0.06)] ${
-          brief.type === "formal" ? "bg-[var(--color-info-bg)] text-[var(--color-text-info)] ring-[var(--color-primary-light)]" : "bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] ring-amber-200"
-        }`}>
-          <div className="flex items-center gap-2 mb-1">
-            <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-[var(--radius-pill)] ${
-              brief.type === "formal" ? "bg-[var(--camp-purple-soft)] text-[var(--color-text-info)]" : "bg-amber-200 text-[var(--color-text-warning)]"
-            }`}>{brief.type === "formal" ? "Formal" : "Informal"}</span>
-            <span className="text-xs text-[var(--color-text-secondary)] font-medium">{brief.subject}</span>
+        <PracticeShell title="Letter writing" heading={brief.subject} above={<p className="camp-practice-intro">{brief.type === "formal" ? "Formal letter" : "Informal letter"} · 140–190 words</p>}>
+          <div className="camp-reading-passage">
+            <p>{LETTER_PROMPTS[brief.id]}</p>
+            <p className="camp-writing-task-note">This is self-reviewed writing, not an automatically marked examination.</p>
           </div>
-          <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-2">Task</h3>
-          <p className="text-sm text-[var(--color-text-secondary)] mt-1">{LETTER_PROMPTS[brief.id]}</p>
-          <p className="camp-writing-task-note">Aim for 140–190 words for this B2-style practice. This is self-reviewed writing, not an automatically marked examination.</p>
-        </div>
-
-        <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[16px] border border-[var(--color-border-default)] p-4 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-          <label htmlFor="practice-letter" className="text-sm font-bold text-[var(--color-text-primary)] mb-2">Your letter</label>
-          <textarea id="practice-letter" value={drafts[brief.id] || ""} onChange={event => setDrafts(d => ({...d,[brief.id]:event.target.value}))}
-            placeholder={`Write your ${brief.type === "formal" ? "formal letter" : "informal letter"} here...`}
-            className="w-full h-48 p-3 rounded-[12px] border border-[var(--color-border-default)] text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-brand-400 resize-y"
-          />
-          <p className="camp-letter-wordcount">{(drafts[brief.id] || "").trim().split(/\s+/).filter(Boolean).length} words · draft kept while you browse these topics</p>
-        </PracticeCard></div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <PracticeButton disabled={completed.includes(brief.id) || !drafts[brief.id]?.trim()} onClick={handleComplete}
-            className="px-5 py-2.5 rounded-[12px] bg-[var(--color-primary)] text-[var(--color-on-brand)] font-bold text-sm hover:bg-[var(--color-primary-hover)] transition-all inline-flex items-center gap-1.5 shadow-[0_3px_0_rgba(126,34,206,0.3)]"
-          >
-            <CheckCircle2 className="w-4 h-4" /> {completed.includes(brief.id) ? "Practised" : "Mark as Practised"}
-          </PracticeButton>
-          <PracticeButton disabled={!drafts[brief.id]?.trim()} title={!drafts[brief.id]?.trim()?"Write your response before viewing the model":undefined} onClick={() => setShowAnswer(!showAnswer)}
-            className="px-4 py-2.5 rounded-[12px] bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] font-semibold text-sm hover:bg-[var(--color-border-default)] transition-all inline-flex items-center gap-1.5"
-          >
-            {showAnswer ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            {showAnswer ? "Hide" : "Show"} Model Answer
-          </PracticeButton>
-        </div>
-
-        <AnimatePresence>
-          {showAnswer && (
-            <motion.div key="model-answer" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-              className="bg-[var(--color-surface)] rounded-[16px] ring-1 ring-[var(--color-success)] p-4 shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
-            >
-              <div className="flex items-center gap-1.5 mb-2">
-                <CheckCircle2 className="w-4 h-4 text-[var(--color-text-success)]" />
-                <span className="text-xs font-bold text-[var(--color-text-success)] uppercase">Model Answer</span>
-              </div>
-              <p className="camp-writing-task-note">This model illustrates purpose, organisation and tone. {brief.content.trim().split(/\s+/).length < 140 ? "It is shorter than a complete 140–190-word B2 response; develop your own response to meet the task length." : "Compare its choices with your own response."}</p>
-              <pre className="text-sm text-[var(--color-text-primary)] leading-relaxed whitespace-pre-wrap font-sans">{brief.content}</pre>
-              <div className="mt-3 pt-3 border-t border-emerald-100">
-                <div className="flex items-center gap-1.5 mb-2">
-                  <LearningArt name="Languages" size={14} className="w-3.5 h-3.5 text-[var(--color-text-success)]" />
-                  <span className="text-[10px] font-bold text-[var(--color-text-success)] uppercase tracking-wider">Translation support</span>
-                </div>
-
-                {brief.arabicTranslation && <p className="font-arabic text-xs text-[var(--color-text-secondary)] leading-relaxed mt-1" lang="ar" dir="rtl">{brief.arabicTranslation}</p>}
-              </div>
-            </motion.div>
-          )}
-          {showAnswer && (
-            <motion.div key="useful-phrases" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-              className="bg-[var(--color-surface)] rounded-[16px] ring-1 ring-[var(--color-primary-light)] p-4 shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
-            >
-              <div className="flex items-center gap-1.5 mb-3">
-                <LearningArt name="BookOpen" size={14} className="w-3.5 h-3.5 text-[var(--color-text-info)]" />
-                <span className="text-[10px] font-bold text-[var(--color-text-info)] uppercase tracking-wider">Useful Phrases for {brief.type === "formal" ? "Formal" : "Informal"} Letters</span>
-              </div>
-              <div className="space-y-2">
-                {BRIEF_PHRASES.filter((p) => p.art === brief.type || p.art === "both").map((p, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs">
-                    <span className="text-[9px] font-bold text-[var(--color-text-info)] uppercase shrink-0 w-16 pt-0.5">{p.category}</span>
-                    <div className="flex-1">
-                      <p className="text-[var(--color-text-primary)] font-medium">{p.de}</p>
-                      {p.ar && <p className="font-arabic text-xs text-[var(--color-text-secondary)] mt-0.5" lang="ar" dir="rtl">{p.ar}</p>}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          <label htmlFor="practice-letter" className="camp-letter-label">Your letter</label>
+          <textarea id="practice-letter" className="camp-letter-text" value={draft} onChange={event => setDrafts(d => ({ ...d, [brief.id]: event.target.value }))}
+            placeholder={`Write your ${brief.type === "formal" ? "formal letter" : "informal letter"} here...`} />
+          <p className="camp-letter-wordcount">{words} words · draft kept while you browse these topics</p>
+          <div className="camp-review-actions" data-grid-free="">
+            <button type="button" className="camp-lesson-exercise-next" disabled={isDone || !draft.trim()} onClick={handleComplete}>{isDone ? "Practised" : "Mark as practised (+15 XP)"}</button>
+            <button type="button" className="camp-review-skip" disabled={!draft.trim()} title={!draft.trim() ? "Write your response before viewing the model" : undefined} aria-expanded={showAnswer} onClick={() => setShowAnswer(!showAnswer)}>{showAnswer ? "Hide the model answer" : "Show the model answer"}</button>
+          </div>
+          {showAnswer && <div className="camp-reading-passage camp-letter-model">
+            <h3>Model answer</h3>
+            <p className="camp-writing-task-note">This model illustrates purpose, organisation and tone. {brief.content.trim().split(/\s+/).length < 140 ? "It is shorter than a complete 140–190-word B2 response; develop your own response to meet the task length." : "Compare its choices with your own response."}</p>
+            <pre>{brief.content}</pre>
+            {brief.arabicTranslation && <><h3>Translation support</h3><p className="font-arabic" lang="ar" dir="rtl">{brief.arabicTranslation}</p></>}
+          </div>}
+          {showAnswer && <div className="camp-reading-passage camp-letter-model">
+            <h3>Useful phrases for {brief.type === "formal" ? "formal" : "informal"} letters</h3>
+            <dl className="camp-letter-phrases">{BRIEF_PHRASES.filter(p => p.art === brief.type || p.art === "both").map((p, i) => <div key={i}><dt>{p.category}</dt><dd><span>{p.de}</span>{p.ar && <span className="font-arabic" lang="ar" dir="rtl">{p.ar}</span>}</dd></div>)}</dl>
+          </div>}
+        </PracticeShell>
       </div>
     );
   }

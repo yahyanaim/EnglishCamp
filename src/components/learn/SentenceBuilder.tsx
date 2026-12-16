@@ -1,13 +1,10 @@
 "use client";
-import { LearningArt } from "@/components/brand/LearningArt";
 import { logMistake } from "@/lib/mistakes";
-import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
+import { PracticeShell } from "@/components/learn/PracticeShell";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useProgress } from "@/store/useProgress";
 import { playCorrect, playWrong } from "@/lib/audio";
 import { SpeakerButton } from "@/components/ui/SpeakerButton";
-import { Shuffle, Lightbulb, BookOpen } from "lucide-react";
 
 type SentenceEntry = {
   sentence: string;
@@ -50,7 +47,6 @@ function getSentenceTip(sentence: string): { tip: string; suggest: string } {
   return { tip: "English word order: subject + verb + object. Adjectives come before nouns: 'a big house.' Adverbs can go after the verb.", suggest: "Review the Sentence Structure lesson for more practice." };
 }
 
-const MotionPracticeButton = motion.create(PracticeButton);
 
 export function SentenceBuilder() {
   const { completeExercise } = useProgress();
@@ -130,144 +126,25 @@ export function SentenceBuilder() {
     initRound(shuffledPool[0]);
   }
 
-  if (done) {
-    const pct = pool.length > 0 ? Math.round((score / pool.length) * 100) : 0;
-    return (
-      <div className="text-center py-8">
-        <span className="text-5xl block mb-3">{pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "💪"}</span>
-        <h3 className="text-xl font-display font-extrabold text-[var(--color-text-primary)] mb-1">Sentence Builder Complete!</h3>
-        <p className="text-lg font-display font-extrabold text-[var(--color-text-link)] mb-1">{score}/{pool.length} correct ({pct}%)</p>
-        <PracticeButton onClick={restart} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all mt-4">
-          Play Again <LearningArt name="🔄" size={16} />
-        </PracticeButton>
-      </div>
-    );
-  }
-
-  if (!pool[current]) return null;
-
-  return (
-    <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-6 shadow-sm" style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}>
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-semibold text-[var(--color-text-warning)] uppercase tracking-wider">Sentence Builder</span>
-        <span className="text-xs text-[var(--color-text-secondary)]">{current + 1} / {pool.length}</span>
-      </div>
-
-      <div className="flex items-center gap-2 mb-4 text-sm text-[var(--color-text-secondary)]">
-        <LearningArt name="Shuffle" size={14} className="w-3.5 h-3.5" />
-        <span>Arrange the words to form a correct English sentence</span>
-      </div>
-
-      <p className="text-xs text-[var(--color-text-secondary)] italic mb-4">{pool[current].hint}</p>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-        >
-          {/* Selected area */}
-          <div className="min-h-[48px] bg-[var(--color-surface-alt)] rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border-default)] p-2 mb-3 flex flex-wrap gap-1.5">
-            {selected.map((word, i) => (
-              <span key={`sel-${i}`} className="px-2.5 py-1.5 bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] text-sm font-medium rounded-[var(--radius-md)] border border-[var(--color-primary)]">
-                {word}
-              </span>
-            ))}
-          </div>
-
-          {/* Tiles */}
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {tiles.map((word, i) => (
-              <MotionPracticeButton
-                key={`tile-${i}`}
-                initial={{ scale: 1 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => selectTile(word, i)}
-                className="px-3 py-1.5 bg-[var(--color-surface)] text-[var(--color-text-primary)] text-sm font-medium rounded-[var(--radius-md)] border border-[var(--color-border-default)] hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-subtle)] shadow-sm transition-all"
-              >
-                {word}
-              </MotionPracticeButton>
-            ))}
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center gap-2">
-            <PracticeButton
-              onClick={undoLast}
-              disabled={selected.length === 0 || answered}
-              className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] px-3 py-1.5 rounded-[var(--radius-md)] border border-[var(--color-border-default)] hover:bg-[var(--color-surface-alt)] transition-all disabled:opacity-50"
-            >
-              ← Undo
-            </PracticeButton>
-            <PracticeButton
-              onClick={() => initRound(pool[current])}
-              disabled={answered}
-              className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] px-3 py-1.5 rounded-[var(--radius-md)] border border-[var(--color-border-default)] hover:bg-[var(--color-surface-alt)] transition-all disabled:opacity-50"
-            >
-              Reset
-            </PracticeButton>
-            {!answered && (
-              <PracticeButton
-                onClick={handleSubmit}
-                disabled={selected.length === 0}
-                className="text-xs font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-4 py-1.5 rounded-[var(--radius-md)] hover:bg-[var(--color-primary)] transition-all ml-auto disabled:opacity-50"
-              >
-                Check ✓
-              </PracticeButton>
-            )}
-          </div>
-
-          {answered && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-4"
-            >
-              {correct ? (
-                <div className="p-3 rounded-[var(--radius-lg)] border text-sm">
-                  <p className="font-medium text-[var(--color-text-success)] mb-1">✓ Correct! +10 XP</p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <div className="p-3 rounded-[var(--radius-lg)] border text-sm">
-                    <p className="font-medium text-[var(--color-text-error)] mb-1">✗ Not quite</p>
-                    <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                      <span className="font-medium">Correct:</span>
-                      <span>{pool[current].sentence}</span>
-                      <SpeakerButton text={pool[current].sentence} />
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 p-4 rounded-[var(--radius-lg)] bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] ring-1 ring-[var(--color-warning)]">
-                    <LearningArt name="Lightbulb" size={20} className="w-5 h-5 shrink-0 mt-0.5 text-[var(--color-text-warning)]" />
-                    <div>
-                      <p className="font-semibold text-sm">Astuce (Tip)</p>
-                      <p className="text-sm mt-1">{getSentenceTip(pool[current].sentence).tip}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 p-4 rounded-[var(--radius-lg)] bg-[var(--color-info-bg)] text-[var(--color-text-info)] ring-1 ring-[var(--color-info)]">
-                    <LearningArt name="BookOpen" size={20} className="w-5 h-5 shrink-0 mt-0.5 text-[var(--color-text-info)]" />
-                    <div>
-                      <p className="font-semibold text-sm">Suggestion</p>
-                      <p className="text-sm mt-1">{getSentenceTip(pool[current].sentence).suggest}</p>
-                    </div>
-                  </div>
-                </div>
-              )}
-              <div className="mt-3">
-                <PracticeButton
-                  onClick={next}
-                  className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all"
-                >
-                  {current + 1 >= pool.length ? "See Results" : "Next →"}
-                </PracticeButton>
-              </div>
-            </motion.div>
-          )}
-        </motion.div>
-      </AnimatePresence>
-    </PracticeCard>
-  );
+  if (done) return <PracticeShell title="Sentence builder" heading="Put the words in order" result={{ score: `${score} / ${pool.length}`, message: score === pool.length ? "All correct. Well done!" : "Read the tips again, then try new sentences.", again: restart, againLabel: "Try new sentences" }} />;
+  const entry = pool[current];
+  if (!entry) return null;
+  return <PracticeShell title="Sentence builder" heading="Put the words in order" progress={{ at: current, total: pool.length }}>
+    <div className="camp-lesson-exercise-sentence camp-builder-answer" aria-live="polite">
+      <small className="camp-choice-detail">{entry.hint}</small>
+      <div className="camp-builder-line" aria-label="Your sentence">{selected.length ? selected.map((w, i) => <span key={i} className="camp-builder-word">{w}</span>) : <span className="camp-builder-empty">Tap the words below in the right order.</span>}</div>
+    </div>
+    <div className="camp-lesson-exercise-options camp-builder-tiles" role="group" aria-label="Words" data-grid-free="">
+      {tiles.map((w, i) => <button key={`${w}-${i}`} type="button" disabled={answered} onClick={() => selectTile(w, i)}>{w}</button>)}
+    </div>
+    <div className="camp-lesson-exercise-feedback" role="status">{answered && <>
+      <strong>{correct ? "Correct." : <>Not quite. The sentence is “{entry.sentence}”.</>}</strong>{!correct && <> <span>{getSentenceTip(entry.sentence).tip}</span></>} <SpeakerButton text={entry.sentence} />
+    </>}</div>
+    {answered
+      ? <button type="button" className="camp-lesson-exercise-next" onClick={next}>{current + 1 >= pool.length ? "See my score" : "Next sentence"}</button>
+      : <div className="camp-review-actions" data-grid-free="">
+          <button type="button" className="camp-lesson-exercise-next" disabled={tiles.length > 0} onClick={handleSubmit}>Check</button>
+          <button type="button" className="camp-review-skip" disabled={!selected.length} onClick={undoLast}>Undo last word</button>
+        </div>}
+  </PracticeShell>;
 }

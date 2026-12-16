@@ -1,13 +1,11 @@
 "use client";
-import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { stableOrder } from "@/lib/choiceOrder";
 import { useProgress } from "@/store/useProgress";
 import { useErrors } from "@/store/useErrors";
 import { playCorrect, playWrong } from "@/lib/audio";
 import { SpeakerButton } from "@/components/ui/SpeakerButton";
-
+import { PracticeShell } from "@/components/learn/PracticeShell";
 
 type TextEntry = { text: string; translation: string; ar?: string; questions: { q: string; options: string[]; correct: number }[] };
 
@@ -39,124 +37,60 @@ const TEXTS: TextEntry[] = [
   ]},
 ];
 
+const TOTAL = TEXTS.reduce((n, t) => n + t.questions.length, 0);
+
+/** Short reading texts with questions, in the shared liquid-glass practice card. */
 export function ReadingComprehension() {
   const { completeExercise } = useProgress();
   const { addError } = useErrors();
   const [index, setIndex] = useState(0);
   const [qIndex, setQIndex] = useState(0);
   const [score, setScore] = useState(0);
-  const [total, setTotal] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [answered, setAnswered] = useState(false);
-  const [isCorrect, setIsCorrect] = useState(false);
+  const [picked, setPicked] = useState<number | null>(null);
   const [done, setDone] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
-  useEffect(() => {
-    const shuffled = [...TEXTS].sort(() => Math.random() - 0.5);
-    setIndex(0);
-    setQIndex(0);
-  }, []);
-
   const text = TEXTS[index];
   if (!text) return null;
   const question = text.questions[qIndex];
+  const at = TEXTS.slice(0, index).reduce((n, t) => n + t.questions.length, 0) + qIndex;
+  const order = stableOrder(question.options.map((_, i) => i), `${index}:${question.q}`);
 
-  function handleAnswer(choice: number) {
-    if (answered || !question) return;
-    const correct = choice === question.correct;
-    setSelected(choice);
-    setAnswered(true);
-    setIsCorrect(correct);
-    setTotal((t) => t + 1);
-    if (correct) {
-      setScore((s) => s + 1);
-      playCorrect();
-    } else {
-      playWrong();
-      addError({ question: question.q, userAnswer: question.options[choice], correctAnswer: question.options[question.correct], explanation: `Based on the text about "${text.text.slice(0, 40)}..."`, source: "exercise", sourceId: `reading-${index}-${qIndex}` });
-    }
+  function choose(choice: number) {
+    if (picked !== null) return;
+    setPicked(choice);
+    if (choice === question.correct) { setScore(s => s + 1); completeExercise(`reading-${index}-${qIndex}`, 10); playCorrect(); }
+    else { playWrong(); addError({ question: question.q, userAnswer: question.options[choice], correctAnswer: question.options[question.correct], explanation: `Based on the text about "${text.text.slice(0, 40)}..."`, source: "exercise", sourceId: `reading-${index}-${qIndex}` }); }
   }
-
   function next() {
-    if (isCorrect) completeExercise(`reading-${index}-${qIndex}`, 10);
     if (qIndex + 1 >= text.questions.length) {
       if (index + 1 >= TEXTS.length) { setDone(true); return; }
-      setIndex((i) => i + 1);
-      setQIndex(0);
-    } else {
-      setQIndex((i) => i + 1);
-    }
-    setSelected(null);
-    setAnswered(false);
-    setIsCorrect(false);
-    setShowTranslation(false);
+      setIndex(i => i + 1); setQIndex(0); setShowTranslation(false);
+    } else setQIndex(i => i + 1);
+    setPicked(null);
   }
+  const restart = () => { setDone(false); setScore(0); setIndex(0); setQIndex(0); setPicked(null); setShowTranslation(false); };
 
-  if (done) {
-    const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-    return (
-      <div className="text-center py-8">
-        <span className="text-5xl block mb-3">{pct >= 80 ? "🏆" : "👍"}</span>
-        <h3 className="text-xl font-display font-extrabold text-[var(--color-text-primary)] mb-1">Reading Complete!</h3>
-        <p className="text-lg font-display font-extrabold text-[var(--color-text-link)]">{score}/{total} ({pct}%)</p>
-        <PracticeButton onClick={() => { setDone(false); setScore(0); setTotal(0); setIndex(0); setQIndex(0); }}
-          className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all mt-4">Start Over <LearningArt name="🔄" size={16} /></PracticeButton>
+  if (done) return <PracticeShell title="Reading" heading="Read the text and answer" result={{ score: `${score} / ${TOTAL}`, message: score === TOTAL ? "All correct. Well done!" : "Read the texts again, then try once more.", again: restart, againLabel: "Read again" }} />;
+
+  const right = picked === question.correct;
+  return <PracticeShell title="Reading" heading="Read the text and answer" progress={{ at, total: TOTAL }}>
+    <div className="camp-reading-passage">
+      <p>{text.text}</p>
+      <div className="camp-reading-tools">
+        <SpeakerButton text={text.text} />
+        <button type="button" className="camp-reading-toggle" aria-expanded={showTranslation} onClick={() => setShowTranslation(v => !v)}>{showTranslation ? "Hide translation" : "Show translation"}</button>
       </div>
-    );
-  }
-
-  return (
-    <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-6 shadow-sm" style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}>
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-semibold text-[var(--camp-control-ink)] uppercase tracking-wider">Reading Comprehension</span>
-        <span className="text-xs text-[var(--color-text-secondary)]">Text {index + 1}/{TEXTS.length} &middot; Q{qIndex + 1}/{text.questions.length}</span>
-      </div>
-
-      <div className="bg-[var(--color-primary-subtle)] rounded-[var(--radius-lg)] p-4 mb-4">
-        <div className="flex items-start gap-2">
-          <p className="text-sm text-[var(--color-text-primary)] leading-relaxed flex-1">{text.text}</p>
-          <SpeakerButton text={text.text} />
-        </div>
-        <PracticeButton onClick={() => setShowTranslation(!showTranslation)} className="text-xs text-[var(--camp-control-ink)] hover:text-[var(--camp-control-ink)] font-medium mt-2">
-          {showTranslation ? "Hide translation" : "Show translation"}
-        </PracticeButton>
-        {showTranslation && <>
-          <p className="text-xs text-[var(--color-text-secondary)] italic mt-1">{text.translation}</p>
-          {text.ar && <span className="block font-arabic mt-1 text-xs text-[var(--color-text-secondary)] italic" lang="ar" dir="rtl">{text.ar}</span>}
-        </>}
-      </div>
-
-      <AnimatePresence mode="wait">
-        <motion.div key={`${index}-${qIndex}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-          <p className="text-sm font-medium text-[var(--color-text-primary)] mb-3">{question?.q}</p>
-          <div className="space-y-2">
-            {question?.options.map((opt, i) => {
-              let style = "bg-[var(--color-surface-alt)] border-[var(--color-border-default)] hover:border-[var(--color-primary)]";
-              if (answered) {
-                if (i === question.correct) style = "bg-[var(--color-success-bg)] text-[var(--color-text-success)] border-[var(--color-success)] ring-2 ring-[var(--color-success)]";
-                else if (i === selected) style = "bg-[var(--color-error-bg)] text-[var(--color-text-error)] border-[var(--color-error)]";
-                else style = "bg-[var(--color-surface-alt)] border-[var(--color-border-default)] opacity-50";
-              }
-              return (
-                <PracticeButton key={i} onClick={() => handleAnswer(i)} disabled={answered}
-                  className={`w-full text-left p-3 rounded-[var(--radius-lg)] border transition-all ${style}`}>
-                  <span className="text-sm text-[var(--color-text-primary)]">{opt}</span>
-                </PracticeButton>
-              );
-            })}
-          </div>
-          {answered && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 flex items-center justify-between">
-              <p className={`text-sm font-medium ${isCorrect ? "text-[var(--color-text-success)]" : "text-[var(--color-text-error)]"}`}>
-                {isCorrect ? "✓ Correct!" : "✗ Wrong"}
-              </p>
-              <PracticeButton onClick={next} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-4 py-1.5 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all">
-                Next &rarr;
-              </PracticeButton>
-            </motion.div>
-          )}
-        </motion.div>
-      </AnimatePresence>
-    </PracticeCard>
-  );
+      {showTranslation && <div className="camp-reading-translation">
+        {text.translation !== text.text && <p>{text.translation}</p>}
+        {text.ar && <p className="font-arabic" lang="ar" dir="rtl">{text.ar}</p>}
+      </div>}
+    </div>
+    <p className="camp-reading-question">{question.q}</p>
+    <div className="camp-lesson-exercise-options" role="group" aria-label="Choose the answer" data-long={question.options.some(o => o.length > 18) ? "" : undefined}>
+      {order.map(i => <button key={i} type="button" aria-pressed={picked === i} disabled={picked !== null}
+        data-state={picked === null ? undefined : i === question.correct ? "right" : i === picked ? "wrong" : "other"} onClick={() => choose(i)}>{question.options[i]}</button>)}
+    </div>
+    <div className="camp-lesson-exercise-feedback" role="status">{picked !== null && <strong>{right ? "Correct." : `Not quite. The answer is “${question.options[question.correct]}”.`}</strong>}</div>
+    {picked !== null && <button type="button" className="camp-lesson-exercise-next" onClick={next}>{at + 1 >= TOTAL ? "See my score" : "Next question"}</button>}
+  </PracticeShell>;
 }

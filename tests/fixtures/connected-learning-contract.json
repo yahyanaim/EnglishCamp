@@ -299,7 +299,7 @@
     },
     "src/components/learn/BriefeSchreiben.tsx": {
       "before": "dd1094e0fe30cb9cfe09a0562941e30e07dce55def50b886916430d8c56de9ee",
-      "after": "398e069dc26ae9e3bf4289dfbab76e6de485a6102ba61fe24859a6f6a0907bd8"
+      "after": "f96c567a147069a1a71fb0b8630e2bda90a4645e4847fbb3bce1ab6de622f313"
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "a77bbcbd716912df9479db692785eae3b4dedb216e8fe3c8ce4854c9194a9dc3",
@@ -311,7 +311,7 @@
     },
     "src/components/learn/ClozeTextTrainer.tsx": {
       "before": "a8a7c7adf4b71789addd5adad9a586401807af87f6e7354f84fa56682679aa35",
-      "after": "cd277038dd9023c525d974ab043e54e9bf5f212e9a9c50bc994e00ee2e94508a"
+      "after": "fed92df4e70bacb6b9807cf4b140664fea8c319144de10871d4bc3809dea0616"
     },
     "src/components/learn/CollocationTrainer.tsx": {
       "before": "8dba83d3d71ed0aa091a6435ba61f1dbd7167dbfb036abf7eebed70f22f06f9a",
@@ -459,7 +459,7 @@
     },
     "src/components/learn/RedemittelPraxis.tsx": {
       "before": "969ddfacd00dd0ca653b2d1ac80414c5fa70e52ee21d321c8810f2e3b9419cf4",
-      "after": "148bc8587430a169ff55a29b159daf634d7ec83e052355bc477ff0794ab3686b"
+      "after": "19efbafcd0fc814d58192bd7059eb02794e416f33b3e37537d37673e6062505b"
     },
     "src/components/learn/ReflexiveVerbsTrainer.tsx": {
       "before": "5c0df68d3b264256c08d0fec34bd45bfb992a9aebf3098ca92d3042daa6b64f6",
