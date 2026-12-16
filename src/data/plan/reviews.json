@@ -336,14 +336,14 @@
   "preview": "Can-do: You can ask where a place is and understand simple directions.\nFunction: Asking for and giving directions\nYou are in the centre of Tangier. You are looking for the post office.\nYou: Excuse me, where is the post office, please?\nPartner: The post office? Go straight on to the big square.\nYou: Straight on to the square. OK.\nPartner: Then turn left at the bank.\nYou: Turn left at the bank. And then?\nPartner: The post office is on the right, opposite a café.\nYou: Is it far?\nPartner: No, it isn’t. It’s about five minutes on foot.\nYou: Great. Thanks a lot!\nPartner: You’re welcome!\nGap in line 1: where (options: where, who, when, whose)\nGap in line 5: left (options: left, leave, lift, late)\nGap in line 7: far (options: far, for, four, fair)\nUseful phrases: Excuse me, where is the post office? · Go straight on. · Turn left at the bank. · It’s opposite the café. · Is it far? · Thanks a lot!"
  },
  {
-  "id": "a1-my-family",
+  "id": "a1-this-is-my-family",
   "kind": "conversation",
   "level": "A1",
   "title": "This is my family",
   "preview": "Can-do: You can say who the people in your family are and give one fact about each.\nFunction: Describing family and people\nA friend from your English class looks at a family photo on your phone.\nPartner: Is that your family in the photo?\nYou: Yes, it is. This is my mother. Her name is Fatima.\nPartner: She looks very kind. What does she do?\nYou: She’s a teacher at a primary school.\nPartner: And who’s that man next to her?\nYou: That’s my father. He’s a taxi driver.\nPartner: Are those your brothers?\nYou: Yes, these are my brothers, Adam and Rayan.\nPartner: How old are they?\nYou: Adam is fifteen and Rayan is ten.\nPartner: You have a lovely family!\nYou: Thank you!\nGap in line 2: Her (options: Her, His, She, Hers)\nGap in line 6: He’s (options: He’s, She’s, His, Him)\nGap in line 8: these (options: these, this, that, it)\nUseful phrases: This is my mother. · These are my brothers. · Her name is Fatima. · He’s ten years old. · Who’s that? · She’s a teacher."
  },
  {
-  "id": "a1-my-day",
+  "id": "a1-my-routine",
   "kind": "conversation",
   "level": "A1",
   "title": "My day",
