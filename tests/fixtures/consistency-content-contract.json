@@ -515,11 +515,11 @@
     },
     "src/components/learn/ArtikelMeister.tsx": {
       "before": "87ec66dcb387e0cc671f97a6c77d064b283886b41a2113f8fd8325e69eb3a5df",
-      "after": "e4cfa29462b7827e4a6c99352f17961f742d50bd729e9d603faac4d91eb59e9b"
+      "after": "bcd02c5c05d473f10637dca55336f08671f9c2b38ad7d10252705832882fdaef"
     },
     "src/components/learn/BriefeSchreiben.tsx": {
       "before": "ecf358aebfdcc98ffd3549025a0e86e6a125c5d5d9cabeb0c5ee4c27a36aad9f",
-      "after": "398e069dc26ae9e3bf4289dfbab76e6de485a6102ba61fe24859a6f6a0907bd8"
+      "after": "f96c567a147069a1a71fb0b8630e2bda90a4645e4847fbb3bce1ab6de622f313"
     },
     "src/components/learn/Buchstabensalat.tsx": {
       "before": "7b4ce6afef9e4d093780c0c27cbe3e5047d2ce9d9a4c4ef2d189460d2590f253",
@@ -531,7 +531,7 @@
     },
     "src/components/learn/ClozeTextTrainer.tsx": {
       "before": "0fd6ee42424e7392211f381fbccaaea511f43e321b4f2f281a79749dafdcac75",
-      "after": "cd277038dd9023c525d974ab043e54e9bf5f212e9a9c50bc994e00ee2e94508a"
+      "after": "fed92df4e70bacb6b9807cf4b140664fea8c319144de10871d4bc3809dea0616"
     },
     "src/components/learn/CollocationTrainer.tsx": {
       "before": "1ef4337fffc661759beee912c6361349efc00756e163484a21b53071c116e6b4",
@@ -575,7 +575,7 @@
     },
     "src/components/learn/ErrorReview.tsx": {
       "before": "595a33395ef72a401561c6ba638f405179145fc52cbc7e96943f3fbcd90b2199",
-      "after": "80b0077e5104b0054402ae80c439191e8486fcf7041a7a209049ae8c39fe8a06"
+      "after": "fe24708b63851113ca127993a55d351a1f9a74d23ab79b1732c1509fb6dcd944"
     },
     "src/components/learn/FalseFriendsTrainer.tsx": {
       "before": "0d21baa4d4df658c435c00247b58cdd2282fdef6df21d0d3df07a9bf7f1b01c9",
@@ -639,11 +639,11 @@
     },
     "src/components/learn/Korrekturlesen.tsx": {
       "before": "9724bd3970b6372c41a40da97befefa4c9a192819e9314d280e9972cdce2b222",
-      "after": "bd2baf5638b5d6ef681a01dcaef1b19acce024f0a484b0ea2ccd52224b965b1f"
+      "after": "cc57f24bd64674ce250746e75a169ad7525f8b8861da64086c8215cfb4face5f"
     },
     "src/components/learn/LandeskundeQuiz.tsx": {
       "before": "46a74720dae40594fc7f4f96a4f6617df4e6f30a7d0b6dd2be6e2a5a52284456",
-      "after": "8eb872c42073b8e3454be271f1de46d50cca452de22b8bccf522275afd8f0f8f"
+      "after": "dac9d2be8e4fb5db4b5a514f945b76f74d0cdd2700fae0806b83641ae0d5c777"
     },
     "src/components/learn/ListeningLab.tsx": {
       "before": "8c5ede2ac8942fdf4128386bef7b5ec0984e60754a7ebd4d7d2d7f30ad4edead",
@@ -659,11 +659,11 @@
     },
     "src/components/learn/ModalVerbsTrainer.tsx": {
       "before": "6d0c5f5947bf3e211d22537785c8608993e0c4114cd69719cf0fbff247e35ce4",
-      "after": "d9f4405772be69f2e5d40ed0673e0f9945479b4e6410cefde752b9f48e384a3a"
+      "after": "1af4d11b2510d01f952ec1ce9c8aa04ff400ee449ec605645294e26067ec7a9b"
     },
     "src/components/learn/ModalpartikelUebersetzer.tsx": {
       "before": "840f067679096d7cafb6111297bb70613e25885b6b3978f1a121120b3a8092cf",
-      "after": "360dff2213d7456f5bdb04419556f2a0fd07664a83dfbe64da83d683c39c74fc"
+      "after": "699f0a2be02360287de929c57ce7b15dbee5f669b65b49b9bf7de466180f3cda"
     },
     "src/components/learn/NarrativePastTrainer.tsx": {
       "before": "8bd9008ccb5c9249457645fedf9dbbd83116f884cbc3121eba3386f244f7ba0c",
@@ -711,11 +711,11 @@
     },
     "src/components/learn/ReadingComprehension.tsx": {
       "before": "a497b33bc9d86aedfd2c95e35df7a9996a196934eb5c10d50423b06e55cb3c5b",
-      "after": "4e95585db05f79af6632ac185a361015d890f86112492c4c1c40eff33c3d80e1"
+      "after": "e462b552f92ac2d9dab99335344ea5096e370eb9f330829be3a9d3e18efa7bf9"
     },
     "src/components/learn/RedemittelPraxis.tsx": {
       "before": "b49d64a2e0a39bcc916572973dbf2f7d1613f85d642274edeb7e6702af42667c",
-      "after": "148bc8587430a169ff55a29b159daf634d7ec83e052355bc477ff0794ab3686b"
+      "after": "19efbafcd0fc814d58192bd7059eb02794e416f33b3e37537d37673e6062505b"
     },
     "src/components/learn/ReflexiveVerbsTrainer.tsx": {
       "before": "1bc233d7d01a3e5326d122f976f749b30022db68a3c961b3dba928e848363260",
@@ -775,7 +775,7 @@
     },
     "src/components/learn/TranslationPractice.tsx": {
       "before": "6ac248cce0986b9b2ea3b22829fb3d0476a23bf9d7593364527895dd4793a5cb",
-      "after": "2d1e82d78b6d11a1d0ee15787a811fd4a062399439cd0b8f8307b9c01626b27e"
+      "after": "11c864cb97952833e5735ef17cb451359f5e8d918cb6d8f8e409774d8c05de67"
     },
     "src/components/learn/TwoWayPrepositionsTrainer.tsx": {
       "before": "0bf367f0056e95c65657386dcd9c14a49aad9e1bf3233c06bbbe94f78f9a9030",
@@ -783,7 +783,7 @@
     },
     "src/components/learn/VerbExplorer.tsx": {
       "before": "bcbf30416d1e152457b9a16d96039edfc7c87f66511d27700a95891cfe498e99",
-      "after": "92772ce36d9906b96c321d338c9cb247e6fad1c0562d60b77155362787d33c5a"
+      "after": "a60918bed3ec0b9fda1365dcafa88625b3647ebdbf28ce0621647aa812308994"
     },
     "src/components/learn/VerbPuzzle.tsx": {
       "before": "705efb6a554ae1e91d95ef87006a735bf942b7cde96649332564fdf0e6eebac5",
@@ -1174,7 +1174,7 @@
     },
     "src/components/learn/ArtikelMeister.tsx": {
       "before": "4fd2f8e0b040b168819297103e1f5456fc926140be11b5e04e83768a0914ea4d",
-      "after": "ac88b18e4095669523a9dd952889e3cb220f04daab40d149dbfc6754b1b25caf"
+      "after": "a35a99aa9a54915a8926337c763554de813aaa9e3286c145e83539ecc42d0370"
     },
     "src/components/learn/BriefeSchreiben.tsx": {
       "before": "793978616b6775a819bf8fceedad3d57fee07e009d2e587295481ec2d387f800",
@@ -1190,7 +1190,7 @@
     },
     "src/components/learn/ClozeTextTrainer.tsx": {
       "before": "afdf474072b6762cf89682056691fad190afe5a1903179747d28329fc6c17c5c",
-      "after": "4ba88478902aac5065e5e837ab8ade96093bfba61f5cca7b67674b67ae8917e6"
+      "after": "272445bc375b55c6d4e17f71e4d604f80b534a6aacddb62b85736ac437afa7ad"
     },
     "src/components/learn/CollocationTrainer.tsx": {
       "before": "05210f1906b8c1365e8c40eb0aa52b5a60c46edf38422d4749b5708b0e239c16",
@@ -1234,7 +1234,7 @@
     },
     "src/components/learn/ErrorReview.tsx": {
       "before": "30358150bddea73b2503c3628deaaf17e9a689de4aaccf8a8f8672690b71fd77",
-      "after": "c4aa2d7d550b8b39717d7885223578c85c01c888c980f61500d4e50ce9446223"
+      "after": "9d398ffd9352d2eca82e24a499ea104618c64ca29a7a4b29b2e24524f8f1f07a"
     },
     "src/components/learn/FalseFriendsTrainer.tsx": {
       "before": "c59e5ff7c5a7aec0acc647604836cccafbf25650cb881a4b81f79062a08faf07",
@@ -1298,11 +1298,11 @@
     },
     "src/components/learn/Korrekturlesen.tsx": {
       "before": "2540ed06e80a1574984b85f23ce39ebbbe35564d9719df41408bb2ea7b562b41",
-      "after": "99a4ebf860437dbdac0525b46209a01438bb4052ea38ceec846bfc0ae4c830d7"
+      "after": "265d59070b3345cd10fcba8ad5160059a14d5ae1059516bc4c9b7c157c249147"
     },
     "src/components/learn/LandeskundeQuiz.tsx": {
       "before": "79f46a7dda9500472e9c0cc4d53e2f8faebaedf5e565705900819e4e3ca70145",
-      "after": "bd78d6e63c5c464a98c5b88a04a3f15f310399db7bb4ab01344b7a00f470f290"
+      "after": "fc9a2bae153fb545dda2c0aac996ed651284303d522590aaf0d07890753bf237"
     },
     "src/components/learn/ListeningLab.tsx": {
       "before": "36e73abe81ea6c9e6b0410638d01b350b86fe0db21f432fc1fdb1d6e3b0806ab",
@@ -1318,11 +1318,11 @@
     },
     "src/components/learn/ModalVerbsTrainer.tsx": {
       "before": "ebeb1def9a0b842bd7a8b419cb095871b6e9f77bd17a1a6af58ac7c95603ce4a",
-      "after": "c89a7054affe651f220a54a5761d801944d3f7d913009944d86f10bcc3b71886"
+      "after": "a71f163c6bbb9a4bc90e8c96224e2429bbdac06151363c9e524c0ce58318a7b0"
     },
     "src/components/learn/ModalpartikelUebersetzer.tsx": {
       "before": "3c3662ef60bf360c2064dc92cbc3ebe38c96ba11ad928d0610e8b90ff13e6843",
-      "after": "f5bd0c46888ab7049f8aef100a2ae09337035922c24f91a3be96d1e3a1228791"
+      "after": "50043bcb3556a99b8f07ebd7cb459041f85933c8a89188e8359a56fb2914ab29"
     },
     "src/components/learn/NarrativePastTrainer.tsx": {
       "before": "73af1133cf97618c0eb8950402996028f2ce7917638e0b02ca37a46a0856f238",
@@ -1370,11 +1370,11 @@
     },
     "src/components/learn/ReadingComprehension.tsx": {
       "before": "9c5a30c3f58d75056628218d93182d6348fa9d32733e152c7e2d9e9b6f05064c",
-      "after": "bb8f476375a9c59f5c8c761fb263ff40fb923338ef08e08e5ba1840922a42950"
+      "after": "18447417779a539b1c35cdacb755c453aed67e29805581ab18e42287d622b072"
     },
     "src/components/learn/RedemittelPraxis.tsx": {
       "before": "0ae4006c82e99012f4cffc7e4220b1f5af6e5835a3fef27c1e5d6dead8416bd1",
-      "after": "e8fa80d453d243124d10f857e364a1279fa2eb00f578400b7a5404ea3d87d136"
+      "after": "0da5b4871ecf6fbf5446332d455445c18b734ca74d21c1704b5fe5ddbc73473d"
     },
     "src/components/learn/ReflexiveVerbsTrainer.tsx": {
       "before": "b750778378e9bfc006543cb0c3b6c78c2557752e303a0ac9d2e0a3dd8f1c7ded",
@@ -1442,7 +1442,7 @@
     },
     "src/components/learn/VerbExplorer.tsx": {
       "before": "adec3091a65d9d2c73851ac25e0413ac8534641a505bb9b80182226b4031efc1",
-      "after": "c70662558fa923b1be62869101aeaeeaecca8714556bf27745ee852da38aadd8"
+      "after": "9e632c55f7c60ef26f614b2dbc1f87b7780404664c60bbab96e894f4d4282978"
     },
     "src/components/learn/VerbPuzzle.tsx": {
       "before": "7a4629eb60e9af4d348f948823f22225fbb4dc601881590a65e8b9b93b4f5ef7",

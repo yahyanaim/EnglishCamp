@@ -68,3 +68,16 @@ test('audit fixes: older lessons get their practice link, dark tints win, superl
  assert.match(glass,/\.dark \.camp-frame main\.camp-content :is\(\n  \.camp-soft-callout, \.camp-grammar-note, \.camp-grammar-formation, \.camp-cheat-examples/,'dark tint uses the same selector as the light tint');
  assert.match(fs.readFileSync('src/components/learn/ComparativeTrainer.tsx','utf8'),/sameAnswer\(input\.replace\(\/\^\\s\*the\\s\+\/i, ""\), x\.answer\)/);
 });
+
+test('the 26 older practice screens use the shared liquid-glass practice card',()=>{
+ const SHARED=/from "(@\/components\/learn\/|\.\/)(ChoicePractice|TypingPractice|PracticeShell|TranslationPractice)"/;
+ const FILES=['VerbExplorer','SentenceBuilder','ModalVerbsTrainer','ClozeTextTrainer','ReadingComprehension','ErrorReview','BriefeSchreiben','Korrekturlesen','LandeskundeQuiz','RedemittelPraxis','ArtikelMeister','SatzUebersetzer','ThemenVokabeln','RewendungenUebersetzer','KollokationenUebersetzer','DialogeUebersetzer','ModalpartikelUebersetzer','NVVUebersetzer','VerbPrepUebersetzer','DaKompositaUebersetzer','SatzmusterUebersetzer','WortpaareQuiz','VergleicheUebersetzer','FalseFriendsUebersetzer','FragenUebersetzer','PraeteritumUebersetzer','TranslationPractice'];
+ for(const f of FILES){const s=fs.readFileSync(`src/components/learn/${f}.tsx`,'utf8');assert.match(s,SHARED,f);assert.doesNotMatch(s,/PracticeCard|framer-motion/,f+' still uses the old card');}
+ // Progress keys kept where earlier rounds saved XP.
+ assert.match(fs.readFileSync('src/components/learn/ModalVerbsTrainer.tsx','utf8'),/progressId=\{i => `modal-\$\{i\}`\}/);
+ assert.match(fs.readFileSync('src/components/learn/Korrekturlesen.tsx','utf8'),/`korrektur-\$\{item\.key\}`/);
+ assert.match(fs.readFileSync('src/components/learn/ReadingComprehension.tsx','utf8'),/`reading-\$\{index\}-\$\{qIndex\}`/);
+ assert.match(fs.readFileSync('src/components/learn/ClozeTextTrainer.tsx','utf8'),/`cloze-\$\{index\}`/);
+ // Arabic prompts and answers read right to left.
+ assert.match(fs.readFileSync('src/components/learn/ChoicePractice.tsx','utf8'),/lang: "ar", dir: "rtl"/);
+});

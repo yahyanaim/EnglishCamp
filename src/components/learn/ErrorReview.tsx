@@ -1,9 +1,7 @@
 "use client";
 
-import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
+import { PracticeShell } from "@/components/learn/PracticeShell";
 import { useErrors } from "@/store/useErrors";
 import { useProgress } from "@/store/useProgress";
 import { useVocabulary, vocabId } from "@/store/useVocabulary";
@@ -48,51 +46,19 @@ export function ErrorReview() {
     next();
   }
 
-  if (unreviewed.length === 0) {
-    return (
-      <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-6 shadow-sm text-center" style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}>
-        <LearningArt name="🎉" size={36} className=" block mb-2" />
-        <p className="text-sm font-medium text-[var(--color-text-primary)]">No errors to review!</p>
-        <p className="text-xs text-[var(--color-text-secondary)] mt-1">Keep up the great work</p>
-      </PracticeCard>
-    );
-  }
+  if (unreviewed.length === 0) return <PracticeShell title="Mistake review" heading="Review your mistakes" surface="intro">
+    <div className="camp-lesson-exercise-result" role="status"><p className="camp-lesson-exercise-score">0 left</p><p>No mistakes to review. Your mistakes from other practice will appear here.</p></div>
+  </PracticeShell>;
 
-  return (
-    <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-6 shadow-sm" style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}>
-      <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-semibold text-[var(--color-text-error)] uppercase tracking-wider">Error Review</span>
-        <span className="text-xs text-[var(--color-text-secondary)]">{index + 1}/{unreviewed.length} remaining</span>
+  return <PracticeShell title="Mistake review" heading="Review your mistakes" progress={{ at: index, total: unreviewed.length }}>
+    <div className="camp-lesson-exercise-sentence camp-review-question"><span>{item?.question}</span></div>
+    <p className="camp-review-line">Your answer: <span data-state="wrong">{item?.userAnswer}</span></p>
+    {revealed ? <>
+      <div className="camp-lesson-exercise-feedback" role="status"><strong>The answer is “{item?.correctAnswer}”.</strong>{item?.explanation && <> <span>{item.explanation}</span></>}</div>
+      <div className="camp-review-actions" data-grid-free="">
+        <button type="button" className="camp-lesson-exercise-next" onClick={handleGotIt}>I understand it (+5 XP)</button>
+        <button type="button" className="camp-review-skip" onClick={skip}>Keep it for later</button>
       </div>
-
-      {!revealed ? (
-        <div>
-          <p className="text-sm font-medium text-[var(--color-text-primary)] mb-4">{item?.question}</p>
-          <p className="text-sm text-[var(--color-text-secondary)] mb-2">Your answer: <span className="text-[var(--color-text-error)] font-medium">{item?.userAnswer}</span></p>
-          <PracticeButton onClick={() => setRevealed(true)}
-            className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all">
-            Show Correct Answer
-          </PracticeButton>
-        </div>
-      ) : (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-          <p className="text-sm font-medium text-[var(--color-text-primary)] mb-1">{item?.question}</p>
-          <div className="bg-[var(--color-success-bg)] text-[var(--color-text-success)] border border-[var(--color-success)] rounded-[var(--radius-lg)] p-3 mb-3">
-            <p className="text-sm font-semibold text-[var(--color-text-success)]">Correct: {item?.correctAnswer}</p>
-            <p className="text-xs text-[var(--color-text-success)] mt-1">{item?.explanation}</p>
-          </div>
-          <div className="flex gap-2">
-            <PracticeButton onClick={handleGotIt}
-              className="text-sm font-medium bg-[var(--color-success-bg)] text-[var(--color-text-success)]  border border-[var(--color-success)] px-4 py-2 rounded-[var(--radius-lg)] hover:bg-emerald-100 transition-all">
-              Got it! (+5 XP)
-            </PracticeButton>
-            <PracticeButton onClick={skip}
-              className="text-sm font-medium text-[var(--color-text-secondary)] border border-[var(--color-border-default)] px-4 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-surface-alt)] transition-all">
-              Skip
-            </PracticeButton>
-          </div>
-        </motion.div>
-      )}
-    </PracticeCard>
-  );
+    </> : <button type="button" className="camp-lesson-exercise-next" onClick={() => setRevealed(true)}>Show the answer</button>}
+  </PracticeShell>;
 }

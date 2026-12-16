@@ -1,16 +1,8 @@
 "use client";
-
-import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useProgress } from "@/store/useProgress";
-import { useErrors } from "@/store/useErrors";
-import { playCorrect, playWrong } from "@/lib/audio";
-import { Lightbulb, BookOpen } from "lucide-react";
-
+import { TypingPractice } from "@/components/learn/TypingPractice";
 import { MODAL_PRACTICE } from "@/data/practice-audit-corrections";
 import { modalAnswers } from "@/lib/practiceQuestions";
+
 type ModalEntry = { verb: string; en: string; sentence: string; answer: string; accepted?: string[] };
 
 const MODALS: ModalEntry[] = MODAL_PRACTICE;
@@ -26,86 +18,12 @@ function getModalTip(verb: string, answer: string): { tip: string; suggest: stri
   return { tip: `Modal verbs are followed by the base form of the main verb: "I can speak English." No 'to' after modals!`, suggest: "Review all modal verbs (can, must, may, should, will, would) in the Modal Verbs lesson." };
 }
 
+/** Modal verbs: the shared liquid-glass practice card (typing). Accepted alternatives (e.g. may, can, could) all count. */
 export function ModalVerbsTrainer() {
-  const { completeExercise } = useProgress(); const { addError } = useErrors();
-  const [pool, setPool] = useState<ModalEntry[]>([]);
-  const [current, setCurrent] = useState(0); const [score, setScore] = useState(0); const [total, setTotal] = useState(0);
-  const [input, setInput] = useState(""); const [answered, setAnswered] = useState(false); const [isCorrect, setIsCorrect] = useState(false); const [done, setDone] = useState(false);
-
-  useEffect(() => { setPool([...MODALS].sort(() => Math.random() - 0.5).slice(0, 10)); }, []);
-
-  const item = pool[current];
-
-  function handleSubmit() {
-    if (answered || !item) return;
-    const correct = modalAnswers(item).includes(input.trim().toLowerCase().replace(/\s+/g," "));
-    setIsCorrect(correct); setAnswered(true); setTotal((t) => t + 1);
-    if (correct) { setScore((s) => s + 1); playCorrect(); }
-    else { playWrong(); addError({ question: `Modal verb: "${item.sentence}"`, userAnswer: input.trim(), correctAnswer: item.answer, explanation: `Correct: "${item.answer}" (${item.verb} = ${item.en})`, source: "exercise", sourceId: `modal-${current}` }); }
-  }
-
-  function next() {
-    if (!item) return; if (isCorrect) completeExercise(`modal-${current}`, 5);
-    if (current + 1 >= pool.length) { setDone(true); return; }
-    setCurrent((c) => c + 1); setInput(""); setAnswered(false); setIsCorrect(false);
-  }
-
-  function restart() { setPool([...MODALS].sort(() => Math.random() - 0.5).slice(0, 10)); setCurrent(0); setScore(0); setTotal(0); setInput(""); setAnswered(false); setIsCorrect(false); setDone(false); }
-
-  if (done) return <div data-practice-surface="result" className="practice-card text-center py-8"><LearningArt name="🏆" size={36} className=" block mb-3" /><h3 className="text-xl font-display font-extrabold text-[var(--color-text-primary)] mb-1">Modal Verbs Done!</h3><p className="text-lg font-display font-extrabold text-[var(--color-text-link)]">{score}/{total}</p><PracticeButton onClick={restart} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all mt-4">Play Again <LearningArt name="🔄" size={16} /></PracticeButton></div>;
-  if (!item) return null;
-
-  return (
-    <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-6 shadow-sm" style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}>
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-semibold text-[var(--camp-control-ink)] uppercase tracking-wider">Modal Verbs</span>
-        <span className="text-xs text-[var(--color-text-secondary)]">{current + 1}/{pool.length}</span>
-      </div>
-      <AnimatePresence mode="wait">
-        <motion.div key={current} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="mb-4">
-          <p className="text-xs text-[var(--color-text-secondary)] mb-1">{item.en}</p>
-          <p className="text-lg font-display font-extrabold text-[var(--color-text-primary)] font-mono">{item.sentence.replace("____", "___")}</p>
-          <input type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && !answered && handleSubmit()} disabled={answered}
-            placeholder="type here..."
-            className={`w-full mt-2 px-3 py-2 rounded-[var(--radius-lg)] border font-mono text-center text-sm bg-[var(--color-surface-alt)] outline-none transition-all ${
-              answered ? (isCorrect ? "border-[var(--color-success)] bg-emerald-500 text-white font-bold" : "border-red-300 bg-red-500 text-white font-bold") : "border-[var(--color-border-default)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-brand-100"
-            }`}
-          />
-        </motion.div>
-      </AnimatePresence>
-      {!answered && <PracticeButton onClick={handleSubmit} disabled={!input.trim()} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all disabled:opacity-50">Check ✓</PracticeButton>}
-      {answered && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-          {isCorrect ? (
-            <p className="text-sm font-medium text-[var(--color-text-success)] text-center">✓ Correct!</p>
-          ) : (
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-[var(--color-text-error)]">✗ Correct: {'\u201C'}{item.answer}{'\u201D'} ({item.verb} = {item.en})</p>
-
-              <div className="flex items-start gap-3 p-4 rounded-[var(--radius-lg)] bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] ring-1 ring-[var(--color-warning)]">
-                <LearningArt name="Lightbulb" size={20} className="w-5 h-5 shrink-0 mt-0.5 text-[var(--color-text-warning)]" />
-                <div>
-                  <p className="font-semibold text-sm">Tip</p>
-                  <p className="text-sm mt-1">{getModalTip(item.verb, item.answer).tip}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-4 rounded-[var(--radius-lg)] bg-[var(--color-info-bg)] text-[var(--color-text-info)] ring-1 ring-[var(--color-info)]">
-                <LearningArt name="BookOpen" size={20} className="w-5 h-5 shrink-0 mt-0.5 text-[var(--color-text-info)]" />
-                <div>
-                  <p className="font-semibold text-sm">Suggestion</p>
-                  <p className="text-sm mt-1">{getModalTip(item.verb, item.answer).suggest}</p>
-                </div>
-              </div>
-            </div>
-          )}
-          <div className="text-center mt-3">
-            <PracticeButton onClick={next} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all">
-              {current + 1 >= pool.length ? "Results" : "Next →"}
-            </PracticeButton>
-          </div>
-        </motion.div>
-      )}
-    </PracticeCard>
-  );
+  const byKey = new Map(MODALS.map(m => [m.sentence, m]));
+  return <TypingPractice title="Modal verbs" heading="Write the missing modal verb" items={MODALS} count={10} xp={5} label="Your modal verb"
+    toTyping={x => ({ text: x.sentence.replace("____", "___"), detail: x.en, answer: x.answer, why: getModalTip(x.verb, x.answer).tip, key: x.sentence })}
+    check={(input, item) => { const entry = byKey.get(item.key ?? ""); return entry ? modalAnswers(entry).includes(input.trim().toLowerCase().replace(/\s+/g, " ")) : input.trim().toLowerCase() === item.answer.toLowerCase(); }}
+    progressId={i => `modal-${i}`}
+    error={{ question: item => `Modal verb: "${item.text}"`, source: "exercise", sourceId: i => `modal-${i}` }} />;
 }
