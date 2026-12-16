@@ -7,7 +7,7 @@ import { LearningArt } from "@/components/brand/LearningArt";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { ArabicText } from "@/components/ui/ArabicText";
 import { SelectField } from "@/components/ui/shadcn/select-field";
-import { VERB_TENSES, conjugatedForm, unusualReferenceForm, tenseExample, referenceUsage, type VerbTense } from "@/lib/verbTenses";
+import { VERB_TENSES, tenseRule, conjugatedForm, unusualReferenceForm, tenseExample, referenceUsage, type VerbTense } from "@/lib/verbTenses";
 import { Input } from "@/components/ui/shadcn/input";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -71,7 +71,7 @@ function ConjugationTable({ verb, tense }: { verb: VerbConjugation; tense: VerbT
 
 function VerbDetail({ verb, onBack }: { verb: VerbConjugation; onBack: () => void }) {
   const [tense, setTense] = useState<VerbTense>("present");
-  const meta = VERB_TENSES.find(item => item.id === tense)!;
+  const meta = tenseRule(verb, tense);
   const usage = referenceUsage(verb, tense);
   const examples = (verb.infinitive === "happen" ? [2, 4] : [0, 2]).map(index => tenseExample(verb, tense, index));
   return <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="camp-verb-detail">

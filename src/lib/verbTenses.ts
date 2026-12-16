@@ -15,6 +15,13 @@ export const VERB_TENSES=[
  {id:'future-perfect-continuous',label:'Future perfect continuous',rule:'will have been + -ing form',ar:'يركز على مدة نشاط مستمر حتى نقطة مرجعية مستقبلية.'},
 ] as const;
 export type VerbTense=typeof VERB_TENSES[number]['id'];
+/** The formation rule for one verb: be and have do not follow the regular present simple rule. */
+export function tenseRule(verb:VerbConjugation,tense:VerbTense):{label:string;rule:string;ar:string} {
+ const meta=VERB_TENSES.find(t=>t.id===tense)!;
+ if(tense==='present'&&verb.infinitive==='be')return {rule:'be is irregular: I am; he, she and it is; you, we and they are.',label:meta.label,ar:'الفعل be شاذ: I am، وhe/she/it is، وyou/we/they are.'};
+ if(tense==='present'&&verb.infinitive==='have')return {rule:'Base form have; has for he, she and it.',label:meta.label,ar:'الصيغة have، وتصبح has مع he وshe وit.'};
+ return {label:meta.label,rule:meta.rule,ar:meta.ar};
+}
 /** Affirmative forms. Continuous forms need an appropriate dynamic meaning in context. */
 export function conjugatedForm(verb:VerbConjugation,tense:VerbTense,index:number) {
  const third=index===2,be=index===0?'am':third?'is':'are',pastBe=index===0||third?'was':'were',have=third?'has':'have',v=verb.infinitive,ing=verb.presentParticiple,pp=verb.pastParticiple;
