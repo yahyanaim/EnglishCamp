@@ -6,8 +6,8 @@ const words=s=>s.trim().split(/\s+/).length,ar=/[؀-ۿ]/;
 const RANGE={A1:[25,40],A2:[40,70],B1:[90,120],C1:[220,260],C2:[280,320]};
 
 test('level writing tasks: six per level, each waiting for review, with a model answer inside its own word range',()=>{
- // The first six tasks of each level; phase 3 batches (src/data/writing-levels-a2.ts) use the A2 Key lengths and are checked in task-feedback.test.cjs.
- const a2=require('../src/data/writing-levels-a2.ts'),batch=new Set([...a2.WRITING_A2_BATCH,...a2.WRITING_A2_STORIES].map(p=>p.id));
+ // The first six tasks of each level; phase 3 batches (src/data/writing-levels-a2.ts, writing-levels-b1.ts) use the A2 Key lengths and are checked in task-feedback.test.cjs.
+ const a2=require('../src/data/writing-levels-a2.ts'),b1=require('../src/data/writing-levels-b1.ts'),batch=new Set([...a2.WRITING_A2_BATCH,...a2.WRITING_A2_STORIES,...b1.WRITING_B1_BATCH].map(p=>p.id));
  const level=WRITING_PROMPTS.filter(p=>p.cefr&&!batch.has(p.id));
  for(const l of Object.keys(RANGE))assert.equal(level.filter(p=>p.cefr===l).length,6,l);
  for(const p of WRITING_PROMPTS.filter(p=>batch.has(p.id))){const n=words(p.correction.en);assert.equal(p.review,true,p.id);assert.ok(n>=p.wordCount.min&&n<=p.wordCount.max,`${p.id}: ${n} words`);}

@@ -1,6 +1,7 @@
 import type { BandId } from "./types";
 import { WRITING_LEVEL_PROMPTS } from "./writing-levels";
 import { WRITING_A2_BATCH, WRITING_A2_STORIES } from "./writing-levels-a2";
+import { WRITING_B1_BATCH } from "./writing-levels-b1";
 
 export type WritingPrompt = {
   id: string;
@@ -398,4 +399,4 @@ const BAND_PROMPTS: WritingPrompt[] = [
 ];
 
 /** Exam-band tasks first, then the tasks written for one CEFR level (A1–C2), which wait for the owner's review. */
-export const WRITING_PROMPTS: WritingPrompt[] = [...BAND_PROMPTS, ...WRITING_LEVEL_PROMPTS, ...WRITING_A2_BATCH, ...WRITING_A2_STORIES];
+export const WRITING_PROMPTS: WritingPrompt[] = [...BAND_PROMPTS, ...WRITING_LEVEL_PROMPTS, ...WRITING_A2_BATCH, ...WRITING_A2_STORIES, ...WRITING_B1_BATCH];
