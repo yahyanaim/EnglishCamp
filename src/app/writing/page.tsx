@@ -200,6 +200,11 @@ export default function WritingPage() {
                 ]} />
 
               {/* Instructions */}
+              {selectedPrompt.pictures && (
+                <ol className="camp-writing-pictures" aria-label="The three pictures of the story">
+                  {selectedPrompt.pictures.map((pic, i) => <li key={pic.src}><img src={pic.src} alt={pic.alt} width={320} height={220} loading="lazy" /><span>{i + 1}</span></li>)}
+                </ol>
+              )}
               <div className="camp-writing-panel camp-writing-instructions">
                 <div className="flex items-start gap-3">
                   <LearningArt name="FileText" size={20} className="w-5 h-5 text-[var(--color-text-info)] mt-0.5 shrink-0" />

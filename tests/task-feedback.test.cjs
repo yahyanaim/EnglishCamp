@@ -7,7 +7,7 @@ const task=id=>{const p=WRITING_PROMPTS.find(x=>x.id===id);return {level:p.cefr,
 
 test('2: every A1–B1 writing task has its points (from its instructions) and the language it practises',()=>{
  const tasks=WRITING_PROMPTS.filter(p=>['A1','A2','B1'].includes(p.cefr));
- assert.equal(tasks.length,26);
+ assert.equal(tasks.length,32);
  for(const p of tasks){const c=WRITING_TASK_CHECKS[p.id];assert.ok(c,'checks for '+p.id);assert.ok(c.points.length>=3&&c.focus.length>=1,p.id);
   for(const pt of c.points)assert.ok(pt.label&&pt.cues.length,p.id+' '+pt.label);}
  for(const id of Object.keys(WRITING_TASK_CHECKS))assert.ok(tasks.some(p=>p.id===id),'checks only for existing tasks: '+id);
@@ -81,4 +81,16 @@ test('3: the A2 writing batch follows the A2 Key style, with a model and why it 
  assert.equal(f.points[2].found,false,'going to in the reason is not a return date');
  const reviews=require('../src/data/plan/reviews.json');
  for(const p of WRITING_A2_BATCH)assert.ok(reviews.some(r=>r.id===p.id&&/Why it works:/.test(r.preview)),p.id+' in Admin reviews');
+});
+
+test('3: A2 picture stories: three original pictures each, in order, with a description, and a model that tells the story',()=>{
+ const {WRITING_A2_STORIES}=require('../src/data/writing-levels-a2.ts');
+ assert.equal(WRITING_A2_STORIES.length,6);
+ for(const p of WRITING_A2_STORIES){
+  assert.equal(p.review,true,p.id);assert.ok(WRITING_PROMPTS.includes(p));assert.equal(p.pictures.length,3);
+  p.pictures.forEach((pic,i)=>{assert.match(pic.src,new RegExp(`-${i+1}\\.svg$`));const svg=fs.readFileSync('public'+pic.src,'utf8');assert.match(svg,/^<svg [^>]*role="img"/);assert.ok(svg.includes('<title>'+pic.alt+'</title>'),pic.src+' title matches the description');});
+  assert.deepEqual([p.wordCount.min,p.wordCount.max],[35,55]);
+  const f=analyseTask(p.correction.en,task(p.id));assert.deepEqual(f.points.map(x=>x.found),[true,true,true],p.id);
+  assert.ok(require('../src/data/plan/reviews.json').some(r=>r.id===p.id&&/Pictures: 1\. /.test(r.preview)),p.id+' in Admin reviews with its pictures');
+ }
 });

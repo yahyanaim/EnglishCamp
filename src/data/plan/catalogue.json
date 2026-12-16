@@ -2867,6 +2867,48 @@
    "title": "My neighbourhood",
    "review": true,
    "min": 16
+  },
+  {
+   "id": "a2-story-picnic",
+   "level": "A2",
+   "title": "Picture story: the picnic",
+   "review": true,
+   "min": 16
+  },
+  {
+   "id": "a2-story-lost-dog",
+   "level": "A2",
+   "title": "Picture story: the lost dog",
+   "review": true,
+   "min": 16
+  },
+  {
+   "id": "a2-story-cake",
+   "level": "A2",
+   "title": "Picture story: the birthday cake",
+   "review": true,
+   "min": 16
+  },
+  {
+   "id": "a2-story-train",
+   "level": "A2",
+   "title": "Picture story: the train",
+   "review": true,
+   "min": 16
+  },
+  {
+   "id": "a2-story-bike",
+   "level": "A2",
+   "title": "Picture story: the bike",
+   "review": true,
+   "min": 16
+  },
+  {
+   "id": "a2-story-hat",
+   "level": "A2",
+   "title": "Picture story: the hat",
+   "review": true,
+   "min": 16
   }
  ],
  "vocabulary": [
