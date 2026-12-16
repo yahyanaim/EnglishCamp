@@ -3,6 +3,8 @@ import recordings from "@/data/practice-audio.json";
 import { playableAudioSrc } from "@/lib/audioSource";
 import { useSettings } from "@/store/useSettings";
 export type SpeechState="loading"|"playing"|"stopped"|"error";
+/** A failed natural-audio request, with the server's reason (e.g. today's allowance is used) and its status. */
+export class SpeechError extends Error{constructor(message:string,readonly status=0){super(message);}}
 export const speechKey=(text:string)=>text.normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
 const manifest=recordings as {speech:Record<string,string>;conversation:Record<string,string[]>;articles:Record<string,{src:string;cues:string}>};
 export const wordRecording=(text:string)=>manifest.speech[speechKey(text)];
@@ -34,7 +36,7 @@ export async function playNaturalText(text:string,options:{rate?:number;onState?
   const owner:Owner={src:"speech:"+speechKey(text),controller:new AbortController(),state:options.onState};begin(owner);
   const request=(approvedPersonal=false)=>fetch('/api/speech',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,approvedPersonal,accent}),signal:owner.controller?.signal});
   try{let response=await request();if(response.status===403){const notice=await response.json();if(notice.requiresConsent){const approved=await consent(text);if(current!==owner)return;if(!approved){stopNaturalSpeech();return;}response=await request(true);}}
-    if(!response.ok)throw new Error('Natural audio could not load. Please try again.');const blob=await response.blob();if(current!==owner)return;owner.objectUrl=URL.createObjectURL(blob);await playOwner(owner,owner.objectUrl,options.rate);
+    if(!response.ok){let reason='';try{reason=String((await response.json())?.error||'');}catch{}throw new SpeechError(reason||'Natural audio could not load. Please try again.',response.status);}const blob=await response.blob();if(current!==owner)return;owner.objectUrl=URL.createObjectURL(blob);await playOwner(owner,owner.objectUrl,options.rate);
   }catch(error){if(current!==owner)return;current=null;release(owner);owner.state?.("error");throw error;}
 }
 export async function playPracticeText(text:string,rate=1,onState?:(value:SpeechState)=>void){await playNaturalText(text,{rate,onState});}

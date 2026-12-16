@@ -299,7 +299,7 @@
     },
     "cloudflare/invitationAdmin.ts": {
       "before": "0e60427e35d5017839f3fb47408342035d3acfda46da3792f54626f0529e3209",
-      "after": "723bcc7378d900e32980e1016581fafe25638fd0f681b3cdbabf286faa09ef27"
+      "after": "30bdb0320f79dd028a5969dc37c936d4a0097ecb27c7441c4fff61e11791ccf7"
     },
     "src/app/admin/login/page.tsx": {
       "before": "c55a960abc4e50c33204b80d075b74bb69e0d9a34bb9be006758223b0b4f2e19",
@@ -331,7 +331,7 @@
     },
     "src/lib/naturalSpeech.ts": {
       "before": "8abf12caebea150c43f04a720d077465b7e2d1a0e00adce045ebdce57e8784dd",
-      "after": "5c4546885db3668fbf56cd45c81ca31a8b6e17a2e7787150bfaf12f00901a946"
+      "after": "9cbb22cc3d82a1bc379fc884293becb20df7f0d3ba6702d5f4755b877a611fe2"
     },
     "src/lib/vocabularyLookup.ts": {
       "before": "f390000f4a5c5d135370a08c35e29b6f23bcf3614851332f64e2870c40c3e095",
