@@ -207,7 +207,7 @@
     },
     "src/components/learn/NarrativePastTrainer.tsx": {
       "before": "4fa5eb1f55935c8436b69a3e89f7bd4360cc795d0d2c91ff23e108bd650f7475",
-      "after": "fb9a4968b0ed99c0079b75e7e90ef602ca9dc10bef66bc141826443c8d5b14e9"
+      "after": "009e34f01400afdecf358b5396305f390f58104dd838998b86b978450dec6eb5"
     },
     "src/components/learn/NumbersTrainer.tsx": {
       "before": "57a0e465f4a114bd59c044701f2cecf532ec77de49012bd63d25fb1206a5c13d",
@@ -215,7 +215,7 @@
     },
     "src/components/learn/QuestionFormationTrainer.tsx": {
       "before": "cc88accffd0d442ed1963bbcef72fa159fc005564e8533a4115ae4705e33f23d",
-      "after": "da11031fe06181d2600dc1a1bc1f18e722c3629a970a470d09cdee3512978556"
+      "after": "917324f0fc47451e775c079140f8ebefdbaf34839df92aae0e5e948b1daa9418"
     },
     "src/components/learn/RewendungenUebersetzer.tsx": {
       "before": "f0730a9d1ebd75c98f97764d784242971cc6f7672d49fc560651a95b4d3d4117",
@@ -231,7 +231,7 @@
     },
     "src/components/learn/SubordinateClausesTrainer.tsx": {
       "before": "e3a74557226b09823b27822ce5f87adb5e2280e8bafeaa045537cf95eda0d5f4",
-      "after": "9d0c32164fe9c00ccb3ce36cb772c308da37e6c07fce69bb6696fb812b94dd1e"
+      "after": "3c257d6ff0d2962400dc7321b9a86933ddfd2cad6651a3dedcfa33084a3b59bb"
     },
     "src/components/learn/VerbPuzzle.tsx": {
       "before": "84dea0aa3f1b9b63e0d6fb88a9d8facb118e3753ee7301c6ec6f5851a4a6244f",
@@ -536,7 +536,7 @@
     },
     "src/components/learn/NarrativePastTrainer.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",
-      "after": "9788bc47f4922624e122cbaecd5d1d42989012f5ab2bc2b1fde92f839da6a06c"
+      "after": "7a26d6d4a6dd6cdf3a19047e2e6d2509434b93e6e86c3157f77cfc39ba3e2485"
     },
     "src/components/learn/NumbersTrainer.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",
@@ -544,7 +544,7 @@
     },
     "src/components/learn/QuestionFormationTrainer.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",
-      "after": "6a1fe78b3c6e515179f3906a1d28b3ba890253778e251134cb7393819b236161"
+      "after": "537aaec575cbb8021a82c6572f88a0258a6007b2e2b58fbf15f36fefb48b15fd"
     },
     "src/components/learn/RewendungenUebersetzer.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",
@@ -560,7 +560,7 @@
     },
     "src/components/learn/SubordinateClausesTrainer.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",
-      "after": "8cc5cd4e0ae8099a28f704fb8b7fe62b43d8f4b8a848a5b690b82ba6722254a5"
+      "after": "ef59b2c1cf4754d76dd50ba87b30f37aa2c2e51323707b6d0399cdd2090f619c"
     },
     "src/components/learn/VerbPuzzle.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",

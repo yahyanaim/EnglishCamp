@@ -315,7 +315,7 @@
     },
     "src/components/learn/CollocationTrainer.tsx": {
       "before": "8dba83d3d71ed0aa091a6435ba61f1dbd7167dbfb036abf7eebed70f22f06f9a",
-      "after": "7e3c68768c7313c259596415e76c24f396f277e8ab67987d0559de445905d5a3"
+      "after": "8df934c27ceedfdd23503716c5f884ff8b32e20193cd40d20f26ec3d28431050"
     },
     "src/components/learn/ComparativeTrainer.tsx": {
       "before": "10b61a4aa42fe1e45410a4a23aa65c4947581e90f78bf76b600c8569440d1461",
@@ -363,7 +363,7 @@
     },
     "src/components/learn/FutureTenseTrainer.tsx": {
       "before": "4a2c64608a975cc824aa8764a4a34a8f8423ce3f528f0608b0ae1a1b7cb85141",
-      "after": "0d8d9693d32d84ffd33b8aa950ce4cca4caf94125530e6c08fe938d8671d5ccb"
+      "after": "9a831264b3a1492fd7f6f416a5b222598156b36476ea81cdaae2fa9f5f01a88c"
     },
     "src/components/learn/GenitiveTrainer.tsx": {
       "before": "c0d5b038739a8c6b6f229adf59df0393eebce396dbeb0f6ba1b074a081fbea44",
@@ -379,7 +379,7 @@
     },
     "src/components/learn/IdiomsTrainer.tsx": {
       "before": "5014d399c17752579463a60fc23c4ee63f80171fcbfccf794d70ebaaa3881268",
-      "after": "bb4d17a62bdcce305a5c999f3fe4972b100d9cff4fb87b36d25920ac74a5f3b9"
+      "after": "6a4e696d4b3a8d69b2c7c5da639b061f4cbd60ff36c58645cfbbe3ebf4ff6422"
     },
     "src/components/learn/ImperativeTrainer.tsx": {
       "before": "225a438d4e27b274869fe737f54cf2c8db64392073b3e9e51a6b506b7ae12d4c",
@@ -387,7 +387,7 @@
     },
     "src/components/learn/InfinitivMitZuTrainer.tsx": {
       "before": "120fbada45062854e4d12bb98fd12e4d51b839f011224ed0c00251d8fab9cb84",
-      "after": "ea6feb5d7b63f18513550c65abd79e973b5baea929a3b2a7b1f0552cefdd8f3f"
+      "after": "9c8b92bb9060f0fef09b198bafe9664f3659ae7ae94478eb5aad9f1989ada66d"
     },
     "src/components/learn/KonjunktionenChallenge.tsx": {
       "before": "c81282fe7c39a576c4c18cea73f18d7a5e676df09fce33b718e2303e67423ca5",
@@ -403,7 +403,7 @@
     },
     "src/components/learn/ModalParticlesTrainer.tsx": {
       "before": "6afba157acf246a7090ad5e3a64879e0f31f2e8bd4082046558571aec1441984",
-      "after": "4331edc63681dd5f11e1dedc421d089ab6c60b19dddf2f15a79893da13f176a0"
+      "after": "86a9ded4f9b7f13a1e1d91039e983bfc54d175b9ff7795a3218d6778b65e1029"
     },
     "src/components/learn/ModalVerbsTrainer.tsx": {
       "before": "f209d46e9bfdd5dbb27c246b881bdeabdfc0ce97922a9e45e6af2426c9d8758b",
@@ -495,7 +495,7 @@
     },
     "src/components/learn/SynonymTrainer.tsx": {
       "before": "0c066846dff1511517ad09a86cda276b6bf0c027f4208094a9ad048b105054ae",
-      "after": "fea2f301480737e73b688900673804c89937003655306ee312b51a23f4a5af85"
+      "after": "078b404913e5bb8b89cc694b9dad9f16415c3e827ba6fd3e7c0b206430d0fcad"
     },
     "src/components/learn/TimedChallenge.tsx": {
       "before": "a227f7e77ddfe0f516e3421ccc4a47254aa5ed97babbf7317cce2361c72ceada",
