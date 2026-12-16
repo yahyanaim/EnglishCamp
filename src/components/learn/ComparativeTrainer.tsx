@@ -1,13 +1,5 @@
 "use client";
-
-import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeCard, PracticeButton } from "@/components/ui/PracticeSurface";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useProgress } from "@/store/useProgress";
-import { useErrors } from "@/store/useErrors";
-import { playCorrect, playWrong } from "@/lib/audio";
-import { Lightbulb, BookOpen } from "lucide-react";
+import { TypingPractice } from "@/components/learn/TypingPractice";
 
 type CompEntry = { adj: string; comparative: string; superlative: string };
 
@@ -56,88 +48,13 @@ function getCompTip(item: CompEntry, mode: Mode): { tip: string; suggest: string
 
 type Mode = "comparative" | "superlative";
 
+/** Each adjective is asked twice: once for the comparative, once for the superlative. */
+const ITEMS = COMPS.flatMap(c => (["comparative", "superlative"] as Mode[]).map(mode => ({ ...c, mode })));
+const toTyping = (x: CompEntry & { mode: Mode }) => ({ text: x.mode === "comparative" ? `${x.adj} → ___ (than)` : `${x.adj} → the ___`, answer: x.mode === "comparative" ? x.comparative : x.superlative,
+  why: `${x.adj} → ${x.comparative} → ${x.superlative}`, detail: x.mode === "comparative" ? "Write the comparative" : "Write the superlative (without the)", key: `${x.adj}-${x.mode}` });
+
+/** Comparatives: the shared liquid-glass practice screen (typing); questions, progress keys and the mistake log are unchanged. */
 export function ComparativeTrainer() {
-  const { completeExercise } = useProgress(); const { addError } = useErrors();
-  const [pool, setPool] = useState<CompEntry[]>([]);
-  const [current, setCurrent] = useState(0); const [score, setScore] = useState(0); const [total, setTotal] = useState(0);
-  const [input, setInput] = useState(""); const [mode, setMode] = useState<Mode>("comparative");
-  const [answered, setAnswered] = useState(false); const [isCorrect, setIsCorrect] = useState(false); const [done, setDone] = useState(false);
-
-  useEffect(() => { setPool([...COMPS].sort(() => Math.random() - 0.5).slice(0, 8)); }, []);
-
-  const item = pool[current];
-  const expected = item ? (mode === "comparative" ? item.comparative : item.superlative) : "";
-
-  function handleSubmit() {
-    if (answered || !item) return;
-    const correct = input.trim().toLowerCase() === expected.toLowerCase();
-    setIsCorrect(correct); setAnswered(true); setTotal((t) => t + 1);
-    if (correct) { setScore((s) => s + 1); playCorrect(); }
-    else { playWrong(); addError({ question: `${mode === "comparative" ? "Comparative" : "Superlative"} of "${item.adj}"`, userAnswer: input.trim(), correctAnswer: expected, explanation: `${item.adj} → ${item.comparative} → ${item.superlative}`, source: "exercise", sourceId: `comp-${item.adj}-${mode}` }); }
-  }
-
-  function next() {
-    if (!item) return; if (isCorrect) completeExercise(`comp-${item.adj}-${mode}`, 5);
-    if (current + 1 >= pool.length) { if (mode === "comparative") { setMode("superlative"); setCurrent(0); setInput(""); setAnswered(false); setIsCorrect(false); return; } setDone(true); return; }
-    setCurrent((c) => c + 1); setInput(""); setAnswered(false); setIsCorrect(false);
-  }
-
-  function restart() { setPool([...COMPS].sort(() => Math.random() - 0.5).slice(0, 8)); setCurrent(0); setScore(0); setTotal(0); setInput(""); setMode("comparative"); setAnswered(false); setIsCorrect(false); setDone(false); }
-
-  if (done) return <div data-practice-surface="result" className="practice-card text-center py-8"><LearningArt name="🏆" size={36} className=" block mb-3" /><h3 className="text-xl font-display font-extrabold text-[var(--color-text-primary)] mb-1">Comparatives Done!</h3><p className="text-lg font-display font-extrabold text-[var(--color-text-link)]">{score}/{total}</p><PracticeButton onClick={restart} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all mt-4">Play Again <LearningArt name="🔄" size={16} /></PracticeButton></div>;
-  if (!item) return null;
-
-  return (
-    <PracticeCard data-practice-surface="question" className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-6 shadow-sm" style={{ boxShadow: "0 3px 0 var(--color-border-default)" }}>
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-semibold text-[var(--camp-control-ink)] uppercase tracking-wider">{mode === "comparative" ? "Comparative" : "Superlative"}</span>
-        <span className="text-xs text-[var(--color-text-secondary)]">{current + 1}/{pool.length} · {mode === "comparative" ? "Phase 1/2" : "Phase 2/2"}</span>
-      </div>
-      <AnimatePresence mode="wait">
-        <motion.div key={`${mode}-${current}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="text-center mb-4">
-          <p className="text-xs text-[var(--color-text-secondary)] mb-1">Write the {mode} form of:</p>
-          <span className="text-2xl font-display font-extrabold text-[var(--color-text-primary)]">{item.adj}</span>
-        </motion.div>
-      </AnimatePresence>
-      <input type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && !answered && handleSubmit()} disabled={answered}
-        placeholder={mode === "comparative" ? "Type the comparative form" : "Type the superlative form"}
-        className={`w-full px-3 py-2 rounded-[var(--radius-lg)] border font-mono text-center text-sm bg-[var(--color-surface-alt)] outline-none transition-all ${
-          answered ? (isCorrect ? "border-[var(--color-success)] bg-emerald-500 text-white font-bold" : "border-red-300 bg-red-500 text-white font-bold") : "border-[var(--color-border-default)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-brand-100"
-        }`}
-      />
-      {!answered && <div className="flex justify-center mt-3"><PracticeButton onClick={handleSubmit} disabled={!input.trim()} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all disabled:opacity-50">Check ✓</PracticeButton></div>}
-      {answered && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3">
-          {isCorrect ? (
-            <p className="text-sm font-medium text-[var(--color-text-success)] text-center mb-2">✓ Correct!</p>
-          ) : (
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-[var(--color-text-error)] text-center mb-2">✗ Correct: {'\u201C'}{expected}{'\u201D'}</p>
-
-              <div className="flex items-start gap-3 p-4 rounded-[var(--radius-lg)] bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] ring-1 ring-[var(--color-warning)]">
-                <LearningArt name="Lightbulb" size={20} className="w-5 h-5 shrink-0 mt-0.5 text-[var(--color-text-warning)]" />
-                <div>
-                  <p className="font-semibold text-sm">Astuce (Tip)</p>
-                  <p className="text-sm mt-1">{getCompTip(item, mode).tip}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-4 rounded-[var(--radius-lg)] bg-[var(--color-info-bg)] text-[var(--color-text-info)] ring-1 ring-[var(--color-info)]">
-                <LearningArt name="BookOpen" size={20} className="w-5 h-5 shrink-0 mt-0.5 text-[var(--color-text-info)]" />
-                <div>
-                  <p className="font-semibold text-sm">Suggestion</p>
-                  <p className="text-sm mt-1">{getCompTip(item, mode).suggest}</p>
-                </div>
-              </div>
-            </div>
-          )}
-          <div className="text-center mt-3">
-            <PracticeButton onClick={next} className="text-sm font-medium bg-[var(--color-primary-subtle)] text-[var(--color-text-link)] border border-[var(--color-primary)] px-5 py-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-primary)] transition-all">
-              {current + 1 >= pool.length && mode === "superlative" ? "Results" : "Next →"}
-            </PracticeButton>
-          </div>
-        </motion.div>
-      )}
-    </PracticeCard>
-  );
+  return <TypingPractice title="Comparatives" heading="Write the comparative or the superlative" items={ITEMS} toTyping={toTyping} count={12} xp={5}
+    progressId={(_, x) => `comp-${x.key}`} error={{ question: x => `${x.key?.endsWith("superlative") ? "Superlative" : "Comparative"} of "${x.key?.replace(/-(comparative|superlative)$/, "")}"`, source: "exercise", sourceId: (_, x) => `comp-${x.key}` }} />;
 }

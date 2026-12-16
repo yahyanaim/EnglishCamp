@@ -10,7 +10,7 @@ export type HubStat = { label: string; value: ReactNode };
  * one line of purpose, a few numbers that matter to the learner and the single most useful next step.
  */
 export function HubHero({ eyebrow, title, description, art, stats, progress, action }: {
-  eyebrow: string; title: string; description: ReactNode; art: string; stats: HubStat[];
+  eyebrow: string; title: string; description: ReactNode; art: string; stats?: HubStat[];
   progress?: { value: number; total: number; label: string }; action?: ReactNode;
 }) {
   const percent = progress && progress.total ? Math.round(progress.value / progress.total * 100) : 0;
@@ -24,9 +24,9 @@ export function HubHero({ eyebrow, title, description, art, stats, progress, act
           <p>{description}</p>
         </div>
       </div>
-      <dl className="camp-hub-stats">
+      {stats && stats.length > 0 && <dl className="camp-hub-stats">
         {stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
-      </dl>
+      </dl>}
       {action && <div className="camp-hub-hero-action">{action}</div>}
       {progress && (
         <div className="camp-hub-hero-progress">

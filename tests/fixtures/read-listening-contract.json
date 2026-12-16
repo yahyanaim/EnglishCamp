@@ -123,7 +123,7 @@
     },
     "src/data/speech-catalogue.json": {
       "before": "3597f0ff04aaa2abc53cbf4f94728147685e1ed45b55f33d156f3057b4ab5578",
-      "after": "627cac744af586d058fa4a5b40999ec8e0939eb2dd6a2a8821de3e9cc0e2612d"
+      "after": "ae642e54cf3e388213d2863b6235d9599b6a9ecb6a4216c34feac264698672bf"
     },
     "src/components/layout/LayoutShell.tsx": {
       "before": "1a03fb08cd1508dbc056b67ddf7dcf6cbff0e9bedb34e4ef2ed68e11ed8c18bd",
@@ -155,11 +155,11 @@
     },
     "src/app/practice/page.tsx": {
       "before": "4b8deb6076323dbe529912df9e1406142c34e56632f42cf932e04979b939216d",
-      "after": "834bb2746030e2d468d5f7785ed8a39e93541e202d8afc47a30591d1a60f4b54"
+      "after": "e8038762d7b96a35da02b46ce2443048619f1f820ab7808c0cd1b5bd07f6623d"
     },
     "src/components/learn/MemoryMatchGame.tsx": {
       "before": "086a8c963c4fb1b507dc4380de9fbd5d193c2141b9f31826ba9cae273e967418",
-      "after": "85f972ea7f5a7c717674ea1106cdc723e3e472ce835affccd9d617dfb00add3e"
+      "after": "53aefd53728ea3b9e76b18a2123bd8120ea1f17b4a1f1863ff9ad797944dce1c"
     },
     "src/app/b2-pruefung/page.tsx": {
       "before": "38fe8c963b8dd10151cb731b50c5ac479ea8ad1f1093d300177c601bf97aaf4f",
@@ -211,7 +211,7 @@
     },
     "src/components/learn/NumbersTrainer.tsx": {
       "before": "57a0e465f4a114bd59c044701f2cecf532ec77de49012bd63d25fb1206a5c13d",
-      "after": "bf241ccfd9cfe104b7330fd1baff4598c238e2c8105742e9c2eb62d20a58ca95"
+      "after": "66ad474c2cc30bba8de901d75a5cb3b1731e344ba1f289e3e1c08721aad34ce5"
     },
     "src/components/learn/QuestionFormationTrainer.tsx": {
       "before": "cc88accffd0d442ed1963bbcef72fa159fc005564e8533a4115ae4705e33f23d",
@@ -500,7 +500,7 @@
   "practiceLogic": {
     "src/components/learn/MemoryMatchGame.tsx": {
       "reason": "Memory Match: English word to Arabic meaning pairs (a word matched with itself taught nothing) and two-sided cards so text is not mirrored.",
-      "after": "6415e5fb458d844578da9d7fb39b851da340af24cc9d31de6214cca3ab54ff4f"
+      "after": "c61b2fa6dc79b961807232a8154eb4d76ff32657c8eb69843184d1e77f3e44c9"
     },
     "src/app/b2-pruefung/page.tsx": {
       "reason": "B2 guide: brand page banner and callout replace the plain heading and yellow block; guide content unchanged.",
@@ -540,7 +540,7 @@
     },
     "src/components/learn/NumbersTrainer.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",
-      "after": "b0acb864b6360069bd037e29ff37e85fdf5c8b44fb71da1708fc8f55e7aa821f"
+      "after": "41ac35cf2dc613aa9f579a0eb0c36f0898380f5a1ba291a422453144c588e6ed"
     },
     "src/components/learn/QuestionFormationTrainer.tsx": {
       "reason": "Wrong answers are now logged to Weak areas through logMistake; scoring and progress logic unchanged.",

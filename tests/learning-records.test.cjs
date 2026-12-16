@@ -24,7 +24,7 @@ test('records are shared only with consent, stored as summaries, readable by the
   assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM cloud_learning_records').get().n,0);
   const r=await f.call('/api/learners/records',{method:'PUT',cookie,headers:h,body:{consent:true,records}});assert.equal(r.status,200);assert.equal((await r.json()).consent,true);
   const stored=f.sql.prepare('SELECT records_json FROM cloud_learning_records').get().records_json;
-  for(const p of ['PRIVATE','answers','blob','18:00'])assert.ok(!stored.includes(p),p);
+  for(const p of ['PRIVATE','answers','blob','"time"'])assert.ok(!stored.includes(p),p); // the study time field is not stored (checked by key, not by the value 18:00, which a timestamp can contain)
   const owner=await f.admin(),view=await(await f.call('/api/invitations/admin/learner-records?id='+id,{cookie:owner})).json();
   assert.equal(view.consent,true);assert.equal(view.records.placement.level,'B1');assert.equal(view.records.exams.length,2);assert.equal(view.records.studyPlan.daysPerWeek,4);
   assert.equal((await f.call('/api/invitations/admin/learner-records?id='+id)).status,401,'owner session required');
