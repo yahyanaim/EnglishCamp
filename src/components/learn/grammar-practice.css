@@ -46,3 +46,16 @@
 @media print { .camp-cheat-item h2 { font-size:11pt; break-after:avoid; } }
 /* After the answer, the right and the chosen answer stay fully readable. */
 .camp-frame main.camp-content .camp-lesson-exercise-options button:is([data-state="right"],[data-state="wrong"]):not(#_):disabled { opacity:1; }
+
+/* Practice trainers on the shared glass screen (ChoicePractice): an instruction line, a second line under the
+   sentence, and one column when the answers are whole sentences. */
+.camp-choice-instruction { margin:0; font:600 14px/1.5 var(--font-body),sans-serif; color:var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-lesson-exercise-sentence:is(div) { margin:4px 0 0; padding:18px; border-radius:16px; background:var(--g-control) !important; box-shadow:0 0 0 1px var(--g-hair), inset 0 1px 0 var(--g-shine); font:600 clamp(18px,2.6vw,21px)/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; }
+.camp-choice-detail { flex-basis:100%; font:500 14px/1.5 var(--font-body),sans-serif; color:var(--color-text-secondary); }
+.camp-lesson-exercise-options[data-long] { grid-template-columns:1fr; }
+.camp-frame main.camp-content .camp-lesson-exercise-options[data-long] button:not(#_) { justify-content:flex-start; text-align:left; font-size:16px; font-weight:600; padding:12px 18px; }
+/* The gap keeps its ___ in the text (for copy and checks) but shows as an empty pill. */
+.camp-choice-gap-mark { color:transparent; user-select:none; }
+/* In the Practice page the frame stretches buttons: keep the answers centred and Next its own size, as in lessons. */
+.camp-frame main.camp-content .camp-choice-practice .camp-lesson-exercise-options:not([data-long]) button:not(#_) { justify-content:center; text-align:center; }
+.camp-frame main.camp-content .camp-choice-practice .camp-lesson-exercise-next:not(#_) { width:auto; justify-self:start; }
