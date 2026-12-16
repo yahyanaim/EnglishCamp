@@ -35,7 +35,7 @@
     },
     "src/app/conjugaise/page.tsx": {
       "before": "ff008e3f5c12b2fc2ee61790247bd8160357c29b69ca0b9af8db12d6e1c98450",
-      "after": "9699e2f8bc6da6b1f1dedd76319e663153567f7eb73caacd8acc8bf2d1c72c84"
+      "after": "dea49139818f19cf64bbecbdf9e4bfda3061ab511c15175f49c3657ce05ee0fa"
     },
     "src/app/conversation/page.tsx": {
       "before": "b72ab5258bd307ef13e17976d3b42e8d1b3641c22fd124dbbdb7c5f04253cf9e",
@@ -547,7 +547,7 @@
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "d4143c5a4438848b091dde6490aa656020b218d2cd5b5eb40c98907b362e43c0",
-      "after": "d357bb5a25f74c7d4ac60b1ea27282e17970bb31602f802a3d9804f4b41f89d6"
+      "after": "ce29fb73cf9d44c2cab0c927651623c393da923c7135d2539b50030609c0a36c"
     },
     "src/components/learn/CoordinatingConjunctionsTrainer.tsx": {
       "before": "a527cccdc3f866a436838570894db4cb78bd7ea81a92248049715b13bd3a68a5",
@@ -1206,7 +1206,7 @@
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "a8f910f77ca6ffa5cedbbe98bdb36c3bbf3ec5e64a95ca983a6cec18f5acd3e0",
-      "after": "84e9f882f101ea149013496130dfda11c9b91933f826c3141b7ac831c0247c34"
+      "after": "9e0746f23c465001e50fd5116b149f147c913a915c8e1cb538dff46ffb8d196d"
     },
     "src/components/learn/CoordinatingConjunctionsTrainer.tsx": {
       "before": "3781e010e26153c2a70a75effadb2f8bd9cfe56508ffa2767e1d4983c82a3621",

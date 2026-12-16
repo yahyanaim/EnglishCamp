@@ -30,7 +30,7 @@ test('review gate: every plan step on a waiting lesson carries a published stand
 test('review gate: the admin queue lists exactly the new lessons marked review, with their full text',()=>{
  require('child_process').execFileSync(process.execPath,['scripts/build-plan-catalogue.cjs','--check'],{stdio:'pipe'});
  const {WRITING_PROMPTS}=require('../src/data/writing.ts'),{CONVERSATIONS}=require('../src/data/conversations.ts'),{SHADOW_LESSONS}=require('../src/data/shadowing.ts'),{GRAMMAR_ADVANCED}=require('../src/data/grammar-reference-advanced.ts');
- const expected=[...WRITING_PROMPTS,...CONVERSATIONS,...SHADOW_LESSONS,...GRAMMAR_ADVANCED,...require('../src/data/grammar-reference-core.ts').GRAMMAR_CORE_NEW].filter(i=>i.review).map(i=>i.id).sort();
+ const expected=[...WRITING_PROMPTS,...CONVERSATIONS,...SHADOW_LESSONS,...GRAMMAR_ADVANCED,...require('../src/data/grammar-reference-core.ts').GRAMMAR_CORE_NEW,...require('../src/data/grammar-exercises.ts').GRAMMAR_EXERCISES].filter(i=>i.review).map(i=>i.id).sort();
  assert.deepEqual(REVIEWS.map(r=>r.id).sort(),expected);
  for(const r of REVIEWS){assert.ok(['writing','conversation','shadowing','grammar'].includes(r.kind));assert.ok(r.preview.length>40,'preview text for '+r.id);}
 });

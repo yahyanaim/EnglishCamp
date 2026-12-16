@@ -52,6 +52,7 @@ test('1b: every practice screen with answer buttons mixes their order',()=>{
  const OWN_ORDER={
   'src/components/learn/AdjectiveEndingsTrainer.tsx':'adjectiveRound mixes options',
   'src/components/learn/TranslationPractice.tsx':'shuffleTranslations mixes options',
+  'src/components/learn/LessonExercise.tsx':'drawRound (grammar-exercises) mixes options',
   'src/components/learn/VocabHub.tsx':'filter chips, not answers',
   'src/components/admin/AdminFinalExams.tsx':'admin editor',
   'src/components/final-exam/ExamRunner.tsx':'owner-approved exam forms',

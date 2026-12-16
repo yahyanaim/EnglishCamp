@@ -11,7 +11,7 @@
     },
     "src/app/conjugaise/page.tsx": {
       "before": "c30808ee45da7a156298b1bea20e8578547384bf0a446a0ff86de061b59553af",
-      "after": "9699e2f8bc6da6b1f1dedd76319e663153567f7eb73caacd8acc8bf2d1c72c84"
+      "after": "dea49139818f19cf64bbecbdf9e4bfda3061ab511c15175f49c3657ce05ee0fa"
     },
     "src/app/conversation/page.tsx": {
       "before": "66439150277e2fff1d38c05951a865f1dfbbbf5a4b800aacc984b34598ca494b",
@@ -327,7 +327,7 @@
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "800ee6d441141bc09d6ecd1e1af4bff6ba968aa820f8f6695fe915919d097b07",
-      "after": "d357bb5a25f74c7d4ac60b1ea27282e17970bb31602f802a3d9804f4b41f89d6"
+      "after": "ce29fb73cf9d44c2cab0c927651623c393da923c7135d2539b50030609c0a36c"
     },
     "src/components/learn/CoordinatingConjunctionsTrainer.tsx": {
       "before": "ae59368a194df84f80bfa687f83d1dd281ada35084ad49809cb623dfe452408f",
