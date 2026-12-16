@@ -1,5 +1,6 @@
 "use client";
 import { ChoicePractice } from "@/components/learn/ChoicePractice";
+import { relativeAnswers } from "@/lib/practiceQuestions";
 
 type Item = { sentence: string; blank: string; options: string[]; explanation: string };
 
@@ -21,7 +22,7 @@ const ITEMS: Item[] = [
   { sentence: "The children ___ parents live abroad stay with their grandma.", blank: "whose", options: ["whose", "who", "which", "whom"], explanation: "'whose' for possession with people" },
 ];
 
-const toChoice = (x: (typeof ITEMS)[number]) => ({ text: x.sentence, options: x.options, answer: x.blank, why: x.explanation });
+const toChoice = (x: (typeof ITEMS)[number]) => ({ text: x.sentence, options: x.options, answer: x.blank, accept: relativeAnswers(x), why: x.explanation });
 
 /** Relative clauses: the shared liquid-glass practice screen; questions, progress ids and the mistake log are unchanged. */
 export function RelativeClausesTrainer() {

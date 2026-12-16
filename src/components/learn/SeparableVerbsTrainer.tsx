@@ -1,5 +1,6 @@
 "use client";
 import { ChoicePractice } from "@/components/learn/ChoicePractice";
+import { phrasalParticles } from "@/lib/practiceQuestions";
 
 type SepEntry = { verb: string; particle: string; definition: string; example: string };
 
@@ -25,7 +26,7 @@ const VERBS: SepEntry[] = [
 const PARTICLES = VERBS.map(v => v.particle).filter((p, i, all) => all.indexOf(p) === i);
 /** Six particles: the right one and five others, picked the same way for each verb. */
 const toChoice = (x: SepEntry) => { const others = PARTICLES.filter(p => p !== x.particle), start = VERBS.indexOf(x) % Math.max(others.length, 1);
-  return { text: `${x.verb.slice(0, x.verb.lastIndexOf(" "))} ___`, detail: `(${x.definition})`, options: [x.particle, ...[...others.slice(start), ...others.slice(0, start)].slice(0, 5)], answer: x.particle,
+  return { text: `${x.verb.slice(0, x.verb.lastIndexOf(" "))} ___`, detail: `(${x.definition})`, options: [x.particle, ...[...others.slice(start), ...others.slice(0, start)].slice(0, 5)], answer: x.particle, accept: phrasalParticles(x),
     why: `"${x.verb}" uses the particle "${x.particle}": ${x.example}`, key: x.verb }; };
 
 /** Phrasal verbs: the shared liquid-glass practice screen; questions, progress keys and the mistake log are unchanged. */

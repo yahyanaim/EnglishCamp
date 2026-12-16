@@ -35,7 +35,7 @@ test('typing trainers share the same glass practice card and keep their progress
  const TYPED={PluralTrainer:'plural-${x.key}',NumbersTrainer:'num-${x.key}',ComparativeTrainer:'comp-${x.key}',Dictation:'dictation-${i}'};
  for(const [file,key] of Object.entries(TYPED)){
   const s=fs.readFileSync(`src/components/learn/${file}.tsx`,'utf8');
-  assert.match(s,/import \{ TypingPractice \} from "@\/components\/learn\/TypingPractice";/,file);
+  assert.match(s,/import \{ TypingPractice(?:, sameAnswer)? \} from "@\/components\/learn\/TypingPractice";/,file);
   assert.ok(s.includes('`'+key+'`'),file+' keeps '+key);assert.match(s,/error=\{\{ question:/,file);assert.doesNotMatch(s,/PracticeCard|PracticeButton/,file);
  }
  const conj=fs.readFileSync('src/components/learn/ConjugationTrainer.tsx','utf8');
@@ -45,4 +45,26 @@ test('typing trainers share the same glass practice card and keep their progress
  assert.match(t,/className="camp-lesson-exercise camp-choice-practice camp-typing-practice"/);assert.match(t,/<span className="camp-lesson-exercise-eyebrow">Practice<\/span>/);
  const page=fs.readFileSync('src/app/practice/page.tsx','utf8');
  for(const id of ['memory-match','crossword','sprint','speed-match'])assert.ok(new RegExp(`"${id}": "`).test(page),id+' has the Practice heading');
+});
+
+test('answers that were accepted before the new screen are still accepted',()=>{
+ const {relativeAnswers,questionWordAnswers,phrasalParticles}=require('../src/lib/practiceQuestions.ts');
+ assert.deepEqual(relativeAnswers({blank:'which',sentence:'The city ___ I visited.',options:['which','that','who','whose']}),['which','that']);
+ assert.deepEqual(questionWordAnswers({correct:'Who',question:'___ did you see?'}),['Who','Whom']);
+ assert.deepEqual(phrasalParticles({verb:'fill in',particle:'in'}),['in','out']);
+ for(const [file,fn] of [['RelativeClausesTrainer','relativeAnswers'],['FragewörterTrainer','questionWordAnswers'],['SeparableVerbsTrainer','phrasalParticles']])
+  assert.match(fs.readFileSync(`src/components/learn/${file}.tsx`,'utf8'),new RegExp(`accept: ${fn}\\(x\\)`),file);
+ const c=fs.readFileSync('src/components/learn/ChoicePractice.tsx','utf8');
+ assert.match(c,/const ok = item \? \(item\.accept\?\.length \? item\.accept : \[item\.answer\]\) : \[\];/);assert.match(c,/if \(ok\.includes\(option\)\)/);
+ assert.match(fs.readFileSync('src/components/learn/CaseTrainer.tsx','utf8'),/listen: x\.sentence\.replace\("___", x\.word\)/,'Case: hear the completed sentence');
+});
+
+test('audit fixes: older lessons get their practice link, dark tints win, superlatives accept "the"',()=>{
+ const ref=fs.readFileSync('src/components/learn/GrammarReference.tsx','utf8');
+ assert.match(ref,/content:<>\{section\.content\}<GrammarPracticeLink lessonId=\{section\.id\}\/><\/>/,'older built-in lessons show Practise it');
+ assert.doesNotMatch(ref.slice(ref.indexOf('const LEGACY_SECTIONS'),ref.indexOf('export const SECTIONS')),/<h4/,'no h1 → h4 jump in older lessons');
+ const link=fs.readFileSync('src/components/learn/GrammarPracticeLink.tsx','utf8');assert.match(link,/set && approved\(set\)/);assert.match(link,/GRAMMAR_PRACTICE\[lessonId\]/);
+ const glass=fs.readFileSync('src/components/layout/liquid-glass.css','utf8');
+ assert.match(glass,/\.dark \.camp-frame main\.camp-content :is\(\n  \.camp-soft-callout, \.camp-grammar-note, \.camp-grammar-formation, \.camp-cheat-examples/,'dark tint uses the same selector as the light tint');
+ assert.match(fs.readFileSync('src/components/learn/ComparativeTrainer.tsx','utf8'),/sameAnswer\(input\.replace\(\/\^\\s\*the\\s\+\/i, ""\), x\.answer\)/);
 });

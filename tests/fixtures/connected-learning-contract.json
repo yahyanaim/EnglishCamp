@@ -303,7 +303,7 @@
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "a77bbcbd716912df9479db692785eae3b4dedb216e8fe3c8ce4854c9194a9dc3",
-      "after": "3c28eb2b8364fabc16b7acadb604988d181b594bb9bac7e4b2bcd878864762ec"
+      "after": "25a2822a3e28dabfc69edb67a7ffc42cb2ceb25dc27cec43b4d7edf74ffe06cd"
     },
     "src/components/learn/CheatSheetContent.tsx": {
       "before": "71c29e4793ba0f237a23976a0c689cc8b9f3d9e67820d2074ee36cc915746a96",
@@ -327,7 +327,7 @@
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "800ee6d441141bc09d6ecd1e1af4bff6ba968aa820f8f6695fe915919d097b07",
-      "after": "c01d87e8fef8eb7aaa127baeb38cbf89407844a1be3f3b538e6d966becfcbae8"
+      "after": "126fc4d45ae0e45be925a3bd32b2ce019a6a5b21f0956a59592d4e06417c2a47"
     },
     "src/components/learn/CoordinatingConjunctionsTrainer.tsx": {
       "before": "ae59368a194df84f80bfa687f83d1dd281ada35084ad49809cb623dfe452408f",

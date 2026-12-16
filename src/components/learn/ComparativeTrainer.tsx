@@ -1,5 +1,5 @@
 "use client";
-import { TypingPractice } from "@/components/learn/TypingPractice";
+import { TypingPractice, sameAnswer } from "@/components/learn/TypingPractice";
 
 type CompEntry = { adj: string; comparative: string; superlative: string };
 
@@ -56,5 +56,5 @@ const toTyping = (x: CompEntry & { mode: Mode }) => ({ text: x.mode === "compara
 /** Comparatives: the shared liquid-glass practice screen (typing); questions, progress keys and the mistake log are unchanged. */
 export function ComparativeTrainer() {
   return <TypingPractice title="Comparatives" heading="Write the comparative or the superlative" items={ITEMS} toTyping={toTyping} count={12} xp={5}
-    progressId={(_, x) => `comp-${x.key}`} error={{ question: x => `${x.key?.endsWith("superlative") ? "Superlative" : "Comparative"} of "${x.key?.replace(/-(comparative|superlative)$/, "")}"`, source: "exercise", sourceId: (_, x) => `comp-${x.key}` }} />;
+    check={(input, x) => sameAnswer(input.replace(/^\s*the\s+/i, ""), x.answer)} progressId={(_, x) => `comp-${x.key}`} error={{ question: x => `${x.key?.endsWith("superlative") ? "Superlative" : "Comparative"} of "${x.key?.replace(/-(comparative|superlative)$/, "")}"`, source: "exercise", sourceId: (_, x) => `comp-${x.key}` }} />;
 }

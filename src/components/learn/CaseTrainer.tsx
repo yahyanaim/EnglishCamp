@@ -35,7 +35,7 @@ export function PronounQuestion({ sentence, word, answered }: { sentence: string
 }
 
 const toChoice = (x: (typeof CASE_QS)[number]) => ({ text: (x.word === "herself" ? "She learned without a teacher. " : "") + x.sentence, options: x.options, answer: x.word,
-  why: `${x.word} is ${CASE_NAMES[x.answer]}. ${x.en}`, speak: undefined as string | undefined });
+  why: `${x.word} is ${CASE_NAMES[x.answer]}. ${x.en}`, listen: x.sentence.replace("___", x.word) });
 
 /** Pronoun cases: the shared liquid-glass practice screen; questions, progress ids and the mistake log are unchanged. */
 export function CaseTrainer() {

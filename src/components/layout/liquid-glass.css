@@ -304,7 +304,17 @@ body .camp-workspace :is(.camp-frame, .camp-centre, main.app-canvas, main.camp-c
 .camp-frame main.camp-content :is([class*="bg-[var(--color-success-bg)]"]) { --g-tint-c: #16a34a; }
 .camp-frame main.camp-content :is([class*="bg-[var(--color-warning-bg)]"]) { --g-tint-c: #d97706; }
 .camp-frame main.camp-content :is([class*="bg-[var(--color-error-bg)]"]) { --g-tint-c: #dc2626; }
-.dark .camp-frame main.camp-content :is(.camp-soft-callout, .camp-grammar-note, .camp-grammar-formation, .camp-cheat-examples, blockquote, [class*="bg-[var(--color-primary-subtle)]"], [class*="bg-[var(--camp-purple-soft)]"], [class*="bg-[var(--color-info-bg)]"], [class*="bg-[var(--color-success-bg)]"], [class*="bg-[var(--color-warning-bg)]"], [class*="bg-[var(--color-error-bg)]"]):not([data-outcome]) {
+/* Dark: the same selector as the light tint (plus .dark), so it is at least as specific and wins. */
+.dark .camp-frame main.camp-content :is(
+  .camp-soft-callout, .camp-grammar-note, .camp-grammar-formation, .camp-cheat-examples, .camp-study-route-detail, blockquote,
+  :is(div, section, article, li, aside)[class*="bg-[var(--color-primary-subtle)]"][class*="rounded"],
+  :is(div, section, article, li, aside)[class*="bg-[var(--camp-purple-soft)]"][class*="rounded"],
+  :is(div, section, article, li, aside)[class*="bg-[var(--color-info-bg)]"],
+  :is(div, section, article, li, aside)[class*="bg-[var(--color-success-bg)]"],
+  :is(div, section, article, li, aside)[class*="bg-[var(--color-warning-bg)]"],
+  :is(div, section, article, li, aside)[class*="bg-[var(--color-error-bg)]"],
+  [class*="bg-[var(--color-primary-subtle)]"], [class*="bg-[var(--camp-purple-soft)]"]
+):not([data-outcome]) {
   background: var(--g-sheen), linear-gradient(145deg, color-mix(in srgb, var(--g-tint-c) 22%, rgba(30, 25, 46, .7)), color-mix(in srgb, var(--g-tint-c) 12%, rgba(20, 17, 32, .55))) !important;
   border-color: color-mix(in srgb, var(--g-tint-c) 30%, rgba(255, 255, 255, .1)) !important;
 }
