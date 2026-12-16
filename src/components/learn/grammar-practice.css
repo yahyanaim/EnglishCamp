@@ -1,3 +1,48 @@
 /* "Read more" under a grammar lesson: a quiet text link to the longer topic page. */
 .camp-frame main.camp-content .camp-grammar-read-more { margin: 10px 0 0; font-size: 14px; }
 .camp-frame main.camp-content .camp-grammar-read-more a { color: var(--camp-control-ink, var(--camp-purple)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Trainer opened from a lesson on one verb: say so, and let the learner widen it. */
+.camp-practice-focus{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;margin:0 0 .75rem;font-size:.95rem;color:var(--color-text-secondary)}
+.camp-practice-focus strong{color:var(--color-text-primary)}
+.camp-practice-focus button{min-height:44px;padding:0 .25rem;border:0;background:none;color:var(--camp-purple);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.camp-practice-focus button:focus-visible{outline:2px solid var(--camp-purple);outline-offset:2px;border-radius:6px}
+
+/* Quick practice inside a grammar lesson: a liquid-glass card, the same surfaces as the rest of the hub. */
+.camp-frame main.camp-content .camp-lesson-exercise:not(#_) { position:relative; display:grid; gap:14px; margin:20px 0 4px; padding:22px; border-radius:22px; background:var(--g-sheen), var(--g-card) !important; border:1px solid var(--g-rim) !important; box-shadow:var(--g-card-shadow) !important; }
+@media (min-width:640px) { .camp-frame main.camp-content .camp-lesson-exercise:not(#_) { -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur); } }
+.camp-lesson-exercise header { display:grid; gap:4px; }
+.camp-lesson-exercise-eyebrow { font:800 11.5px/1.3 var(--font-display),sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--camp-control-ink,var(--camp-purple)); }
+.camp-frame main.camp-content .camp-lesson-exercise h2 { margin:0; font:800 18px/1.3 var(--font-display),sans-serif; color:var(--color-text-primary); }
+.camp-lesson-exercise-progress { display:flex; align-items:center; gap:10px; margin-top:6px; font:700 13px/1 var(--font-body),sans-serif; color:var(--color-text-secondary); }
+.camp-lesson-exercise-bar { flex:1; height:6px; border-radius:999px; background:var(--g-track,color-mix(in srgb,var(--camp-purple) 12%,transparent)); overflow:hidden; }
+.camp-lesson-exercise-bar > span { display:block; height:100%; border-radius:inherit; background:var(--g-primary,var(--camp-purple)); transition:width .25s ease; }
+.camp-frame main.camp-content p.camp-lesson-exercise-sentence { margin:4px 0 0; padding:18px 18px; border-radius:16px; background:var(--g-control) !important; box-shadow:0 0 0 1px var(--g-hair), inset 0 1px 0 var(--g-shine); font:600 clamp(18px,2.6vw,21px)/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-lesson-exercise-gap { display:inline-block; min-width:72px; margin:0 4px; padding:0 12px; border-radius:999px; border:1.5px dashed color-mix(in srgb,var(--camp-purple) 45%,transparent); text-align:center; vertical-align:baseline; line-height:1.5; }
+.camp-lesson-exercise-gap[data-filled] { border-style:solid; border-color:var(--color-success-dark,#15803d); color:var(--color-success-dark,#15803d); background:color-mix(in srgb,var(--color-success,#16a34a) 10%,transparent); font-weight:800; }
+.camp-lesson-exercise-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; }
+.camp-frame main.camp-content .camp-lesson-exercise-options button:not(#_) { min-height:52px; padding:0 16px; border-radius:16px; font:700 17px/1.2 var(--font-body),sans-serif; color:var(--color-text-primary); background:var(--g-control) !important; border:1px solid var(--g-rim) !important; box-shadow:var(--g-control-shadow) !important; cursor:pointer; transition:transform .15s ease, background .15s ease; }
+@media (hover:hover) { .camp-frame main.camp-content .camp-lesson-exercise-options button:not(#_):not(:disabled):hover { background:var(--g-control-hover) !important; transform:translateY(-1px); } }
+.camp-frame main.camp-content .camp-lesson-exercise-options button:not(#_):focus-visible { outline:2px solid var(--camp-focus,var(--camp-purple)); outline-offset:2px; }
+.camp-frame main.camp-content .camp-lesson-exercise-options button:not(#_):disabled { cursor:default; }
+.camp-frame main.camp-content .camp-lesson-exercise-options button[data-state="right"]:not(#_) { border-color:var(--color-success-dark,#15803d) !important; background:color-mix(in srgb,var(--color-success,#16a34a) 14%,transparent) !important; color:var(--color-success-dark,#15803d); }
+.camp-frame main.camp-content .camp-lesson-exercise-options button[data-state="wrong"]:not(#_) { border-color:var(--color-error-dark,#b91c1c) !important; background:color-mix(in srgb,var(--color-error,#dc2626) 12%,transparent) !important; color:var(--color-error-dark,#b91c1c); }
+.camp-frame main.camp-content .camp-lesson-exercise-options button[data-state="other"]:not(#_) { opacity:.6; }
+.camp-lesson-exercise-feedback { min-height:1.5em; font:400 15px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-lesson-exercise-feedback strong { font-weight:800; }
+.camp-frame main.camp-content .camp-lesson-exercise-next:not(#_) { justify-self:start; min-height:46px; padding:0 22px; border-radius:999px; font:700 15px/1 var(--font-body),sans-serif; color:#fff; background:var(--g-primary,var(--camp-purple)) !important; border:1px solid color-mix(in srgb,var(--g-tint,var(--camp-purple)) 70%,#fff 30%) !important; box-shadow:var(--g-primary-shadow) !important; cursor:pointer; }
+.camp-frame main.camp-content .camp-lesson-exercise-next:not(#_):focus-visible { outline:2px solid var(--camp-focus,var(--camp-purple)); outline-offset:3px; }
+.camp-lesson-exercise-result { display:grid; gap:8px; }
+.camp-lesson-exercise-result p { margin:0; font:400 15px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-frame main.camp-content p.camp-lesson-exercise-score { font:800 34px/1.1 var(--font-display),sans-serif; color:var(--camp-control-ink,var(--camp-purple)); }
+@media (prefers-reduced-motion:reduce) { .camp-lesson-exercise-bar > span, .camp-frame main.camp-content .camp-lesson-exercise-options button:not(#_) { transition:none; } }
+
+/* Mark as learned sits under the lesson card with room to breathe, not glued to its edge. */
+.camp-frame main.camp-content .camp-grammar-lesson-card > .camp-grammar-learned { margin-top:18px; }
+
+/* Lesson part titles are h2 under the lesson's h1 (heading order), styled as before. */
+.camp-cheat-item h2 { color:var(--camp-control-ink); font-size:14px; font-weight:700; margin:0 0 6px; }
+.camp-frame main.camp-content .camp-grammar-lesson-body .camp-cheat-item h2 { margin:0; font:700 17px/1.35 var(--font-display); color:var(--camp-control-ink); }
+@media print { .camp-cheat-item h2 { font-size:11pt; break-after:avoid; } }
+/* After the answer, the right and the chosen answer stay fully readable. */
+.camp-frame main.camp-content .camp-lesson-exercise-options button:is([data-state="right"],[data-state="wrong"]):not(#_):disabled { opacity:1; }

@@ -36,7 +36,7 @@ function VerbCard({ verb, onClick, index }: { verb: VerbConjugation; onClick: ()
         <span className="camp-verb-symbol"><LearningArt name={artwork} size={22} /></span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="font-display font-bold text-base text-[var(--color-text-primary)] font-mono">{verb.infinitive}</h3>
+            <h2 className="font-display font-bold text-base text-[var(--color-text-primary)] font-mono">{verb.infinitive}</h2>
           </div>
           <p className="font-body text-xs text-[var(--color-text-secondary)] italic mt-0.5 truncate">{verb.english}</p>
           {verb.arabic && <p className="font-body text-xs text-[var(--color-text-secondary)] italic font-arabic truncate mt-0.5" lang="ar" dir="rtl">{verb.arabic}</p>}

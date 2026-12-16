@@ -27,6 +27,7 @@ const { courseCatalogue } = require(path.join(root, 'src/data/course-catalogue.t
 const { courseActivities } = require(path.join(root, 'src/data/course-activities.ts'));
 const { courseEnrichment } = require(path.join(root, 'src/data/course-enrichment/index.ts'));
 const { ROUTE_LESSONS } = require(path.join(root, 'src/data/route-lessons.ts'));
+const { GRAMMAR_EXERCISES, EXERCISE_ROUND } = require(path.join(root, 'src/data/grammar-exercises.ts'));
 
 /**
  * Study-time estimates (minutes), worked out from each page's own content so a plan session can be filled to its time.
@@ -93,6 +94,8 @@ const reviews = [
     preview: [clip(s.focus), ...s.lines.map(l => `${l.start ?? ''}s ${clip(l.text)}`)].join('\n') })),
   ...[...GRAMMAR_CORE_NEW, ...GRAMMAR_ADVANCED].filter(l => l.review).map(l => ({ id: l.id, kind: 'grammar', level: l.level, title: l.title,
     preview: [clip(l.intro), ...l.content.map(c => `${c.title}: ${clip(c.formation)}\n  e.g. ${c.examples.map(e => clip(e.en)).join(' / ')}${c.notes ? `\n  note: ${c.notes.map(clip).join(' ')}` : ''}`)].join('\n') })),
+  ...GRAMMAR_EXERCISES.filter(e => e.review).map(e => ({ id: e.id, kind: 'grammar', level: e.level, title: `Exercise in “${e.lesson}”: ${e.title}`,
+    preview: [`${EXERCISE_ROUND} questions a round, drawn from ${e.items.length}. Options are shown in random order.`, ...e.items.map((x, i) => `${i + 1}. ${clip(x.text)} → ${x.answer} (options: ${x.options.join(', ')})\n  why: ${clip(x.why)}`)].join('\n') })),
 ];
 const outputs = { 'src/data/plan/catalogue.json': JSON.stringify(catalogue, null, 1) + '\n', 'src/data/plan/module-minutes.json': JSON.stringify(modules, null, 1) + '\n', 'src/data/plan/reviews.json': JSON.stringify(reviews, null, 1) + '\n' };
 if (process.argv.includes('--check')) {

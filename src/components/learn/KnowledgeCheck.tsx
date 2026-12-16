@@ -127,7 +127,7 @@ function getKCTip(source: QuestionSource): { tip: string; suggest: string } {
   if (source === "flashcard-de" || source === "flashcard-en") return { tip: "Build vocabulary through spaced repetition. Associate each word with a mental image or a sentence context. Try to learn words in phrases, not isolation.", suggest: "Use the Flashcards section and Vocabulary trainer for daily practice." };
   if (source === "nvv") return { tip: "Noun-Verb Combinations (collocations) are fixed pairings (e.g. make a decision, take responsibility). Memorize them as single units, not word by word.", suggest: "Review Collocations and Noun-Verb Combinations in the Practice Hub." };
   if (source === "verb-prep") return { tip: "Many English verbs require a specific preposition (e.g. depend on, insist on, look forward to). Memorize verbs WITH their prepositions as one unit!", suggest: "Practice with the Verbs with Prepositions trainer in Practice Hub." };
-  if (source === "conjugation") return { tip: "English regular verbs take -s/-es for 3rd person singular (he/she/it). Irregular verbs change form in past and past participle (e.g. go/went/gone).", suggest: "Practice with the Conjugation trainer and Irregular Verbs tables." };
+  if (source === "conjugation") return { tip: "In the present simple, most verbs add -s/-es for he, she and it. be (am, is, are) and have (has) are irregular. Irregular verbs also change form in the past and past participle (e.g. go/went/gone).", suggest: "Practice with the Conjugation trainer and Irregular Verbs tables." };
   return { tip: "Review the grammar rule behind this question. Break the sentence down: find the subject, verb, and objects.", suggest: "Practice with relevant exercises in the Practice Hub." };
 }
 
