@@ -10,6 +10,7 @@ import { GRAMMAR_ADVANCED } from "@/data/grammar-reference-advanced";
 import { GRAMMAR_CORE_NEW } from "@/data/grammar-reference-core";
 import { useApproved } from "@/lib/reviewGate";
 import { GRAMMAR_FOUNDATIONS } from "@/data/grammar-foundations";
+import { GrammarPracticeLink } from './GrammarPracticeLink';
 import { GrammarFoundationLesson } from "./GrammarFoundationLesson";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Layers, Search, X } from "lucide-react";
 import { HubContinue, HubHero, LevelRail } from "./HubHero";
@@ -164,7 +165,7 @@ const LEGACY_SECTIONS: Section[] = [
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="camp-grammar-note bg-[var(--color-success-bg)] text-[var(--color-text-success)] rounded-[var(--radius-lg)] p-3">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="will" en="will" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="will" en="will" /></h2>
             <p className="text-xs text-[var(--color-text-secondary)]">
               <T de="قرار فوري: I will answer the phone." en="Spontaneous: I will answer the phone." /><br />
               <T de="وعد: I will always love you." en="Promise: I will always love you." /><br />
@@ -172,7 +173,7 @@ const LEGACY_SECTIONS: Section[] = [
             </p>
           </div>
           <div className="camp-grammar-note bg-[var(--color-info-bg)] text-[var(--color-text-info)] rounded-[var(--radius-lg)] p-3">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="going to" en="going to" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="going to" en="going to" /></h2>
             <p className="text-xs text-[var(--color-text-secondary)]">
               <T de="خطة مسبقة: We are going to buy a house." en="Prior plan: We are going to buy a house." /><br />
               <T de="توقع مع دليل: The sky is dark. It is going to rain." en="Prediction with evidence: The sky is dark. It is going to rain." />
@@ -250,7 +251,7 @@ const LEGACY_SECTIONS: Section[] = [
         <p className="text-sm text-[var(--color-text-secondary)]">The prepositions <strong>in</strong>, <strong>at</strong>, and <strong>on</strong> are used for both time and place in specific ways:</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="camp-grammar-note bg-[var(--color-info-bg)] text-[var(--color-text-info)] rounded-[var(--radius-lg)] p-3">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-2"><T de="الوقت" en="TIME" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-2"><T de="الوقت" en="TIME" /></h2>
             <div className="space-y-1.5">
               <p className="text-xs text-[var(--color-text-secondary)]"><strong className="text-[var(--color-text-primary)]">at</strong> — precise time: <span className="font-mono"><T de="at 5 o'clock" en="at 5 o'clock" />, <T de="at midnight" en="at midnight" /></span></p>
               <p className="text-xs text-[var(--color-text-secondary)]"><strong className="text-[var(--color-text-primary)]">on</strong> — days/dates: <span className="font-mono"><T de="on Monday" en="on Monday" />, <T de="on March 3rd" en="on March 3rd" /></span></p>
@@ -258,7 +259,7 @@ const LEGACY_SECTIONS: Section[] = [
             </div>
           </div>
           <div className="camp-grammar-note bg-[var(--color-success-bg)] text-[var(--color-text-success)] rounded-[var(--radius-lg)] p-3">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-2"><T de="المكان" en="PLACE" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-2"><T de="المكان" en="PLACE" /></h2>
             <div className="space-y-1.5">
               <p className="text-xs text-[var(--color-text-secondary)]"><strong className="text-[var(--color-text-primary)]">at</strong> — specific point/address: <span className="font-mono"><T de="at the bus stop" en="at the bus stop" />, <T de="at 10 Main St" en="at 10 Main St" /></span></p>
               <p className="text-xs text-[var(--color-text-secondary)]"><strong className="text-[var(--color-text-primary)]">on</strong> — surface/street: <span className="font-mono"><T de="on the table" en="on the table" />, <T de="on Oxford Street" en="on Oxford Street" /></span></p>
@@ -266,7 +267,7 @@ const LEGACY_SECTIONS: Section[] = [
             </div>
           </div>
           <div className="camp-grammar-note bg-[var(--color-warning-bg)] text-[var(--color-text-warning)] rounded-[var(--radius-lg)] p-3 md:col-span-2">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-2"><T de="استثناءات مهمة" en="Important exceptions" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-2"><T de="استثناءات مهمة" en="Important exceptions" /></h2>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-text-secondary)]">
               <span><strong className="text-[var(--color-text-primary)]">at night</strong> — <T de="في الليل" en="at night" /></span>
               <span><strong className="text-[var(--color-text-primary)]">at home</strong> — <T de="في المنزل" en="at home" /></span>
@@ -336,13 +337,13 @@ const LEGACY_SECTIONS: Section[] = [
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="camp-grammar-note bg-[var(--color-success-bg)] text-[var(--color-text-success)] rounded-[var(--radius-lg)] p-3">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="المقارن" en="Comparative structure" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="المقارن" en="Comparative structure" /></h2>
             <p className="text-xs text-[var(--color-text-secondary)] font-mono"><T de="adjective-er than" en="adjective-er than" /></p>
             <p className="text-xs text-[var(--color-text-secondary)] mt-1"><T de="Ahmed is taller than Ali." en="Ahmed is taller than Ali." /></p>
             <p className="text-xs text-[var(--color-text-secondary)]"><T de="She is more intelligent than him." en="She is more intelligent than him." /></p>
           </div>
           <div className="camp-grammar-note bg-[var(--color-info-bg)] text-[var(--color-text-info)] rounded-[var(--radius-lg)] p-3">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="التفضيل" en="Superlative structure" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="التفضيل" en="Superlative structure" /></h2>
             <p className="text-xs text-[var(--color-text-secondary)] font-mono"><T de="the adjective-est / the most adjective" en="the adjective-est / the most adjective" /></p>
             <p className="text-xs text-[var(--color-text-secondary)] mt-1"><T de="He is the tallest in the class." en="He is the tallest in the class." /></p>
             <p className="text-xs text-[var(--color-text-secondary)]"><T de="This is the most expensive car." en="This is the most expensive car." /></p>
@@ -380,13 +381,13 @@ const LEGACY_SECTIONS: Section[] = [
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="camp-grammar-note bg-[var(--color-success-bg)] text-[var(--color-text-success)] rounded-[var(--radius-lg)] p-3">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="الأسئلة" en="Reported Questions" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="الأسئلة" en="Reported Questions" /></h2>
             <p className="text-xs text-[var(--color-text-secondary)]">Use <strong>if/whether</strong> for yes/no questions, keep the question word for wh-questions. Word order changes to <strong>subject + verb</strong>.</p>
             <p className="text-xs text-[var(--color-text-secondary)] mt-1 font-mono"><T de={'"Are you happy? → He asked if I was happy."'} en={'"Are you happy? → He asked if I was happy."'} /></p>
             <p className="text-xs text-[var(--color-text-secondary)] font-mono"><T de={'"Where do you live? → She asked where I lived."'} en={'"Where do you live? → She asked where I lived."'} /></p>
           </div>
           <div className="camp-grammar-note bg-[var(--color-info-bg)] text-[var(--color-text-info)] rounded-[var(--radius-lg)] p-3">
-            <h4 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="الأوامر" en="Reported Commands" /></h4>
+            <h2 className="camp-legacy-subhead text-sm font-semibold text-[var(--color-text-primary)] mb-1"><T de="الأوامر" en="Reported Commands" /></h2>
             <p className="text-xs text-[var(--color-text-secondary)]">Use <strong>told + object + to + infinitive</strong> or <strong>asked + object + to + infinitive</strong>.</p>
             <p className="text-xs text-[var(--color-text-secondary)] mt-1 font-mono"><T de={'"Sit down. → He told me to sit down."'} en={'"Sit down. → He told me to sit down."'} /></p>
             <p className="text-xs text-[var(--color-text-secondary)] font-mono"><T de={'"Don\'t go. → She told me not to go."'} en={'"Don\'t go. → She told me not to go."'} /></p>
@@ -405,7 +406,8 @@ export const SECTIONS: Section[] = [
   ...GRAMMAR_MORE.map(lesson=>({id:lesson.id,title:lesson.title,level:asLevel(lesson.level),summary:lesson.intro,parts:lesson.content.length,content:<GrammarFoundationLesson lesson={lesson}/>})),
   ...GRAMMAR_FOUNDATIONS.map(lesson=>({id:lesson.id,title:lesson.title,level:FOUNDATION_LEVELS[lesson.id] ?? "A1",summary:lesson.intro,art:lesson.art,parts:lesson.content.length,content:<GrammarFoundationLesson lesson={lesson}/>})),
   ...GRAMMAR_LIBRARY.map(lesson=>({id:lesson.id,title:lesson.title,level:asLevel(lesson.level),summary:lesson.intro,art:lesson.art,parts:lesson.content.length,content:<GrammarFoundationLesson lesson={{...lesson,practice:{label:"Open the full topic page",href:lesson.from}}}/>})),
-  ...LEGACY_SECTIONS.map(section=>({...section,level:LEGACY_LEVELS[section.id] ?? "B1",summary:LEGACY_SUMMARIES[section.id]})),
+  // The older built-in lessons get the same practice link as the other lessons (trainer or the lesson's own practice set).
+  ...LEGACY_SECTIONS.map(section=>({...section,level:LEGACY_LEVELS[section.id] ?? "B1",summary:LEGACY_SUMMARIES[section.id],content:<>{section.content}<GrammarPracticeLink lessonId={section.id}/></>})),
 ].map(section=>({...section,level:GRAMMAR_LESSON_LEVELS[section.id] ?? section.level}))
  .sort((a,b)=>(TEACHING_ORDER[a.id] ?? 999)-(TEACHING_ORDER[b.id] ?? 999));
 

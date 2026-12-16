@@ -7,7 +7,9 @@ import { playCorrect, playWrong, speak } from "@/lib/audio";
 import { SpeakerButton } from "@/components/ui/SpeakerButton";
 
 /** One typed question. `text` may hold ___ for the gap; `say` is read aloud (dictation); `hint` shows on request. */
-export type TypingItem = { text: string; answer: string; why?: string; detail?: string; hint?: string; say?: string; key?: string };
+export type TypingItem = { text: string; answer: string; why?: string; detail?: string; hint?: string; say?: string; key?: string;
+  /** A listen button without autoplay (e.g. the verb's base form). */
+  listen?: string };
 
 /** The same answer, written a little differently: case, spaces and curly or straight apostrophes do not count. */
 export const sameAnswer = (input: string, answer: string) => {
@@ -66,7 +68,7 @@ export function TypingPractice<T>({ title, heading, items, toTyping, count, prog
     </div> : <>
       <div className="camp-lesson-exercise-sentence">
         {parts ? <>{parts[0]}{result ? <span className="camp-lesson-exercise-gap" data-filled="">{item.answer}</span> : <span className="camp-lesson-exercise-gap" role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___</span></span>}{parts[1]}</> : <span>{item.text}</span>}
-        {item.say && <SpeakerButton text={item.say} />}
+        {(item.say || item.listen) && <SpeakerButton text={(item.say || item.listen)!} />}
         {item.detail && <small className="camp-choice-detail">{item.detail}</small>}
         {item.hint && (hint ? <small className="camp-choice-detail">Hint: {item.hint}</small> : <button type="button" className="camp-typing-hint" onClick={() => setHint(true)}>Show a hint</button>)}
       </div>

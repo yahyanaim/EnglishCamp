@@ -1,5 +1,6 @@
 "use client";
 import { ChoicePractice } from "@/components/learn/ChoicePractice";
+import { questionWordAnswers } from "@/lib/practiceQuestions";
 
 type Item = { purpose:string; question: string; correct: string; options: string[]; explanation: string };
 
@@ -21,7 +22,7 @@ const ITEMS: Item[] = [
   { purpose: 'Ask about frequency.', question: "___ often do you go to the cinema?", correct: "How", options: ["How", "When", "What", "Where"], explanation: "How often = asks about frequency" },
 ];
 
-const toChoice = (x: (typeof ITEMS)[number]) => ({ text: x.question, options: x.options, answer: x.correct, why: x.explanation, detail: x.purpose });
+const toChoice = (x: (typeof ITEMS)[number]) => ({ text: x.question, options: x.options, answer: x.correct, accept: questionWordAnswers(x), why: x.explanation, detail: x.purpose });
 
 /** Question words: the shared liquid-glass practice screen; questions, progress ids and the mistake log are unchanged. */
 export function FragewörterTrainer() {

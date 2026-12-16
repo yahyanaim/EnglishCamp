@@ -25,7 +25,7 @@ export function ConjugationTrainer(){
  useEffect(()=>{const f=linkFocus();setTense(f.tense);setFocus(f.verb);setReady(true);},[]);
  const items=useMemo(()=>ready?round(tense,focus):[],[ready,tense,focus]);
  const label=VERB_TENSES.find(t=>t.id===tense)!.label;
- const toTyping=(item:Question)=>{const pronoun=subjects[item.subject];return {text:`${pronoun} ___ (${item.verb.infinitive})`,answer:conjugatedForm(item.verb,tense,item.subject),why:tenseRule(item.verb,tense).rule,key:tense==='present'?`conj-${item.verb.infinitive}-${pronoun}`:`conj-${tense}-${item.verb.infinitive}-${pronoun}`};};
+ const toTyping=(item:Question)=>{const pronoun=subjects[item.subject];return {text:`${pronoun} ___ (${item.verb.infinitive})`,answer:conjugatedForm(item.verb,tense,item.subject),why:tenseRule(item.verb,tense).rule,listen:item.verb.infinitive,key:tense==='present'?`conj-${item.verb.infinitive}-${pronoun}`:`conj-${tense}-${item.verb.infinitive}-${pronoun}`};};
  const above=<div className="camp-typing-controls"><label htmlFor="practice-tense">Practise a tense</label><SelectField id="practice-tense" value={tense} onValueChange={value=>setTense(value as VerbTense)}>{VERB_TENSES.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</SelectField>
   {focus&&<p className="camp-practice-focus">Practising the verb <strong>{focus}</strong> <button type="button" onClick={()=>setFocus(undefined)}>Practise all verbs</button></p>}</div>;
  if(!items.length)return null;

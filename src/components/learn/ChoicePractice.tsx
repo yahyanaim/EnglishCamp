@@ -9,6 +9,10 @@ import { SpeakerButton } from "@/components/ui/SpeakerButton";
 /** One multiple-choice question. `text` may hold ___ for the gap; `detail` is a second line (a meaning, a clue). */
 /** `speak` adds a listen button; `key` carries a trainer's own id part (e.g. the noun in weak-<noun>-<n>). */
 export type ChoiceItem = { text: string; options: readonly string[]; answer: string; why?: string; detail?: string; speak?: string; key?: string;
+  /** Every answer that is right (e.g. which or that); default: just `answer`. */
+  accept?: readonly string[];
+  /** Read aloud after the answer (e.g. the completed sentence). */
+  listen?: string;
   /** A short dialogue: the line at `blank` is the gap (null lines are hidden turns). */
   lines?: readonly (string | null)[]; blank?: number };
 
@@ -34,11 +38,12 @@ export function ChoicePractice<T>({ title, heading, instruction, items, toChoice
   if (!round.length) return null;
 
   const base = round[at] ? toChoice(round[at]) : undefined, item = base && { ...base, options: stableOrder(base.options, `${seed}:${base.text}`) };
-  const done = at >= round.length, right = picked !== null && picked === item?.answer;
+  const ok = item ? (item.accept?.length ? item.accept : [item.answer]) : [];
+  const done = at >= round.length, right = picked !== null && ok.includes(picked);
   function choose(option: string) {
     if (picked !== null || !item) return;
     setPicked(option);
-    if (option === item.answer) { setScore(s => s + 1); setEarned(e => e + complete(progressId(at, item), xp)); playCorrect(); }
+    if (ok.includes(option)) { setScore(s => s + 1); setEarned(e => e + complete(progressId(at, item), xp)); playCorrect(); }
     else {
       playWrong();
       if (error) addError({ question: error.question(item), userAnswer: option, correctAnswer: item.answer, explanation: item.why ?? "", source: error.source, sourceId: error.sourceId?.(at, item) ?? progressId(at, item) });
@@ -58,19 +63,19 @@ export function ChoicePractice<T>({ title, heading, instruction, items, toChoice
       <button type="button" className="camp-lesson-exercise-next" onClick={start}>Try a new round</button>
     </div> : <>
             <div className="camp-lesson-exercise-sentence">
-        {after === undefined ? <span>{before}</span> : <>{before}{picked !== null ? <span className="camp-lesson-exercise-gap" data-filled="">{item.answer}</span> : <span className="camp-lesson-exercise-gap" role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___</span></span>}{after}</>}
+        {after === undefined ? <span>{before}</span> : <>{before}{picked !== null ? <span className="camp-lesson-exercise-gap" data-filled="">{right ? picked : item.answer}</span> : <span className="camp-lesson-exercise-gap" role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___</span></span>}{after}</>}
         {item.lines && <ol className="camp-choice-dialogue">{item.lines.map((line, i) => i === item.blank
-          ? <li key={i} data-gap="">{picked !== null ? <span className="camp-lesson-exercise-gap" data-filled="">{item.answer}</span> : <span className="camp-lesson-exercise-gap" role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___</span></span>}</li>
+          ? <li key={i} data-gap="">{picked !== null ? <span className="camp-lesson-exercise-gap" data-filled="">{right ? picked : item.answer}</span> : <span className="camp-lesson-exercise-gap" role="img" aria-label="blank"><span className="camp-choice-gap-mark" aria-hidden="true">___</span></span>}</li>
           : line === null ? null : <li key={i}>{line}</li>)}</ol>}
         {item.speak && <SpeakerButton text={item.speak} />}
         {item.detail && <small className="camp-choice-detail">{item.detail}</small>}
       </div>
       <div className="camp-lesson-exercise-options" role="group" aria-label="Choose the answer" data-long={item.options.some(o => o.length > 18) ? "" : undefined}>
         {item.options.map(option => <button key={option} type="button" aria-pressed={picked === option} disabled={picked !== null}
-          data-state={picked === null ? undefined : option === item.answer ? "right" : option === picked ? "wrong" : "other"} onClick={() => choose(option)}>{option}</button>)}
+          data-state={picked === null ? undefined : ok.includes(option) ? "right" : option === picked ? "wrong" : "other"} onClick={() => choose(option)}>{option}</button>)}
       </div>
       <div className="camp-lesson-exercise-feedback" role="status">{picked !== null && <>
-        <strong>{right ? "Correct." : `Not quite. The answer is “${item.answer}”.`}</strong>{item.why && <> <span>{item.why}</span></>}
+        <strong>{right ? "Correct." : `Not quite. The answer is ${ok.map(a => `“${a}”`).join(" or ")}.`}</strong>{item.why && <> <span>{item.why}</span></>}{item.listen && <> <SpeakerButton text={item.listen} /></>}
       </>}</div>
       {picked !== null && <button type="button" className="camp-lesson-exercise-next" onClick={() => { setAt(n => n + 1); setPicked(null); }}>{at === round.length - 1 ? "See my score" : "Next question"}</button>}
     </>}
