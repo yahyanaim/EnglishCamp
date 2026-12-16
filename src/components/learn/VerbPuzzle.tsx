@@ -152,11 +152,11 @@ export function VerbPuzzle() {
             </div>
           </div>
 
-          <div className="bg-[var(--color-surface-alt)] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] overflow-hidden">
-            <div className="grid grid-cols-3 gap-px bg-[var(--color-border-default)]">
-              <div className="bg-[var(--color-surface-alt)] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)] text-center">Pronoun</div>
-              <div className="bg-[var(--color-surface-alt)] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)] text-center">{TENSE_EN[current.tense]}</div>
-              <div className="bg-[var(--color-surface-alt)] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)] text-center">English</div>
+          <div className="camp-verb-table">
+            <div className="grid grid-cols-3 camp-verb-grid">
+              <div className="camp-verb-table-head">Pronoun</div>
+              <div className="camp-verb-table-head">{TENSE_EN[current.tense]}</div>
+              <div className="camp-verb-table-head">English</div>
 
               {PRONOUNS.map((pronoun, pi) => {
                 const cell = current.cells.find((c) => c.pronounIdx === pi);

@@ -155,7 +155,7 @@
     },
     "src/app/practice/page.tsx": {
       "before": "4b8deb6076323dbe529912df9e1406142c34e56632f42cf932e04979b939216d",
-      "after": "e8038762d7b96a35da02b46ce2443048619f1f820ab7808c0cd1b5bd07f6623d"
+      "after": "827b528067356e64312d1528ef05319f77acd3a87bd60f539d1cc6de2a8476bb"
     },
     "src/components/learn/MemoryMatchGame.tsx": {
       "before": "086a8c963c4fb1b507dc4380de9fbd5d193c2141b9f31826ba9cae273e967418",
@@ -235,7 +235,7 @@
     },
     "src/components/learn/VerbPuzzle.tsx": {
       "before": "84dea0aa3f1b9b63e0d6fb88a9d8facb118e3753ee7301c6ec6f5851a4a6244f",
-      "after": "a5dee7fca43b45edac2e2a7f7066ea345f4caba4c61286515d730cc8900e5090"
+      "after": "2b674fd3449ff44e7f39ab4df9049f8247ef5653ece2ea1109b555263053ed2a"
     },
     "src/components/learn/WortpaareQuiz.tsx": {
       "before": "136a04597dc489621c91daa66b0693c73fe17bd7f3dd6f026bacd3249d7aab56",

@@ -523,7 +523,7 @@
     },
     "src/components/learn/Buchstabensalat.tsx": {
       "before": "7b4ce6afef9e4d093780c0c27cbe3e5047d2ce9d9a4c4ef2d189460d2590f253",
-      "after": "ec0b0a498322481cb4f5bf2d52bf52cd781422ce0d84a58bb3d8fbffa555defd"
+      "after": "62c78b68551d6b0f80178700a62598592b54933875ae49ec4b971c7778a0995b"
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "d511f6f389069b167423139f85723fb8d5b5a7bc30c664b09b50213534bd88cd",
@@ -631,7 +631,7 @@
     },
     "src/components/learn/KonjunktionenChallenge.tsx": {
       "before": "44859a5147b0ccde1986799607019b361a91b55e2da8a50130b68c156303689e",
-      "after": "8163c90fc6dc6f81eb5e57c16131fad3bc4bc25c9a4635f4da6a475afc4aaa61"
+      "after": "5a332c74163e5a9c53649624adddcf5eaeee0394aa0c2d4a1a70339f78b57d79"
     },
     "src/components/learn/KonjunktivIITrainer.tsx": {
       "before": "e6fbf963c2a52f264a17e3f7642a1f0dc231bec440f597963cdf9c5b3b2d3045",
@@ -751,7 +751,7 @@
     },
     "src/components/learn/Sprint.tsx": {
       "before": "65e2afe8dbcd3b4761d583182cf21736426f3167a8cdfaf30c257982284bde22",
-      "after": "a80eb4cf70d5ec8057bdafc3d412481a66a09e459ffb0ad7b2400c8778b5a623"
+      "after": "caf29568361245f53383865d5bbf9591bc7b61904dfdb4db9099e9244e4f49e6"
     },
     "src/components/learn/SubordinateClausesTrainer.tsx": {
       "before": "9cd8e79a455023748a831a96a97af814eef4f1f2217007cd660e561a2e5d8bd3",
@@ -771,7 +771,7 @@
     },
     "src/components/learn/TimedChallenge.tsx": {
       "before": "e92633f362dc5406079646538c68c0cfce9dcb28e4e29387801066252233ba50",
-      "after": "ab1454532bb3a0622cc0a13fb0744fad23df0054219c33296dfcc937cc2ca1a1"
+      "after": "f24b5264ee6a65a72e6972f6ef91102cb262f68e89cd6831e8737fdc7cbbf65c"
     },
     "src/components/learn/TranslationPractice.tsx": {
       "before": "6ac248cce0986b9b2ea3b22829fb3d0476a23bf9d7593364527895dd4793a5cb",
@@ -1182,7 +1182,7 @@
     },
     "src/components/learn/Buchstabensalat.tsx": {
       "before": "d7afb81756a49136258e936e985c55e9dd5fc5d281cd49349e0c6a77e3276fb2",
-      "after": "0c5c0c7b932dec0831f3345e5b710ea93808d24d4610f8d148e3ac0f68efe96b"
+      "after": "812518442708aac514efd2b8fb195eda0ecd990c3aa5bf5dd36765c51c12e980"
     },
     "src/components/learn/CaseTrainer.tsx": {
       "before": "f3928be030511a4f3b55acaf40b44b80b87f496723437a3e527b84c1e16e984a",
@@ -1290,7 +1290,7 @@
     },
     "src/components/learn/KonjunktionenChallenge.tsx": {
       "before": "836a0bd38b4a92c7d0f1714617a6f571770ad1ec3642dbc96696dbc989d56db1",
-      "after": "aee16781b1bd05305fc1ad5f15faf972f79165e077cfa514de3cb682c781fbcb"
+      "after": "23cea6f608bbd97c1c6fab2bea7a206150079022733a8c2091e1a2a6660efdb4"
     },
     "src/components/learn/KonjunktivIITrainer.tsx": {
       "before": "25be4240af6bcb81dfb97741b9aa337e7bf0c45693cb6316540b605328a6614f",
@@ -1410,7 +1410,7 @@
     },
     "src/components/learn/Sprint.tsx": {
       "before": "db3613f1688b7146a38e0299c98976673066933415dceafa4f0e6c6c7d619792",
-      "after": "8cd90e6850dcbbbb21ed6278e58d8f4a846344560e2cfe78d187606b55f01dae"
+      "after": "fe995b57e467c1caf2515f905f839975216ab2a4fa6df05e693367b9c670fb6a"
     },
     "src/components/learn/SubordinateClausesTrainer.tsx": {
       "before": "2ae3ab6bd26c81173a7fe1b2b3db1536dd19b689128210cdd234c54058a5664b",
@@ -1430,7 +1430,7 @@
     },
     "src/components/learn/TimedChallenge.tsx": {
       "before": "24fb0b810c614e430d1a5def9a635e2443c65122d0747fd1bb027c614066616d",
-      "after": "32fae91116ddd6cf8c06cd6c199b3dfc6374964bd4d88ce3ab83fe7fad1c2b5f"
+      "after": "7a4b09244a2eeb11f637e4a2965d056a849b196ca17205a92f1c3e5026c2936d"
     },
     "src/components/learn/TranslationPractice.tsx": {
       "before": "80e7cc2f4ffebf11046224bd23a9804683aa9671baf21bbc49d559cdc4f85080",

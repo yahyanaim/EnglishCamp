@@ -44,7 +44,7 @@ test('typing trainers share the same glass practice card and keep their progress
  const t=fs.readFileSync('src/components/learn/TypingPractice.tsx','utf8');
  assert.match(t,/className="camp-lesson-exercise camp-choice-practice camp-typing-practice"/);assert.match(t,/<span className="camp-lesson-exercise-eyebrow">Practice<\/span>/);
  const page=fs.readFileSync('src/app/practice/page.tsx','utf8');
- for(const id of ['memory-match','crossword','sprint','speed-match'])assert.ok(new RegExp(`"${id}": "`).test(page),id+' has the Practice heading');
+ for(const id of ['memory-match','crossword','speed-match','hangman','word-search','verb-puzzle','idiom-match','flashcard-race'])assert.ok(new RegExp(`"${id}": "`).test(page),id+' has the Practice heading');
 });
 
 test('answers that were accepted before the new screen are still accepted',()=>{
@@ -80,4 +80,15 @@ test('the 26 older practice screens use the shared liquid-glass practice card',(
  assert.match(fs.readFileSync('src/components/learn/ClozeTextTrainer.tsx','utf8'),/`cloze-\$\{index\}`/);
  // Arabic prompts and answers read right to left.
  assert.match(fs.readFileSync('src/components/learn/ChoicePractice.tsx','utf8'),/lang: "ar", dir: "rtl"/);
+});
+
+test('games sit inside the same glass practice card; quiz-like games use the question card',()=>{
+ const page=fs.readFileSync('src/app/practice/page.tsx','utf8');
+ assert.match(page,/<section className="camp-lesson-exercise camp-game-practice"/,'the game is inside the practice card');
+ assert.match(page,/<div className="camp-game-body"><Component \/><\/div>/);
+ for(const id of ['sprint','buchstabensalat','konjunktionen','timed-challenge'])assert.doesNotMatch(page,new RegExp(`"${id}": "`),id+' is a question card, not a game');
+ for(const f of ['Sprint','TimedChallenge'])assert.match(fs.readFileSync(`src/components/learn/${f}.tsx`,'utf8'),/<ChoicePractice[^>]*timeLimit=\{DURATION\}/,f+' keeps its 60-second clock');
+ assert.match(fs.readFileSync('src/components/learn/KonjunktionenChallenge.tsx','utf8'),/<ChoicePractice /);
+ assert.match(fs.readFileSync('src/components/learn/Buchstabensalat.tsx','utf8'),/<TypingPractice /);
+ assert.match(fs.readFileSync('src/components/learn/TimedChallenge.tsx','utf8'),/progressId=\{i => `timed-\$\{i\}`\}/,'earlier progress keys kept');
 });

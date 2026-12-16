@@ -207,3 +207,28 @@
   .camp-verbx-tense dl { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   .camp-verbx-tense dl > div:last-child:nth-child(odd) { grid-column:1 / -1; }
 }
+
+/* Games inside the same glass practice card: the game's own card is flattened into it. */
+.camp-frame main.camp-content .camp-game-body > [data-practice-surface]:not(#_),
+.camp-frame main.camp-content .camp-game-body > div > [data-practice-surface]:not(#_),
+.camp-frame main.camp-content .camp-game-body > .practice-card:not(#_),
+.camp-frame main.camp-content .camp-game-body [data-practice-surface] [data-practice-surface]:not(#_) {
+  background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; max-width:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important; border-radius:0 !important;
+}
+.camp-game-body { display:grid; gap:14px; min-width:0; }
+/* The game's own title bar repeats the page title: keep only its progress, as a plain line. */
+.camp-frame main.camp-content .camp-game-body [data-practice-surface] > :is(div, header):first-child:has(> span.uppercase:first-child, > strong:first-child):not(#_) {
+  background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; min-height:0 !important; justify-content:flex-start; gap:12px; font:600 13px/1.4 var(--font-body),sans-serif; color:var(--color-text-secondary);
+}
+.camp-game-body [data-practice-surface] > :is(div, header):first-child > span.uppercase:first-child,
+.camp-game-body [data-practice-surface] > header.camp-quiz-status:first-child > strong:first-child { display:none; }
+/* Grey panels inside games become glass. */
+.camp-frame main.camp-content .camp-game-body [class*="bg-[var(--color-surface-alt)]"]:not(#_) { background:var(--g-control) !important; border-color:var(--g-hair,var(--g-rim)) !important; }
+/* Verb puzzle table in glass. */
+.camp-verb-table { border-radius:16px; border:1px solid var(--g-rim); overflow:hidden; background:var(--g-control); }
+.camp-verb-grid { gap:0; }
+.camp-verb-grid > div:not(.contents), .camp-verb-grid > .contents > div { border-bottom:1px solid var(--g-hair,var(--g-rim)); align-self:stretch; display:flex; align-items:center; }
+.camp-verb-table-head { padding:8px 12px; font:800 11px/1.3 var(--font-body),sans-serif; letter-spacing:.04em; text-transform:uppercase; color:var(--color-text-secondary); justify-content:flex-start !important; }
+.camp-frame main.camp-content .camp-verb-grid input:not(#_) { min-height:42px; border-radius:12px !important; background:var(--g-card,#fff) !important; border:1px solid var(--g-rim) !important; }
+.camp-frame main.camp-content .camp-verb-grid input:not(#_) { border:1px solid color-mix(in srgb,var(--camp-purple) 35%,transparent) !important; box-shadow:var(--g-control-shadow) !important; }
