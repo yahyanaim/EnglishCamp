@@ -144,7 +144,7 @@ export const A1_CONVERSATIONS: ConversationScenario[] = [
     ],
   },
   {
-    id: "a1-my-family", review: true, level: "A1",
+    id: "a1-this-is-my-family", review: true, level: "A1",
     title: "This is my family", titleAr: "هذه عائلتي",
     subtitle: "Talking about the people in a photo", subtitleAr: "الحديث عن الأشخاص في صورة",
     canDo: "You can say who the people in your family are and give one fact about each.",
@@ -178,7 +178,7 @@ export const A1_CONVERSATIONS: ConversationScenario[] = [
     ],
   },
   {
-    id: "a1-my-day", review: true, level: "A1",
+    id: "a1-my-routine", review: true, level: "A1",
     title: "My day", titleAr: "يومي",
     subtitle: "Talking about your routine and the time", subtitleAr: "الحديث عن روتينك اليومي والوقت",
     canDo: "You can say what you do every day and at what time.",

@@ -45,3 +45,14 @@ test('review gate: learner pages filter through it; the API and migration exist;
  const queue=fs.readFileSync('src/components/admin/AdminReviewQueue.tsx','utf8');
  assert.match(queue,/disabled=\{!!working\|\|open!==r\.id\}/,'Approve needs the lesson open');assert.doesNotMatch(queue,/for\s*\(const \w+ of rows/,'no bulk approval loop');
 });
+
+test('every reviewed item has its own id, because an approval is stored by id alone', () => {
+  const reviews = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'src/data/plan/reviews.json'), 'utf8'));
+  const seen = new Map();
+  const clashes = [];
+  for (const r of reviews) {
+    if (seen.has(r.id)) clashes.push(`${r.id} (${seen.get(r.id)} and ${r.kind})`);
+    else seen.set(r.id, r.kind);
+  }
+  assert.deepEqual(clashes, []);
+});
