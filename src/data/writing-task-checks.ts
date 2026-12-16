@@ -145,4 +145,34 @@ export const WRITING_TASK_CHECKS: Record<string, TaskChecks> = {
     { label: "What there is", cues: ["there is", "there are", "park", "shop", "café", "cafe", "market", "school", "there's", "it has", "we have", "shops", "parks", "cafés", "cafes", "bakery", "beach", "restaurant", "restaurants"] },
     { label: "What you can do there", cues: ["you can", "i can", "we can", "people can", "i play", "i go", "we go", "people go", "i walk"] },
   ] },
+  "a2-story-picnic": { focus: ["past-simple"], points: [
+    { label: "Picture 1: getting ready for a picnic on a sunny day", cues: ["picnic", "sunny", "sandwiches", "basket", "food", "sun"] },
+    { label: "Picture 2: the rain in the park", cues: ["rain", "rained", "raining", "clouds", "wet", "storm"] },
+    { label: "Picture 3: the picnic at home", cues: ["at home", "in the house", "living room", "on the floor", "blanket", "indoors", "inside"] },
+  ] },
+  "a2-story-lost-dog": { focus: ["past-simple"], points: [
+    { label: "Picture 1: the dog runs after a ball in the park", cues: ["ball", "ran after", "park", "run away", "ran away", "chased", "played"] },
+    { label: "Picture 2: a sad owner and a poster", cues: ["poster", "sad", "lost", "looked for", "searched", "worried", "cried", "put up"] },
+    { label: "Picture 3: a neighbour brings the dog back", cues: ["neighbour", "neighbor", "brought", "brought him back", "next day", "returned", "gave", "found"] },
+  ] },
+  "a2-story-cake": { focus: ["past-simple"], points: [
+    { label: "Picture 1: making a birthday cake", cues: ["made a cake", "make a cake", "baked", "bake", "kitchen", "decided to make", "mixed"] },
+    { label: "Picture 2: the cake burns", cues: ["burnt", "burned", "black", "smoke", "forgot"] },
+    { label: "Picture 3: a cake from the bakery and a party", cues: ["bakery", "bought", "buy", "shop", "new cake", "candles", "celebrated", "loved"] },
+  ] },
+  "a2-story-train": { focus: ["past-simple"], points: [
+    { label: "Picture 1: running to the station", cues: ["ran to", "station", "hurry", "hurried", "eight", "o'clock"] },
+    { label: "Picture 2: the train leaves", cues: ["missed", "train left", "left without", "without him", "without her", "didn't wait", "too late"] },
+    { label: "Picture 3: a taxi and meeting a friend", cues: ["taxi", "cab", "met", "met his friend", "saw his friend", "shook hands"] },
+  ] },
+  "a2-story-bike": { focus: ["past-simple"], points: [
+    { label: "Picture 1: riding a bike to school", cues: ["rode", "cycled", "riding", "on her bike", "by bike"] },
+    { label: "Picture 2: a flat tyre", cues: ["flat", "tyre", "tire", "pushed", "push", "puncture", "wheel", "broke", "broken", "walked"] },
+    { label: "Picture 3: late at school, the teacher reacts", cues: ["late for school", "arrived late", "teacher", "smiled", "don't worry", "sorry", "class"] },
+  ] },
+  "a2-story-hat": { focus: ["past-simple"], points: [
+    { label: "Picture 1: a photo on the beach on a windy day", cues: ["beach", "photo", "picture", "windy", "wind"] },
+    { label: "Picture 2: the hat goes into the sea", cues: ["blew", "blew away", "flew away", "into the sea", "into the water", "fell", "wind took"] },
+    { label: "Picture 3: a boy brings the hat back", cues: ["boy", "brought", "brought it back", "gave", "returned", "child", "swam", "thanked"] },
+  ] },
 };
