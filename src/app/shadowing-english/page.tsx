@@ -49,7 +49,11 @@ export default function ShadowingPage() {
   const cues=shadowTimedCues(lesson),bounds={start:lesson.clipStart??shadowClipBounds(cues,lesson.duration).start,end:lesson.clipEnd??shadowClipBounds(cues,lesson.duration).end};
   const busy = speech === "playing" || speech === "loading";
   const correct = normalizeDictation(answer) === normalizeDictation(line.text);
-  useEffect(() => () => stopNaturalSpeech(), [lessonId, active]);
+  // A line change stops the model voice, except in a voice lesson: there the voice player moves the line itself
+  // while it reads (Play all), and stopping here would cancel each line as it starts.
+  const voiceLesson = lesson.kind === "voice";
+  useEffect(() => () => { if (!voiceLesson) stopNaturalSpeech(); }, [lessonId, active, voiceLesson]);
+  useEffect(() => () => stopNaturalSpeech(), [lessonId]);
   function chooseLine(index: number) { stopNaturalSpeech(); setActive(index); setAnswer(""); setChecked(false); setWord(""); setVideoGap(false); videoRef.current?.selectLine(index); }
   function syncLine(index:number,playing:boolean){setVideoGap(playing&&index<0);if(index>=0&&index!==active&&(playing||cues.some(cue=>cue.line===active))){setActive(index);setAnswer("");setChecked(false);setWord("");}}
   function chooseLesson(id: string) { stopNaturalSpeech(); setLessonId(id); setActive(0); setAnswer(""); setChecked(false); setWord(""); setVideoGap(false); }

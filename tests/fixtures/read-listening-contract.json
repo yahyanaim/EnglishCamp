@@ -15,7 +15,7 @@
     },
     "src/app/shadowing-english/page.tsx": {
       "before": "17d9582102a274a8e5968a085a709e435cbaf580e548980f6c575b78939743ed",
-      "after": "b1594c4b7993e3487d7f652443f53e410dd0e84173f291c7a1f963a471756426"
+      "after": "f8f7d9b60822646a7d6682ca36ee079ca00dc77f63618d57689bc76bad31ad9a"
     },
     "src/components/shadowing/ShadowLessonCard.tsx": {
       "before": "1b4ebcf55f274de3677d39f95cf471e4e1a34d38f2c6f02141fa4b6ef39193f3",
@@ -251,7 +251,7 @@
     },
     "src/components/learn/GrammarFoundationLesson.tsx": {
       "before": "50e2b4b9804ecd31573162f611db549c1d4804729c9a5c248f9bb3b3d65b7316",
-      "after": "bcee8d459485de3b858de2933d5a79cfa9a71eea07ff96cfb0333b67751eaf1c"
+      "after": "86fa38a2dd9886ed57e5c4044fbbfe7711c80ce069aac8f877941c8b207daf3f"
     },
     "src/components/learn/ThemenVokabeln.tsx": {
       "before": "f68732dcf668c471857f53fbc091337f7ed95b072d2014a983854b013b929c49",
@@ -275,7 +275,7 @@
     },
     "src/lib/learningNavigation.ts": {
       "before": "14cfaa1f3599d68e3cd3611deaedb55390cf7c0f69b8749fabcc8561fa4d35ae",
-      "after": "574299f654656e95b86a2dc2ecaf6a7f90b54ebc5aa7545f31ecd7dac9406d75"
+      "after": "ed76cc717f5feca5d5449890d53b5e3467d7300750b67c2d5695c402724ea374"
     },
     "src/app/daily-challenge/page.tsx": {
       "before": "577563ea4e9e164b34da5a0160cc1c9058237e708d8d11e2923f62ac5a5f4488",

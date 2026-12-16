@@ -27,6 +27,7 @@ export const LEARNING_SECTIONS: Record<string, "grammar" | "practice" | "vocabul
   "/future-tenses": "grammar",
   "/grammar": "grammar",
   "/grammar-compare": "grammar",
+  "/grammar-practice": "grammar",
   "/grammar/cheat-sheet": "grammar",
   "/idiom-match": "practice",
   "/idiom-practice": "practice",
