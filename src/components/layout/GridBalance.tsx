@@ -12,6 +12,7 @@ import "../practice/practice-hub.css";
 import "../course/course-v2.css";
 import "../learn/hub-v2.css";
 import "../learn/grammar-practice.css";
+import "../shadowing/shadow-voice.css";
 import "../shadowing/recorder-v2.css";
 import "../challenge/friend-games.css";
 import "../placement/route.css";

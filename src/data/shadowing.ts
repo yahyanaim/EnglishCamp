@@ -2,9 +2,10 @@ import { LEGACY_SHADOW_CUES } from "./shadowing-timings";
 import { conversationSelection } from "./shadowing-conversations";
 import { EVERYDAY_SHADOW_LESSONS } from './shadowing-everyday';
 import { SPEECH_SHADOW_LESSONS } from './shadowing-advanced';
+import { VOICE_SHADOW_LESSONS } from './shadowing-voice-a1';
 export const SHADOW_LEVELS=["A1","A2","B1","B2","C1","C2"] as const;
 export type ShadowLevel=typeof SHADOW_LEVELS[number];
-export type ShadowLesson={id:string;level?:ShadowLevel;title:string;videoId:string;duration:number;focus:string;task:string;kind?:"pronunciation"|"conversation"|"speech";channel?:string;sourceUrl?:string;track?:"IELTS"|"TOEFL";skill?:"Listening"|"Reading"|"Writing"|"Speaking";topics?:string[];clipStart?:number;clipEnd?:number;sourceDuration?:number;lines:{text:string;ar:string;speaker?:string;start?:number;end?:number}[];
+export type ShadowLesson={id:string;level?:ShadowLevel;title:string;videoId:string;duration:number;focus:string;task:string;kind?:"pronunciation"|"conversation"|"speech"|"voice";channel?:string;sourceUrl?:string;track?:"IELTS"|"TOEFL";skill?:"Listening"|"Reading"|"Writing"|"Speaking";topics?:string[];clipStart?:number;clipEnd?:number;sourceDuration?:number;lines:{text:string;ar:string;speaker?:string;start?:number;end?:number}[];
  /** New lesson waiting for the owner's approval in Admin › Content. */
  review?:true};
 /** Practice levels are editorial suggestions. Lines are selected VOA public-domain teaching text. */
@@ -84,7 +85,8 @@ export const ORIGINAL_SHADOW_LESSONS:ShadowLesson[]=[
 
 ];
 /** Short real conversations (A1–B2), then the C1–C2 speech excerpts the owner approved on 10 December 2026. */
-export const SHADOW_LESSONS=[...conversationSelection(ORIGINAL_SHADOW_LESSONS),...EVERYDAY_SHADOW_LESSONS,...SPEECH_SHADOW_LESSONS];
+/** `kind: "voice"` lessons are original EnglishCamp texts read by the Microsoft voice, with no video (A1, approved by the owner). */
+export const SHADOW_LESSONS=[...conversationSelection(ORIGINAL_SHADOW_LESSONS),...EVERYDAY_SHADOW_LESSONS,...SPEECH_SHADOW_LESSONS,...VOICE_SHADOW_LESSONS];
 export const normalizeDictation=(text:string)=>text.normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\s]/g," ").replace(/\s+/g," ").trim();
 
 export const shadowLessonKind=(lesson:ShadowLesson)=>lesson.kind??(["introduce-yourself","connected-youre"].includes(lesson.id)?"pronunciation":"conversation");
@@ -98,5 +100,5 @@ const topics:Record<string,string[]>={
 };
 export const shadowTopics=(lesson:ShadowLesson)=>lesson.topics??topics[lesson.id]??["Everyday English"];
 
-export const shadowChannel=(lesson:ShadowLesson)=>lesson.channel??"VOA Learning English";
+export const shadowChannel=(lesson:ShadowLesson)=>lesson.channel??(lesson.kind==="voice"?"EnglishCamp · Microsoft voice":"VOA Learning English");
 export const shadowTimedCues=(lesson:ShadowLesson)=>lesson.lines.some(line=>line.start!==undefined)?lesson.lines.flatMap((line,index)=>line.start!==undefined&&line.end!==undefined?[{line:index,start:line.start,end:line.end}]:[]):LEGACY_SHADOW_CUES[lesson.id]??[];

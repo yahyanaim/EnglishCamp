@@ -16,9 +16,9 @@ test('every grammar paragraph and standalone tip has Arabic on demand while Engl
 });
 
 test('the original source bank is preserved while the visible playlist contains only short communication',()=>{
- const expected=structuredClone(originals);expected.find(l=>l.id==='obvious-choice').lines[3].text='Well, what if David has a twin brother who lives with him?';assert.deepEqual(ORIGINAL_SHADOW_LESSONS,expected);assert.equal(SHADOW_LESSONS.filter(l=>l.kind!=='speech').length,64);
+ const expected=structuredClone(originals);expected.find(l=>l.id==='obvious-choice').lines[3].text='Well, what if David has a twin brother who lives with him?';assert.deepEqual(ORIGINAL_SHADOW_LESSONS,expected);assert.equal(SHADOW_LESSONS.filter(l=>l.kind!=='speech'&&l.kind!=='voice').length,64);
  // C1–C2 speech excerpts are the owner-approved exception (10 Dec 2026), checked in tests/advanced-content.test.cjs.
- for(const lesson of SHADOW_LESSONS.filter(l=>l.kind!=='speech')){assert.match(lesson.videoId,/^[\w-]{11}$/);assert.ok(lesson.sourceDuration<120);assert.equal(lesson.kind,'conversation');assert.ok(!lesson.track);assert.ok(new Set(lesson.lines.map(l=>l.speaker)).size>=2);assert.equal(lesson.clipEnd-lesson.clipStart,lesson.duration);for(const line of lesson.lines)assert.match(line.ar,/[\u0600-\u06ff]/);}
+ for(const lesson of SHADOW_LESSONS.filter(l=>l.kind!=='speech'&&l.kind!=='voice')){assert.match(lesson.videoId,/^[\w-]{11}$/);assert.ok(lesson.sourceDuration<120);assert.equal(lesson.kind,'conversation');assert.ok(!lesson.track);assert.ok(new Set(lesson.lines.map(l=>l.speaker)).size>=2);assert.equal(lesson.clipEnd-lesson.clipStart,lesson.duration);for(const line of lesson.lines)assert.match(line.ar,/[\u0600-\u06ff]/);}
  const source=require('fs').readFileSync(require('path').join(__dirname,'../src/app/shadowing-english/page.tsx'),'utf8');assert.ok(!source.includes('Video collection'));assert.ok(!source.includes('Exam skill'));
 });
 
@@ -36,7 +36,8 @@ test('all twenty-three everyday vocabulary topics have meanings, contextual exam
 
 
 test('every visible dialogue line has an ordered cue within the source video and keeps its identity',()=>{
- for(const lesson of SHADOW_LESSONS){const cues=shadowTimedCues(lesson);assert.equal(cues.length,lesson.lines.length);for(let i=0;i<cues.length;i++){const cue=cues[i];assert.ok(cue.start>=lesson.clipStart&&cue.end>cue.start&&cue.end<=lesson.sourceDuration,lesson.id);assert.equal(cue.line,i);if(i)assert.ok(cues[i-1].end<=cue.start,lesson.id);assert.equal(shadowCueAt(cues,(cue.start+cue.end)/2),i);}}
+ // Voice lessons (A1, owner-approved) have no video: the Microsoft voice reads each line.
+ for(const lesson of SHADOW_LESSONS.filter(l=>l.kind!=='voice')){const cues=shadowTimedCues(lesson);assert.equal(cues.length,lesson.lines.length);for(let i=0;i<cues.length;i++){const cue=cues[i];assert.ok(cue.start>=lesson.clipStart&&cue.end>cue.start&&cue.end<=lesson.sourceDuration,lesson.id);assert.equal(cue.line,i);if(i)assert.ok(cues[i-1].end<=cue.start,lesson.id);assert.equal(shadowCueAt(cues,(cue.start+cue.end)/2),i);}}
 });
 
 test('paired linking expressions stay in one LTR isolate inside Arabic explanations',()=>{

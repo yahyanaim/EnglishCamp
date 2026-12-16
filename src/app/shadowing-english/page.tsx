@@ -9,6 +9,7 @@ import { ShadowLessonCard } from "@/components/shadowing/ShadowLessonCard";
 import { shadowClipBounds } from "@/lib/shadowTimeline";
 import type { ShadowVideoHandle } from "@/components/shadowing/ShadowVideo";
 import { ShadowVideo } from "@/components/shadowing/ShadowVideo";
+import { ShadowVoice } from "@/components/shadowing/ShadowVoice";
 import { ShadowRecorder } from "@/components/shadowing/ShadowRecorder";
 import { ShadowPracticeProgress } from '@/components/shadowing/ShadowPracticeProgress';
 import { SessionEntry } from "@/components/session/SessionEntry";
@@ -82,7 +83,7 @@ export default function ShadowingPage() {
     </section>
     <div className="camp-shadow-workspace">
       <div className="camp-shadow-main">
-        <ShadowVideo ref={videoRef} key={lesson.id} videoId={lesson.videoId} title={lesson.title} channel={shadowChannel(lesson)} cues={cues} start={bounds.start} end={bounds.end} active={active} onCueChange={syncLine}>{video => <div className="camp-shadow-playbar" role="group" aria-label="Playback controls">
+        {lesson.kind === "voice" ? <ShadowVoice key={lesson.id} lesson={lesson} active={active} onLine={index => { if (index !== active) { setActive(index); setAnswer(""); setChecked(false); setWord(""); } }} /> : <ShadowVideo ref={videoRef} key={lesson.id} videoId={lesson.videoId} title={lesson.title} channel={shadowChannel(lesson)} cues={cues} start={bounds.start} end={bounds.end} active={active} onCueChange={syncLine}>{video => <div className="camp-shadow-playbar" role="group" aria-label="Playback controls">
           <Button className="camp-shadow-transport" variant="outline" aria-label="Previous line" title="Previous line (left arrow)" disabled={active === 0} onClick={() => chooseLine(active - 1)}><SkipBack size={20}/><small>←</small></Button>
           <Button className="camp-shadow-transport" variant="outline" aria-label="Replay line" title="Replay this video line (R)" disabled={cues.some(cue=>cue.line===active)&&!video.ready} onClick={()=>cues.some(cue=>cue.line===active)?video.replay():playLine(true)}><RotateCcw size={20}/><small>R</small></Button>
           <Button className="camp-shadow-transport camp-shadow-transport-primary" disabled={!video.ready} onClick={video.toggle} aria-label={video.playing ? "Pause video, Space" : "Play video, Space"} aria-keyshortcuts="Space" title="Play video (Space)">{video.playing ? <Square size={20}/> : <Play size={23}/>}<small>Space</small></Button>
@@ -91,7 +92,7 @@ export default function ShadowingPage() {
           <span className="camp-shadow-time" aria-label="Video time">{Math.floor(video.currentTime/60)}:{String(Math.floor(video.currentTime%60)).padStart(2,"0")}</span>
 
           <SelectField aria-label="Video speed" title="Original video speed" disabled={!video.ready} value={video.speed} onValueChange={value => video.setSpeed(Number(value))}><option value="0.75">0.75× video</option><option value="1">1× video</option><option value="1.25">1.25× video</option></SelectField>
-        </div>}</ShadowVideo>
+        </div>}</ShadowVideo>}
         <section className="camp-shadow-practice" aria-label="Practice the selected lines">
           <div className="camp-shadow-sentence-meta"><span>{line.speaker?`${line.speaker} · `:""}Line {active + 1} / {lesson.lines.length}</span><span>{lesson.id==="say-thank-you"&&active===1?"Phrase focus":cues.some(cue=>cue.line===active)?"Follows the video":"Microsoft model practice"}</span></div>
           <div className="camp-shadow-current">{videoGap ? <p className="camp-shadow-caption-gap">Listen to the video. The next selected practice line will appear here.</p> : mode === "read" ? <div className="camp-shadow-line-text">{line.text.split(/\s+/).map((token, i) => <button key={i} type="button" aria-label={`Explore ${token}`} onClick={() => { const selected = token.replace(/^[^a-z]+|[^a-z']+$/gi, ""); setWord(selected); void playNaturalText(selected, { rate }).catch(() => {}); }}><span>{token}</span>{spelling && <small aria-hidden="true">{token.replace(/[^a-z']/gi, "").toLowerCase()}</small>}</button>)}</div> : <form onSubmit={event => { event.preventDefault(); if (!answer.trim()) return; setChecked(true); if (normalizeDictation(answer) !== normalizeDictation(line.text)) logMistake("shadowing", lesson.id, `Type the line you heard (${lesson.title})`, answer.trim(), line.text, "Listen again to the video line and compare each word."); }}><label htmlFor="shadow-answer">Listen, then type the line</label><input id="shadow-answer" autoComplete="off" spellCheck={false} value={answer} onChange={event => { setAnswer(event.target.value); setChecked(false); }}/><Button disabled={!answer.trim()}>Check spelling</Button>{checked && <p role="status">{correct ? "The words match. Now say the line aloud." : `Compare your words with: ${line.text}`}</p>}</form>}
@@ -114,6 +115,6 @@ export default function ShadowingPage() {
         <p className="camp-shadow-focus"><LearningArt name="idea" size={20}/>{lesson.focus}</p>
       </aside>
     </div>
-    <footer className="camp-shadow-credit"><a href={`https://www.youtube.com/watch?v=${lesson.videoId}`} target="_blank" rel="noreferrer">Original video: {shadowChannel(lesson)} ↗</a>{lesson.sourceUrl&&<a href={lesson.sourceUrl} target="_blank" rel="noreferrer">Publisher source ↗</a>}{!lesson.track&&<a href="https://learningenglish.voanews.com/p/6021.html" target="_blank" rel="noreferrer">Source terms ↗</a>}<p>Everyday conversations from VOA Learning English. Each original video is under two minutes; the player opens on its dialogue. Optional OpenPronounce feedback is available when the pronunciation server is connected.</p></footer>
+    <footer className="camp-shadow-credit">{lesson.kind === "voice" ? <p>Original EnglishCamp text, read by the Microsoft voice you chose in Settings. Listen once, read along, shadow each line, shadow the whole text, then record and compare.</p> : <><a href={`https://www.youtube.com/watch?v=${lesson.videoId}`} target="_blank" rel="noreferrer">Original video: {shadowChannel(lesson)} ↗</a>{lesson.sourceUrl&&<a href={lesson.sourceUrl} target="_blank" rel="noreferrer">Publisher source ↗</a>}{!lesson.track&&<a href="https://learningenglish.voanews.com/p/6021.html" target="_blank" rel="noreferrer">Source terms ↗</a>}<p>Everyday conversations from VOA Learning English. Each original video is under two minutes; the player opens on its dialogue. Optional OpenPronounce feedback is available when the pronunciation server is connected.</p></>}</footer>
   </div></PageWrapper>;
 }

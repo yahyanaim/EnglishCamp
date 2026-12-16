@@ -2403,6 +2403,76 @@
    "title": "JFK: “The world is very different now”",
    "review": true,
    "min": 13
+  },
+  {
+   "id": "voice-a1-about-me",
+   "level": "A1",
+   "title": "About me: I’m and it’s",
+   "review": true,
+   "min": 28
+  },
+  {
+   "id": "voice-a1-my-family",
+   "level": "A1",
+   "title": "My family: the sounds of -s",
+   "review": true,
+   "min": 26
+  },
+  {
+   "id": "voice-a1-my-day",
+   "level": "A1",
+   "title": "My day: fifteen or fifty?",
+   "review": true,
+   "min": 26
+  },
+  {
+   "id": "voice-a1-my-town",
+   "level": "A1",
+   "title": "My town: a and the",
+   "review": true,
+   "min": 26
+  },
+  {
+   "id": "voice-a1-my-food",
+   "level": "A1",
+   "title": "My food: think and this",
+   "review": true,
+   "min": 26
+  },
+  {
+   "id": "voice-a1-my-weekend",
+   "level": "A1",
+   "title": "My weekend: questions that go up and down",
+   "review": true,
+   "min": 28
+  },
+  {
+   "id": "voice-a1-at-the-cafe",
+   "level": "A1",
+   "title": "At the café: polite requests",
+   "review": true,
+   "min": 28
+  },
+  {
+   "id": "voice-a1-best-friend",
+   "level": "A1",
+   "title": "My best friend: words that join",
+   "review": true,
+   "min": 25
+  },
+  {
+   "id": "voice-a1-my-home",
+   "level": "A1",
+   "title": "My home: strong words",
+   "review": true,
+   "min": 26
+  },
+  {
+   "id": "voice-a1-spell-it",
+   "level": "A1",
+   "title": "Spell it: the letters A, E and I",
+   "review": true,
+   "min": 30
   }
  ],
  "writing": [
