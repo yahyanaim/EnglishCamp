@@ -11,7 +11,7 @@
     },
     "src/app/conjugaise/page.tsx": {
       "before": "c30808ee45da7a156298b1bea20e8578547384bf0a446a0ff86de061b59553af",
-      "after": "e0eec690ee00552bda7e70918a1d790c461d14a28b07391ccd545c0791c394b3"
+      "after": "9699e2f8bc6da6b1f1dedd76319e663153567f7eb73caacd8acc8bf2d1c72c84"
     },
     "src/app/conversation/page.tsx": {
       "before": "66439150277e2fff1d38c05951a865f1dfbbbf5a4b800aacc984b34598ca494b",
