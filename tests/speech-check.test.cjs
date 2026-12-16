@@ -26,3 +26,11 @@ test('shadowing voice: the learner sees the real reason, and a busy Microsoft ge
  assert.match(voice,/status !== 429 && status !== 503/);assert.match(voice,/\{problem \|\| "The Microsoft audio could not load/);
  assert.ok(!/speechSynthesis|SpeechSynthesisUtterance/.test(voice),'no device voice: Microsoft only');
 });
+
+test('shadowing voice: Play all is not cancelled when the player moves to the next line',()=>{
+ const page=fs.readFileSync('src/app/shadowing-english/page.tsx','utf8');
+ assert.match(page,/const voiceLesson = lesson\.kind === "voice";/);
+ assert.match(page,/useEffect\(\(\) => \(\) => \{ if \(!voiceLesson\) stopNaturalSpeech\(\); \}, \[lessonId, active, voiceLesson\]\);/);
+ assert.match(page,/useEffect\(\(\) => \(\) => stopNaturalSpeech\(\), \[lessonId\]\);/);
+ assert.doesNotMatch(page,/useEffect\(\(\) => \(\) => stopNaturalSpeech\(\), \[lessonId, active\]\);/);
+});

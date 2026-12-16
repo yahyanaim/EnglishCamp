@@ -14,14 +14,14 @@ export type GrammarExerciseItem = {
   /** One line: why this form, tied to the subject or the sentence type. */
   why: string;
 };
-export type GrammarExercise = { id: string; lesson: string; review?: true; level: "A1" | "A2" | "B1"; title: string; items: GrammarExerciseItem[] };
+export type GrammarExercise = { id: string; lesson: string; lessonTitle: string; review?: true; level: "A1" | "A2" | "B1"; title: string; items: GrammarExerciseItem[] };
 
 const BE = ["am", "is", "are"], BE_NOT = ["am not", "isn’t", "aren’t"], BE_Q = ["Am", "Is", "Are"];
 const WAS = ["was", "were"], WAS_NOT = ["wasn’t", "weren’t"], WAS_Q = ["Was", "Were"];
 
 export const GRAMMAR_EXERCISES: GrammarExercise[] = [
   {
-    id: "ex-verb-be", lesson: "verb-be", review: true, level: "A1", title: "Choose am, is or are",
+    id: "ex-verb-be", lesson: "verb-be", lessonTitle: "The verb be: am, is, are", review: true, level: "A1", title: "Choose am, is or are",
     items: [
       { text: "I ___ from Morocco.", options: BE, answer: "am", why: "With I, use am." },
       { text: "My brother ___ a doctor.", options: BE, answer: "is", why: "My brother = he, so use is." },
@@ -40,7 +40,7 @@ export const GRAMMAR_EXERCISES: GrammarExercise[] = [
     ],
   },
   {
-    id: "ex-was-were", lesson: "was-were", review: true, level: "A1", title: "Choose was or were",
+    id: "ex-was-were", lesson: "was-were", lessonTitle: "Was and were", review: true, level: "A1", title: "Choose was or were",
     items: [
       { text: "I ___ at home yesterday.", options: WAS, answer: "was", why: "With I, the past of be is was." },
       { text: "My friends ___ at the beach last weekend.", options: WAS, answer: "were", why: "My friends = they, so use were." },
@@ -77,6 +77,8 @@ export function drawRound<T extends GrammarExerciseItem>(items: readonly T[], co
   return mix(pick).map(item => ({ ...item, options: mix(item.options) }));
 }
 
+/** The full practice page for a lesson: every question of its set, in a new order each time. */
+export const lessonPracticeHref = (lesson: string) => `/grammar-practice?lesson=${lesson}`;
 export const exerciseForLesson = (lesson: string) => GRAMMAR_EXERCISES.find(e => e.lesson === lesson);
 /** How many questions one round asks. */
 export const EXERCISE_ROUND = 6;

@@ -82,3 +82,16 @@ test('grammar lessons: quick practice inside the lesson practises the same rule 
  assert.match(css,/\.camp-lesson-exercise:not\(#_\) \{[^}]*var\(--g-sheen\), var\(--g-card\)/);
  assert.match(css,/\.camp-lesson-exercise-options button:not\(#_\) \{[^}]*var\(--g-control\)/);
 });
+
+test('grammar lessons: Practise it on a lesson with its own set opens every question of the set, in liquid glass',()=>{
+ const {GRAMMAR_EXERCISES,lessonPracticeHref}=require('../src/data/grammar-exercises.ts');
+ assert.equal(lessonPracticeHref('verb-be'),'/grammar-practice?lesson=verb-be');
+ for(const ex of GRAMMAR_EXERCISES)assert.ok(ex.lessonTitle.length>3,ex.id);
+ const lesson=fs.readFileSync('src/components/learn/GrammarFoundationLesson.tsx','utf8');
+ assert.match(lesson,/exercise=set&&approved\(set\)\?set:undefined/,'a set waiting for approval keeps the trainer link');
+ assert.match(lesson,/const practice=exercise\?\{label:`\$\{exercise\.items\.length\} questions`,href:lessonPracticeHref\(lesson\.id\)\}/);
+ const page=fs.readFileSync('src/app/grammar-practice/page.tsx','utf8');
+ assert.match(page,/<LessonExercise exercise=\{exercise\} count=\{exercise\.items\.length\}/);assert.match(page,/approved\(exercise\)/);
+ assert.match(page,/<HubHero /);assert.match(page,/Back to the lesson/);
+ assert.match(fs.readFileSync('src/lib/learningNavigation.ts','utf8'),/"\/grammar-practice": "grammar"/);
+});

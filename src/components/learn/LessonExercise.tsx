@@ -13,13 +13,13 @@ function Sentence({ text, filled }: { text: string; filled?: string }) {
 }
 
 /** Six questions on the lesson's own rule, inside the lesson. Hidden until the owner approves the set. */
-export function LessonExercise({ exercise }: { exercise: GrammarExercise }) {
+export function LessonExercise({ exercise, count = EXERCISE_ROUND, eyebrow = "Quick practice" }: { exercise: GrammarExercise; count?: number; eyebrow?: string }) {
   const approved = useApproved();
   const complete = useProgress(s => s.completeExercise), addError = useErrors(s => s.addError);
   const [round, setRound] = useState<(GrammarExerciseItem & { key: number })[]>([]);
   const [at, setAt] = useState(0), [picked, setPicked] = useState<string | null>(null), [score, setScore] = useState(0), [earned, setEarned] = useState(0);
-  const start = () => { setRound(drawRound(exercise.items.map((item, key) => ({ ...item, key })), EXERCISE_ROUND)); setAt(0); setPicked(null); setScore(0); setEarned(0); };
-  useEffect(start, [exercise]);
+  const start = () => { setRound(drawRound(exercise.items.map((item, key) => ({ ...item, key })), count)); setAt(0); setPicked(null); setScore(0); setEarned(0); };
+  useEffect(start, [exercise, count]);
   if (!approved(exercise) || !round.length) return null;
 
   const done = at >= round.length, item = round[at], right = picked !== null && picked === item?.answer;
@@ -33,13 +33,13 @@ export function LessonExercise({ exercise }: { exercise: GrammarExercise }) {
 
   return <section className="camp-lesson-exercise" aria-labelledby={`${exercise.id}-title`}>
     <header>
-      <span className="camp-lesson-exercise-eyebrow">Quick practice</span>
+      <span className="camp-lesson-exercise-eyebrow">{eyebrow}</span>
       <h2 id={`${exercise.id}-title`}>{exercise.title}</h2>
       {!done && <div className="camp-lesson-exercise-progress"><span>{at + 1} / {round.length}</span><span className="camp-lesson-exercise-bar" aria-hidden="true"><span style={{ width: `${(at / round.length) * 100}%` }} /></span></div>}
     </header>
     {done ? <div className="camp-lesson-exercise-result" role="status">
       <p className="camp-lesson-exercise-score">{score} / {round.length}</p>
-      <p>{score === round.length ? "All correct. You know this rule." : score >= round.length - 2 ? "Good work. Read the lesson again for the ones you missed." : "Read the rule above again, then try a new round."}{earned ? ` +${earned} XP` : ""}</p>
+      <p>{score === round.length ? "All correct. You know this rule." : score >= round.length - 2 ? "Good work. Read the lesson again for the ones you missed." : "Read the rule in the lesson again, then try a new round."}{earned ? ` +${earned} XP` : ""}</p>
       <button type="button" className="camp-lesson-exercise-next" onClick={start}>Try a new round</button>
     </div> : <>
       <Sentence text={item.text} filled={picked !== null ? item.answer : undefined} />
