@@ -130,6 +130,7 @@ export function CrosswordPuzzle() {
                   <div key={key} className="relative w-10 h-10">
                     {isFirstInClue && <span className="absolute -top-2 -left-1 text-[9px] font-bold text-[var(--color-text-secondary)] z-10">{puzzle.clues.findIndex((cl) => cl.row === r && cl.col === c) + 1}</span>}
                     <input
+                      aria-label={`Letter, row ${r + 1}, column ${c + 1}${isFirstInClue ? `, start of clue ${puzzle.clues.findIndex((cl) => cl.row === r && cl.col === c) + 1}` : ""}`}
                       value={inputs[key] || ""}
                       onChange={(e) => handleChange(r, c, e.target.value.slice(-1))}
                       maxLength={1}

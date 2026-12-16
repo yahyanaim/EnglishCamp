@@ -118,7 +118,6 @@ export function MemoryMatchGame() {
                 <PracticeButton
                   key={card.id}
                   onClick={() => handleClick(card.id)}
-                  aria-label={shown ? card.text : "Hidden card"}
                   aria-pressed={shown}
                   disabled={card.matched}
                   className="camp-memory-card"
@@ -126,7 +125,8 @@ export function MemoryMatchGame() {
                 >
                   <motion.span className="camp-memory-inner" animate={{ rotateY: shown ? 180 : 0 }} transition={{ duration: 0.3 }}>
                     <span className="camp-memory-face camp-memory-back" aria-hidden="true">?</span>
-                    <span className="camp-memory-face camp-memory-front" lang={card.type === "match" ? "ar" : "en"} dir={card.type === "match" ? "rtl" : "ltr"}>{card.text}</span>
+                    <span className="camp-memory-face camp-memory-front" aria-hidden={!shown} lang={card.type === "match" ? "ar" : "en"} dir={card.type === "match" ? "rtl" : "ltr"}>{card.text}</span>
+                    {!shown && <span className="sr-only">Hidden card</span>}
                   </motion.span>
                 </PracticeButton>
               );

@@ -291,7 +291,7 @@
     },
     "src/components/learn/AdjectiveEndingsTrainer.tsx": {
       "before": "62d9ed3e8f2b9e18e5e3bc3ff129478896059743e4f2a35f0f3f0566069a24e9",
-      "after": "60f1e011e8c06d0d7fb27bdedf1a5847149e959dabf99a0a82babe9b1b802ecc"
+      "after": "7f436b88a75286ae93d37a41d4ff13cd081e035b0a130c50efed3623acfa67d5"
     },
     "src/components/learn/ArticleReader.tsx": {
       "before": "9006a6bb4bad49251108c263fa6e0c2d0d4ab9f42cad257647e7b7b2d11b54ee",
@@ -327,7 +327,7 @@
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "800ee6d441141bc09d6ecd1e1af4bff6ba968aa820f8f6695fe915919d097b07",
-      "after": "ce29fb73cf9d44c2cab0c927651623c393da923c7135d2539b50030609c0a36c"
+      "after": "c01d87e8fef8eb7aaa127baeb38cbf89407844a1be3f3b538e6d966becfcbae8"
     },
     "src/components/learn/CoordinatingConjunctionsTrainer.tsx": {
       "before": "ae59368a194df84f80bfa687f83d1dd281ada35084ad49809cb623dfe452408f",
@@ -343,7 +343,7 @@
     },
     "src/components/learn/Dictation.tsx": {
       "before": "ed6fc3323c0f4748dc321fe103ec573560cf16d94f8a9a39dafbdc48b18bb5d9",
-      "after": "0528c4aa1d73756ddb84f56c225dff7a13c3c0da2a27e903f60890d5fa643e37"
+      "after": "6493f8a1d63c11f2cde36c0e8ff8cc7af2660ba026d55ffdc0685edb55ed8729"
     },
     "src/components/learn/DoubleInfinitiveTrainer.tsx": {
       "before": "47eeaffb969287b6003542df18509750129e1eaed65536929fd3ff0c530a474b",
@@ -419,7 +419,7 @@
     },
     "src/components/learn/NounGenderTrainer.tsx": {
       "before": "bb9f70708c1ca70cb10ab020b5a1568cd3874e8cbe8804ca2e586b5220e14c0f",
-      "after": "e3e0a913b25fe1d964eba474a40fd6d07606b468685517a6c804e313c41896db"
+      "after": "c2e9a91e3dee57f5ca25320f6b4a28937e86e1896e4256980d43706cb283c033"
     },
     "src/components/learn/NumbersTrainer.tsx": {
       "before": "35ad107354d404e743cfe0f7fa7689d71aaf25ca57732988c8df4a471546d5e3",
@@ -431,7 +431,7 @@
     },
     "src/components/learn/PluralTrainer.tsx": {
       "before": "c79db455843e1c739cb05310a11b7980ec580f3b9d594bae8d58c40bc1a9f641",
-      "after": "3adeb6d796a9f6b3785c0d037c0cdd8d1dc5afed3b24a82aba7398e4b1e49cc3"
+      "after": "ce38d927df8712fa699602b55f8c88d47286e7df934669c9f88228fe8466a074"
     },
     "src/components/learn/PossessivesTrainer.tsx": {
       "before": "70b80f42f7443b6412773441a7848779a55b446646f221e9e86e644d0cea3f24",

@@ -319,6 +319,22 @@ const TRAINER_COMPONENTS: Record<TrainerId, ComponentType> = {
   "idiom-match": IdiomMatch,
 };
 
+/** Games keep their own play area; they get the same "Practice" header as every other practice card. */
+const GAME_HEADINGS: Partial<Record<TrainerId, string>> = {
+  "memory-match": "Find the pairs: each English word and its meaning",
+  "crossword": "Fill in the crossword from the clues",
+  "sprint": "Answer as many questions as you can in 60 seconds",
+  "speed-match": "Match each word with its meaning, as fast as you can",
+  "word-search": "Find the hidden words in the grid",
+  "flashcard-race": "Say what each word means before time runs out",
+  "hangman": "Guess the word one letter at a time",
+  "buchstabensalat": "Put the letters in order to make the word",
+  "verb-puzzle": "Complete the verb tables",
+  "idiom-match": "Match each idiom with its meaning",
+  "konjunktionen": "Choose the linking word that fits",
+  "timed-challenge": "Answer before the time runs out",
+};
+
 function trainerLabel(trainer: { id: TrainerId; label: string }) {
   return trainer.id === "conjugation" ? "Conjugation Practice" : trainer.label;
 }
@@ -361,7 +377,7 @@ export default function PracticePage() {
   if (activeTrainer) {
     const Component = TRAINER_COMPONENTS[activeTrainer];
     const trainer = CATEGORIES.flatMap((category) => category.trainers).find((item) => item.id === activeTrainer);
-    // Same page as a grammar lesson's practice (/grammar-practice): back button, hub header with stats, then the practice.
+    // Same page as a grammar lesson's practice (/grammar-practice): back button, hub header, then the practice card.
     const layout = activeTrainer === "verb-explorer" ? "reference" : ["speed-match", "memory-match", "word-search", "crossword", "verb-puzzle", "idiom-match"].includes(activeTrainer) ? "matching" : activeTrainer === "briefe" ? "writing" : "quiz";
     const category = CATEGORIES.find(c => c.trainers.some(t => t.id === activeTrainer));
     return (
@@ -369,14 +385,13 @@ export default function PracticePage() {
         <div className="camp-hub-v2 camp-practice-activity space-y-5">
           <BackButton onClick={close}>Back to practice</BackButton>
           <HubHero eyebrow={`Practice · ${(category?.label ?? "Practice").replace(/ Trainers$/, "")}`} title={trainer ? trainerLabel(trainer) : "Practice"} art={trainer?.icon ?? "Brain"}
-            description={trainer?.desc ?? ""}
-            stats={[
-              { label: "Category", value: (category?.label ?? "Practice").replace(/ Trainers$/, "") },
-              { label: "Type", value: layout === "matching" ? "Match and play" : layout === "writing" ? "Write" : layout === "reference" ? "Explore" : "Choose or type" },
-              { label: "Feedback", value: layout === "reference" ? "Tables" : "After each answer" },
-              { label: "Rounds", value: "New order each time" },
-            ]} />
-          <PracticeFrame illustration="none" topic={activeTrainer} layout={layout}><Component /></PracticeFrame>
+            description={trainer?.desc ?? ""} />
+          <PracticeFrame illustration="none" topic={activeTrainer} layout={layout}>
+            {GAME_HEADINGS[activeTrainer] ? <div className="camp-game-practice">
+              <header className="camp-game-practice-head"><span className="camp-lesson-exercise-eyebrow">Practice</span><h2>{GAME_HEADINGS[activeTrainer]}</h2></header>
+              <Component />
+            </div> : <Component />}
+          </PracticeFrame>
         </div>
       </PageWrapper>
     );
