@@ -187,3 +187,23 @@
 .camp-frame main.camp-content .camp-review-actions > .camp-review-skip:not(#_) { width:auto !important; flex:0 0 auto !important; padding:10px 4px !important; }
 .camp-frame main.camp-content .camp-verbx-search:not(#_) { background:var(--g-control) !important; border:1px solid var(--g-rim) !important; box-shadow:var(--g-control-shadow) !important; }
 .camp-verbx-meaning, .camp-verbx-title { text-align:left; justify-content:flex-start; }
+
+/* Verb explorer: the search stays inside its column; the verb list is a framed scroll box that fades at the bottom. */
+.camp-verbx-list, .camp-verbx-search { min-width:0; box-sizing:border-box; width:100%; }
+.camp-frame main.camp-content .camp-verbx-search input:not(#_) { width:100% !important; min-width:0 !important; }
+.camp-verbx-list ul { padding:6px !important; border-radius:16px; border:1px solid var(--g-hair,var(--g-rim)); background:var(--g-card,transparent);
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent); mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent); padding-bottom:30px !important; }
+.camp-verbx-count { margin:0; font:600 12px/1.4 var(--font-body),sans-serif; color:var(--color-text-secondary); }
+.camp-choice-practice header .camp-practice-intro { text-align:left; }
+/* Action rows: the main button first, the text link right next to it. */
+.camp-frame main.camp-content .camp-review-actions:not(#_) { display:flex !important; justify-content:flex-start; align-items:center; gap:16px; width:auto; }
+.camp-frame main.camp-content .camp-review-actions > .camp-lesson-exercise-next:not(#_) { border-radius:999px !important; width:auto !important; flex:0 0 auto !important; }
+.camp-verbx-count { text-align:left; }
+.camp-verbx-main { container-type:inline-size; }
+.camp-verbx-parts { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+.camp-verbx-tense dl { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+@container (max-width:520px) {
+  .camp-verbx-parts { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .camp-verbx-tense dl { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .camp-verbx-tense dl > div:last-child:nth-child(odd) { grid-column:1 / -1; }
+}

@@ -783,7 +783,7 @@
     },
     "src/components/learn/VerbExplorer.tsx": {
       "before": "bcbf30416d1e152457b9a16d96039edfc7c87f66511d27700a95891cfe498e99",
-      "after": "a60918bed3ec0b9fda1365dcafa88625b3647ebdbf28ce0621647aa812308994"
+      "after": "f1338375067c964f94c39606b74fb2bbcdc98552efa8e77c8fe301463acc4877"
     },
     "src/components/learn/VerbPuzzle.tsx": {
       "before": "705efb6a554ae1e91d95ef87006a735bf942b7cde96649332564fdf0e6eebac5",
@@ -1442,7 +1442,7 @@
     },
     "src/components/learn/VerbExplorer.tsx": {
       "before": "adec3091a65d9d2c73851ac25e0413ac8534641a505bb9b80182226b4031efc1",
-      "after": "9e632c55f7c60ef26f614b2dbc1f87b7780404664c60bbab96e894f4d4282978"
+      "after": "e4ec61a63d888ca3a464278d68649b29945de9a380da28a996dd331011fd992f"
     },
     "src/components/learn/VerbPuzzle.tsx": {
       "before": "7a4629eb60e9af4d348f948823f22225fbb4dc601881590a65e8b9b93b4f5ef7",

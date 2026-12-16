@@ -113,13 +113,14 @@ export function VerbExplorer() {
 
   const activeVerb = filtered.find((v) => v.infinitive === selectedVerb.infinitive) || filtered[0] || VERBS[0];
 
-  const parts = [["Past simple", activeVerb.past], ["Past participle", activeVerb.pastParticiple], ["3rd person (-s)", activeVerb.thirdPerson], ["Continuous (-ing)", activeVerb.presentParticiple]];
+  const parts = [["Past simple", activeVerb.past], ["Past participle", activeVerb.pastParticiple], ["He / she / it", activeVerb.thirdPerson], ["-ing form", activeVerb.presentParticiple]];
   return <PracticeShell title="Verb explorer" heading="Look up any verb in every tense" surface="intro"
-    above={<p className="camp-practice-intro">{filtered.length} verbs · choose a verb to see all its forms.</p>}>
+    above={<p className="camp-practice-intro">{VERBS.length} verbs · choose one to see all its forms.</p>}>
     <div className="camp-verbx">
       <div className="camp-verbx-list">
         <label className="camp-verbx-search"><Search size={15} aria-hidden="true" /><span className="sr-only">Search verbs</span>
-          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search a verb or meaning" /></label>
+          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search verbs" /></label>
+        <p className="camp-verbx-count">{filtered.length === VERBS.length ? "Scroll the list for all verbs" : filtered.length ? `${filtered.length} found` : "No verb found. Try another word."}</p>
         <ul aria-label="Verbs">{filtered.map(v => <li key={v.infinitive}>
           <button type="button" aria-pressed={activeVerb.infinitive === v.infinitive} onClick={() => setSelectedVerb(v)}>
             <strong>{v.infinitive}</strong><span lang={v.arabic ? "ar" : "en"} dir={v.arabic ? "rtl" : "ltr"} className={v.arabic ? "font-arabic" : undefined}>{v.arabic || v.english}</span>
