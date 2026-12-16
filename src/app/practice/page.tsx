@@ -1,12 +1,12 @@
 "use client";
 
 import { LearningArt } from "@/components/brand/LearningArt";
-import { PracticeBanner as PageBanner } from "@/components/ui/PracticeBanner";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { BackButton } from "@/components/ui/BackButton";
 import { PracticeFrame } from "@/components/ui/PracticeFrame";
+import { HubHero } from "@/components/learn/HubHero";
 import { PracticeHubHome } from "@/components/practice/PracticeHubHome";
 import { usePracticeHistory } from "@/store/usePracticeHistory";
 const NounGenderTrainer = dynamic(() => import("@/components/learn/NounGenderTrainer").then(module => module.NounGenderTrainer), { ssr: false, loading: () => <div className="camp-loading" role="status">Loading practice…</div> });
@@ -326,7 +326,6 @@ function trainerLabel(trainer: { id: TrainerId; label: string }) {
 export default function PracticePage() {
   const [activeTrainer, setActiveTrainer] = useState<TrainerId | null>(null);
   const returnTo = useRef<TrainerId | null>(null);
-  const activityHeading = useRef<HTMLHeadingElement>(null);
   const recordVisit = usePracticeHistory(state => state.open);
   const pushed = useRef(false);
   const ids = useRef(new Set<string>(CATEGORIES.flatMap(category => category.trainers.map(item => item.id))));
@@ -350,7 +349,9 @@ export default function PracticePage() {
 
   useEffect(() => {
     if (activeTrainer) {
-      activityHeading.current?.focus();
+      // The trainer's title (the hub header's h1) takes focus, as before with the banner.
+      const heading = document.querySelector<HTMLHeadingElement>(".camp-practice-activity .camp-hub-hero h1");
+      if (heading) { heading.tabIndex = -1; heading.focus(); }
     } else if (returnTo.current) {
       document.getElementById(`trainer-${returnTo.current}`)?.focus();
       returnTo.current = null;
@@ -360,16 +361,23 @@ export default function PracticePage() {
   if (activeTrainer) {
     const Component = TRAINER_COMPONENTS[activeTrainer];
     const trainer = CATEGORIES.flatMap((category) => category.trainers).find((item) => item.id === activeTrainer);
+    // Same page as a grammar lesson's practice (/grammar-practice): back button, hub header with stats, then the practice.
+    const layout = activeTrainer === "verb-explorer" ? "reference" : ["speed-match", "memory-match", "word-search", "crossword", "verb-puzzle", "idiom-match"].includes(activeTrainer) ? "matching" : activeTrainer === "briefe" ? "writing" : "quiz";
+    const category = CATEGORIES.find(c => c.trainers.some(t => t.id === activeTrainer));
     return (
-      <PageWrapper back={<nav className="camp-page-back" aria-label="Return navigation"><BackButton onClick={close}>Back to practice</BackButton></nav>}>
-        <PageBanner>
-          <h1 ref={activityHeading} tabIndex={-1} className="camp-library-activity-title">
-            {trainer && <LearningArt name={trainer.icon} size={24} />}
-            <span>{trainer ? trainerLabel(trainer) : "Practice"}</span>
-          </h1>
-          {trainer && <p>{trainer.desc}</p>}
-        </PageBanner>
-        <PracticeFrame illustration="none" topic={activeTrainer} layout={activeTrainer === "verb-explorer" ? "reference" : ["speed-match", "memory-match", "word-search", "crossword", "verb-puzzle", "idiom-match"].includes(activeTrainer) ? "matching" : activeTrainer === "briefe" ? "writing" : "quiz"}><Component /></PracticeFrame>
+      <PageWrapper>
+        <div className="camp-hub-v2 camp-practice-activity space-y-5">
+          <BackButton onClick={close}>Back to practice</BackButton>
+          <HubHero eyebrow={`Practice · ${(category?.label ?? "Practice").replace(/ Trainers$/, "")}`} title={trainer ? trainerLabel(trainer) : "Practice"} art={trainer?.icon ?? "Brain"}
+            description={trainer?.desc ?? ""}
+            stats={[
+              { label: "Category", value: (category?.label ?? "Practice").replace(/ Trainers$/, "") },
+              { label: "Type", value: layout === "matching" ? "Match and play" : layout === "writing" ? "Write" : layout === "reference" ? "Explore" : "Choose or type" },
+              { label: "Feedback", value: layout === "reference" ? "Tables" : "After each answer" },
+              { label: "Rounds", value: "New order each time" },
+            ]} />
+          <PracticeFrame illustration="none" topic={activeTrainer} layout={layout}><Component /></PracticeFrame>
+        </div>
       </PageWrapper>
     );
   }
