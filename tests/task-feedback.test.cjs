@@ -7,7 +7,7 @@ const task=id=>{const p=WRITING_PROMPTS.find(x=>x.id===id);return {level:p.cefr,
 
 test('2: every A1–B1 writing task has its points (from its instructions) and the language it practises',()=>{
  const tasks=WRITING_PROMPTS.filter(p=>['A1','A2','B1'].includes(p.cefr));
- assert.equal(tasks.length,46);
+ assert.equal(tasks.length,64);
  for(const p of tasks){const c=WRITING_TASK_CHECKS[p.id];assert.ok(c,'checks for '+p.id);assert.ok(c.points.length>=3&&c.focus.length>=1,p.id);
   for(const pt of c.points)assert.ok(pt.label&&pt.cues.length,p.id+' '+pt.label);}
  for(const id of Object.keys(WRITING_TASK_CHECKS))assert.ok(tasks.some(p=>p.id===id),'checks only for existing tasks: '+id);
@@ -83,16 +83,36 @@ test('3: the A2 writing batch follows the A2 Key style, with a model and why it 
  for(const p of WRITING_A2_BATCH)assert.ok(reviews.some(r=>r.id===p.id&&/Why it works:/.test(r.preview)),p.id+' in Admin reviews');
 });
 
-test('3: A2 picture stories: three original pictures each, in order, with a description, and a model that tells the story',()=>{
+test('3: picture stories: 24 tasks from A1 to B1, three real photos each, in order, described and credited, with a model that tells the story',()=>{
  const {WRITING_A2_STORIES}=require('../src/data/writing-levels-a2.ts');
- assert.equal(WRITING_A2_STORIES.length,6);
- for(const p of WRITING_A2_STORIES){
+ const {WRITING_PICTURE_STORIES}=require('../src/data/writing-picture-stories.ts');
+ const {STORY_PHOTO_CREDITS}=require('../src/data/story-photo-credits.ts');
+ const stories=[...WRITING_A2_STORIES,...WRITING_PICTURE_STORIES];
+ assert.equal(stories.length,24);
+ const RANGE={A1:[25,40],A2:[35,55],B1:[90,120]},count={A1:0,A2:0,B1:0};
+ for(const p of stories){
+  count[p.cefr]++;
   assert.equal(p.review,true,p.id);assert.ok(WRITING_PROMPTS.includes(p));assert.equal(p.pictures.length,3);
-  p.pictures.forEach((pic,i)=>{assert.match(pic.src,new RegExp(`-${i+1}\\.svg$`));const svg=fs.readFileSync('public'+pic.src,'utf8');assert.match(svg,/^<svg [^>]*role="img"/);assert.ok(svg.includes('<title>'+pic.alt+'</title>'),pic.src+' title matches the description');});
-  assert.deepEqual([p.wordCount.min,p.wordCount.max],[35,55]);
+  p.pictures.forEach((pic,i)=>{
+   assert.equal(pic.src,`/images/writing-stories/photos/${p.id}-${i+1}.jpg`);
+   const jpg=fs.readFileSync('public'+pic.src);assert.ok(jpg[0]===0xff&&jpg[1]===0xd8,pic.src+' is a JPEG');assert.ok(jpg.length<300000,pic.src+' stays small');
+   assert.ok(pic.alt.length>15,pic.src+' has a description');
+   assert.deepEqual(pic.credit,STORY_PHOTO_CREDITS[`${p.id}-${i+1}`]);assert.match(pic.credit.url,/^https:\/\/unsplash\.com\/photos\//);assert.ok(pic.credit.name);
+  });
+  assert.deepEqual([p.wordCount.min,p.wordCount.max],RANGE[p.cefr],p.id);
   const f=analyseTask(p.correction.en,task(p.id));assert.deepEqual(f.points.map(x=>x.found),[true,true,true],p.id);
+  assert.equal(f.words.status,'good',p.id+' model length');assert.ok(f.focus.every(x=>x.found.length),p.id+' model uses the language it practises');
   assert.ok(require('../src/data/plan/reviews.json').some(r=>r.id===p.id&&/Pictures: 1\. /.test(r.preview)),p.id+' in Admin reviews with its pictures');
  }
+ assert.deepEqual(count,{A1:8,A2:8,B1:8});
+ assert.equal(Object.keys(STORY_PHOTO_CREDITS).length,72);
+ assert.equal(fs.readdirSync('public/images/writing-stories').filter(f=>f.endsWith('.svg')).length,0,'the old drawings are gone');
+});
+
+test('3: picture-story photos are shown with their photographers on the writing page and in the analyzer',()=>{
+ const comp=fs.readFileSync('src/components/learn/StoryPictures.tsx','utf8');
+ assert.match(comp,/on Unsplash/);assert.match(comp,/rel="noopener noreferrer"/);
+ for(const f of ['src/app/writing/page.tsx','src/components/learn/TaskFeedbackPanel.tsx'])assert.match(fs.readFileSync(f,'utf8'),/<StoryPictures pictures=/,f);
 });
 
 test('3: the B1 writing batch follows the B1 Preliminary style: emails, articles and stories of about 100 words',()=>{

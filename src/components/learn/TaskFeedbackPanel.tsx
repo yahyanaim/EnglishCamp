@@ -12,6 +12,7 @@ import { analyseTask, countWords, type CefrLevel, type TaskFeedback } from "@/li
 import { addDraft, readTaskDrafts, saveCurrentText, saveTicks } from "@/lib/writingDrafts";
 import { useWritingDone } from "@/lib/writingProgress";
 import { useProgress } from "@/store/useProgress";
+import { StoryPictures } from "@/components/learn/StoryPictures";
 
 /** The same XP as submitting the task on the writing page. */
 const xpFor = (p: WritingPrompt) => (p.levelId === "band4-5" ? 20 : p.levelId === "band5-6" ? 30 : p.levelId === "band6-7" ? 40 : 50);
@@ -56,11 +57,7 @@ export function TaskFeedbackPanel({ prompt }: { prompt: WritingPrompt }) {
 
   return (
     <div className="camp-task-analyzer space-y-5">
-      {prompt.pictures && (
-        <ol className="camp-writing-pictures" aria-label="The three pictures of the story">
-          {prompt.pictures.map((pic, i) => <li key={pic.src}><img src={pic.src} alt={pic.alt} width={320} height={220} loading="lazy" /><span>{i + 1}</span></li>)}
-        </ol>
-      )}
+      {prompt.pictures && <StoryPictures pictures={prompt.pictures} />}
       <div className="camp-writing-panel camp-writing-instructions">
         <div className="flex items-start gap-3">
           <LearningArt name="FileText" size={20} className="w-5 h-5 text-[var(--color-text-info)] mt-0.5 shrink-0" />

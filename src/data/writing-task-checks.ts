@@ -146,34 +146,125 @@ export const WRITING_TASK_CHECKS: Record<string, TaskChecks> = {
     { label: "What you can do there", cues: ["you can", "i can", "we can", "people can", "i play", "i go", "we go", "people go", "i walk"] },
   ] },
   "a2-story-picnic": { focus: ["past-simple"], points: [
-    { label: "Picture 1: getting ready for a picnic on a sunny day", cues: ["picnic", "sunny", "sandwiches", "basket", "food", "sun"] },
-    { label: "Picture 2: the rain in the park", cues: ["rain", "rained", "raining", "clouds", "wet", "storm"] },
-    { label: "Picture 3: the picnic at home", cues: ["at home", "in the house", "living room", "on the floor", "blanket", "indoors", "inside"] },
+    { label: "Picture 1: a picnic in a field on a sunny day", cues: ["picnic", "sunny", "sandwiches", "basket", "fruit", "blanket", "field", "sun"] },
+    { label: "Picture 2: dark clouds and rain", cues: ["rain", "rained", "raining", "clouds", "wet", "storm"] },
+    { label: "Picture 3: lunch at home", cues: ["at home", "home", "in the house", "living room", "table", "indoors", "inside"] },
   ] },
   "a2-story-lost-dog": { focus: ["past-simple"], points: [
     { label: "Picture 1: the dog runs after a ball in the park", cues: ["ball", "ran after", "park", "run away", "ran away", "chased", "played"] },
-    { label: "Picture 2: a sad owner and a poster", cues: ["poster", "sad", "lost", "looked for", "searched", "worried", "cried", "put up"] },
-    { label: "Picture 3: a neighbour brings the dog back", cues: ["neighbour", "neighbor", "brought", "brought him back", "next day", "returned", "gave", "found"] },
+    { label: "Picture 2: a MISSING poster", cues: ["poster", "missing", "sad", "lost", "looked for", "searched", "worried", "cried", "put up"] },
+    { label: "Picture 3: the dog comes back and the girl hugs it", cues: ["neighbour", "neighbor", "brought", "came back", "next day", "returned", "found", "hugged", "happy"] },
   ] },
   "a2-story-cake": { focus: ["past-simple"], points: [
     { label: "Picture 1: making a birthday cake", cues: ["made a cake", "make a cake", "baked", "bake", "kitchen", "decided to make", "mixed"] },
     { label: "Picture 2: the cake burns", cues: ["burnt", "burned", "black", "smoke", "forgot"] },
-    { label: "Picture 3: a cake from the bakery and a party", cues: ["bakery", "bought", "buy", "shop", "new cake", "candles", "celebrated", "loved"] },
+    { label: "Picture 3: a chocolate cake from the bakery", cues: ["bakery", "bought", "buy", "shop", "new cake", "candles", "celebrated", "loved"] },
   ] },
   "a2-story-train": { focus: ["past-simple"], points: [
     { label: "Picture 1: running to the station", cues: ["ran to", "station", "hurry", "hurried", "eight", "o'clock"] },
     { label: "Picture 2: the train leaves", cues: ["missed", "train left", "left without", "without him", "without her", "didn't wait", "too late"] },
-    { label: "Picture 3: a taxi and meeting a friend", cues: ["taxi", "cab", "met", "met his friend", "saw his friend", "shook hands"] },
+    { label: "Picture 3: a taxi in the city", cues: ["taxi", "cab", "met", "met his friend", "saw his friend", "shook hands"] },
   ] },
   "a2-story-bike": { focus: ["past-simple"], points: [
     { label: "Picture 1: riding a bike to school", cues: ["rode", "cycled", "riding", "on her bike", "by bike"] },
     { label: "Picture 2: a flat tyre", cues: ["flat", "tyre", "tire", "pushed", "push", "puncture", "wheel", "broke", "broken", "walked"] },
-    { label: "Picture 3: late at school, the teacher reacts", cues: ["late for school", "arrived late", "teacher", "smiled", "don't worry", "sorry", "class"] },
+    { label: "Picture 3: the teacher at school", cues: ["late for school", "arrived late", "teacher", "smiled", "don't worry", "sorry", "class"] },
   ] },
   "a2-story-hat": { focus: ["past-simple"], points: [
     { label: "Picture 1: a photo on the beach on a windy day", cues: ["beach", "photo", "picture", "windy", "wind"] },
     { label: "Picture 2: the hat goes into the sea", cues: ["blew", "blew away", "flew away", "into the sea", "into the water", "fell", "wind took"] },
-    { label: "Picture 3: a boy brings the hat back", cues: ["boy", "brought", "brought it back", "gave", "returned", "child", "swam", "thanked"] },
+    { label: "Picture 3: a young man swims and brings the hat back", cues: ["boy", "man", "brought", "brought it back", "gave", "returned", "child", "swam", "thanked"] },
+  ] },
+  // Picture stories with real photos: A1 (present simple), two more A2 stories and B1 (narrative tenses).
+  "a1-story-morning": { focus: ["present-simple"], points: [
+    { label: "Picture 1: the alarm and getting up", cues: ["gets up", "wakes up", "alarm", "o'clock", "seven"] },
+    { label: "Picture 2: breakfast", cues: ["breakfast", "bread", "jam", "eats", "has"] },
+    { label: "Picture 3: the bus", cues: ["bus", "takes", "waits", "goes to"] },
+  ] },
+  "a1-story-market": { focus: ["present-simple"], points: [
+    { label: "Picture 1: the market", cues: ["market", "fruit", "vegetables", "goes"] },
+    { label: "Picture 2: buying fruit", cues: ["buys", "buy", "tomatoes", "oranges", "apples", "shop"] },
+    { label: "Picture 3: cooking at home", cues: ["cooks", "cook", "dinner", "kitchen", "soup", "lunch"] },
+  ] },
+  "a1-story-beach": { focus: ["present-simple"], points: [
+    { label: "Picture 1: the family at the beach", cues: ["beach", "sea", "sunny", "family"] },
+    { label: "Picture 2: playing in the waves", cues: ["plays", "waves", "swims", "water", "laughs"] },
+    { label: "Picture 3: an ice cream", cues: ["ice cream", "eats"] },
+  ] },
+  "a1-story-birthday": { focus: ["present-simple"], points: [
+    { label: "Picture 1: balloons for the party", cues: ["balloons", "party", "birthday"] },
+    { label: "Picture 2: a present", cues: ["present", "presents", "gift", "opens"] },
+    { label: "Picture 3: the cake and the candles", cues: ["cake", "candles", "blow", "blows"] },
+  ] },
+  "a1-story-football": { focus: ["present-simple"], points: [
+    { label: "Picture 1: playing football", cues: ["football", "plays", "match", "team", "runs"] },
+    { label: "Picture 2: a goal", cues: ["goal", "kicks", "scores"] },
+    { label: "Picture 3: the team is happy", cues: ["wins", "happy", "players", "team"] },
+  ] },
+  "a1-story-rain": { focus: ["present-simple"], points: [
+    { label: "Picture 1: walking with an umbrella", cues: ["umbrella", "walks", "rain", "raining"] },
+    { label: "Picture 2: rain on the window", cues: ["window", "rain", "raining", "watches", "looks"] },
+    { label: "Picture 3: a cup of tea", cues: ["tea", "drinks", "cup"] },
+  ] },
+  "a1-story-school": { focus: ["present-simple"], points: [
+    { label: "Picture 1: going to school", cues: ["school", "walks", "goes", "backpack", "bag"] },
+    { label: "Picture 2: in class", cues: ["class", "classroom", "teacher", "hand", "answers"] },
+    { label: "Picture 3: homework", cues: ["homework", "desk", "studies", "after school"] },
+  ] },
+  "a1-story-weekend": { focus: ["present-simple", "time-prepositions"], points: [
+    { label: "Picture 1: walking the dog", cues: ["dog", "walks", "park"] },
+    { label: "Picture 2: coffee at a café", cues: ["coffee", "café", "cafe", "friend", "drinks"] },
+    { label: "Picture 3: reading on the sofa", cues: ["reads", "book", "sofa"] },
+  ] },
+  "a2-story-kitten": { focus: ["past-simple"], points: [
+    { label: "Picture 1: a kitten in a tree", cues: ["kitten", "cat", "tree", "climbed", "couldn't come down", "stuck"] },
+    { label: "Picture 2: the firefighters and the ladder", cues: ["firefighters", "firemen", "ladder", "called", "climbed"] },
+    { label: "Picture 3: the girl holds the kitten", cues: ["held", "hugged", "smiled", "happy", "in her arms"] },
+  ] },
+  "a2-story-snow": { focus: ["past-simple"], points: [
+    { label: "Picture 1: the car stuck in the snow", cues: ["snow", "snowed", "stuck", "car", "drove"] },
+    { label: "Picture 2: clearing the snow", cues: ["shovel", "cleared", "dug", "pushed", "cold"] },
+    { label: "Picture 3: a hot drink by the fire", cues: ["fire", "hot chocolate", "drank", "tea", "warm"] },
+  ] },
+  "b1-photo-interview": { focus: ["past-simple", "past-continuous", "past-perfect"], points: [
+    { label: "Picture 1: waiting nervously", cues: ["waiting", "nervous", "shaking", "reception", "worried"] },
+    { label: "Picture 2: the interview", cues: ["interview", "manager", "questions", "shook", "hand"] },
+    { label: "Picture 3: good news on the phone", cues: ["phone", "called", "rang", "got the job", "news", "happy"] },
+  ] },
+  "b1-photo-camping": { focus: ["past-simple", "past-continuous"], points: [
+    { label: "Picture 1: the tent on the hill", cues: ["tent", "camping", "hill", "mountains", "put up"] },
+    { label: "Picture 2: the storm at night", cues: ["storm", "lightning", "thunder", "wind", "rain", "frightened", "scared"] },
+    { label: "Picture 3: the morning after", cues: ["morning", "sunrise", "sun", "clear", "beautiful"] },
+  ] },
+  "b1-photo-power-cut": { focus: ["past-simple", "past-continuous"], points: [
+    { label: "Picture 1: the lights go out and a candle", cues: ["power cut", "lights went out", "dark", "candle", "electricity"] },
+    { label: "Picture 2: playing a board game", cues: ["board game", "game", "played", "cards", "laughed"] },
+    { label: "Picture 3: the lights come back", cues: ["came back", "lights", "city", "back on"] },
+  ] },
+  "b1-photo-flight": { focus: ["past-simple", "past-continuous"], points: [
+    { label: "Picture 1: the delay at the airport", cues: ["airport", "delayed", "delay", "departure", "flight", "cancelled"] },
+    { label: "Picture 2: waiting and sleeping at the gate", cues: ["waited", "waiting", "slept", "fell asleep", "tired", "gate", "seats"] },
+    { label: "Picture 3: the plane takes off", cues: ["took off", "plane", "clouds", "window", "relieved", "finally"] },
+  ] },
+  "b1-photo-dinner": { focus: ["past-simple", "past-continuous", "past-perfect"], points: [
+    { label: "Picture 1: cooking in the kitchen", cues: ["cooking", "cooked", "kitchen", "cutting", "vegetables", "prepared"] },
+    { label: "Picture 2: the food on the table", cues: ["table", "dishes", "food", "salads", "chicken", "rice", "salty"] },
+    { label: "Picture 3: friends at dinner", cues: ["friends", "laughed", "talked", "ate", "together"] },
+  ] },
+  "b1-photo-hiking": { focus: ["past-simple", "past-continuous", "past-perfect"], points: [
+    { label: "Picture 1: walking through the forest", cues: ["forest", "path", "walked", "hiking", "climb", "trees"] },
+    { label: "Picture 2: lost, looking at a map", cues: ["map", "lost", "wrong", "didn't know", "where they were"] },
+    { label: "Picture 3: at the top", cues: ["top", "summit", "reached", "view", "proud"] },
+  ] },
+  "b1-photo-beach-clean": { focus: ["past-simple"], points: [
+    { label: "Picture 1: rubbish on the beach", cues: ["rubbish", "plastic", "bottles", "dirty", "shocked", "litter"] },
+    { label: "Picture 2: volunteers clean the beach", cues: ["volunteers", "collected", "picked up", "gloves", "bags", "cleaned", "helped"] },
+    { label: "Picture 3: a clean beach at sunset", cues: ["sunset", "clean", "proud", "evening"] },
+  ] },
+  "b1-photo-wallet": { focus: ["past-simple", "past-continuous"], points: [
+    { label: "Picture 1: finding a wallet", cues: ["wallet", "found", "saw", "picked up", "ground"] },
+    { label: "Picture 2: giving it back", cues: ["gave", "returned", "gave back", "met", "owner"] },
+    { label: "Picture 3: the owner says thank you", cues: ["thank", "grateful", "dinner", "invited", "smiled", "wife"] },
   ] },
   // Phase 3, B1 batch: B1 Preliminary emails, articles and stories.
   "b1-email-english-course": { focus: ["present-perfect", "advice"], points: [
