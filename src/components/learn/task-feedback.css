@@ -41,6 +41,9 @@
 .camp-writing-why ul { margin:0; padding-left:20px; list-style:disc; display:grid; gap:4px; font:400 14px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
 .camp-writing-pictures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; }
 .camp-writing-pictures li { position:relative; overflow:hidden; border-radius:16px; border:1px solid var(--g-rim,var(--color-border-default)); box-shadow:var(--g-card-shadow,none); background:var(--g-card,#fff); }
-.camp-writing-pictures img { display:block; width:100%; height:auto; }
+.camp-writing-story { margin:0; }
+.camp-writing-pictures img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
 .camp-writing-pictures span { position:absolute; top:8px; left:8px; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--camp-purple); color:#fff; font:800 13px/1 var(--font-display),sans-serif; }
+.camp-writing-credits { margin-top:8px; font:500 12px/1.5 var(--font-body),sans-serif; color:var(--color-text-secondary); }
+.camp-writing-credits a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
 @media (max-width:639px) { .camp-writing-pictures { grid-template-columns:1fr; } }

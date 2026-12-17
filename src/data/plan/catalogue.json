@@ -3007,6 +3007,132 @@
    "title": "Story: the party in the dark",
    "review": true,
    "min": 23
+  },
+  {
+   "id": "a1-story-morning",
+   "level": "A1",
+   "title": "Picture story: Sami’s morning",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a1-story-market",
+   "level": "A1",
+   "title": "Picture story: at the market",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a1-story-beach",
+   "level": "A1",
+   "title": "Picture story: a day at the beach",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a1-story-birthday",
+   "level": "A1",
+   "title": "Picture story: Maya’s birthday",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a1-story-football",
+   "level": "A1",
+   "title": "Picture story: the football match",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a1-story-rain",
+   "level": "A1",
+   "title": "Picture story: a rainy day",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a1-story-school",
+   "level": "A1",
+   "title": "Picture story: Adam’s school day",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a1-story-weekend",
+   "level": "A1",
+   "title": "Picture story: Sunday",
+   "review": true,
+   "min": 14
+  },
+  {
+   "id": "a2-story-kitten",
+   "level": "A2",
+   "title": "Picture story: the kitten in the tree",
+   "review": true,
+   "min": 16
+  },
+  {
+   "id": "a2-story-snow",
+   "level": "A2",
+   "title": "Picture story: the snow",
+   "review": true,
+   "min": 16
+  },
+  {
+   "id": "b1-photo-interview",
+   "level": "B1",
+   "title": "Picture story: the job interview",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-photo-camping",
+   "level": "B1",
+   "title": "Picture story: the storm",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-photo-power-cut",
+   "level": "B1",
+   "title": "Picture story: the power cut",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-photo-flight",
+   "level": "B1",
+   "title": "Picture story: the delayed flight",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-photo-dinner",
+   "level": "B1",
+   "title": "Picture story: dinner for friends",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-photo-hiking",
+   "level": "B1",
+   "title": "Picture story: the wrong path",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-photo-beach-clean",
+   "level": "B1",
+   "title": "Picture story: cleaning the beach",
+   "review": true,
+   "min": 23
+  },
+  {
+   "id": "b1-photo-wallet",
+   "level": "B1",
+   "title": "Picture story: the lost wallet",
+   "review": true,
+   "min": 23
   }
  ],
  "vocabulary": [
