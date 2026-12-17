@@ -11,6 +11,7 @@ import { PageLoading } from "@/components/ui/PageLoading";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { ExamRunner } from "@/components/final-exam/ExamRunner";
 import { ExamResult } from "@/components/final-exam/ExamResult";
+import { ExamLevels } from "@/components/final-exam/ExamLevels";
 import { examApi, type ExamReview, type ExamStatus, type PaperView } from "@/components/final-exam/types";
 import { usePlacementRecord } from "@/components/placement/usePlacementRecord";
 import { planDoneCount } from "@/lib/studyProgress";
@@ -47,7 +48,7 @@ export default function FinalExamPage() {
   // Done sessions are counted on the server (sessions of weeks that have started); until it answers, show this device's count.
   const localDone = record.schedule ? planDoneCount(record) : 0;
   const [status, setStatus] = useState<ExamStatus | null>(null), [screen, setScreen] = useState<Screen>({ kind: "home" });
-  const [error, setError] = useState(""), [notice, setNotice] = useState(""), [busy, setBusy] = useState(""), [consent, setConsent] = useState(false), [transferFor, setTransferFor] = useState("");
+  const [error, setError] = useState(""), [notice, setNotice] = useState(""), [busy, setBusy] = useState(""), [consent, setConsent] = useState(false), [transferFor, setTransferFor] = useState(""), [levelPicked, setLevelShown] = useState("");
 
   const load = useCallback(async () => { setError(""); try { setStatus(await examApi<ExamStatus>("status")); } catch (e) { setError(e instanceof Error ? e.message : "The exam is unavailable."); } }, []);
   const openAttempt = useCallback(async (id: string, result: boolean) => {
@@ -143,6 +144,7 @@ export default function FinalExamPage() {
     : canPay && status.paypal
       ? <HubContinue art="Trophy" kicker={`Unlock for US$${status.price.usd}`} title={`Your ${certLevel} certificate`} meta="Pass the exam to get it · see the certificate below" onClick={() => void pay(certLevel)} />
       : <HubContinue art="Trophy" kicker="Your goal" title={`Level ${certLevel} certificate`} meta="See the certificate you can earn" onClick={showCertificate} />;
+  const levelShown = levelPicked || certLevel;
   const sampleUrl = typeof location === "undefined" ? "https://englishcamp.example/certificate" : `${location.origin}/certificate`;
 
   return <PageWrapper><div className="camp-hub-v2 camp-fx-page space-y-6">
@@ -173,7 +175,7 @@ export default function FinalExamPage() {
         </ul>
         {canPay && <div className="camp-fx-actions">
           {status.paypal && <Button type="button" disabled={busy === "pay-" + certLevel} onClick={() => pay(certLevel)}><CreditCard size={15} aria-hidden="true" />{busy === "pay-" + certLevel ? "Opening PayPal…" : `Unlock the ${certLevel} exam for US$${status.price.usd}`}</Button>}
-          {status.transfer && <Button type="button" variant="outline" onClick={() => { setTransferFor(certLevel); requestAnimationFrame(() => document.getElementById("fx-level-" + certLevel)?.scrollIntoView({ behavior: "smooth", block: "center" })); }}><Landmark size={15} aria-hidden="true" />Bank transfer ({status.transfer.priceMad} MAD)</Button>}
+          {status.transfer && <Button type="button" variant="outline" onClick={() => { setTransferFor(certLevel); setLevelShown(certLevel); requestAnimationFrame(() => document.getElementById("fx-level-" + certLevel)?.scrollIntoView({ behavior: "smooth", block: "center" })); }}><Landmark size={15} aria-hidden="true" />Bank transfer ({status.transfer.priceMad} MAD)</Button>}
         </div>}
       </div>
       <figure className="camp-fx-cert-preview">
@@ -183,27 +185,22 @@ export default function FinalExamPage() {
       </figure>
     </section>
 
-    <section className="camp-fx-levels" aria-label="Exam levels">
-      {status.levels.map(l => {
-        if (l.upcoming) return <article key={l.level} className="camp-fx-level" data-upcoming><header><span className="camp-fx-badge">{l.level}</span><h2>{l.level} exam</h2></header><p className="camp-fx-muted">Coming soon.</p></article>;
-        const isTarget = l.level === target, open = l.adminGranted || (!!opens && opens <= now);
-        return <article key={l.level} id={"fx-level-" + l.level} className="camp-fx-level" data-target={isTarget}>
-          <header><span className="camp-fx-badge">{l.level}</span><h2>{l.title}</h2>{isTarget && <span className="camp-fx-tag">Your target</span>}</header>
-          <p className="camp-fx-muted">Same parts, question types and timing as {l.modelledOn}. About {l.minutes} minutes.</p>
-          <ul className="camp-fx-mini">{l.sections.map(s => <li key={s.id}>{s.title} · {s.minutes} min</li>)}</ul>
+    <ExamLevels levels={status.levels} target={target} selected={levelShown} onSelect={setLevelShown} price={`US$${status.price.usd}`}
+      actions={l => {
+        const open = l.adminGranted || (!!opens && opens <= now);
+        return <>
           {!l.available ? <p className="camp-fx-muted"><Lock size={14} aria-hidden="true" /> Being prepared. It opens soon.</p>
             : l.paid ? (open ? <Button type="button" onClick={() => setScreen({ kind: "intro", level: l.level })}><PlayCircle size={16} aria-hidden="true" />Start the exam</Button>
               : <p className="camp-fx-muted"><BadgeCheck size={14} aria-hidden="true" /> Paid. It opens in week 26.</p>)
             : l.transferPending ? <p className="camp-fx-muted"><Clock size={14} aria-hidden="true" /> Your receipt is being checked.</p>
             : <div className="camp-fx-actions">
-                {status.paypal && <Button type="button" disabled={busy === "pay-" + l.level} onClick={() => pay(l.level)}><CreditCard size={15} aria-hidden="true" />{busy === "pay-" + l.level ? "Opening PayPal…" : `Unlock for US$${status.price.usd}`}</Button>}
+                {status.paypal && <Button type="button" disabled={busy === "pay-" + l.level} onClick={() => pay(l.level)}><CreditCard size={15} aria-hidden="true" />{busy === "pay-" + l.level ? "Opening PayPal…" : `Unlock the ${l.level} exam`}</Button>}
                 {status.transfer && <Button type="button" variant="outline" onClick={() => setTransferFor(transferFor === l.level ? "" : l.level)}><Landmark size={15} aria-hidden="true" />Bank transfer ({status.transfer.priceMad} MAD)</Button>}
                 {!status.paypal && !status.transfer && <p className="camp-fx-muted">Payment is not open yet.</p>}
               </div>}
           {transferFor === l.level && status.transfer && <TransferForm level={l.level} status={status} onSent={() => { setTransferFor(""); setNotice("Receipt sent. Your exam unlocks when it is approved."); void load(); }} />}
-        </article>;
-      })}
-    </section>
+        </>;
+      }} />
 
     {status.attempts.some(a => a.status !== "in_progress") && <section className="camp-fx-card"><h2>Your results</h2><ul className="camp-fx-history">
       {status.attempts.filter(a => a.status !== "in_progress").map(a => <li key={a.id}><span><b>{a.level}</b> · {a.submittedAt ? day(a.submittedAt) : ""}</span><span>{a.overall ?? 0}% · {a.status === "confirmed" ? (a.passed ? (a.certificateId || !status.certificate ? "Passed" : waitingLabel(certificateProgress(status.certificate, sessionsDone).left)) : "Not passed") : "Provisional"}</span>
