@@ -18,6 +18,7 @@ const { GRAMMAR_ADVANCED } = require(path.join(root, 'src/data/grammar-reference
 const { GRAMMAR_CORE_NEW } = require(path.join(root, 'src/data/grammar-reference-core.ts'));
 const { TOPICS } = require(path.join(root, 'src/data/themen-wortschatz.ts'));
 const { topicLevel } = require(path.join(root, 'src/data/topic-levels.ts'));
+const { VOCAB_LESSONS } = require(path.join(root, 'src/data/vocabulary-lessons.ts'));
 
 const { GRAMMAR_FOUNDATIONS } = require(path.join(root, 'src/data/grammar-foundations.ts'));
 const { GRAMMAR_LIBRARY } = require(path.join(root, 'src/data/grammar-reference-library.ts'));
@@ -48,6 +49,8 @@ const MINUTES = {
   shadowing: s => mins((((s.clipEnd ?? 0) - (s.clipStart ?? 0)) || s.duration || 60) * 6 / 60 + s.lines.length + 5),
   writing: p => mins((p.wordCount.min + p.wordCount.max) / 2 / 8 + 10),
   vocabulary: t => mins(t.words.length + 5),
+  // A full lesson: the words, the scene and chunks, about a minute a practice question, and three sentences to write.
+  vocabularyLesson: l => mins(l.words.length + 4 + l.gaps.length + l.oddOneOut.length + 5 + l.useIt.length * 2),
 };
 /** A course module: its lesson, then each practice task at the course's own time plus feedback. */
 const taskMinutes = t => {
@@ -78,7 +81,7 @@ const catalogue = {
   shadowing: SHADOW_LESSONS.map(s => item(s.id, s.level, s.title, s.review, MINUTES.shadowing(s))),
   // Older writing prompts are graded in exam bands and ask for B2+ length; newer ones carry a CEFR level.
   writing: WRITING_PROMPTS.map(p => item(p.id, writingLevel(p), p.titleEn, p.review, MINUTES.writing(p))),
-  vocabulary: TOPICS.map(t => item(t.id, topicLevel(t.id), t.label, false, MINUTES.vocabulary(t))),
+  vocabulary: [...VOCAB_LESSONS.map(l => item(l.id, l.level, l.label, l.review, MINUTES.vocabularyLesson(l))), ...TOPICS.map(t => item(t.id, topicLevel(t.id), t.label, false, MINUTES.vocabulary(t)))],
 };
 const reading = READING_LESSONS.filter(l => l.status === 'review'), listening = BUNDLED_LISTENING.filter(l => l.status === 'review');
 
@@ -94,6 +97,13 @@ const reviews = [
     preview: [clip(s.focus), ...s.lines.map(l => `${l.start ?? ''}s ${clip(l.text)}`)].join('\n') })),
   ...[...GRAMMAR_CORE_NEW, ...GRAMMAR_ADVANCED].filter(l => l.review).map(l => ({ id: l.id, kind: 'grammar', level: l.level, title: l.title,
     preview: [clip(l.intro), ...l.content.map(c => `${c.title}: ${clip(c.formation)}\n  e.g. ${c.examples.map(e => clip(e.en)).join(' / ')}${c.notes ? `\n  note: ${c.notes.map(clip).join(' ')}` : ''}`)].join('\n') })),
+  ...VOCAB_LESSONS.filter(l => l.review).map(l => ({ id: l.id, kind: 'vocabulary', level: l.level, title: l.label,
+    preview: [`Can-do: ${clip(l.canDo)}`, `Scene (${clip(l.scene.title)}): ${clip(l.scene.text)}`, `Arabic: ${clip(l.scene.arabic)}`,
+      `Words (${l.words.length}):`, ...l.words.map(w => `  ${w.word} (${w.pos}): ${clip(w.definition)}. “${clip(w.example)}” · ${w.arabic}`),
+      `Collocations and chunks:`, ...l.collocations.map(c => `  ${c.phrase}: “${clip(c.example)}” · ${c.arabic}`),
+      `Gap fill:`, ...l.gaps.map((g, i) => `  ${i + 1}. ${clip(g.sentence)} → ${g.answer} (options: ${g.options.join(', ')})`),
+      `Odd one out:`, ...l.oddOneOut.map((o, i) => `  ${i + 1}. ${o.options.join(' · ')} → ${o.answer}. ${clip(o.why)}`),
+      `Plus 5 meaning questions made from the words.`, `Use it: ${l.useIt.map(clip).join(' · ')}`].join('\n') })),
   ...GRAMMAR_EXERCISES.filter(e => e.review).map(e => ({ id: e.id, kind: 'grammar', level: e.level, title: `Exercise in “${e.lesson}”: ${e.title}`,
     preview: [`${EXERCISE_ROUND} questions a round, drawn from ${e.items.length}. Options are shown in random order.`, ...e.items.map((x, i) => `${i + 1}. ${clip(x.text)} → ${x.answer} (options: ${x.options.join(', ')})\n  why: ${clip(x.why)}`)].join('\n') })),
 ];

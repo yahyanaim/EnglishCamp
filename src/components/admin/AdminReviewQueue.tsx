@@ -5,8 +5,8 @@ import {SelectField} from '@/components/ui/shadcn/select-field';
 import {AdminPagination,AdminStatus,useClientPage} from './AdminControls';
 import './membership.css';
 
-export type ReviewRow={id:string;kind:'writing'|'conversation'|'shadowing'|'grammar';level:string;title:string;source?:string;preview:string;status:'waiting'|'published'|'hidden'};
-const KIND_LABEL:Record<ReviewRow['kind'],string>={writing:'Writing task',conversation:'Conversation',shadowing:'Shadowing',grammar:'Grammar lesson'};
+export type ReviewRow={id:string;kind:'writing'|'conversation'|'shadowing'|'grammar'|'vocabulary';level:string;title:string;source?:string;preview:string;status:'waiting'|'published'|'hidden'};
+const KIND_LABEL:Record<ReviewRow['kind'],string>={writing:'Writing task',conversation:'Conversation',shadowing:'Shadowing',grammar:'Grammar lesson',vocabulary:'Vocabulary topic'};
 const STATE:Record<ReviewRow['status'],{label:string;tone:'good'|'quiet'|'warning'}>={waiting:{label:'Waiting for review',tone:'warning'},published:{label:'Approved · visible',tone:'good'},hidden:{label:'Kept hidden',tone:'quiet'}};
 
 /**
