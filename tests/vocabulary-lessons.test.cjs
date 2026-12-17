@@ -2,6 +2,7 @@ require('./register.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {VOCAB_LESSONS}=require('../src/data/vocabulary-lessons.ts');
 const {VOCAB_A1}=require('../src/data/vocabulary-a1.ts');
+const {VOCAB_A2}=require('../src/data/vocabulary-a2.ts');
 const {TOPICS}=require('../src/data/themen-wortschatz.ts');
 const {topicLevel}=require('../src/data/topic-levels.ts');
 const {PLAN_CATALOGUE}=require('../src/lib/planLinks.ts');
@@ -13,6 +14,11 @@ test('A1 vocabulary: the twelve topics of the plan, each waiting for the owner\'
  assert.deepEqual(VOCAB_A1.map(l=>l.label),['Personal information & numbers','Countries, nationalities & languages','Family & friends','Daily routine & telling the time','Food & drink','House & rooms','Places in town','Shopping & prices','Clothes & colours','Jobs','Weather & seasons','Hobbies & free time']);
  for(const l of VOCAB_A1){assert.equal(l.level,'A1');assert.equal(l.review,true,l.id);}
  const ids=[...VOCAB_LESSONS.map(l=>l.id),...TOPICS.map(t=>t.id)];assert.equal(new Set(ids).size,ids.length,'topic ids are unique');
+});
+
+test('A2 vocabulary: the sixteen A2 Key topics, each waiting for review',()=>{
+ assert.deepEqual(VOCAB_A2.map(l=>l.label),['Clothes & accessories','Communication & technology','Education','Entertainment & media','Family & relationships','Food, cooking & restaurants','Health & exercise','Hobbies & leisure','House & home','Feelings & opinions','Places: town, buildings & countryside','Services (bank, post office, repairs)','Shopping','Sport','Travel & transport','Work & jobs']);
+ for(const l of VOCAB_A2){assert.equal(l.level,'A2');assert.equal(l.review,true,l.id);}
 });
 
 test('every vocabulary lesson meets the section-4 minimum',()=>{

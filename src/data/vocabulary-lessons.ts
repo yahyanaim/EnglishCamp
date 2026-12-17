@@ -1,5 +1,6 @@
 import type { TopicCategory } from "./themen-wortschatz";
 import { VOCAB_A1 } from "./vocabulary-a1";
+import { VOCAB_A2 } from "./vocabulary-a2";
 
 /**
  * A full vocabulary lesson (cahier des charges, section 4): can-do, a scene, the words in sentences, collocations and
@@ -20,5 +21,5 @@ export type VocabLesson = TopicCategory & {
   useIt: string[];
 };
 
-export const VOCAB_LESSONS: VocabLesson[] = [...VOCAB_A1];
+export const VOCAB_LESSONS: VocabLesson[] = [...VOCAB_A1, ...VOCAB_A2];
 export const isVocabLesson = (topic: TopicCategory): topic is VocabLesson => "canDo" in topic;
