@@ -3095,6 +3095,118 @@
    "min": 37
   },
   {
+   "id": "a2-words-clothes",
+   "level": "A2",
+   "title": "Clothes & accessories",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-technology",
+   "level": "A2",
+   "title": "Communication & technology",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-education",
+   "level": "A2",
+   "title": "Education",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-media",
+   "level": "A2",
+   "title": "Entertainment & media",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-relationships",
+   "level": "A2",
+   "title": "Family & relationships",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-food",
+   "level": "A2",
+   "title": "Food, cooking & restaurants",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-health",
+   "level": "A2",
+   "title": "Health & exercise",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-leisure",
+   "level": "A2",
+   "title": "Hobbies & leisure",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-home",
+   "level": "A2",
+   "title": "House & home",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-feelings",
+   "level": "A2",
+   "title": "Feelings & opinions",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-places",
+   "level": "A2",
+   "title": "Places: town, buildings & countryside",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-services",
+   "level": "A2",
+   "title": "Services (bank, post office, repairs)",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-shopping",
+   "level": "A2",
+   "title": "Shopping",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-sport",
+   "level": "A2",
+   "title": "Sport",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-travel",
+   "level": "A2",
+   "title": "Travel & transport",
+   "review": true,
+   "min": 39
+  },
+  {
+   "id": "a2-words-work",
+   "level": "A2",
+   "title": "Work & jobs",
+   "review": true,
+   "min": 39
+  },
+  {
    "id": "science-research",
    "level": "B2",
    "title": "Science & Research",
