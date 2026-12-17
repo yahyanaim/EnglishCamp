@@ -76,7 +76,7 @@ export const WRITING_A2_BATCH: WritingPrompt[] = [
     why: ["It starts with where the neighbourhood is.", "There is / there are lists the places, and you can gives the activities.", "The last sentence gives an opinion with because."] }),
 ];
 
-/** The three pictures of an A2 Key story task (public/images/writing-stories, original EnglishCamp drawings). */
+/** A2 Key picture-story tasks: three real photos each (public/images/writing-stories/photos, credited to their photographers). */
 const STORY_INSTRUCTIONS = "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.";
 const STORY_INSTRUCTIONS_AR = "انظر إلى الصور الثلاث. اكتب القصة التي تحكيها الصور، في 35 كلمة أو أكثر.";
 const STORY_HINTS = ["Write one or two sentences for each picture, in order", "Use the past simple: went, saw, was, started", "Join ideas with then, but, so and when", "Finish with how people felt"];
@@ -89,23 +89,23 @@ const story = (p: { id: string; title: string; titleAr: string; alts: [string, s
 
 export const WRITING_A2_STORIES: WritingPrompt[] = [
   story({ id: "a2-story-picnic", title: "Picture story: the picnic", titleAr: "قصة بالصور: النزهة", tags: ["weather", "family"],
-    alts: ["A picnic basket and fruit on a blanket in a green field on a sunny morning", "Dark storm clouds over the fields", "A family eats lunch together at the table at home"],
-    model: "Last Sunday, the Alaoui family went on a picnic because it was sunny. They put fruit and sandwiches on a blanket in a field. Suddenly, dark clouds came and it started to rain, so they ran back home. Then they had lunch at the table and laughed a lot.",
-    why: ["Each picture has one sentence, in order, so the story is easy to follow.", "The verbs are in the past simple: made, arrived, started, ran, had.", "because, when, so and then join the ideas, and the last sentence says how they felt."] }),
+    alts: ["Bread, jam and fruit on a red picnic blanket in a sunny field", "Dark storm clouds over the fields", "A family eats lunch together at the table at home"],
+    model: "Last Sunday, the Alaoui family went on a picnic because it was sunny. They put bread, jam and fruit on a blanket in a field. Suddenly, dark clouds came and it started to rain, so they ran back home. Then they had lunch at the table and laughed a lot.",
+    why: ["Each picture has one sentence, in order, so the story is easy to follow.", "The verbs are in the past simple: went, put, came, started, ran, had.", "because, so and then join the ideas, and the last sentence says how they felt."] }),
   story({ id: "a2-story-lost-dog", title: "Picture story: the lost dog", titleAr: "قصة بالصور: الكلب الضائع", tags: ["animals", "neighbours"],
-    alts: ["A child walks a white dog in a park with tall trees", "A red poster on a wall that says MISSING", "A girl hugs her dog on the grass and smiles"],
+    alts: ["A child walks a white dog in a park with tall trees", "A red poster on a wall that says MISSING", "Someone in a red shirt hugs a small white dog"],
     model: "Hiba took her dog Max to the park on Saturday. He ran after a ball and he didn’t come back. Hiba was very sad, so she put up a poster. The next day, a neighbour brought Max home. Hiba hugged him. She was so happy!",
     why: ["The story starts with who, where and when: Hiba, the park, Saturday.", "Irregular past verbs are correct: took, ran, put, brought, was.", "The end shows a change of feeling: sad, then so happy."] }),
   story({ id: "a2-story-cake", title: "Picture story: the birthday cake", titleAr: "قصة بالصور: كعكة عيد الميلاد", tags: ["food", "celebrations"],
-    alts: ["Hands mix eggs and flour in a glass bowl in a kitchen", "Smoke rises from the cooker in a dark kitchen", "A chocolate cake with “Happy Birthday” written on it"],
-    model: "It was Leila’s birthday, so Rayan decided to make a cake for her. He mixed eggs, flour and sugar and put the cake in the oven, but he forgot about it. Soon there was smoke everywhere and the cake was black! He went to the bakery and bought a chocolate cake. Leila loved it.",
-    why: ["so and but show why things happened; when shows the time.", "forgot, went and bought are common irregular verbs at A2.", "The short exclamation (the cake was black!) makes the story lively."] }),
+    alts: ["Hands beat eggs in a glass bowl", "A very dark cake, almost black", "A chocolate cake with “Happy Birthday” written on it"],
+    model: "It was Leila’s birthday, so Rayan decided to make a cake for her. He mixed eggs, flour and sugar and put the cake in the oven, but he forgot about it. When he opened the oven, the cake was black! He went to the bakery and bought a chocolate cake. Leila loved it.",
+    why: ["so and but show why things happened.", "forgot, went and bought are common irregular verbs at A2.", "The short exclamation (the cake was black!) makes the story lively."] }),
   story({ id: "a2-story-train", title: "Picture story: the train", titleAr: "قصة بالصور: القطار", tags: ["travel", "time"],
-    alts: ["A man runs across a station platform next to a red train", "A train moves fast out of the station", "Taxis wait in a city street at night"],
+    alts: ["A man runs along a station platform next to a red train", "A yellow and blue train moves fast through the station", "Taxis wait in a city street at night"],
     model: "Yesterday, Karim wanted to visit his friend in Casablanca. He ran to the station at eight o’clock, but the train left without him. He was very angry. Then he took a taxi to Casablanca and met his friend there. He was happy again.",
     why: ["Yesterday sets the story in the past from the first word.", "but shows the problem: he ran, but the train left.", "Then moves the story to the last picture, and the last sentence shows how Karim felt."] }),
   story({ id: "a2-story-bike", title: "Picture story: the bike", titleAr: "قصة بالصور: الدراجة", tags: ["school", "transport"],
-    alts: ["A girl with a backpack rides her bike past a bench", "A bike wheel with a flat tyre lies on the grass", "A smiling teacher in front of a blackboard"],
+    alts: ["A young woman with a backpack sits on her bike and looks at her phone", "An old bike wheel lies on the grass", "A smiling teacher in front of a blackboard"],
     model: "On Monday morning, Salma rode her bike to school. On the way, her bike had a flat tyre, so she pushed it for twenty minutes. She arrived at school late, but her teacher smiled and said, “Don’t worry, Salma!”",
     why: ["On Monday morning and On the way tell the reader when things happen.", "so links the problem to what Salma did next.", "A short line of speech at the end shows the teacher’s reaction."] }),
   story({ id: "a2-story-hat", title: "Picture story: the hat", titleAr: "قصة بالصور: القبعة", tags: ["beach", "friends"],
