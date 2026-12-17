@@ -19,7 +19,7 @@ async function all<T>(db: LearnerDatabase, sql: string, ...values: unknown[]): P
   const row = await db.prepare(`SELECT json_group_array(json(r)) payload FROM (${sql})`).bind(...values).first<{ payload: string }>();
   return JSON.parse(row?.payload || '[]');
 }
-type ReviewKind = 'writing' | 'conversation' | 'shadowing' | 'grammar';
+type ReviewKind = 'writing' | 'conversation' | 'shadowing' | 'grammar' | 'vocabulary';
 type ReviewEntry = { id: string; kind: ReviewKind; level: string; title: string; source?: string; preview: string };
 const REVIEWS = REVIEW_INDEX as ReviewEntry[];
 /** Owner decisions on bundled lessons marked `review: true`. Missing table (before the migration) reads as no decisions. */

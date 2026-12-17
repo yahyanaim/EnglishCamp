@@ -31,3 +31,16 @@
 .camp-vocab-speaking-content [class*=font-mono]{overflow-wrap:anywhere}
 
 .camp-vocab-level-badge{display:inline-flex;align-items:center;flex:none;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;color:var(--camp-control-ink);background:var(--camp-purple-soft)}
+
+/* Full vocabulary lessons (A1–B1): can-do, scene, use it, flashcards. */
+.camp-vocab-cando { margin:0; padding:12px 16px; border-radius:16px; background:color-mix(in srgb,var(--camp-purple) 10%,transparent); border:1px solid color-mix(in srgb,var(--camp-purple) 22%,transparent); color:var(--color-text-primary); font:500 15px/1.5 var(--font-body),sans-serif; }
+.camp-vocab-cando strong { display:inline-block; margin-right:8px; font:800 11px/1.4 var(--font-body),sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--camp-purple); }
+.dark .camp-vocab-cando strong { color:#c4b5fd; }
+.camp-vocab-scene { margin:0; font:500 16px/1.7 var(--font-body),sans-serif; color:var(--color-text-primary); }
+.camp-vocab-scene-tools { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:8px; }
+.camp-vocab-use-label { display:block; font:700 14px/1.4 var(--font-body),sans-serif; color:var(--color-text-primary); margin-bottom:8px; }
+.camp-frame main.camp-content textarea.camp-vocab-use-text:not(#_) { width:100%; min-height:64px; padding:10px 12px; border-radius:12px; font:500 15px/1.5 var(--font-body),sans-serif; color:var(--color-text-primary); background:var(--g-control) !important; border:1px solid var(--g-rim) !important; resize:vertical; }
+.camp-frame main.camp-content textarea.camp-vocab-use-text:not(#_):focus-visible { outline:2px solid var(--camp-focus,var(--camp-purple)); outline-offset:2px; }
+.camp-vocab-flashcards { display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+.camp-vocab-flashcards a { font:700 14px/1.2 var(--font-body),sans-serif; color:var(--color-text-link); text-decoration:underline; text-underline-offset:3px; }
+.camp-vocab-practice { min-width:0; }

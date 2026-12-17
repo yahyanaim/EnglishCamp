@@ -30,13 +30,13 @@ test('review gate: every plan step on a waiting lesson carries a published stand
 test('review gate: the admin queue lists exactly the new lessons marked review, with their full text',()=>{
  require('child_process').execFileSync(process.execPath,['scripts/build-plan-catalogue.cjs','--check'],{stdio:'pipe'});
  const {WRITING_PROMPTS}=require('../src/data/writing.ts'),{CONVERSATIONS}=require('../src/data/conversations.ts'),{SHADOW_LESSONS}=require('../src/data/shadowing.ts'),{GRAMMAR_ADVANCED}=require('../src/data/grammar-reference-advanced.ts');
- const expected=[...WRITING_PROMPTS,...CONVERSATIONS,...SHADOW_LESSONS,...GRAMMAR_ADVANCED,...require('../src/data/grammar-reference-core.ts').GRAMMAR_CORE_NEW,...require('../src/data/grammar-exercises.ts').GRAMMAR_EXERCISES].filter(i=>i.review).map(i=>i.id).sort();
+ const expected=[...WRITING_PROMPTS,...CONVERSATIONS,...SHADOW_LESSONS,...GRAMMAR_ADVANCED,...require('../src/data/grammar-reference-core.ts').GRAMMAR_CORE_NEW,...require('../src/data/grammar-exercises.ts').GRAMMAR_EXERCISES,...require('../src/data/vocabulary-lessons.ts').VOCAB_LESSONS].filter(i=>i.review).map(i=>i.id).sort();
  assert.deepEqual(REVIEWS.map(r=>r.id).sort(),expected);
- for(const r of REVIEWS){assert.ok(['writing','conversation','shadowing','grammar'].includes(r.kind));assert.ok(r.preview.length>40,'preview text for '+r.id);}
+ for(const r of REVIEWS){assert.ok(['writing','conversation','shadowing','grammar','vocabulary'].includes(r.kind));assert.ok(r.preview.length>40,'preview text for '+r.id);}
 });
 
 test('review gate: learner pages filter through it; the API and migration exist; there is no approve-all',()=>{
- for(const f of ['src/app/writing/page.tsx','src/app/conversation/page.tsx','src/app/shadowing-english/page.tsx','src/components/learn/GrammarReference.tsx'])assert.match(fs.readFileSync(f,'utf8'),/useApproved\(\)/,f);
+ for(const f of ['src/app/writing/page.tsx','src/app/conversation/page.tsx','src/app/shadowing-english/page.tsx','src/components/learn/GrammarReference.tsx','src/app/themen-wortschatz/page.tsx'])assert.match(fs.readFileSync(f,'utf8'),/useApproved\(\)/,f);
  assert.match(fs.readFileSync('src/components/learn/GrammarReference.tsx','utf8'),/export const SECTIONS: Section\[\] = \[\n  \.\.\.GRAMMAR_EXTENSIONS/,'SECTIONS (reused by Weak areas) holds no waiting lesson');
  assert.match(fs.readFileSync('migrations/0022_content_reviews.sql','utf8'),/CREATE TABLE IF NOT EXISTS learning_content_reviews/);
  const api=fs.readFileSync('cloudflare/learningContent.ts','utf8');

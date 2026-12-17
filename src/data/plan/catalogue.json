@@ -3011,6 +3011,90 @@
  ],
  "vocabulary": [
   {
+   "id": "a1-words-personal",
+   "level": "A1",
+   "title": "Personal information & numbers",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-countries",
+   "level": "A1",
+   "title": "Countries, nationalities & languages",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-family",
+   "level": "A1",
+   "title": "Family & friends",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-routine",
+   "level": "A1",
+   "title": "Daily routine & telling the time",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-food",
+   "level": "A1",
+   "title": "Food & drink",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-house",
+   "level": "A1",
+   "title": "House & rooms",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-town",
+   "level": "A1",
+   "title": "Places in town",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-shopping",
+   "level": "A1",
+   "title": "Shopping & prices",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-clothes",
+   "level": "A1",
+   "title": "Clothes & colours",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-jobs",
+   "level": "A1",
+   "title": "Jobs",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-weather",
+   "level": "A1",
+   "title": "Weather & seasons",
+   "review": true,
+   "min": 37
+  },
+  {
+   "id": "a1-words-hobbies",
+   "level": "A1",
+   "title": "Hobbies & free time",
+   "review": true,
+   "min": 37
+  },
+  {
    "id": "science-research",
    "level": "B2",
    "title": "Science & Research",
