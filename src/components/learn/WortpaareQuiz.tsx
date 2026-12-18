@@ -16,7 +16,7 @@ export function WordPairQuiz() {
   const items = useMemo<Item[]>(() => (pair === "all" ? CONFUSED_PAIRS : CONFUSED_PAIRS.filter(p => pairKey(p) === pair)).flatMap(p => wordPairQuestions(p)), [pair]);
   return <ChoicePractice key={pair} title="Word pairs" heading="Choose the word that fits the gap" items={items} count={10} xp={5}
     above={<PracticeChips label="Word pair" value={pair} onChange={setPair} options={[{ id: "all", label: "All pairs" }, ...CONFUSED_PAIRS.map(p => ({ id: pairKey(p), label: pairKey(p) }))]} />}
-    toChoice={x => ({ text: x.example, options: [x.wordA, x.wordB], answer: x.correct === "A" ? x.wordA : x.wordB, detail: x.focus, why: meanings(x.pairKey), key: x.pairKey })}
+    toChoice={x => ({ text: x.example, options: [x.wordA, x.wordB], answer: x.correct === "A" ? x.wordA : x.wordB, why: [x.focus, meanings(x.pairKey)].filter(Boolean).join(' '), key: x.pairKey })}
     progressId={(_, item) => `word-pair-${(item.key ?? "").replace(/[^a-z']+/gi, "-")}-${item.text.toLowerCase().replace(/[^a-z]+/g, "-").slice(0, 40)}`}
     error={{ question: item => item.text, source: "word-pairs", sourceId: (_, item) => item.key ?? item.answer }} />;
 }

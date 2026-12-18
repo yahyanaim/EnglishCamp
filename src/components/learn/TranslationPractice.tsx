@@ -24,7 +24,7 @@ export function TranslationPractice({ entries, title, description, groups }: Pro
   const items = useMemo(() => { const key = direction === "ar" ? "arabic" : "english", seen = new Set<string>(); return pool.filter(item => !seen.has(item[key]) && !!seen.add(item[key])); }, [pool, direction]);
   const toChoice = (entry: TranslationEntry): ChoiceItem => {
     const q = translationQuestion(entry, pool, direction, seeded(`${direction}:${entry.english}:${entry.arabic}`));
-    return { text: q.prompt, options: q.options, answer: q.answer, accept: q.accepted, detail: entry.topic || undefined, textLang: direction, optionsLang: direction === "ar" ? "en" : "ar", key: entry.english };
+    return { text: q.prompt, options: q.options, answer: q.answer, accept: q.accepted, why: entry.topic ? `Topic: ${entry.topic}` : undefined, textLang: direction, optionsLang: direction === "ar" ? "en" : "ar", key: entry.english };
   };
   const above = <>
     <p className="camp-practice-intro">{description}</p>

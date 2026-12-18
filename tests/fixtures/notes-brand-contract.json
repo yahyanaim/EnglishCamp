@@ -253,7 +253,7 @@
     "src/lib/mockExam.ts": "196e5509f6643884e37c8052fbf96367233553e081c8172aa87eb3b93861f640",
     "src/lib/sessionProfile.ts": "9cfd1ed7fa90ada87bc4f413b53e138b62da3a4e0d9631e7549329147b95e913",
     "src/lib/streak.ts": "0ee11eab388dbbdca9b987ef036e86e3186beeedd689c7a9d836d8d4447d6977",
-    "src/lib/translationPractice.ts": "fff4a1fd7dc2c2e34b08ae83257fe513e61c1ce049a3f30aa448f9e543699a24",
+    "src/lib/translationPractice.ts": "a001548d6140bb7ba4152a10f8a6f1eb2fa44ddaadc9ec769899d978cbb560b3",
     "src/lib/useAppTranslation.ts": "a0dad8c6642545640789f2673fda7c2e5462882cc9059144c2c08b2279985e13",
     "src/lib/utils.ts": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
     "src/lib/xp.ts": "e9cc14c22fd2891ce06b5d1d6380073189612875a437f9659c64dd56da4f7a46",

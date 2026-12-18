@@ -55,7 +55,7 @@
     },
     "src/components/learn/DaKompositaUebersetzer.tsx": {
       "before": "2f2ce931beb14e4494a89ef8f6050147d3406acfbfac0bb5c2dc6d65014ccf12",
-      "after": "70d75a1a368c953873fc0e6722add99cd78d26c452d1dc055c9d2f041aa3d8c6"
+      "after": "04be580ea627363f19c07580fe7a721ed6cd688293ed3ff73738791c00d0e669"
     },
     "src/components/learn/DialogeUebersetzer.tsx": {
       "before": "a9284a4e87e0b7c611f828176418b6bc016f5fe576f714d9813973fed50eac37",
@@ -242,7 +242,7 @@
     "src/hooks/useMockExamAudio.ts": "6163bc2970615f2c1cca5fe8a83f5a96fd87395e3d2350229e480bc6791499ce",
     "src/hooks/useQuiz.ts": "3508a341ed38cacfdf875574bb8e27f6c5e3f7cdab37806871bd8af624e21001",
     "src/hooks/useStreak.ts": "e6191204cfbef0a2ffbfbf845a5c76040264f7e1d25723c4561df088b7ada3dc",
-    "src/lib/translationPractice.ts": "fff4a1fd7dc2c2e34b08ae83257fe513e61c1ce049a3f30aa448f9e543699a24",
+    "src/lib/translationPractice.ts": "a001548d6140bb7ba4152a10f8a6f1eb2fa44ddaadc9ec769899d978cbb560b3",
     "src/store/useAchievements.ts": "54e3a7f356fc89db37d65f7a615fe261bd59565646f5238086a025eba6bcce90",
     "src/store/useCustomFlashcards.ts": "cc113aae33da349060e081450299f89e0becf5e114cbc78781a9b29e3774c611",
     "src/store/useDailyChallenge.ts": "4da7874bf0886d8f4a3054a28833a8b7caaa91252dd9325d8fe821c3f289d5d1",
@@ -256,7 +256,7 @@
   "practiceLoading": {
     "src/components/learn/DaKompositaUebersetzer.tsx": {
       "before": "5494e166c50e627a1a7d86f303b984bec694b8019f36117f32997486ee52e927",
-      "after": "a4091460d79afa36cdf86cb2a6f4f9bc290ce21c541d5b034e7f58ef2cc3bb5f"
+      "after": "2ac9dc5d79aa8818b43e63699d4e63eee08b828f6ef90e201e2c723ead9136b4"
     },
     "src/components/learn/DialogeUebersetzer.tsx": {
       "before": "0818601e2c7bd5f2dc5a7a00713159e212f47dc7a1b3c50a1cb4f796c07b1029",

@@ -61,7 +61,7 @@
 .camp-frame main.camp-content .camp-dash-quick-card .camp-hub-meta { margin: 0; }
 
 /* Widgets and panels share the hub rhythm. */
-.camp-frame main.camp-content .camp-dash-training { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.camp-frame main.camp-content .camp-dash-training { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .camp-frame main.camp-content .camp-dashboard-hub .camp-course-grid { gap: 16px; }
 
 /* Achievements: glass tiles; locked ones stay muted. */

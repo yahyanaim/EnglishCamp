@@ -29,6 +29,8 @@
 .camp-frame main.camp-content .camp-lesson-exercise-options button[data-state="wrong"]:not(#_) { border-color:var(--color-error-dark,#b91c1c) !important; background:color-mix(in srgb,var(--color-error,#dc2626) 12%,transparent) !important; color:var(--color-error-dark,#b91c1c); }
 .camp-frame main.camp-content .camp-lesson-exercise-options button[data-state="other"]:not(#_) { opacity:.6; }
 .camp-lesson-exercise-feedback { min-height:1.5em; font:400 15px/1.6 var(--font-body),sans-serif; color:var(--color-text-primary); }
+/* Before an answer the feedback line is empty: it stays in place for screen readers but takes no room, so the card ends with its last control. */
+.camp-lesson-exercise > .camp-lesson-exercise-feedback:empty { min-height:0; height:0; margin-top:-14px; overflow:hidden; }
 .camp-lesson-exercise-feedback strong { font-weight:800; }
 .camp-frame main.camp-content .camp-lesson-exercise-next:not(#_) { justify-self:start; min-height:46px; padding:0 22px; border-radius:999px; font:700 15px/1 var(--font-body),sans-serif; color:#fff; background:var(--camp-purple) !important; border:1px solid color-mix(in srgb,var(--g-tint,var(--camp-purple)) 70%,#fff 30%) !important; box-shadow:var(--g-primary-shadow) !important; cursor:pointer; }
 .camp-frame main.camp-content .camp-lesson-exercise-next:not(#_):focus-visible { outline:2px solid var(--camp-focus,var(--camp-purple)); outline-offset:3px; }
