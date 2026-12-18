@@ -142,8 +142,9 @@ test('owner logout and key rotation invalidate management sessions; database fai
 test('learner quotas survive a changed IP; repeated daily rejection cannot burn the monthly pool',async()=>{
  const f=fixture();try{
   const owner=await f.admin(),[code]=await f.invite(owner),joined=await f.redeem(code.code);
-  await aiQuota(f.request('/api/pronunciation'),f.db,'pronunciation',joined.data.account.id);
-  await assert.rejects(aiQuota(f.request('/api/pronunciation','GET',undefined,{},{'CF-Connecting-IP':'192.0.2.33'}),f.db,'pronunciation',joined.data.account.id),/daily pronunciation/);
+  const one={AI_PRONUNCIATION_DAILY_PER_LEARNER:'1'};// a cap of one keeps the scenario short; the default is five a day
+  await aiQuota(f.request('/api/pronunciation'),f.db,'pronunciation',joined.data.account.id,one);
+  await assert.rejects(aiQuota(f.request('/api/pronunciation','GET',undefined,{},{'CF-Connecting-IP':'192.0.2.33'}),f.db,'pronunciation',joined.data.account.id,one),/daily pronunciation/);
   const date=new Date(),expiry=Math.floor(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1)/1000),key=await accessHash('pronunciation:invited-month:'+expiry);
   assert.equal(f.sql.prepare('SELECT used FROM cloud_ai_limits WHERE bucket=?').get(key).used,1);
  }finally{f.sql.close();}

@@ -17,7 +17,7 @@ export type AiLimitEnv={AI_COACH_DAILY_PER_LEARNER?:string;AI_PRONUNCIATION_DAIL
 /** Site-wide daily cap shared by all learners; tunable with Worker vars (bounded 10–100000), defaults unchanged. */
 export function globalDailyLimit(kind:'coach'|'pronunciation',env?:AiLimitEnv){const raw=Number(kind==='coach'?env?.AI_COACH_DAILY_GLOBAL:env?.AI_PRONUNCIATION_DAILY_GLOBAL),fallback=kind==='coach'?200:100;return Number.isInteger(raw)&&raw>=10&&raw<=100000?raw:fallback;}
 /** Per-learner daily allowance; operators can tune it with Worker vars (bounded 1–200). */
-export function learnerDailyLimit(kind:'coach'|'pronunciation',env?:AiLimitEnv){const raw=Number(kind==='coach'?env?.AI_COACH_DAILY_PER_LEARNER:env?.AI_PRONUNCIATION_DAILY_PER_LEARNER),fallback=kind==='pronunciation'?1:20;return Number.isInteger(raw)&&raw>=1&&raw<=200?raw:fallback;}
+export function learnerDailyLimit(kind:'coach'|'pronunciation',env?:AiLimitEnv){const raw=Number(kind==='coach'?env?.AI_COACH_DAILY_PER_LEARNER:env?.AI_PRONUNCIATION_DAILY_PER_LEARNER),fallback=kind==='pronunciation'?5:20;return Number.isInteger(raw)&&raw>=1&&raw<=200?raw:fallback;}
 const learnerBucket=(kind:string,learnerId:string,expiry:number)=>digest(`${kind}:learner:${learnerId}:${expiry}`);
 /** Read-only: how much of today's personal allowance remains. Never consumes a use. */
 export async function aiAllowance(db:LearnerDatabase,kind:'coach'|'pronunciation',learnerId:string,env?:AiLimitEnv){
