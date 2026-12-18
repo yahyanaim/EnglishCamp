@@ -44,7 +44,7 @@ export function ExamLevels({ levels, target, selected, onSelect, price, actions 
         </div>
         <ul className="camp-fx-offer" aria-label="What every exam includes">
           <li><LearningArt name="spark" size={26} /><span><b>{price}</b>per exam</span></li>
-          <li><LearningArt name="flag" size={26} /><span><b>1</b>attempt</span></li>
+          <li><LearningArt name="flag" size={26} /><span><b>2 attempts</b>if you need a retake</span></li>
           <li><LearningArt name="trophy" size={26} /><span><b>Certificate</b>included</span></li>
         </ul>
       </header>
@@ -52,13 +52,13 @@ export function ExamLevels({ levels, target, selected, onSelect, price, actions 
       <div className="camp-fx-ladder" role="tablist" aria-label="CEFR level">
         {levels.map((l, i) => {
           const on = i === index, open = !l.upcoming ? l : null;
-          const state = !open ? "Coming soon" : open.paid ? "Unlocked" : !open.available ? "Being prepared" : l.level === target ? "Your target" : "";
+          const state = !open ? "Coming soon" : open.paid ? "Unlocked" : open.retake ? "Second attempt ready" : !open.available ? "Being prepared" : l.level === target ? "Your target" : "";
           return (
             <button key={l.level} ref={el => { tabs.current[i] = el; }} type="button" role="tab" id={`fx-tab-${l.level}`}
               aria-selected={on} aria-controls="fx-level-panel" tabIndex={on ? 0 : -1}
-              className="camp-fx-step" data-target={l.level === target} data-paid={!!open?.paid} data-soon={!open || !open.available}
+              className="camp-fx-step" data-target={l.level === target} data-paid={!!(open?.paid || open?.retake)} data-soon={!open || !open.available}
               onClick={() => onSelect(l.level)} onKeyDown={move}>
-              <span className="camp-fx-step-dot" aria-hidden="true">{open?.paid ? <Check size={14} /> : !open || !open.available ? <Lock size={12} /> : l.level === target ? <Target size={14} /> : null}</span>
+              <span className="camp-fx-step-dot" aria-hidden="true">{open?.paid || open?.retake ? <Check size={14} /> : !open || !open.available ? <Lock size={12} /> : l.level === target ? <Target size={14} /> : null}</span>
               <span className="camp-fx-step-code">{l.level}</span>
               {l.level === target ? <span className="camp-fx-step-flag">Your target</span> : <span className="camp-fx-step-name">{levelTitle(l.level)}</span>}
               {state && state !== "Your target" && <span className="sr-only">, {state}</span>}
@@ -97,16 +97,16 @@ function LevelDetail({ level, isTarget, price, actions }: { level: OpenLevel; is
 
         <figure className="camp-fx-timeline">
           <figcaption>The exam, part by part</figcaption>
-          <span className="camp-fx-bar" aria-hidden="true">
+          <span className="camp-fx-scale" aria-hidden="true">
             {level.sections.map(s => <span key={s.id} data-tone={SKILL[s.id]?.tone} style={{ flexGrow: s.minutes }} />)}
           </span>
           <ol className="camp-fx-parts">
             {level.sections.map((s, i) => {
               return (
                 <li key={s.id} data-tone={SKILL[s.id]?.tone}>
-                  <span className="camp-fx-part-icon"><LearningArt name={SKILL[s.id]?.art ?? "book"} size={30} /></span>
-                  <span className="camp-fx-part-name"><small>Part {i + 1}</small>{s.title}</span>
-                  <span className="camp-fx-part-time"><span><b>{s.minutes}</b> min</span><small>{Math.round((s.minutes / total) * 100)}%</small></span>
+                  <span className="camp-fx-part-top"><span className="camp-fx-part-icon"><LearningArt name={SKILL[s.id]?.art ?? "book"} size={28} /></span><small>Part {i + 1}</small></span>
+                  <span className="camp-fx-part-name">{s.title}</span>
+                  <span className="camp-fx-part-time"><b>{s.minutes}</b> min <small>· {Math.round((s.minutes / total) * 100)}%</small></span>
                 </li>
               );
             })}
@@ -115,8 +115,9 @@ function LevelDetail({ level, isTarget, price, actions }: { level: OpenLevel; is
       </div>
 
       <aside className="camp-fx-buy" aria-label={`${level.level} exam: price and access`}>
-        <p className="camp-fx-price"><b>{price}</b><span>one attempt</span></p>
+        <p className="camp-fx-price"><b>{price}</b><span>one payment, two attempts</span></p>
         <ul className="camp-fx-includes">
+          <li><LearningArt name="flag" size={28} />A free second attempt, with a different paper, if you do not pass</li>
           <li><LearningArt name="review" size={28} />Every part scored, with a result for each section</li>
           <li><LearningArt name="mic" size={28} />Writing and speaking assessed automatically</li>
           <li><LearningArt name="trophy" size={28} />A certificate with an ID and a QR code when you pass</li>

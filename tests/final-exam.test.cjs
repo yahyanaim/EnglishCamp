@@ -270,3 +270,35 @@ test('C1 Form A v2: learners keep the approved v1 until v2 is approved, and v1 a
  assert.equal((await decide(v2)).status,200);
  assert.equal((await take(2))[1],v2.id+'@2');
 });
+
+test('one payment gives two attempts: the second only when the first is over and not passed, then a new payment',async()=>{
+ const {EXAM_FORMS}=require('../cloudflare/exams/index.ts');
+ const f=fixture();
+ const{id,cookie}=await f.learner();const c=await owner(f);
+ for(const p of EXAM_FORMS.A1)await admin(f,'exam-paper-decide',{paperId:p.id,version:p.version,action:'approve'},c);
+ f.sql.prepare("INSERT INTO cloud_exam_unlocks(id,learner_id,level,method,status,created_at,paid_at) VALUES('u-pay',?,'A1','admin','paid',unixepoch(),unixepoch())").run(id);
+ const level=async()=>(await(await exam(f,'status',undefined,cookie)).json()).levels.find(l=>l.level==='A1');
+ const first=(await(await exam(f,'start',{level:'A1'},cookie)).json()).attemptId;assert.ok(first);
+ assert.equal((await level()).retake,false,'no retake while the first attempt is running');
+ assert.equal((await exam(f,'start',{level:'A1'},cookie)).status,409,'one attempt at a time');
+ // A pass gives no retake.
+ f.sql.prepare("UPDATE cloud_exam_attempts SET status='submitted',submitted_at=unixepoch(),passed=1 WHERE id=?").run(first);
+ assert.equal((await level()).retake,false);assert.equal((await exam(f,'start',{level:'A1'},cookie)).status,402,'passed: a new exam needs a new payment');
+ // Not passed: the second attempt is ready, paying again is refused, and it uses the other paper.
+ f.sql.prepare("UPDATE cloud_exam_attempts SET passed=0 WHERE id=?").run(first);
+ assert.equal((await level()).retake,true);
+ assert.equal((await exam(f,'checkout',{level:'A1'},cookie)).status,409,'the payment already includes the retake');
+ const second=(await(await exam(f,'start',{level:'A1'},cookie)).json()).attemptId;assert.ok(second);
+ const rows=f.sql.prepare('SELECT paper_id p,unlock_id u FROM cloud_exam_attempts WHERE learner_id=? ORDER BY started_at').all(id);
+ assert.notEqual(rows[0].p,rows[1].p,'a different paper');
+ assert.equal(f.sql.prepare('SELECT reference r FROM cloud_exam_unlocks WHERE id=?').get(rows[1].u).r,'retake:u-pay');
+ // The retake gives no third attempt, and the owner's paid count does not count it as a payment.
+ f.sql.prepare("UPDATE cloud_exam_attempts SET status='confirmed',submitted_at=unixepoch(),passed=0 WHERE id=?").run(second);
+ assert.equal((await level()).retake,false);assert.equal((await exam(f,'start',{level:'A1'},cookie)).status,402);
+ const stats=(await(await admin(f,'exams',undefined,c)).json()).unlocks;assert.equal(stats.paid,1);assert.equal(stats.retakes,1);
+ // Time running out without a submission counts as not passed.
+ f.sql.prepare("INSERT INTO cloud_exam_unlocks(id,learner_id,level,method,status,created_at,paid_at) VALUES('u-pay2',?,'A1','admin','paid',unixepoch(),unixepoch())").run(id);
+ const third=(await(await exam(f,'start',{level:'A1'},cookie)).json()).attemptId;
+ f.sql.prepare("UPDATE cloud_exam_attempts SET deadline=unixepoch()-120 WHERE id=?").run(third);
+ assert.equal((await level()).retake,true,'time ran out');
+});
