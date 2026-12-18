@@ -122,7 +122,7 @@ export default function FinalExamPage() {
           <li>The exam takes about {level.minutes} minutes. Each section has its own timer; when you finish a section you cannot go back.</li>
           <li>You hear each listening recording twice. Use headphones in a quiet room.</li>
           <li>Your answers are saved as you go. If you lose your connection, open this page again to continue.</li>
-          <li>One payment gives two attempts: if you do not pass the first, the second is included.</li>
+          <li>One payment gives two attempts: if your first result is confirmed as not a pass, the second is included.</li>
         </ul>
         <label className="camp-fx-consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /><span>I agree that my writing and my speaking recordings are sent to OpenAI for automatic assessment. Without this, writing and speaking cannot be scored and the exam cannot be passed.</span></label>
         {error && <p className="camp-fx-error" role="alert">{error}</p>}
@@ -193,6 +193,7 @@ export default function FinalExamPage() {
             : l.paid || l.retake ? (open ? <Button type="button" onClick={() => setScreen({ kind: "intro", level: l.level })}><PlayCircle size={16} aria-hidden="true" />{l.retake && !l.paid ? "Start your second attempt" : "Start the exam"}</Button>
               : <p className="camp-fx-muted"><BadgeCheck size={14} aria-hidden="true" /> Paid. It opens in week 26.</p>)
             : l.transferPending ? <p className="camp-fx-muted"><Clock size={14} aria-hidden="true" /> Your receipt is being checked.</p>
+            : l.retakeAfterReview ? <p className="camp-fx-muted"><Clock size={14} aria-hidden="true" /> Your result is being checked. If it is not a pass, your free second attempt opens here.</p>
             : <div className="camp-fx-actions">
                 {status.paypal && <Button type="button" disabled={busy === "pay-" + l.level} onClick={() => pay(l.level)}><CreditCard size={15} aria-hidden="true" />{busy === "pay-" + l.level ? "Opening PayPal…" : `Unlock the ${l.level} exam`}</Button>}
                 {status.transfer && <Button type="button" variant="outline" onClick={() => setTransferFor(transferFor === l.level ? "" : l.level)}><Landmark size={15} aria-hidden="true" />Bank transfer ({status.transfer.priceMad} MAD)</Button>}

@@ -16,7 +16,7 @@ export type PublicPaper = { id: string; level: string; version: number; title: s
 
 export type ExamLevelStatus =
   | { level: string; upcoming: true }
-  | { level: string; upcoming?: false; title: string; modelledOn: string; minutes: number; sections: { id: SectionId; title: string; minutes: number }[]; available: boolean; paid: boolean; retake?: boolean; adminGranted: boolean; transferPending: boolean };
+  | { level: string; upcoming?: false; title: string; modelledOn: string; minutes: number; sections: { id: SectionId; title: string; minutes: number }[]; available: boolean; paid: boolean; retake?: boolean; retakeAfterReview?: boolean; adminGranted: boolean; transferPending: boolean };
 export type ExamAttemptSummary = { id: string; level: string; status: 'in_progress' | 'submitted' | 'confirmed'; startedAt: number; deadline: number; submittedAt: number | null; passed: number | null; certificateId: string | null; sessionsDone?: number | null; overall: number | null };
 export type ExamStatus = {
   plan: { kind: string; startingLevel: string; target: string; startDate: string; examOpensAt: number | null } | null;
