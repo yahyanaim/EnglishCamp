@@ -3,28 +3,30 @@ import { ChoicePractice } from "@/components/learn/ChoicePractice";
 
 type Item = { clue: string; correct: string; options: string[]; explanation: string };
 
+// The clue is a meaning, never the two parts: the learner chooses between real compound nouns that share a part,
+// so they have to know the word, not just join two words (spec section 16).
 const ITEMS: Item[] = [
-  { clue: "tooth + brush = ?", correct: "toothbrush", options: ["toothbrush", "brushtooth", "teethbrush", "toothbrushy"], explanation: "tooth + brush → toothbrush (object for cleaning teeth)" },
-  { clue: "birth + day = ?", correct: "birthday", options: ["birthday", "daybirth", "birthsday", "birthdate"], explanation: "birth + day → birthday (anniversary of birth)" },
-  { clue: "rain + bow = ?", correct: "rainbow", options: ["rainbow", "bowrain", "rainbows", "rainybow"], explanation: "rain + bow → rainbow (weather phenomenon)" },
-  { clue: "sun + flower = ?", correct: "sunflower", options: ["sunflower", "flowersun", "sunflowery", "sunflour"], explanation: "sun + flower → sunflower (tall yellow flower)" },
-  { clue: "bed + room = ?", correct: "bedroom", options: ["bedroom", "roombed", "bedrooms", "bedchamber"], explanation: "bed + room → bedroom (room for sleeping)" },
-  { clue: "book + shelf = ?", correct: "bookshelf", options: ["bookshelf", "shelfbook", "bookshelves", "bookself"], explanation: "book + shelf → bookshelf (furniture for books)" },
-  { clue: "foot + ball = ?", correct: "football", options: ["football", "ballfoot", "footballer", "footedball"], explanation: "foot + ball → football (sport/game)" },
-  { clue: "fire + place = ?", correct: "fireplace", options: ["fireplace", "placefire", "firepit", "firering"], explanation: "fire + place → fireplace (structure for fire)" },
-  { clue: "class + room = ?", correct: "classroom", options: ["classroom", "roomclass", "classrooms", "classyroom"], explanation: "class + room → classroom (room for lessons)" },
-  { clue: "door + bell = ?", correct: "doorbell", options: ["doorbell", "belldoor", "doorbells", "doorbel"], explanation: "door + bell → doorbell (signals visitors)" },
-  { clue: "hair + cut = ?", correct: "haircut", options: ["haircut", "cuthair", "haircuts", "haircutter"], explanation: "hair + cut → haircut (styling hair)" },
-  { clue: "home + work = ?", correct: "homework", options: ["homework", "workhome", "schoolwork", "homeworks"], explanation: "home + work → homework (school assignments)" },
-  { clue: "air + port = ?", correct: "airport", options: ["airport", "portair", "airplane", "airfield"], explanation: "air + port → airport (place for planes)" },
-  { clue: "moon + light = ?", correct: "moonlight", options: ["moonlight", "lightmoon", "moonlite", "moonbeam"], explanation: "moon + light → moonlight (light from the moon)" },
-  { clue: "note + book = ?", correct: "notebook", options: ["notebook", "booknote", "notepaper", "notebooks"], explanation: "note + book → notebook (paper for writing)" },
+  { clue: "A small thing with a handle that you use to clean your mouth.", correct: "toothbrush", options: ["toothbrush", "hairbrush", "toothpaste", "paintbrush"], explanation: "tooth + brush → toothbrush." },
+  { clue: "The date you celebrate every year with a cake and presents.", correct: "birthday", options: ["birthday", "birthplace", "weekday", "daylight"], explanation: "birth + day → birthday." },
+  { clue: "An arc of colours in the sky.", correct: "rainbow", options: ["rainbow", "raincoat", "rainfall", "sunlight"], explanation: "rain + bow → rainbow." },
+  { clue: "A tall plant with big yellow petals; people eat its seeds as a snack.", correct: "sunflower", options: ["sunflower", "sunshine", "wildflower", "sunglasses"], explanation: "sun + flower → sunflower." },
+  { clue: "The room where you sleep.", correct: "bedroom", options: ["bedroom", "bathroom", "bedtime", "classroom"], explanation: "bed + room → bedroom." },
+  { clue: "A board on the wall where you keep your books.", correct: "bookshelf", options: ["bookshelf", "bookshop", "notebook", "bookmark"], explanation: "book + shelf → bookshelf." },
+  { clue: "A game where two teams of eleven players try to score goals.", correct: "football", options: ["football", "footprint", "basketball", "footstep"], explanation: "foot + ball → football." },
+  { clue: "The open space in a living-room wall where you burn wood to keep warm.", correct: "fireplace", options: ["fireplace", "fireworks", "firefighter", "workplace"], explanation: "fire + place → fireplace." },
+  { clue: "The room where pupils have their lessons.", correct: "classroom", options: ["classroom", "bedroom", "classmate", "bathroom"], explanation: "class + room → classroom." },
+  { clue: "You press it so the people inside know you are at the door.", correct: "doorbell", options: ["doorbell", "doorway", "doormat", "doorstep"], explanation: "door + bell → doorbell." },
+  { clue: "What you get at the barber's when your hair is too long.", correct: "haircut", options: ["haircut", "hairbrush", "hairdresser", "shortcut"], explanation: "hair + cut → haircut." },
+  { clue: "Exercises your teacher tells you to finish before the next lesson.", correct: "homework", options: ["homework", "housework", "homesick", "teamwork"], explanation: "home + work → homework. Housework is cleaning and cooking at home." },
+  { clue: "The place where planes take off and land.", correct: "airport", options: ["airport", "airline", "aircraft", "seaport"], explanation: "air + port → airport." },
+  { clue: "The soft, pale glow that lets you see outside on a clear night.", correct: "moonlight", options: ["moonlight", "sunlight", "honeymoon", "daylight"], explanation: "moon + light → moonlight." },
+  { clue: "A small pad of lined paper where you write things down in class.", correct: "notebook", options: ["notebook", "textbook", "bookshelf", "noticeboard"], explanation: "note + book → notebook. A textbook teaches a subject." },
 ];
 
 const toChoice = (x: (typeof ITEMS)[number]) => ({ text: x.clue, options: x.options, answer: x.correct, why: x.explanation });
 
 /** Compound nouns: the shared liquid-glass practice screen; questions, progress ids and the mistake log are unchanged. */
 export function CompoundNounTrainer() {
-  return <ChoicePractice title="Compound nouns" instruction="Choose the compound noun that matches the clue" items={ITEMS} toChoice={toChoice} count={12} xp={10}
+  return <ChoicePractice title="Compound nouns" instruction="Choose the compound noun that matches the meaning" items={ITEMS} toChoice={toChoice} count={12} xp={10}
     progressId={i => `compound-${i}`} error={{ question: x => `Compound noun: "${x.text}"`, source: "compound", sourceId: i => `compound-${i}` }} />;
 }

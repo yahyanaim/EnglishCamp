@@ -146,7 +146,7 @@ const CATEGORIES: { id: string; label: string; trainers: { id: TrainerId; label:
       { id: "separable-verbs", label: "Phrasal Verbs", desc: "Verb + particle combinations", icon: "🔀" },
       { id: "reflexive-verbs", label: "Reflexive Verbs", desc: "myself, yourself, himself, etc.", icon: "🔁" },
       { id: "da-compounds", label: "Pronominal Adverbs", desc: "thereof, thereto, thereby, etc.", icon: "🔗" },
-      { id: "compound-nouns", label: "Compound Nouns", desc: "Build compound words from two nouns", icon: "🏗️" },
+      { id: "compound-nouns", label: "Compound Nouns", desc: "Choose the compound noun that matches a meaning", icon: "🏗️" },
       { id: "false-friends", label: "False Friends", desc: "Words that look similar but differ in meaning", icon: "⚠️" },
       { id: "collocations", label: "Collocations", desc: "Common verb-noun pairings", icon: "🔗" },
       { id: "idioms", label: "Idioms", desc: "Common English idioms and their meanings", icon: "💬" },

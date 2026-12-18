@@ -543,7 +543,7 @@
     },
     "src/components/learn/CompoundNounTrainer.tsx": {
       "before": "357975ab95eeba3663b439ee32f503442786b8c18d221ac76aae7f3224ef71c0",
-      "after": "9eb612cc022ac0cdf0562b0735d9a61ea12f8391317a047d57c9f5a98601889d"
+      "after": "fa656e214a5d74a1f2395f6ac4b3c8b39748afe8526e0ebe33d7b87c424c638f"
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "d4143c5a4438848b091dde6490aa656020b218d2cd5b5eb40c98907b362e43c0",
@@ -635,7 +635,7 @@
     },
     "src/components/learn/KonjunktivIITrainer.tsx": {
       "before": "e6fbf963c2a52f264a17e3f7642a1f0dc231bec440f597963cdf9c5b3b2d3045",
-      "after": "6450ed33656557216c348d85231e6683641e59785c7d6f22be22c112e675ace2"
+      "after": "a62d579ad09a4424b1280c0cc7317e8ee0e5b9cbceb2a88f76d14f1b65d23ce0"
     },
     "src/components/learn/Korrekturlesen.tsx": {
       "before": "9724bd3970b6372c41a40da97befefa4c9a192819e9314d280e9972cdce2b222",
@@ -775,7 +775,7 @@
     },
     "src/components/learn/TranslationPractice.tsx": {
       "before": "6ac248cce0986b9b2ea3b22829fb3d0476a23bf9d7593364527895dd4793a5cb",
-      "after": "11c864cb97952833e5735ef17cb451359f5e8d918cb6d8f8e409774d8c05de67"
+      "after": "84845812632d73c647cd3ac22e13e4c7dfb6688f2c1574b27a5071b435e4fc3f"
     },
     "src/components/learn/TwoWayPrepositionsTrainer.tsx": {
       "before": "0bf367f0056e95c65657386dcd9c14a49aad9e1bf3233c06bbbe94f78f9a9030",
@@ -992,7 +992,7 @@
     },
     "src/app/placement-test/page.tsx": {
       "before": "8932b1d529e1067667eb86683836d9d409e4b28ae24fdfb5bda05aa64142fa14",
-      "after": "06596aed45f8bcd44104fd78a5295fdc1d68c1dc1008bbde78b4351a8b793df7"
+      "after": "18a495daab5648f628af0984b7e17115d86f5bc0a563e5279560f1e195e2d846"
     },
     "src/app/placement.css": {
       "before": "5afdc905aef2594805870384cc05019ea6f76e6a4be9af0ea0c688c21790be61",
@@ -1202,7 +1202,7 @@
     },
     "src/components/learn/CompoundNounTrainer.tsx": {
       "before": "1ea0e36ab3ea6de735572dc63e6774897fef1bb7d9c4af78b0a139b476b56970",
-      "after": "5686a65e4005f4698c3f57c53af727dfc5c6e24da7d0a68af17655bccdd558f4"
+      "after": "fac1d1e06a3237964e21a2c875a4be3996f9c66865d1edadb6fffb5bc3081ada"
     },
     "src/components/learn/ConjugationTrainer.tsx": {
       "before": "a8f910f77ca6ffa5cedbbe98bdb36c3bbf3ec5e64a95ca983a6cec18f5acd3e0",
@@ -1294,7 +1294,7 @@
     },
     "src/components/learn/KonjunktivIITrainer.tsx": {
       "before": "25be4240af6bcb81dfb97741b9aa337e7bf0c45693cb6316540b605328a6614f",
-      "after": "ce1bee3044a11344721d6b2d5a3163d729bccab0edf9419c76e8f3a08317da29"
+      "after": "a5d0bb9624abece926c56f8ee64eb2a0ad80024502f85ebc9de563ca14cc10f4"
     },
     "src/components/learn/Korrekturlesen.tsx": {
       "before": "2540ed06e80a1574984b85f23ce39ebbbe35564d9719df41408bb2ea7b562b41",
@@ -1623,7 +1623,7 @@
     "src/lib/lessonNotes.ts": "a2ffa537a5237d20d06823a8c1d440274ce4f1eca7d202cfe5b1255165094601",
     "src/lib/mockExam.ts": "196e5509f6643884e37c8052fbf96367233553e081c8172aa87eb3b93861f640",
     "src/lib/streak.ts": "0ee11eab388dbbdca9b987ef036e86e3186beeedd689c7a9d836d8d4447d6977",
-    "src/lib/translationPractice.ts": "fff4a1fd7dc2c2e34b08ae83257fe513e61c1ce049a3f30aa448f9e543699a24",
+    "src/lib/translationPractice.ts": "a001548d6140bb7ba4152a10f8a6f1eb2fa44ddaadc9ec769899d978cbb560b3",
     "src/lib/useAppTranslation.ts": "a0dad8c6642545640789f2673fda7c2e5462882cc9059144c2c08b2279985e13",
     "src/lib/utils.ts": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
     "src/lib/xp.ts": "e9cc14c22fd2891ce06b5d1d6380073189612875a437f9659c64dd56da4f7a46"
@@ -1631,7 +1631,7 @@
   "fontSetup": "d864b2a30b2a6c31d500c68c0ef1ef698e76ed623558a6964647d923f041fdca",
   "practiceCatalogue": {
     "before": "82b1d90f269b581479ed2f366e8a0a62398a19d44975f08faab17fa1934afc7c",
-    "after": "0d449f22d5c4356e07d8e23597df5841827e14c38dea29a76a350b5552a532dd"
+    "after": "b1679115a9a9ad52bd28f19b004358c2fdf9ccd0bd90bbca332d658115136ff5"
   },
   "fontSetupBeforeLocalFiles": "aeed29b7ba90cc97ff2b5d6ca48b9185379860ee0e003f8b53400f20a8a7e3df",
   "notes": [
