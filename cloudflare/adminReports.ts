@@ -1,5 +1,7 @@
 import {examSettings} from './finalExam';
 import {BURST_LIMITS} from './usageLimits';
+import {withUsageOverrides} from './usageSettings';
+import {learnerDailyLimit} from './aiShared';
 import {MEMBERSHIP_OFFER} from './paypal';
 import {emailConfigured,invitationProvider} from './invitationDelivery';
 import {billingConfigured,billingEnabled,membership,trialDays} from './membership';
@@ -28,20 +30,22 @@ export async function refreshSummaries(db:LearnerDatabase){
  if(pending.length)await db.batch(pending.map((p:any)=>db.prepare('INSERT INTO cloud_admin_summaries(learner_id,revision,summary_json,refreshed_at) VALUES(?,?,?,?) ON CONFLICT(learner_id) DO UPDATE SET revision=excluded.revision,summary_json=excluded.summary_json,refreshed_at=excluded.refreshed_at WHERE excluded.revision>=cloud_admin_summaries.revision').bind(p.id,p.revision,JSON.stringify(summarize(p.progress,p.badges,p.xp)),new Date().toISOString())));
  return await db.prepare('SELECT COUNT(*) pending FROM cloud_progress p LEFT JOIN cloud_admin_summaries s ON s.learner_id=p.learner_id WHERE s.revision IS NULL OR s.revision<>p.revision').first<{pending:number}>();
 }
-async function invitationSettings(db:LearnerDatabase){
+/** Practice limits as learners get them now: owner-saved caps over Worker variables over built-in defaults. */
+async function invitationSettings(db:LearnerDatabase,env?:LearnerEnv){
+ const limitEnv=await withUsageOverrides(db,env as Record<string,string|undefined>|undefined);
  const counts=await db.prepare(`SELECT COUNT(*) total,
   COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NULL AND expires_at>unixepoch()),0) ready,
   COALESCE(SUM(redeemed_at IS NOT NULL),0) used,
   COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NOT NULL),0) revoked,
   COALESCE(SUM(redeemed_at IS NULL AND revoked_at IS NULL AND expires_at<=unixepoch()),0) expired FROM cloud_invitations`).first();
  return{accepting:(await db.prepare('SELECT accepting FROM cloud_invitation_settings WHERE id=1').first<{accepting:number}>())?.accepting===1,counts,
-  limits:{batch:20,readyCodes:100,expiryDays:[1,7,14,30],pronunciationDaily:1,pronunciationMonthlyTotal:500,coachDaily:20,coachPerMinute:BURST_LIMITS.coach[0].limit,speechPerMinute:BURST_LIMITS.speech[0].limit,placementDaily:BURST_LIMITS['placement-writing'][1].limit,sessionHours:8}};
+  limits:{batch:20,readyCodes:100,expiryDays:[1,7,14,30],pronunciationDaily:learnerDailyLimit('pronunciation',limitEnv),pronunciationMonthlyTotal:500,coachDaily:learnerDailyLimit('coach',limitEnv),coachPerMinute:BURST_LIMITS.coach[0].limit,speechPerMinute:BURST_LIMITS.speech[0].limit,placementDaily:BURST_LIMITS['placement-writing'][1].limit,sessionHours:8}};
 }
 export async function adminReport(action:string,url:URL,env:LearnerEnv){
  const db=env.LEARNERS_DB!;
  if(action==='catalogue')return{courses:coverage,mocks,assets,achievements:ACHIEVEMENTS.map(({id,title,description,category})=>({id,title,description,category}))};
  if(action==='infrastructure')return infrastructureReport(env);
- if(action==='settings')return{...await invitationSettings(db),transfersPending:await db.prepare("SELECT COUNT(*) total FROM cloud_transfer_requests WHERE status='pending'").first<{total:number}>().then(r=>r?.total||0,()=>0),environment:(env as LearnerEnv&{ENGLISHCAMP_ENVIRONMENT?:string}).ENGLISHCAMP_ENVIRONMENT==='staging'?'staging':'production',invitationRequired:env.INVITATION_REQUIRED==='true',emailConfigured:emailConfigured(env),emailProvider:invitationProvider(env),billing:{configured:billingConfigured(env),enabled:billingEnabled(env),sandbox:env.PAYPAL_ENV==='sandbox',trialDays:trialDays(env),priceUSD:MEMBERSHIP_OFFER.price,periodMonths:MEMBERSHIP_OFFER.months,currency:'USD'},invitationRequests:await db.prepare("SELECT COUNT(*) pending FROM cloud_invitation_requests WHERE status IN ('pending','processing')").first(),profile:await db.prepare('SELECT display_name displayName,role_title roleTitle FROM cloud_admin_profile WHERE id=1').first()};
+ if(action==='settings')return{...await invitationSettings(db,env),transfersPending:await db.prepare("SELECT COUNT(*) total FROM cloud_transfer_requests WHERE status='pending'").first<{total:number}>().then(r=>r?.total||0,()=>0),environment:(env as LearnerEnv&{ENGLISHCAMP_ENVIRONMENT?:string}).ENGLISHCAMP_ENVIRONMENT==='staging'?'staging':'production',invitationRequired:env.INVITATION_REQUIRED==='true',emailConfigured:emailConfigured(env),emailProvider:invitationProvider(env),billing:{configured:billingConfigured(env),enabled:billingEnabled(env),sandbox:env.PAYPAL_ENV==='sandbox',trialDays:trialDays(env),priceUSD:MEMBERSHIP_OFFER.price,periodMonths:MEMBERSHIP_OFFER.months,currency:'USD'},invitationRequests:await db.prepare("SELECT COUNT(*) pending FROM cloud_invitation_requests WHERE status IN ('pending','processing')").first(),profile:await db.prepare('SELECT display_name displayName,role_title roleTitle FROM cloud_admin_profile WHERE id=1').first()};
  if(action==='directory'||action==='invitation-directory'){
   const page=Number(url.searchParams.get('page')||1),q=(url.searchParams.get('q')||'').trim(),status=url.searchParams.get('status')||'all';if(!Number.isInteger(page)||page<1||page>10000||q.length>80)throw new TypeError('Invalid pagination');
   const invitation=action==='invitation-directory',allowed=invitation?['all','pending','used','revoked','expired']:['all','approved','suspended','active','inactive'];if(!allowed.includes(status))throw new TypeError('Invalid filter');
@@ -50,7 +54,7 @@ export async function adminReport(action:string,url:URL,env:LearnerEnv){
    const pattern='%'+q.replace(/[~%_]/g,'~$&')+'%',where=`(label LIKE ? ESCAPE '~' OR recipient_name LIKE ? ESCAPE '~' OR recipient_email LIKE ? ESCAPE '~') AND (${condition})`,args=[pattern,pattern,pattern];
    const total=(await db.prepare('SELECT COUNT(*) total FROM cloud_invitations WHERE '+where).bind(...args).first<{total:number}>())?.total||0;
    const currentPage=Math.min(page,Math.max(1,Math.ceil(total/25)));
-   return{...await invitationSettings(db),total,page:currentPage,items:await rows(db,`SELECT json_object('id',id,'label',label,'recipientName',recipient_name,'recipientEmail',recipient_email,'deliveryState',delivery_state,'code',display_code,'created',created_at,'expires',expires_at,'used',redeemed_at,'revoked',revoked_at) row FROM cloud_invitations WHERE ${where} ORDER BY created_at DESC,id LIMIT 25 OFFSET ?`,[...args,(currentPage-1)*25])};
+   return{...await invitationSettings(db,env),total,page:currentPage,items:await rows(db,`SELECT json_object('id',id,'label',label,'recipientName',recipient_name,'recipientEmail',recipient_email,'deliveryState',delivery_state,'code',display_code,'created',created_at,'expires',expires_at,'used',redeemed_at,'revoked',revoked_at) row FROM cloud_invitations WHERE ${where} ORDER BY created_at DESC,id LIMIT 25 OFFSET ?`,[...args,(currentPage-1)*25])};
   }
   const pending=await refreshSummaries(db),period=url.searchParams.get('registered')||'all';if(!['all','7','30','90','365'].includes(period))throw new TypeError('Invalid registration period');
   const activity=url.searchParams.get('activity')||(status==='active'||status==='inactive'?status:'all'),access=status==='active'||status==='inactive'?'all':status;

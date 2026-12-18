@@ -1,11 +1,47 @@
 /* Level test in the hub style: hero on top, a four-part step rail, and glass cards for each question. */
 .camp-frame main.camp-content .camp-placement-hub .camp-placement-card { padding: 22px 24px; border-radius: 24px; }
 .camp-frame main.camp-content .camp-placement-hub .camp-placement-card h2 { color: var(--color-text-primary); font-size: 19px; }
-.camp-frame main.camp-content .camp-placement-hub .camp-placement-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; counter-reset: stage; }
-.camp-frame main.camp-content .camp-placement-hub .camp-placement-stages > button { counter-increment: stage; justify-content: flex-start; gap: 10px; min-height: 52px; padding: 8px 14px; border-radius: 16px; font-size: 13.5px; font-weight: 700; text-align: start; white-space: normal; background: var(--g-control, var(--color-surface)); }
-.camp-frame main.camp-content .camp-placement-hub .camp-placement-stages > button::before { content: counter(stage); display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; font-weight: 800; color: var(--camp-control-ink); background: var(--camp-purple-soft); }
-.camp-frame main.camp-content .camp-placement-hub .camp-placement-stages > button[aria-current="step"] { color: var(--camp-control-ink); border-color: var(--camp-control-ink); background: color-mix(in srgb, var(--camp-purple) 10%, var(--color-surface)); box-shadow: 0 10px 22px -16px color-mix(in srgb, var(--camp-purple) 80%, transparent); }
-.camp-frame main.camp-content .camp-placement-hub .camp-placement-stages > button[aria-current="step"]::before { color: #fff; background: var(--camp-purple); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border: 0; border-radius: 16px; font: inherit; text-align: start; color: var(--color-text-primary); cursor: pointer; background: var(--g-control, var(--color-surface)); box-shadow: 0 0 0 1px var(--g-hair, var(--color-border-default)), inset 0 1px 0 var(--g-shine, transparent); transition: box-shadow .2s ease, background .2s ease; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage:hover:not(:disabled) { box-shadow: 0 0 0 1px var(--camp-control-ink), inset 0 1px 0 var(--g-shine, transparent); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage:focus-visible { outline: 2px solid var(--camp-focus, var(--camp-purple)); outline-offset: 2px; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage:disabled { cursor: not-allowed; opacity: .55; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage-mark { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; font-size: 12px; font-weight: 800; color: var(--camp-control-ink); background: var(--camp-purple-soft); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage-text { display: grid; min-width: 0; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage-text strong { font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage-text small { font-size: 11.5px; font-weight: 600; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage[data-done="true"] .camp-placement-stage-mark { color: #fff; background: #059669; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage[data-done="true"] .camp-placement-stage-text small { color: #047857; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage[aria-current="step"] { box-shadow: 0 0 0 2px var(--camp-purple), 0 10px 22px -16px color-mix(in srgb, var(--camp-purple) 80%, transparent); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage[aria-current="step"] strong { color: var(--camp-control-ink); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-stage[aria-current="step"]:not([data-done="true"]) .camp-placement-stage-mark { color: #fff; background: var(--camp-purple); }
+:is(.dark, [data-theme="dark"]) .camp-frame main.camp-content .camp-placement-hub .camp-placement-stage[data-done="true"] .camp-placement-stage-text small { color: #34d399; }
+
+/* Under the choices: a quiet link for broken audio or skipping a task, with a one-line confirm. */
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-audio-help { margin: 8px 0 0; font-size: 13px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-audio-help p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-audio-help p button { min-height: 32px; padding: 4px 12px; border: 0; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; color: var(--camp-control-ink); background: var(--g-control, var(--color-surface)); box-shadow: 0 0 0 1px var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-textlink { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--camp-control-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-textlink:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Main navigation: Previous on the left, the next step on the right, the reason in between when it is locked. */
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-nav { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--g-hair, var(--color-border-default)); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-nav > :last-child { margin-inline-start: auto; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-nav-hint { margin: 0 0 0 auto; font-size: 12.5px; color: var(--color-text-secondary); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-nav-hint + * { margin-inline-start: 0 !important; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-nav [data-size] { min-height: 44px; gap: 6px; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 10px; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-more .camp-placement-jump { margin: 0; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-more .camp-placement-jump summary { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-more .camp-placement-jump[open] { flex-basis: 100%; order: 3; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-confirm { display: grid; gap: 10px; margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--g-control, var(--color-surface)); box-shadow: 0 0 0 1px var(--g-hair, var(--color-border-default)), inset 0 1px 0 var(--g-shine, transparent); }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-confirm p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.camp-frame main.camp-content .camp-placement-hub .camp-placement-confirm div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+@media (max-width: 480px) {
+  .camp-frame main.camp-content .camp-placement-hub .camp-placement-nav { flex-wrap: wrap; }
+  .camp-frame main.camp-content .camp-placement-hub .camp-placement-nav-hint { order: 3; flex-basis: 100%; margin: 0; text-align: end; }
+  .camp-frame main.camp-content .camp-placement-hub .camp-placement-nav-hint + * { margin-inline-start: auto !important; }
+}
 .camp-frame main.camp-content .camp-placement-hub .camp-placement-choices label { border-radius: 14px; }
 .camp-frame main.camp-content .camp-placement-hub .camp-placement-guidance ul { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 .camp-frame main.camp-content .camp-placement-hub .camp-placement-guidance a { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; color: var(--camp-control-ink); background: var(--g-control, var(--color-surface-alt)); border: 1px solid var(--g-hair, var(--color-border-default)); text-decoration: none; }

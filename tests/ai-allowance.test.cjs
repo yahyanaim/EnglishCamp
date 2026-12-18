@@ -7,7 +7,7 @@ function db(){const sql=new DatabaseSync(':memory:');for(const f of fs.readdirSy
 const req=(ip)=>new Request('https://camp.test/api/coach',{headers:{'CF-Connecting-IP':ip}});
 
 test('per-learner daily limits are configurable and bounded',()=>{
- assert.equal(learnerDailyLimit('pronunciation'),1);assert.equal(learnerDailyLimit('coach'),20);
+ assert.equal(learnerDailyLimit('pronunciation'),5,'owner decision 2026-12-18: five checks a day per learner (was 1)');assert.equal(learnerDailyLimit('coach'),20);
  assert.equal(learnerDailyLimit('coach',{AI_COACH_DAILY_PER_LEARNER:'8'}),8);
  assert.equal(learnerDailyLimit('pronunciation',{AI_PRONUNCIATION_DAILY_PER_LEARNER:'3'}),3);
  for(const bad of ['0','-1','1000','abc','2.5'])assert.equal(learnerDailyLimit('coach',{AI_COACH_DAILY_PER_LEARNER:bad}),20);
@@ -24,10 +24,10 @@ test('each learner has a separate daily allowance that follows them across IP ad
 });
 
 test('reading the allowance never consumes it, and a refund restores one use',async()=>{
- const d=db();const before=await aiAllowance(d,'pronunciation','learner-c');assert.equal(before.remaining,1);
- assert.equal((await aiAllowance(d,'pronunciation','learner-c')).remaining,1);
+ const d=db();const before=await aiAllowance(d,'pronunciation','learner-c');assert.equal(before.remaining,5);
+ assert.equal((await aiAllowance(d,'pronunciation','learner-c')).remaining,5);
  const bucket=await aiQuota(req('192.0.2.50'),d,'pronunciation','learner-c');
- assert.equal((await aiAllowance(d,'pronunciation','learner-c')).remaining,0);
- await aiRefund(d,bucket);assert.equal((await aiAllowance(d,'pronunciation','learner-c')).remaining,1);
+ assert.equal((await aiAllowance(d,'pronunciation','learner-c')).remaining,4);
+ await aiRefund(d,bucket);assert.equal((await aiAllowance(d,'pronunciation','learner-c')).remaining,5);
  d.sql.close();
 });
