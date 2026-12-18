@@ -8,6 +8,8 @@ import type { ExamStatus, SectionId } from "./types";
 type Level = ExamStatus["levels"][number];
 type OpenLevel = Extract<Level, { upcoming?: false }>;
 
+/** Short badge names: "Reading and Use of English" is the Reading part at B2 to C2. */
+const SHORT: Record<SectionId, string> = { reading: "Reading", writing: "Writing", listening: "Listening", speaking: "Speaking" };
 /** Each skill's colour on the scale and on its badge. */
 const SKILL: Record<SectionId, { tone: string }> = {
   reading: { tone: "reading" }, writing: { tone: "writing" }, listening: { tone: "listening" }, speaking: { tone: "speaking" },
@@ -101,7 +103,7 @@ function LevelDetail({ level, isTarget, price, actions }: { level: OpenLevel; is
             {level.sections.map((s, i) => {
               return (
                 <li key={s.id} data-tone={SKILL[s.id]?.tone}>
-                  <i aria-hidden="true" /><span className="sr-only">Part {i + 1}: </span>{s.title}<b>{s.minutes} min</b>
+                  <i aria-hidden="true" /><span className="sr-only">Part {i + 1}: {s.title}, {s.minutes} minutes</span><span aria-hidden="true" title={s.title}>{SHORT[s.id] ?? s.title}</span><b aria-hidden="true">{s.minutes} min</b>
                 </li>
               );
             })}

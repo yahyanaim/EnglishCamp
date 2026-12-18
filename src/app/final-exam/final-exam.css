@@ -59,7 +59,7 @@
 .camp-fx-levels .camp-lesson-eyebrow { display: inline-flex; align-items: center; gap: 6px; }
 .camp-fx-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--fx-accent) 12%, transparent); color: var(--camp-control-ink, var(--fx-accent)); font-size: 12px; font-weight: 700; }
 
-.camp-fx-timeline { display: grid; gap: 12px; margin: 0; }
+.camp-fx-timeline { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; margin: 0; }
 .camp-fx-timeline figcaption { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fx-soft); }
 .camp-fx-scale { display: flex; gap: 3px; height: 12px; border-radius: 999px; overflow: hidden; }
 .camp-fx-scale > span { display: block; flex-basis: 0; min-width: 8px; height: 12px; background: var(--fx-tone); }
@@ -68,8 +68,14 @@
 .camp-fx-levels [data-tone="listening"] { --fx-tone: #0e7490; }
 .camp-fx-levels [data-tone="speaking"] { --fx-tone: #c2410c; }
 /* The parts: small glass badges in one line, name and time only; the dot matches the scale above. */
-.camp-fx-parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.camp-fx-parts li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; line-height: 1.3; color: var(--fx-ink); white-space: nowrap; }
+.camp-fx-parts { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.camp-fx-parts li { display: inline-flex; flex: none; align-items: center; gap: 5px; padding: 5px 10px 5px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 700; line-height: 1.3; color: var(--fx-ink); white-space: nowrap; }
+/* Phones: the four badges share the line equally, the time under the name. */
+@media (max-width: 480px) {
+  .camp-fx-parts { gap: 4px; }
+  .camp-fx-parts li { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 0; padding: 5px 4px; border-radius: 12px; font-size: 11px; text-align: center; box-shadow: inset 0 -2px 0 var(--fx-tone), 0 0 0 1px var(--g-hair, var(--fx-line)) !important; }
+  .camp-fx-parts li i { display: none; }
+}
 .camp-fx-parts li b { font-weight: 600; color: var(--fx-soft); }
 .camp-fx-parts li i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--fx-tone); }
 
