@@ -37,7 +37,7 @@ export function AdminFinalExams(){
   {!data?<PageLoading admin label={error?'The final exam is unavailable. Use Refresh to retry.':'Loading the final exam'}/>:<>
    <AdminMetricStrip label="Final exam" items={[
     {label:'Paid exams',value:adminNumber(data.unlocks?.paid||0),detail:`${adminNumber(data.unlocks?.paypal||0)} PayPal · ${adminNumber(data.unlocks?.transfer||0)} transfer`,icon:'card'},
-    {label:'Taken',value:adminNumber(data.unlocks?.used||0),detail:'Attempts started',icon:'review'},
+    {label:'Taken',value:adminNumber(data.unlocks?.used||0),detail:`${adminNumber(Math.max(0,(data.unlocks?.used||0)-(data.unlocks?.retakes||0)))} first attempts · ${adminNumber(data.unlocks?.retakes||0)} free retakes`,icon:'review'},
     {label:'To confirm',value:adminNumber((data.attempts as Attempt[]).filter(a=>a.status==='submitted').length),detail:'Submitted, waiting for you',icon:'users'},
     {label:'Price',value:`$${data.price.value}`,detail:data.settings.priceMad?`${data.settings.priceMad} MAD by transfer`:'Bank transfer off',icon:'card'},
    ]}/>

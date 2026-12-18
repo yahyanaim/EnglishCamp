@@ -6,7 +6,7 @@ export function StoryPictures({ pictures }: { pictures: NonNullable<WritingPromp
   return (
     <figure className="camp-writing-story">
       <ol className="camp-writing-pictures" aria-label="The three pictures of the story">
-        {pictures.map((pic, i) => <li key={pic.src}><img src={pic.src} alt={pic.alt} width={960} height={640} loading="lazy" decoding="async" /><span aria-hidden="true">{i + 1}</span></li>)}
+        {pictures.map((pic, i) => <li key={pic.src}><img src={pic.src} srcSet={pic.srcSet} sizes="(max-width: 639px) 92vw, 30vw" alt={pic.alt} width={960} height={640} loading="lazy" decoding="async" /><span aria-hidden="true">{i + 1}</span></li>)}
       </ol>
       {credits.length > 0 && (
         <figcaption className="camp-writing-credits">

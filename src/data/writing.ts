@@ -25,7 +25,7 @@ export type WritingPrompt = {
   /** Why the model answer works: short notes shown under it (phase 3 tasks). */
   modelWhy?: string[];
   /** Picture story: three photos in order (Unsplash, credited to their photographers). */
-  pictures?: { src: string; alt: string; credit?: { name: string; url: string } }[];
+  pictures?: { src: string; srcSet?: string; alt: string; credit?: { name: string; url: string } }[];
 };
 
 const BAND_PROMPTS: WritingPrompt[] = [

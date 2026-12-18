@@ -271,7 +271,7 @@ test('C1 Form A v2: learners keep the approved v1 until v2 is approved, and v1 a
  assert.equal((await take(2))[1],v2.id+'@2');
 });
 
-test('one payment gives two attempts: the second only when the first is over and not passed, then a new payment',async()=>{
+test('one payment gives two attempts: the second only when the owner confirms the first as not passed (or time ran out)',async()=>{
  const {EXAM_FORMS}=require('../cloudflare/exams/index.ts');
  const f=fixture();
  const{id,cookie}=await f.learner();const c=await owner(f);
@@ -281,12 +281,18 @@ test('one payment gives two attempts: the second only when the first is over and
  const first=(await(await exam(f,'start',{level:'A1'},cookie)).json()).attemptId;assert.ok(first);
  assert.equal((await level()).retake,false,'no retake while the first attempt is running');
  assert.equal((await exam(f,'start',{level:'A1'},cookie)).status,409,'one attempt at a time');
- // A pass gives no retake.
- f.sql.prepare("UPDATE cloud_exam_attempts SET status='submitted',submitted_at=unixepoch(),passed=1 WHERE id=?").run(first);
+ // A confirmed pass gives no retake.
+ f.sql.prepare("UPDATE cloud_exam_attempts SET status='confirmed',submitted_at=unixepoch(),confirmed_at=unixepoch(),passed=1 WHERE id=?").run(first);
  assert.equal((await level()).retake,false);assert.equal((await exam(f,'start',{level:'A1'},cookie)).status,402,'passed: a new exam needs a new payment');
- // Not passed: the second attempt is ready, paying again is refused, and it uses the other paper.
+ f.sql.prepare("UPDATE cloud_exam_attempts SET status='submitted',confirmed_at=NULL WHERE id=?").run(first);
+ // A provisional fail waits for the owner: no retake yet, and paying again is refused meanwhile.
  f.sql.prepare("UPDATE cloud_exam_attempts SET passed=0 WHERE id=?").run(first);
- assert.equal((await level()).retake,true);
+ assert.equal((await level()).retake,false,'a provisional score can still change');assert.equal((await level()).retakeAfterReview,true);
+ assert.equal((await exam(f,'checkout',{level:'A1'},cookie)).status,409,'the result is being checked');
+ assert.equal((await exam(f,'start',{level:'A1'},cookie)).status,402);
+ // Confirmed not passed: the second attempt is ready, paying again is refused, and it uses the other paper.
+ f.sql.prepare("UPDATE cloud_exam_attempts SET status='confirmed',confirmed_at=unixepoch() WHERE id=?").run(first);
+ assert.equal((await level()).retake,true);assert.equal((await level()).retakeAfterReview,false);
  assert.equal((await exam(f,'checkout',{level:'A1'},cookie)).status,409,'the payment already includes the retake');
  const second=(await(await exam(f,'start',{level:'A1'},cookie)).json()).attemptId;assert.ok(second);
  const rows=f.sql.prepare('SELECT paper_id p,unlock_id u FROM cloud_exam_attempts WHERE learner_id=? ORDER BY started_at').all(id);
@@ -296,6 +302,7 @@ test('one payment gives two attempts: the second only when the first is over and
  f.sql.prepare("UPDATE cloud_exam_attempts SET status='confirmed',submitted_at=unixepoch(),passed=0 WHERE id=?").run(second);
  assert.equal((await level()).retake,false);assert.equal((await exam(f,'start',{level:'A1'},cookie)).status,402);
  const stats=(await(await admin(f,'exams',undefined,c)).json()).unlocks;assert.equal(stats.paid,1);assert.equal(stats.retakes,1);
+ assert.match(fs.readFileSync('src/components/admin/AdminFinalExams.tsx','utf8'),/free retakes/,'the owner sees retakes apart');
  // Time running out without a submission counts as not passed.
  f.sql.prepare("INSERT INTO cloud_exam_unlocks(id,learner_id,level,method,status,created_at,paid_at) VALUES('u-pay2',?,'A1','admin','paid',unixepoch(),unixepoch())").run(id);
  const third=(await(await exam(f,'start',{level:'A1'},cookie)).json()).attemptId;

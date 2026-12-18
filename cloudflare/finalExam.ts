@@ -110,12 +110,15 @@ export async function examStatus(db:LearnerDatabase,learnerId:string,env:Learner
  const attempts=JSON.parse((await db.prepare("SELECT json_group_array(json_object('id',id,'level',level,'status',status,'startedAt',started_at,'deadline',deadline,'submittedAt',submitted_at,'passed',passed,'certificateId',certificate_id,'sessionsDone',sessions_done,'overall',json_extract(score_json,'$.overall'))) payload FROM (SELECT * FROM cloud_exam_attempts WHERE learner_id=? ORDER BY started_at DESC LIMIT 20)").bind(learnerId).first<{payload:string}>())?.payload||'[]');
  const pendingTransfers=JSON.parse((await db.prepare("SELECT json_group_array(purpose) payload FROM cloud_transfer_requests WHERE learner_id=? AND status='pending' AND purpose LIKE 'exam-%'").bind(learnerId).first<{payload:string}>())?.payload||'[]') as string[];
  const opensAt=examOpensAt(plan);
+ // A first attempt (not itself a retake) that is submitted and waits for the owner: its retake opens if it is not a pass.
+ const reviewing=JSON.parse((await db.prepare(`SELECT json_group_array(DISTINCT a.level) payload FROM cloud_exam_attempts a JOIN cloud_exam_unlocks u ON u.id=a.unlock_id
+  WHERE a.learner_id=? AND a.status='submitted' AND (u.reference IS NULL OR u.reference NOT LIKE '${RETAKE_PREFIX}%')`).bind(learnerId).first<{payload:string}>())?.payload||'[]') as string[];
  const retakes=(await Promise.all(Object.values(EXAM_PAPERS).map(async p=>!unlocks.some(u=>u.level===p.level&&u.status==='paid')&&await retakeOf(db,learnerId,p.level)?p.level:null))).filter(Boolean) as string[];
  return{
   plan:plan?{kind:plan.kind,startingLevel:plan.starting_level,target:targetOf(plan.starting_level),startDate:plan.start_date,examOpensAt:opensAt}:null,
   levels:[...Object.values(EXAM_PAPERS).map(p=>({level:p.level,title:p.title,modelledOn:p.modelledOn.exam,minutes:p.sections.reduce((n,s)=>n+s.minutes,0),
    sections:p.sections.map(s=>({id:s.id,title:s.title,minutes:s.minutes})),available:servableForms(p.level,approved).length>0,
-   paid:unlocks.some(u=>u.level===p.level&&u.status==='paid'),retake:retakes.includes(p.level),adminGranted:unlocks.some(u=>u.level===p.level&&u.status==='paid'&&u.method==='admin'),
+   paid:unlocks.some(u=>u.level===p.level&&u.status==='paid'),retake:retakes.includes(p.level),retakeAfterReview:reviewing.includes(p.level),adminGranted:unlocks.some(u=>u.level===p.level&&u.status==='paid'&&u.method==='admin'),
    transferPending:pendingTransfers.includes('exam-'+p.level)})),...UPCOMING_LEVELS.map(level=>({level,upcoming:true}))],
   attempts,
   price:{usd:EXAM_PRICE.value,mad:settings.priceMad,attempts:2},
@@ -132,15 +135,22 @@ async function paidUnlock(db:LearnerDatabase,learnerId:string,level:Level){
  return db.prepare("SELECT id,method FROM cloud_exam_unlocks WHERE learner_id=? AND level=? AND status='paid' ORDER BY paid_at LIMIT 1").bind(learnerId,level).first<{id:string;method:string}>();
 }
 /**
- * One payment gives two attempts: the second only when the first is over and not passed (a submitted or confirmed
- * result that is not a pass, or time ran out). The retake is its own unlock row, `reference = 'retake:<first unlock>'`,
- * so the unique (method, reference) index allows exactly one retake per payment, and a retake gives no further retake.
+ * One payment gives two attempts. The second opens only when the first is final and not passed: the owner confirmed
+ * it as not passed (a provisional score can still change, so the learner never spends the retake on a result the
+ * owner then turns into a pass), or time ran out without a submission (nothing left to review).
+ * The retake is its own unlock row, `reference = 'retake:<first unlock>'`, so the unique (method, reference) index
+ * allows exactly one retake per payment, and a retake gives no further retake.
  */
 const RETAKE_PREFIX='retake:';
+/** A first attempt at this level that waits for the owner's check: paying again would waste the included retake. */
+async function awaitingReview(db:LearnerDatabase,learnerId:string,level:Level){
+ return db.prepare(`SELECT a.id FROM cloud_exam_attempts a JOIN cloud_exam_unlocks u ON u.id=a.unlock_id
+  WHERE a.learner_id=? AND a.level=? AND a.status='submitted' AND (u.reference IS NULL OR u.reference NOT LIKE '${RETAKE_PREFIX}%') LIMIT 1`).bind(learnerId,level).first<{id:string}>();
+}
 async function retakeOf(db:LearnerDatabase,learnerId:string,level:Level){
  return db.prepare(`SELECT u.id,u.method FROM cloud_exam_unlocks u JOIN cloud_exam_attempts a ON a.unlock_id=u.id
   WHERE u.learner_id=? AND u.level=? AND u.status='used' AND (u.reference IS NULL OR u.reference NOT LIKE '${RETAKE_PREFIX}%')
-   AND COALESCE(a.passed,0)=0 AND (a.status IN ('submitted','confirmed') OR a.deadline+60<?)
+   AND ((a.status='confirmed' AND COALESCE(a.passed,0)=0) OR (a.status='in_progress' AND a.deadline+60<?))
    AND NOT EXISTS (SELECT 1 FROM cloud_exam_unlocks r WHERE r.method=u.method AND r.reference='${RETAKE_PREFIX}'||u.id)
   ORDER BY u.used_at DESC LIMIT 1`).bind(learnerId,level,now()).first<{id:string;method:string}>();
 }
@@ -163,6 +173,7 @@ async function checkout(db:LearnerDatabase,learnerId:string,env:LearnerEnv,input
  await requireApproved(db,input.level);
  if(await paidUnlock(db,learnerId,input.level))throw new ExamError('This exam is already paid. You can start it when it opens.',409);
  if(await retakeOf(db,learnerId,input.level))throw new ExamError('Your payment includes a second attempt. Start it from this page.',409);
+ if(await awaitingReview(db,learnerId,input.level))throw new ExamError('Your result is being checked. If it is not a pass, your second attempt is included.',409);
  await rate(db,'exam-checkout:'+learnerId,3600,6);
  const id=crypto.randomUUID(),api=await paypal(env);
  const order=await api('/v2/checkout/orders','POST',{intent:'CAPTURE',purchase_units:[{reference_id:'exam-'+input.level,custom_id:id,description:`EnglishCamp ${input.level} end-of-programme exam`,amount:{currency_code:EXAM_PRICE.currency,value:EXAM_PRICE.value}}],
@@ -356,6 +367,7 @@ async function transfer(request:Request,db:LearnerDatabase,learnerId:string){
  await requireApproved(db,level);
  if(await paidUnlock(db,learnerId,level))throw new ExamError('This exam is already paid.',409);
  if(await retakeOf(db,learnerId,level))throw new ExamError('Your payment includes a second attempt. Start it from this page.',409);
+ if(await awaitingReview(db,learnerId,level))throw new ExamError('Your result is being checked. If it is not a pass, your second attempt is included.',409);
  const settings=await examSettings(db);if(!(settings.priceMad>0))throw new ExamError('Bank transfer is not offered for the exam.',503);
  return submitTransfer(request,db,learnerId,{purpose:'exam-'+level,amountMad:settings.priceMad,months:0});
 }

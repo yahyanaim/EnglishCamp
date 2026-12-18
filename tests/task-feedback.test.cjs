@@ -94,8 +94,9 @@ test('3: picture stories: 24 tasks from A1 to B1, three real photos each, in ord
   count[p.cefr]++;
   assert.equal(p.review,true,p.id);assert.ok(WRITING_PROMPTS.includes(p));assert.equal(p.pictures.length,3);
   p.pictures.forEach((pic,i)=>{
-   assert.equal(pic.src,`/images/writing-stories/photos/${p.id}-${i+1}.jpg`);
-   const jpg=fs.readFileSync('public'+pic.src);assert.ok(jpg[0]===0xff&&jpg[1]===0xd8,pic.src+' is a JPEG');assert.ok(jpg.length<300000,pic.src+' stays small');
+   const base=`/images/writing-stories/photos/${p.id}-${i+1}`;
+   assert.equal(pic.src,base+'-960.webp');assert.equal(pic.srcSet,`${base}-480.webp 480w, ${base}-960.webp 960w`);
+   for(const [w,max] of [[480,80000],[960,240000]]){const b=fs.readFileSync(`public${base}-${w}.webp`);assert.equal(b.subarray(8,12).toString(),'WEBP',base+' is WebP');assert.ok(b.length<max,`${base}-${w} stays small`);}
    assert.ok(pic.alt.length>15,pic.src+' has a description');
    assert.deepEqual(pic.credit,STORY_PHOTO_CREDITS[`${p.id}-${i+1}`]);assert.match(pic.credit.url,/^https:\/\/unsplash\.com\/photos\//);assert.ok(pic.credit.name);
   });
@@ -107,11 +108,12 @@ test('3: picture stories: 24 tasks from A1 to B1, three real photos each, in ord
  assert.deepEqual(count,{A1:8,A2:8,B1:8});
  assert.equal(Object.keys(STORY_PHOTO_CREDITS).length,72);
  assert.equal(fs.readdirSync('public/images/writing-stories').filter(f=>f.endsWith('.svg')).length,0,'the old drawings are gone');
+ assert.equal(fs.readdirSync('public/images/writing-stories/photos').filter(f=>f.endsWith('.jpg')).length,0,'only WebP photos');
 });
 
 test('3: picture-story photos are shown with their photographers on the writing page and in the analyzer',()=>{
  const comp=fs.readFileSync('src/components/learn/StoryPictures.tsx','utf8');
- assert.match(comp,/on Unsplash/);assert.match(comp,/rel="noopener noreferrer"/);
+ assert.match(comp,/on Unsplash/);assert.match(comp,/rel="noopener noreferrer"/);assert.match(comp,/srcSet=\{pic\.srcSet\}/);assert.match(comp,/sizes=/);
  for(const f of ['src/app/writing/page.tsx','src/components/learn/TaskFeedbackPanel.tsx'])assert.match(fs.readFileSync(f,'utf8'),/<StoryPictures pictures=/,f);
 });
 
