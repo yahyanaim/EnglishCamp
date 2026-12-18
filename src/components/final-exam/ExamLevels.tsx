@@ -8,11 +8,9 @@ import type { ExamStatus, SectionId } from "./types";
 type Level = ExamStatus["levels"][number];
 type OpenLevel = Extract<Level, { upcoming?: false }>;
 
-const SKILL: Record<SectionId, { art: string; tone: string }> = {
-  reading: { art: "reading", tone: "reading" },
-  writing: { art: "writing", tone: "writing" },
-  listening: { art: "listening", tone: "listening" },
-  speaking: { art: "speaking", tone: "speaking" },
+/** Each skill's colour on the scale and on its badge. */
+const SKILL: Record<SectionId, { tone: string }> = {
+  reading: { tone: "reading" }, writing: { tone: "writing" }, listening: { tone: "listening" }, speaking: { tone: "speaking" },
 };
 
 /**
@@ -83,7 +81,6 @@ export function ExamLevels({ levels, target, selected, onSelect, price, actions 
 }
 
 function LevelDetail({ level, isTarget, price, actions }: { level: OpenLevel; isTarget: boolean; price: string; actions: ReactNode }) {
-  const total = level.sections.reduce((n, s) => n + s.minutes, 0) || level.minutes;
   return (
     <>
       <div className="camp-fx-panel-main">
@@ -104,11 +101,7 @@ function LevelDetail({ level, isTarget, price, actions }: { level: OpenLevel; is
             {level.sections.map((s, i) => {
               return (
                 <li key={s.id} data-tone={SKILL[s.id]?.tone}>
-                  <span className="camp-fx-part-icon"><LearningArt name={SKILL[s.id]?.art ?? "book"} size={22} /></span>
-                  <span className="camp-fx-part-text">
-                    <span className="camp-fx-part-name">{s.title}</span>
-                    <span className="camp-fx-part-time"><i aria-hidden="true" /><span className="sr-only">Part {i + 1}: </span><b>{s.minutes} min</b> · {Math.round((s.minutes / total) * 100)}%</span>
-                  </span>
+                  <i aria-hidden="true" /><span className="sr-only">Part {i + 1}: </span>{s.title}<b>{s.minutes} min</b>
                 </li>
               );
             })}
