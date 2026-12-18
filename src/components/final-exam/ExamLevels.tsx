@@ -72,7 +72,7 @@ export function ExamLevels({ levels, target, selected, onSelect, price, actions 
           <span id={`fx-level-${current.level}`} className="camp-fx-anchor" aria-hidden="true" />
           {current.upcoming ? (
             <div className="camp-fx-panel-main">
-              <div className="camp-fx-panel-title"><span className="camp-fx-hero-art"><LearningArt name="cap" size={46} /><span className="camp-fx-badge">{current.level}</span></span><div><h3>{current.level} exam</h3><p className="camp-fx-muted">{levelTitle(current.level)}</p></div></div>
+              <div className="camp-fx-panel-title"><span className="camp-fx-hero-art"><LearningArt name="cap" size={36} /><span className="camp-fx-badge">{current.level}</span></span><div><h3>{current.level} exam</h3><p className="camp-fx-muted">{levelTitle(current.level)}</p></div></div>
               <p className="camp-fx-muted"><Lock size={14} aria-hidden="true" /> This exam is coming soon.</p>
             </div>
           ) : <LevelDetail level={current} isTarget={current.level === target} price={price} actions={actions(current)} />}
@@ -88,7 +88,7 @@ function LevelDetail({ level, isTarget, price, actions }: { level: OpenLevel; is
     <>
       <div className="camp-fx-panel-main">
         <div className="camp-fx-panel-title">
-          <span className="camp-fx-hero-art"><LearningArt name="cap" size={46} /><span className="camp-fx-badge">{level.level}</span></span>
+          <span className="camp-fx-hero-art"><LearningArt name="cap" size={36} /><span className="camp-fx-badge">{level.level}</span></span>
           <div>
             <h3>{level.title}{isTarget && <span className="camp-fx-tag"><Target size={12} aria-hidden="true" />Your target</span>}</h3>
             <p className="camp-fx-muted">Modelled on {level.modelledOn} · <Clock size={13} aria-hidden="true" /> about {level.minutes} minutes</p>
@@ -104,9 +104,11 @@ function LevelDetail({ level, isTarget, price, actions }: { level: OpenLevel; is
             {level.sections.map((s, i) => {
               return (
                 <li key={s.id} data-tone={SKILL[s.id]?.tone}>
-                  <span className="camp-fx-part-top"><span className="camp-fx-part-icon"><LearningArt name={SKILL[s.id]?.art ?? "book"} size={28} /></span><small>Part {i + 1}</small></span>
-                  <span className="camp-fx-part-name">{s.title}</span>
-                  <span className="camp-fx-part-time"><b>{s.minutes}</b> min <small>· {Math.round((s.minutes / total) * 100)}%</small></span>
+                  <span className="camp-fx-part-icon"><LearningArt name={SKILL[s.id]?.art ?? "book"} size={22} /></span>
+                  <span className="camp-fx-part-text">
+                    <span className="camp-fx-part-name">{s.title}</span>
+                    <span className="camp-fx-part-time"><i aria-hidden="true" /><span className="sr-only">Part {i + 1}: </span><b>{s.minutes} min</b> · {Math.round((s.minutes / total) * 100)}%</span>
+                  </span>
                 </li>
               );
             })}
